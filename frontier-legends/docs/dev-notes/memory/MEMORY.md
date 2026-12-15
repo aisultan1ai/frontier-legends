@@ -1,0 +1,8 @@
+- [FRONTIER: LEGENDS GDD doc](frontier-legends-gdd-doc.md) — doc link, team = user + Claude, visuals approved before code, stylized-realism direction
+- [Coordinator workflow](coordinator-workflow.md) — Claude splits code across parallel sessions, frozen contracts, user sends tasks to Claude
+- [Studio MCP workflow](studio-mcp-workflow.md) — code loaded into Studio via built-in MCP (no Rojo), place saved to Roblox, slice 1 passes playtest
+- [HUD layout feedback](hud-layout-feedback.md) — player card top-left; no dimming behind menus; opaque panels
+- [No religious symbols](no-religious-symbols.md) — no crosses on Waystones/crests/icons; neutral fantasy runes
+- [Lean testing](lean-testing.md) — no full playtest for small obvious fixes; batch them, smoke-check only
+- [Weapon style](weapon-style-feedback.md) — regal/ornate epic weapons, no wood/tree motifs; 3D via Higgsfield Rodin Fast
+- [Monster level scaling](monster-level-scaling.md) — size grows with level, veterans get glowing rune markings

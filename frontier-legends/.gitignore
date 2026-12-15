@@ -1,0 +1,12 @@
+# Studio files: the code lives in src/, places are saved in Roblox
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+*.rbxlx.lock
+*.rbxm
+*.rbxmx
+sourcemap.json
+Packages/
+ServerPackages/
+.DS_Store
+Thumbs.db

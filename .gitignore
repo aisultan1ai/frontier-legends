@@ -1,0 +1,13 @@
+# Roblox place files: the place itself lives in Roblox (saved versions), code in frontier-legends/src
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+*.rbxlx.lock
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.idea/
+__pycache__/
+*.pyc
+# Office lock files
+~$*
