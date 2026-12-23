@@ -1,0 +1,56 @@
+{
+ "model": "Wall_Corner",
+ "file": "Wall_Corner.glb",
+ "pivot": "ground level, wall centre line, middle of the piece; outside = -Z (LookVector)",
+ "bbox_min": [
+  -2.8,
+  -3.0,
+  -2.8
+ ],
+ "bbox_max": [
+  2.8,
+  15.9,
+  2.8
+ ],
+ "tris": 732,
+ "parts": {
+  "Stone": {
+   "tris": 732,
+   "centre": [
+    0.0,
+    6.45,
+    -0.0
+   ],
+   "size": [
+    5.6,
+    18.9,
+    5.6
+   ]
+  }
+ },
+ "collision": [
+  {
+   "name": "Pier",
+   "pos": [
+    0.0,
+    7.8,
+    -0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    5.0,
+    15.6,
+    5.0
+   ]
+  }
+ ]
+}

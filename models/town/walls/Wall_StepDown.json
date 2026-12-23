@@ -1,0 +1,102 @@
+{
+ "model": "Wall_StepDown",
+ "file": "Wall_StepDown.glb",
+ "pivot": "ground level, wall centre line, middle of the piece; outside = -Z (LookVector)",
+ "bbox_min": [
+  -4.0,
+  -3.0,
+  -1.8
+ ],
+ "bbox_max": [
+  4.0,
+  15.0,
+  1.8
+ ],
+ "tris": 764,
+ "parts": {
+  "Stone": {
+   "tris": 764,
+   "centre": [
+    0.0,
+    6.0,
+    -0.0
+   ],
+   "size": [
+    8.0,
+    18.0,
+    3.6
+   ]
+  }
+ },
+ "collision": [
+  {
+   "name": "High",
+   "pos": [
+    -2.667,
+    7.5,
+    -0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    2.667,
+    15.0,
+    3.0
+   ]
+  },
+  {
+   "name": "Mid",
+   "pos": [
+    -0.0,
+    4.8,
+    -0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    2.667,
+    9.6,
+    3.0
+   ]
+  },
+  {
+   "name": "Low",
+   "pos": [
+    2.667,
+    3.3,
+    -0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    2.667,
+    6.6,
+    3.0
+   ]
+  }
+ ]
+}

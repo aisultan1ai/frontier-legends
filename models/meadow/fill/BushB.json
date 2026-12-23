@@ -1,0 +1,42 @@
+{
+ "model": "BushB",
+ "file": "BushB.glb",
+ "pivot": "ground level, centre; LookVector (-Z) = front (the mill's sails, the bridge's south side)",
+ "bbox_min": [
+  -3.506,
+  -0.144,
+  -2.734
+ ],
+ "bbox_max": [
+  3.741,
+  4.153,
+  2.592
+ ],
+ "tris": 600,
+ "collision": [
+  {
+   "name": "Bush",
+   "pos": [
+    0.0,
+    1.87,
+    -0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    6.09,
+    3.74,
+    3.2
+   ]
+  }
+ ],
+ "spots": {}
+}

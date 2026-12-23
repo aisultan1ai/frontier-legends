@@ -1,0 +1,42 @@
+{
+ "model": "ForestFir",
+ "file": "ForestFir.glb",
+ "pivot": "ground level, centre; LookVector (-Z) = front (the mill's sails, the bridge's south side)",
+ "bbox_min": [
+  -9.718,
+  -1.0,
+  -9.718
+ ],
+ "bbox_max": [
+  9.718,
+  41.0,
+  9.718
+ ],
+ "tris": 140,
+ "collision": [
+  {
+   "name": "Trunk",
+   "pos": [
+    0.0,
+    4.0,
+    -0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    2.0,
+    10.0,
+    2.0
+   ]
+  }
+ ],
+ "spots": {}
+}

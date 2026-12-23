@@ -1,0 +1,42 @@
+{
+ "model": "Signpost",
+ "file": "Signpost.glb",
+ "pivot": "ground level, centre; LookVector (-Z) = front (the mill's sails, the bridge's south side)",
+ "bbox_min": [
+  -2.669,
+  -1.0,
+  -3.827
+ ],
+ "bbox_max": [
+  3.92,
+  8.4,
+  0.433
+ ],
+ "tris": 88,
+ "collision": [
+  {
+   "name": "Post",
+   "pos": [
+    0.0,
+    4.2,
+    -0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    0.8,
+    8.4,
+    0.8
+   ]
+  }
+ ],
+ "spots": {}
+}

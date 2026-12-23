@@ -1,0 +1,261 @@
+{
+ "note": "Near sky islands (G, round town v4). Each is a Model tagged HorizonBob, ModelStreamingMode Persistent, no collision; pivot = rim centre (pivot_world); anchors are HorizonVfx parts in Roblox world space, children of the island Model so they bob with it.",
+ "islands": [
+  {
+   "name": "SkyIslandA",
+   "file": "SkyIslandA.glb",
+   "tris": 764,
+   "pivot_world": [
+    -39.229,
+    210.0,
+    -75.297
+   ],
+   "bbox_min": [
+    -65.67,
+    -77.219,
+    -67.84
+   ],
+   "bbox_max": [
+    65.67,
+    43.255,
+    65.67
+   ],
+   "bob": {
+    "Amplitude": 3.0,
+    "Period": 11.0
+   },
+   "anchors": [
+    {
+     "name": "SkyIslandA_Waterfall",
+     "effect": "Waterfall",
+     "side": "N",
+     "color": [
+      230,
+      245,
+      255
+     ],
+     "pos": [
+      -45.792,
+      161.0,
+      -15.054
+     ],
+     "right": [
+      0.9941,
+      0.0,
+      0.1083
+     ],
+     "up": [
+      0.0039,
+      0.9994,
+      -0.0358
+     ],
+     "size": [
+      10.92,
+      100.06,
+      1.0
+     ],
+     "attachments": {
+      "Top": [
+       -45.597,
+       211.0,
+       -16.843
+      ],
+      "Bottom": [
+       -45.987,
+       111.0,
+       -13.264
+      ]
+     }
+    },
+    {
+     "name": "SkyIslandA_Clouds",
+     "effect": "Clouds",
+     "side": "N",
+     "color": [
+      250,
+      250,
+      255
+     ],
+     "pos": [
+      -39.229,
+      183.0,
+      -75.297
+     ],
+     "right": [
+      1,
+      0,
+      0
+     ],
+     "up": [
+      0,
+      1,
+      0
+     ],
+     "size": [
+      192.0,
+      42.0,
+      192.0
+     ],
+     "attachments": {}
+    }
+   ],
+   "version": "v3 (in-game review: raised, lighter rock, bigger grass lip and trees; set MeshPart.Color white)"
+  },
+  {
+   "name": "SkyIslandB",
+   "file": "SkyIslandB.glb",
+   "tris": 396,
+   "pivot_world": [
+    254.974,
+    94.0,
+    -50.0
+   ],
+   "bbox_min": [
+    -22.0,
+    -27.73,
+    -23.372
+   ],
+   "bbox_max": [
+    22.831,
+    10.802,
+    23.539
+   ],
+   "bob": {
+    "Amplitude": 4.0,
+    "Period": 9.0
+   },
+   "anchors": [
+    {
+     "name": "SkyIslandB_Waterfall",
+     "effect": "Waterfall",
+     "side": "N",
+     "color": [
+      230,
+      245,
+      255
+     ],
+     "pos": [
+      242.479,
+      80.0,
+      -31.626
+     ],
+     "right": [
+      0.8269,
+      0.0,
+      0.5623
+     ],
+     "up": [
+      0.0247,
+      0.999,
+      -0.0363
+     ],
+     "size": [
+      4.0,
+      30.03,
+      1.0
+     ],
+     "attachments": {
+      "Top": [
+       242.85,
+       95.0,
+       -32.172
+      ],
+      "Bottom": [
+       242.108,
+       65.0,
+       -31.08
+      ]
+     }
+    },
+    {
+     "name": "SkyIslandB_Clouds",
+     "effect": "Clouds",
+     "side": "N",
+     "color": [
+      250,
+      250,
+      255
+     ],
+     "pos": [
+      254.974,
+      84.1,
+      -50.0
+     ],
+     "right": [
+      1,
+      0,
+      0
+     ],
+     "up": [
+      0,
+      1,
+      0
+     ],
+     "size": [
+      70.4,
+      15.4,
+      70.4
+     ],
+     "attachments": {}
+    }
+   ]
+  },
+  {
+   "name": "SkyIslandC",
+   "file": "SkyIslandC.glb",
+   "tris": 324,
+   "pivot_world": [
+    -61.861,
+    66.0,
+    -356.37
+   ],
+   "bbox_min": [
+    -14.356,
+    -17.901,
+    -14.931
+   ],
+   "bbox_max": [
+    14.251,
+    6.924,
+    14.795
+   ],
+   "bob": {
+    "Amplitude": 4.0,
+    "Period": 9.0
+   },
+   "anchors": [
+    {
+     "name": "SkyIslandC_Clouds",
+     "effect": "Clouds",
+     "side": "N",
+     "color": [
+      250,
+      250,
+      255
+     ],
+     "pos": [
+      -61.861,
+      59.7,
+      -356.37
+     ],
+     "right": [
+      1,
+      0,
+      0
+     ],
+     "up": [
+      0,
+      1,
+      0
+     ],
+     "size": [
+      44.8,
+      9.8,
+      44.8
+     ],
+     "attachments": {}
+    }
+   ]
+  }
+ ]
+}

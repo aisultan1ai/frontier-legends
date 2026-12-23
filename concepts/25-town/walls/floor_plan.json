@@ -1,0 +1,899 @@
+{
+ "Forge": {
+  "note": "Smithy hall in stone flags (hearth on them), front edge at the open front is a 0.2 stone lip; store wing in planks.",
+  "tiles": [
+   {
+    "piece": "StoneFlag8",
+    "x": -13.8,
+    "z": 7.8,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "StoneFlag8",
+    "x": -13.8,
+    "z": 2.0,
+    "yaw": 0,
+    "dy": -0.02
+   },
+   {
+    "piece": "StoneFlag8",
+    "x": -5.8,
+    "z": 7.8,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "StoneFlag8",
+    "x": -5.8,
+    "z": 2.0,
+    "yaw": 0,
+    "dy": -0.02
+   },
+   {
+    "piece": "StoneFlag8",
+    "x": -0.2,
+    "z": 7.8,
+    "yaw": 0,
+    "dy": -0.02
+   },
+   {
+    "piece": "StoneFlag8",
+    "x": -0.2,
+    "z": 2.0,
+    "yaw": 0,
+    "dy": -0.04
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 9.5,
+    "z": 5.8,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": 9.5,
+    "z": 0.8,
+    "yaw": 90,
+    "dy": -0.02
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": 15.5,
+    "z": 5.8,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": 15.5,
+    "z": 2.8,
+    "yaw": 0,
+    "dy": -0.04
+   },
+   {
+    "piece": "Threshold4",
+    "x": 7.0,
+    "z": -1.6,
+    "yaw": 180,
+    "dy": 0.0
+   },
+   {
+    "piece": "Threshold4",
+    "x": 11.0,
+    "z": -1.6,
+    "yaw": 180,
+    "dy": 0.0
+   }
+  ]
+ },
+ "AdventurersGuild": {
+  "note": "Ground floor of the hall.",
+  "tiles": [
+   {
+    "piece": "FloorPlank8",
+    "x": -8.8,
+    "z": 20.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": -8.8,
+    "z": 12.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": -8.8,
+    "z": 4.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": -8.8,
+    "z": -4.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": -8.8,
+    "z": -10.0,
+    "yaw": 90,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": -0.8,
+    "z": 20.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": -0.8,
+    "z": 12.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": -0.8,
+    "z": 4.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": -0.8,
+    "z": -4.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": -0.8,
+    "z": -10.0,
+    "yaw": 90,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 7.2,
+    "z": 20.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 7.2,
+    "z": 12.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 7.2,
+    "z": 4.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 7.2,
+    "z": -4.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": 7.2,
+    "z": -10.0,
+    "yaw": 90,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 15.2,
+    "z": 20.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 15.2,
+    "z": 12.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 15.2,
+    "z": 4.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 15.2,
+    "z": -4.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": 15.2,
+    "z": -10.0,
+    "yaw": 90,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 23.2,
+    "z": 20.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 23.2,
+    "z": 12.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 23.2,
+    "z": 4.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 23.2,
+    "z": -4.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": 23.2,
+    "z": -10.0,
+    "yaw": 90,
+    "dy": -0.0
+   },
+   {
+    "piece": "Threshold4",
+    "x": 27.6,
+    "z": 10.0,
+    "yaw": 90,
+    "dy": 0.0
+   },
+   {
+    "piece": "Threshold4",
+    "x": 27.6,
+    "z": 6.0,
+    "yaw": 90,
+    "dy": 0.0
+   },
+   {
+    "piece": "Threshold4",
+    "x": 27.6,
+    "z": 2.0,
+    "yaw": 90,
+    "dy": 0.0
+   }
+  ]
+ },
+ "Tavern": {
+  "note": "Floor lifted 0.4 (top 0.6) to meet the porch deck; no threshold.",
+  "dy_all": 0.4,
+  "tiles": [
+   {
+    "piece": "FloorPlank8",
+    "x": -13.0,
+    "z": 9.0,
+    "yaw": 0,
+    "dy": 0.4
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": -13.0,
+    "z": 1.0,
+    "yaw": 0,
+    "dy": 0.4
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": -13.0,
+    "z": -7.0,
+    "yaw": 0,
+    "dy": 0.4
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": -13.0,
+    "z": -13.0,
+    "yaw": 90,
+    "dy": 0.4
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": -5.0,
+    "z": 9.0,
+    "yaw": 0,
+    "dy": 0.4
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": -5.0,
+    "z": 1.0,
+    "yaw": 0,
+    "dy": 0.4
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": -5.0,
+    "z": -7.0,
+    "yaw": 0,
+    "dy": 0.4
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": -5.0,
+    "z": -13.0,
+    "yaw": 90,
+    "dy": 0.4
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 3.0,
+    "z": 9.0,
+    "yaw": 0,
+    "dy": 0.4
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 3.0,
+    "z": 1.0,
+    "yaw": 0,
+    "dy": 0.4
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 3.0,
+    "z": -7.0,
+    "yaw": 0,
+    "dy": 0.4
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": 3.0,
+    "z": -13.0,
+    "yaw": 90,
+    "dy": 0.4
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 11.0,
+    "z": 9.0,
+    "yaw": 0,
+    "dy": 0.4
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 11.0,
+    "z": 1.0,
+    "yaw": 0,
+    "dy": 0.4
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 11.0,
+    "z": -7.0,
+    "yaw": 0,
+    "dy": 0.4
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": 11.0,
+    "z": -13.0,
+    "yaw": 90,
+    "dy": 0.4
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": 17.0,
+    "z": 9.0,
+    "yaw": 0,
+    "dy": 0.4
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": 17.0,
+    "z": 1.0,
+    "yaw": 0,
+    "dy": 0.4
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": 17.0,
+    "z": -7.0,
+    "yaw": 0,
+    "dy": 0.4
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": 17.0,
+    "z": -11.0,
+    "yaw": 0,
+    "dy": 0.38
+   }
+  ]
+ },
+ "HallOfTheShield": {
+  "note": "Hall planks + the gate keep passage.",
+  "tiles": [
+   {
+    "piece": "FloorPlank8",
+    "x": -11.0,
+    "z": 10.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": -11.0,
+    "z": 2.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": -11.0,
+    "z": -6.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": -11.0,
+    "z": -12.0,
+    "yaw": 90,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": -3.0,
+    "z": 10.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": -3.0,
+    "z": 2.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": -3.0,
+    "z": -6.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": -3.0,
+    "z": -12.0,
+    "yaw": 90,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 5.0,
+    "z": 10.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 5.0,
+    "z": 2.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 5.0,
+    "z": -6.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": 5.0,
+    "z": -12.0,
+    "yaw": 90,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": 11.0,
+    "z": 10.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": 11.0,
+    "z": 2.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": 11.0,
+    "z": -6.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": 11.0,
+    "z": -10.0,
+    "yaw": 0,
+    "dy": -0.02
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": 14.2,
+    "z": -0.0,
+    "yaw": 0,
+    "dy": -0.02
+   },
+   {
+    "piece": "Threshold4",
+    "x": 16.6,
+    "z": 4.0,
+    "yaw": 90,
+    "dy": 0.0
+   },
+   {
+    "piece": "Threshold4",
+    "x": 16.6,
+    "z": -0.0,
+    "yaw": 90,
+    "dy": 0.0
+   },
+   {
+    "piece": "Threshold4",
+    "x": 16.6,
+    "z": -4.0,
+    "yaw": 90,
+    "dy": 0.0
+   }
+  ]
+ },
+ "HallOfTheArcane": {
+  "note": "",
+  "tiles": [
+   {
+    "piece": "FloorPlank8",
+    "x": -15.6,
+    "z": 6.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": -15.6,
+    "z": -2.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": -15.6,
+    "z": -8.0,
+    "yaw": 90,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": -7.6,
+    "z": 6.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": -7.6,
+    "z": -2.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": -7.6,
+    "z": -8.0,
+    "yaw": 90,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 0.4,
+    "z": 6.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 0.4,
+    "z": -2.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": 0.4,
+    "z": -8.0,
+    "yaw": 90,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 8.4,
+    "z": 6.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 8.4,
+    "z": -2.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": 8.4,
+    "z": -8.0,
+    "yaw": 90,
+    "dy": -0.0
+   },
+   {
+    "piece": "Threshold4",
+    "x": 12.8,
+    "z": 2.0,
+    "yaw": 90,
+    "dy": 0.0
+   },
+   {
+    "piece": "Threshold4",
+    "x": 12.8,
+    "z": -2.0,
+    "yaw": 90,
+    "dy": 0.0
+   }
+  ]
+ },
+ "HallOfShadows": {
+  "note": "",
+  "tiles": [
+   {
+    "piece": "FloorPlank8",
+    "x": -9.7,
+    "z": 4.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": -9.7,
+    "z": -4.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": -1.7,
+    "z": 4.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": -1.7,
+    "z": -4.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 6.3,
+    "z": 4.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 6.3,
+    "z": -4.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": 12.3,
+    "z": 4.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": 12.3,
+    "z": -4.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "Threshold4",
+    "x": -14.4,
+    "z": 2.0,
+    "yaw": -90,
+    "dy": 0.0
+   },
+   {
+    "piece": "Threshold4",
+    "x": -14.4,
+    "z": -2.0,
+    "yaw": -90,
+    "dy": 0.0
+   }
+  ]
+ },
+ "HallOfTheHunt": {
+  "note": "",
+  "tiles": [
+   {
+    "piece": "FloorPlank8",
+    "x": -9.0,
+    "z": 10.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": -9.0,
+    "z": 2.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": -9.0,
+    "z": -6.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": -9.0,
+    "z": -12.0,
+    "yaw": 90,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": -1.0,
+    "z": 10.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": -1.0,
+    "z": 2.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": -1.0,
+    "z": -6.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": -1.0,
+    "z": -12.0,
+    "yaw": 90,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 7.0,
+    "z": 10.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 7.0,
+    "z": 2.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 7.0,
+    "z": -6.0,
+    "yaw": 0,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": 7.0,
+    "z": -12.0,
+    "yaw": 90,
+    "dy": -0.0
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 13.8,
+    "z": 10.0,
+    "yaw": 0,
+    "dy": -0.02
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 13.8,
+    "z": 2.0,
+    "yaw": 0,
+    "dy": -0.02
+   },
+   {
+    "piece": "FloorPlank8",
+    "x": 13.8,
+    "z": -6.0,
+    "yaw": 0,
+    "dy": -0.02
+   },
+   {
+    "piece": "FloorPlank4",
+    "x": 13.8,
+    "z": -12.0,
+    "yaw": 90,
+    "dy": -0.02
+   },
+   {
+    "piece": "Threshold4",
+    "x": -13.4,
+    "z": 4.0,
+    "yaw": -90,
+    "dy": 0.0
+   },
+   {
+    "piece": "Threshold4",
+    "x": -13.4,
+    "z": -0.0,
+    "yaw": -90,
+    "dy": 0.0
+   },
+   {
+    "piece": "Threshold4",
+    "x": -13.4,
+    "z": -4.0,
+    "yaw": -90,
+    "dy": 0.0
+   }
+  ]
+ }
+}

@@ -1,0 +1,5 @@
+A oak M: trunk 326 + cards 800 (400 cards) + inner 300 = 1426 tris
+B oak M: trunk 326 + pads 1020 + inner 220 = 1566 tris
+A bush: cards 140 + inner 300 = 440
+B bush: pads 336 + inner 218 = 554
+leaf atlas 512x512 RGBA (4 tone tiles)

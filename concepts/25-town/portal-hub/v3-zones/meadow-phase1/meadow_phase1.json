@@ -1,0 +1,615 @@
+{
+ "place": "MeadowFields",
+ "placeId": 139481899045341,
+ "phase": 1,
+ "coords": "Place-local, -Z north, studs; y = terrain top, hub datum (base ground top 2)",
+ "regions_phase1": [
+  {
+   "id": "A",
+   "name": "Portal Green",
+   "centre": [
+    0,
+    290
+   ],
+   "levels": "1-2",
+   "waystone": "ws_meadow"
+  },
+  {
+   "id": "B",
+   "name": "Slime Bowl",
+   "centre": [
+    -40,
+    60
+   ],
+   "levels": "2-3",
+   "waystone": "ws_bowl (needs Data)"
+  },
+  {
+   "id": "C",
+   "name": "Brookfarm",
+   "centre": [
+    240,
+    140
+   ],
+   "levels": "1-3",
+   "waystone": "ws_farm (needs Data)"
+  }
+ ],
+ "travel": [
+  {
+   "name": "Portal_Greenhaven",
+   "tag": "ZonePortal",
+   "attrs": {
+    "Place": "Greenhaven"
+   },
+   "pos": [
+    0,
+    2.0,
+    365
+   ],
+   "look": "north (-Z), into the zone"
+  },
+  {
+   "name": "ZoneArrival_Greenhaven",
+   "tag": "ZoneArrival",
+   "attrs": {
+    "From": "Greenhaven"
+   },
+   "pos": [
+    18,
+    2.0,
+    340
+   ],
+   "look": "north",
+   "note": "invisible, non-colliding 6x1x6, beside the portal path"
+  },
+  {
+   "name": "ZoneArrival_Any",
+   "tag": "ZoneArrival",
+   "attrs": {
+    "From": "*"
+   },
+   "pos": [
+    -18,
+    2.0,
+    340
+   ],
+   "look": "north"
+  }
+ ],
+ "waystones": [
+  {
+   "id": "ws_meadow",
+   "pos": [
+    45,
+    2.0,
+    330
+   ],
+   "data": "exists"
+  },
+  {
+   "id": "ws_bowl",
+   "pos": [
+    40,
+    -6.0,
+    110
+   ],
+   "data": "MISSING in Data/Waystones"
+  },
+  {
+   "id": "ws_farm",
+   "pos": [
+    190,
+    8.0,
+    210
+   ],
+   "data": "MISSING in Data/Waystones"
+  }
+ ],
+ "safezone": {
+  "name": "SafeZone_Camp",
+  "centre": [
+   -10,
+   20,
+   320
+  ],
+  "size": [
+   150,
+   40,
+   110
+  ],
+  "note": "covers portal, ws_meadow, peddler; no spawn inside"
+ },
+ "camp": [
+  {
+   "name": "PeddlerCart",
+   "tag": "Shop",
+   "attrs": {
+    "ShopId": "general"
+   },
+   "pos": [
+    -70,
+    2.0,
+    300
+   ]
+  },
+  {
+   "name": "Campfire",
+   "pos": [
+    -30,
+    2.0,
+    320
+   ],
+   "note": "decor, PointLight Shadows off"
+  }
+ ],
+ "npcs": [
+  {
+   "npc": "npc_farmer_wil",
+   "tag": "NPC",
+   "attrs": {
+    "NpcId": "npc_farmer_wil"
+   },
+   "pos": [
+    232,
+    8.0,
+    128
+   ],
+   "note": "at the barn door; Data/Npcs entry not landed yet: build untagged until it lands"
+  }
+ ],
+ "quest_areas": [
+  {
+   "AreaId": "area_meadow",
+   "centre": [
+    -40,
+    -6.0,
+    60
+   ],
+   "radius": 120
+  },
+  {
+   "AreaId": "area_farm_fields",
+   "centre": [
+    260,
+    7.7,
+    230
+   ],
+   "radius": 55,
+   "note": "Quests.Areas entry not landed yet"
+  }
+ ],
+ "spawns": [
+  {
+   "name": "Spawn_Slime_Green",
+   "tag": "MonsterSpawn",
+   "MonsterId": "forest_slime",
+   "pos": [
+    80,
+    2.0,
+    250
+   ],
+   "Count": 5,
+   "Radius": 16,
+   "RespawnTime": 20,
+   "LevelMin": 1,
+   "LevelMax": 2
+  },
+  {
+   "name": "Spawn_Slime_West",
+   "tag": "MonsterSpawn",
+   "MonsterId": "forest_slime",
+   "pos": [
+    -100,
+    -6.0,
+    90
+   ],
+   "Count": 5,
+   "Radius": 16,
+   "RespawnTime": 20,
+   "LevelMin": 2,
+   "LevelMax": 3
+  },
+  {
+   "name": "Spawn_Slime_East",
+   "tag": "MonsterSpawn",
+   "MonsterId": "forest_slime",
+   "pos": [
+    40,
+    -6.0,
+    50
+   ],
+   "Count": 5,
+   "Radius": 16,
+   "RespawnTime": 20,
+   "LevelMin": 2,
+   "LevelMax": 3
+  },
+  {
+   "name": "Spawn_Slime_North",
+   "tag": "MonsterSpawn",
+   "MonsterId": "forest_slime",
+   "pos": [
+    -60,
+    -6.0,
+    -10
+   ],
+   "Count": 5,
+   "Radius": 16,
+   "RespawnTime": 20,
+   "LevelMin": 2,
+   "LevelMax": 3
+  },
+  {
+   "name": "Spawn_Slime_Field",
+   "tag": "MonsterSpawn",
+   "MonsterId": "forest_slime",
+   "pos": [
+    170,
+    6.8,
+    90
+   ],
+   "Count": 5,
+   "Radius": 16,
+   "RespawnTime": 20,
+   "LevelMin": 1,
+   "LevelMax": 3
+  },
+  {
+   "name": "Spawn_Rabbit_Green",
+   "tag": "MonsterSpawn",
+   "MonsterId": "meadow_rabbit",
+   "pos": [
+    -80,
+    2.0,
+    220
+   ],
+   "Count": 3,
+   "Radius": 14,
+   "RespawnTime": 15
+  },
+  {
+   "name": "Spawn_Rabbit_South",
+   "tag": "MonsterSpawn",
+   "MonsterId": "meadow_rabbit",
+   "pos": [
+    300,
+    8.0,
+    190
+   ],
+   "Count": 3,
+   "Radius": 14,
+   "RespawnTime": 15
+  },
+  {
+   "name": "Spawn_Rabbit_North",
+   "tag": "MonsterSpawn",
+   "MonsterId": "meadow_rabbit",
+   "pos": [
+    300,
+    4.1,
+    60
+   ],
+   "Count": 3,
+   "Radius": 14,
+   "RespawnTime": 15
+  },
+  {
+   "name": "Spawn_Rabbit_Orchard",
+   "tag": "MonsterSpawn",
+   "MonsterId": "meadow_rabbit",
+   "pos": [
+    260,
+    2.0,
+    300
+   ],
+   "Count": 3,
+   "Radius": 14,
+   "RespawnTime": 15
+  },
+  {
+   "name": "Spawn_Wolf_Fence",
+   "tag": "MonsterSpawn",
+   "MonsterId": "wild_wolf",
+   "pos": [
+    370,
+    2.0,
+    -60
+   ],
+   "Count": 3,
+   "Radius": 12,
+   "RespawnTime": 20,
+   "LevelMin": 3,
+   "LevelMax": 4
+  },
+  {
+   "name": "Spawn_SlimeKing",
+   "tag": "MonsterSpawn",
+   "MonsterId": "slime_king",
+   "pos": [
+    -115,
+    0.9,
+    -70
+   ],
+   "Count": 1,
+   "Radius": 4,
+   "RespawnTime": 300
+  }
+ ],
+ "event_sites": [
+  {
+   "name": "SlimeSwarm_Bowl",
+   "tag": "ZoneEventSite",
+   "EventId": "meadow_slime_swarm",
+   "pos": [
+    -25,
+    -4.6,
+    40
+   ],
+   "Radius": 35,
+   "nearest_spawn": "Slime_North 61"
+  },
+  {
+   "name": "SlimeSwarm_Ruin",
+   "tag": "ZoneEventSite",
+   "EventId": "meadow_slime_swarm",
+   "pos": [
+    130,
+    3.4,
+    20
+   ],
+   "Radius": 35,
+   "nearest_spawn": "Slime_Field 81"
+  },
+  {
+   "name": "SlimeSwarm_Bridge",
+   "tag": "ZoneEventSite",
+   "EventId": "meadow_slime_swarm",
+   "pos": [
+    -110,
+    2.1,
+    170
+   ],
+   "Radius": 35,
+   "nearest_spawn": "Rabbit_Green 58 (passive)"
+  }
+ ],
+ "herbs": [
+  {
+   "tag": "ResourceNode",
+   "ResourceId": "herb_healing",
+   "pos": [
+    -180,
+    -0.2,
+    140
+   ]
+  },
+  {
+   "tag": "ResourceNode",
+   "ResourceId": "herb_healing",
+   "pos": [
+    -160,
+    -4.9,
+    110
+   ]
+  },
+  {
+   "tag": "ResourceNode",
+   "ResourceId": "herb_healing",
+   "pos": [
+    -150,
+    -6.0,
+    40
+   ]
+  },
+  {
+   "tag": "ResourceNode",
+   "ResourceId": "herb_healing",
+   "pos": [
+    -120,
+    -5.7,
+    -20
+   ]
+  },
+  {
+   "tag": "ResourceNode",
+   "ResourceId": "herb_healing",
+   "pos": [
+    -60,
+    -6.0,
+    150
+   ]
+  },
+  {
+   "tag": "ResourceNode",
+   "ResourceId": "herb_healing",
+   "pos": [
+    -40,
+    -4.4,
+    170
+   ]
+  },
+  {
+   "tag": "ResourceNode",
+   "ResourceId": "herb_healing",
+   "pos": [
+    60,
+    -6.0,
+    70
+   ]
+  },
+  {
+   "tag": "ResourceNode",
+   "ResourceId": "herb_healing",
+   "pos": [
+    120,
+    -1.4,
+    85
+   ]
+  },
+  {
+   "tag": "ResourceNode",
+   "ResourceId": "herb_healing",
+   "pos": [
+    180,
+    8.0,
+    115
+   ]
+  },
+  {
+   "tag": "ResourceNode",
+   "ResourceId": "herb_healing",
+   "pos": [
+    215,
+    8.0,
+    135
+   ]
+  }
+ ],
+ "phase_walls": {
+  "folder": "PhaseWalls (delete for phase 2)",
+  "polyline": [
+   [
+    -205,
+    400
+   ],
+   [
+    -205,
+    -150
+   ],
+   [
+    400,
+    -150
+   ]
+  ],
+  "height": 60,
+  "closures": [
+   {
+    "name": "Washed-out mill bridge",
+    "pos": [
+     20,
+     -150
+    ],
+    "crosses": "road b2 -> mill",
+    "dress": "gully + broken bridge, Miller waving on the far side (decor, untagged)"
+   },
+   {
+    "name": "Flooded ford",
+    "pos": [
+     -230,
+     120
+    ],
+    "crosses": "bridge -> falls",
+    "dress": "fast water + log jam"
+   },
+   {
+    "name": "Rockslide",
+    "pos": [
+     -205,
+     -30
+    ],
+    "crosses": "pond -> woodcutter",
+    "dress": "boulders across the trail"
+   },
+   {
+    "name": "Thorn hedge",
+    "pos": [
+     -140,
+     -145
+    ],
+    "crosses": "king -> oak lookout",
+    "dress": "bramble + broken fence"
+   },
+   {
+    "name": "Landslide on the cart track",
+    "pos": [
+     160,
+     -150
+    ],
+    "crosses": "wheat -> miller",
+    "dress": "slumped earth, cart on its side"
+   }
+  ]
+ },
+ "landmarks": [
+  {
+   "what": "Windmill (beacon)",
+   "asset": "Landscape.Windmill x1.5",
+   "pos": [
+    60,
+    52.0,
+    -250
+   ],
+   "yaw": 180,
+   "phase": 2,
+   "note": "visible from the portal; top ~y 120"
+  },
+  {
+   "what": "Stone bridge",
+   "asset": "Landscape.Bridge",
+   "pos": [
+    -170,
+    2,
+    170
+   ],
+   "yaw": "along the trail, about 120"
+  },
+  {
+   "what": "Washed-out bridge",
+   "asset": "NEW from G (broken Bridge)",
+   "pos": [
+    20,
+    2,
+    -150
+   ],
+   "yaw": 0
+  },
+  {
+   "what": "Brookfarm barn",
+   "asset": "NEW from G (or kit house stand-in)",
+   "pos": [
+    250,
+    8.0,
+    150
+   ],
+   "yaw": "door faces SW, toward ws_farm"
+  },
+  {
+   "what": "Old stone circle",
+   "asset": "RuinPillar small x7, neutral runes",
+   "pos": [
+    110,
+    2,
+    300
+   ]
+  },
+  {
+   "what": "Sunken ruinlet",
+   "asset": "RuinArches piece / RuinPillar + low wall",
+   "pos": [
+    70,
+    -6.0,
+    20
+   ]
+  },
+  {
+   "what": "Crossroads signpost",
+   "asset": "one post, boards at different heights and angles (never a cross)",
+   "pos": [
+    0,
+    2,
+    260
+   ]
+  },
+  {
+   "what": "Slime King hollow",
+   "asset": "terrain dip r 30 + rocks",
+   "pos": [
+    -115,
+    0.9,
+    -70
+   ],
+   "note": "on the NW bowl rim; spur off the bowl"
+  }
+ ]
+}

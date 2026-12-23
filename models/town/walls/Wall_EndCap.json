@@ -1,0 +1,79 @@
+{
+ "model": "Wall_EndCap",
+ "file": "Wall_EndCap.glb",
+ "pivot": "ground level, wall centre line, middle of the piece; outside = -Z (LookVector)",
+ "bbox_min": [
+  -1.25,
+  -3.0,
+  -1.8
+ ],
+ "bbox_max": [
+  3.2,
+  15.0,
+  1.8
+ ],
+ "tris": 420,
+ "parts": {
+  "Stone": {
+   "tris": 420,
+   "centre": [
+    0.975,
+    6.0,
+    -0.0
+   ],
+   "size": [
+    4.45,
+    18.0,
+    3.6
+   ]
+  }
+ },
+ "collision": [
+  {
+   "name": "End",
+   "pos": [
+    0.0,
+    7.5,
+    -0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    2.5,
+    15.0,
+    3.0
+   ]
+  },
+  {
+   "name": "Buttress",
+   "pos": [
+    2.225,
+    2.25,
+    -0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    1.95,
+    4.5,
+    2.4
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "model": "Wall_StoneFlag8",
+ "file": "Wall_StoneFlag8.glb",
+ "pivot": "ground level, wall centre line, middle of the piece; outside = -Z (LookVector)",
+ "bbox_min": [
+  -4.0,
+  0.0,
+  -4.0
+ ],
+ "bbox_max": [
+  4.0,
+  0.199,
+  4.0
+ ],
+ "tris": 192,
+ "parts": {
+  "Stone": {
+   "tris": 192,
+   "centre": [
+    0.0,
+    0.099,
+    -0.0
+   ],
+   "size": [
+    8.0,
+    0.199,
+    8.0
+   ]
+  }
+ },
+ "collision": [
+  {
+   "name": "Floor",
+   "pos": [
+    0.0,
+    0.1,
+    -0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    8.0,
+    0.2,
+    8.0
+   ]
+  }
+ ]
+}

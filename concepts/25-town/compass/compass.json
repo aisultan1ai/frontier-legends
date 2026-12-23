@@ -1,0 +1,18 @@
+{
+ "compass": {
+  "tris": 10840,
+  "parts": {
+   "RoseInlay": 1696,
+   "RoseGlow": 128,
+   "Main": 1042,
+   "WaystoneBase": 88,
+   "Runes": 2832,
+   "RuneBelts": 144,
+   "BeltGlow": 3216,
+   "Ring": 256,
+   "Crystal": 8,
+   "Signpost": 1302,
+   "SignGlow": 128
+  }
+ }
+}

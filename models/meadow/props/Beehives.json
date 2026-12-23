@@ -1,0 +1,42 @@
+{
+ "model": "Beehives",
+ "file": "Beehives.glb",
+ "pivot": "ground level, centre; LookVector (-Z) = front (the mill's sails, the bridge's south side)",
+ "bbox_min": [
+  -5.0,
+  -0.5,
+  -1.75
+ ],
+ "bbox_max": [
+  5.0,
+  5.6,
+  1.617
+ ],
+ "tris": 406,
+ "collision": [
+  {
+   "name": "Hives",
+   "pos": [
+    0.0,
+    2.8,
+    -0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    10.0,
+    5.6,
+    2.2
+   ]
+  }
+ ],
+ "spots": {}
+}

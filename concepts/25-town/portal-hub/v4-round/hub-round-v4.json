@@ -1,0 +1,925 @@
+{
+ "report": {
+  "sides": 20,
+  "side_len": 72.3,
+  "apothem": 228.2,
+  "gates": {
+   "N": [
+    -230.0,
+    1.8
+   ],
+   "E": [
+    -1.8,
+    230.0
+   ],
+   "S": [
+    -230.0,
+    458.2
+   ],
+   "W": [
+    -458.2,
+    230.0
+   ]
+  },
+  "walk": {
+   "obelisk\u2192N gate": "228 st = 14 s",
+   "obelisk\u2192E gate": "228 st = 14 s",
+   "obelisk\u2192S gate": "228 st = 14 s",
+   "obelisk\u2192W gate": "228 st = 14 s"
+  },
+  "issues": [],
+  "nudged": [
+   [
+    "GeneralStore",
+    112.5,
+    109,
+    108.5,
+    113
+   ],
+   [
+    "Bank",
+    157.5,
+    112,
+    160.5,
+    112
+   ],
+   [
+    "Alchemist",
+    202.5,
+    112,
+    199.5,
+    112
+   ],
+   [
+    "QuestBoardKiosk",
+    290,
+    85,
+    287,
+    93
+   ],
+   [
+    "TrainingGround",
+    290,
+    165,
+    292,
+    165
+   ],
+   [
+    "CraftYard",
+    67.5,
+    160,
+    67.5,
+    172
+   ],
+   [
+    "MarketSquare",
+    122,
+    160,
+    122,
+    164
+   ],
+   [
+    "Park",
+    225,
+    165,
+    220,
+    173
+   ],
+   [
+    "Paddock",
+    208,
+    200,
+    191,
+    200
+   ],
+   [
+    "GuildHouse_1",
+    350,
+    200,
+    351,
+    204
+   ],
+   [
+    "House_A",
+    10,
+    190,
+    10,
+    194
+   ],
+   [
+    "House_D",
+    190,
+    150,
+    166,
+    150
+   ],
+   [
+    "House_E",
+    172,
+    160,
+    150,
+    152
+   ],
+   [
+    "House_F",
+    40,
+    196,
+    40,
+    176
+   ],
+   [
+    "House_South3",
+    262,
+    180,
+    260,
+    188
+   ],
+   [
+    "House_Craft1",
+    82,
+    196,
+    80,
+    196
+   ],
+   [
+    "SchoolGarden",
+    140,
+    205,
+    137,
+    185
+   ],
+   [
+    "Lot_1",
+    8,
+    205,
+    20,
+    205
+   ],
+   [
+    "Lot_2",
+    48,
+    160,
+    52,
+    164
+   ],
+   [
+    "Lot_3",
+    84,
+    160,
+    79,
+    164
+   ],
+   [
+    "Lot_4",
+    96,
+    150,
+    102,
+    150
+   ],
+   [
+    "Lot_9",
+    266,
+    205,
+    251,
+    205
+   ],
+   [
+    "Lot_10",
+    296,
+    205,
+    310,
+    173
+   ],
+   [
+    "Lot_11",
+    345,
+    205,
+    342,
+    205
+   ]
+  ]
+ },
+ "buildings": [
+  {
+   "id": "HallOfShadows",
+   "kind": "hall",
+   "cx": -172.0,
+   "cz": 172.0,
+   "w": 45,
+   "dp": 36,
+   "rot": 225,
+   "h": 34,
+   "old": [
+    -15.2,
+    139.0
+   ],
+   "note": "door W \u2192 faces plaza",
+   "col": "#7B5C9A"
+  },
+  {
+   "id": "HallOfTheArcane",
+   "kind": "hall",
+   "cx": -169.5,
+   "cz": 290.5,
+   "w": 49,
+   "dp": 43,
+   "rot": 315,
+   "h": 34,
+   "old": [
+    -87.2,
+    140.0
+   ],
+   "note": "door E \u2192 faces plaza",
+   "col": "#3F6FB0"
+  },
+  {
+   "id": "HallOfTheShield",
+   "kind": "hall",
+   "cx": -288.3,
+   "cz": 288.3,
+   "w": 49,
+   "dp": 37,
+   "rot": 45,
+   "h": 34,
+   "old": [
+    -83.3,
+    188.0
+   ],
+   "note": "door E \u2192 faces plaza",
+   "col": "#A8452F"
+  },
+  {
+   "id": "HallOfTheHunt",
+   "kind": "hall",
+   "cx": -289.0,
+   "cz": 171.0,
+   "w": 51,
+   "dp": 39,
+   "rot": 135,
+   "h": 34,
+   "old": [
+    -15.7,
+    187.0
+   ],
+   "note": "door W \u2192 faces plaza",
+   "col": "#4E8A3A"
+  },
+  {
+   "id": "Viewpoint",
+   "kind": "view",
+   "cx": -100.0,
+   "cz": 51.1,
+   "w": 64,
+   "dp": 50,
+   "rot": 36,
+   "h": 20,
+   "old": [
+    -134,
+    117
+   ],
+   "note": "deck over the 36\u00b0 wall side, 18 st outside / 32 inside, as now",
+   "col": "#B8A27A",
+   "th": 36,
+   "r": 221.2
+  },
+  {
+   "id": "Tavern",
+   "kind": "civic",
+   "cx": -176.0,
+   "cz": 99.7,
+   "w": 45,
+   "dp": 66,
+   "rot": 202.5,
+   "h": 30,
+   "old": [
+    -158.9,
+    264.2
+   ],
+   "note": "Tom moves with it",
+   "col": null,
+   "th": 22.5,
+   "r": 141
+  },
+  {
+   "id": "Forge",
+   "kind": "civic",
+   "cx": -115.4,
+   "cz": 182.5,
+   "w": 46,
+   "dp": 32,
+   "rot": 247.5,
+   "h": 26,
+   "old": [
+    -164.3,
+    330.0
+   ],
+   "note": "Borin + Anvil move with it",
+   "col": null,
+   "th": 67.5,
+   "r": 124
+  },
+  {
+   "id": "GeneralStore",
+   "kind": "civic",
+   "cx": -122.8,
+   "cz": 265.9,
+   "w": 32,
+   "dp": 18,
+   "rot": 288.5,
+   "h": 22,
+   "old": [
+    -168.0,
+    204.2
+   ],
+   "note": "Shop: Lina + Ledger (Shop tag)",
+   "col": null,
+   "th": 108.5,
+   "r": 113
+  },
+  {
+   "id": "Bank",
+   "kind": "new",
+   "cx": -192.6,
+   "cz": 335.6,
+   "w": 25,
+   "dp": 25,
+   "rot": 340.5,
+   "h": 24,
+   "old": [
+    -277.0,
+    320.0
+   ],
+   "note": "stand-in: KitHouse_South2, no tags until code exists",
+   "col": null,
+   "th": 160.5,
+   "r": 112
+  },
+  {
+   "id": "Alchemist",
+   "kind": "new",
+   "cx": -267.4,
+   "cz": 335.6,
+   "w": 25,
+   "dp": 25,
+   "rot": 19.5,
+   "h": 24,
+   "old": [
+    -127.0,
+    272.0
+   ],
+   "note": "stand-in: KitHouse_Tavern1, no tags until code exists",
+   "col": null,
+   "th": 199.5,
+   "r": 112
+  },
+  {
+   "id": "Amphitheater",
+   "kind": "civic",
+   "cx": -353.8,
+   "cz": 281.3,
+   "w": 54,
+   "dp": 40,
+   "rot": 67.5,
+   "h": 14,
+   "old": [
+    -230.0,
+    332.7
+   ],
+   "note": "the Stage",
+   "col": null,
+   "th": 247.5,
+   "r": 134
+  },
+  {
+   "id": "QuestBoardKiosk",
+   "kind": "civic",
+   "cx": -318.9,
+   "cz": 202.8,
+   "w": 18,
+   "dp": 10,
+   "rot": 107,
+   "h": 10,
+   "old": [
+    -255,
+    190
+   ],
+   "note": "QuestBoard + GuildBoard",
+   "col": null,
+   "th": 287,
+   "r": 93
+  },
+  {
+   "id": "AdventurersGuild",
+   "kind": "civic",
+   "cx": -289.3,
+   "cz": 86.8,
+   "w": 67,
+   "dp": 55,
+   "rot": 157.5,
+   "h": 68,
+   "old": [
+    -323.9,
+    230.0
+   ],
+   "note": "E door faces plaza; Rhea + Registrar + forecourt banners move with it",
+   "col": null,
+   "th": 337.5,
+   "r": 155
+  },
+  {
+   "id": "TrainingGround",
+   "kind": "yard",
+   "cx": -383.0,
+   "cz": 168.2,
+   "w": 93,
+   "dp": 58,
+   "rot": 22,
+   "h": 3,
+   "old": [
+    -250.5,
+    76
+   ],
+   "note": "whole folder: ring, dummies, racks, archery, Aldric, area_training",
+   "col": "#9CC28A",
+   "th": 292,
+   "r": 165
+  },
+  {
+   "id": "CraftYard",
+   "kind": "yard",
+   "cx": -71.1,
+   "cz": 164.2,
+   "w": 46,
+   "dp": 8,
+   "rot": 157.5,
+   "h": 4,
+   "old": [
+    -166,
+    349.4
+   ],
+   "note": "CraftYardProps behind the Forge",
+   "col": "#C9B48A",
+   "th": 67.5,
+   "r": 172
+  },
+  {
+   "id": "MarketSquare",
+   "kind": "yard",
+   "cx": -90.9,
+   "cz": 316.9,
+   "w": 64,
+   "dp": 40,
+   "rot": 32,
+   "h": 6,
+   "old": [
+    -160,
+    156
+   ],
+   "note": "6 MarketStalls + TradingCorner",
+   "col": "#E3C987",
+   "th": 122,
+   "r": 164
+  },
+  {
+   "id": "Park",
+   "kind": "yard",
+   "cx": -341.2,
+   "cz": 362.5,
+   "w": 87,
+   "dp": 56,
+   "rot": 130,
+   "h": 6,
+   "old": [
+    -311,
+    144
+   ],
+   "note": "",
+   "col": "#8FBF7A",
+   "th": 220,
+   "r": 173
+  },
+  {
+   "id": "PetStable",
+   "kind": "civic",
+   "cx": -289.9,
+   "cz": 394.4,
+   "w": 19,
+   "dp": 26,
+   "rot": 20,
+   "h": 16,
+   "old": [
+    -345,
+    347
+   ],
+   "note": "",
+   "col": null,
+   "th": 200,
+   "r": 175
+  },
+  {
+   "id": "Paddock",
+   "kind": "yard",
+   "cx": -268.2,
+   "cz": 426.3,
+   "w": 29,
+   "dp": 23,
+   "rot": 101,
+   "h": 3,
+   "old": [
+    -314,
+    345
+   ],
+   "note": "",
+   "col": "#CDBB8F",
+   "th": 191,
+   "r": 200
+  },
+  {
+   "id": "GuildHouse_1",
+   "kind": "house",
+   "cx": -261.9,
+   "cz": 28.5,
+   "w": 20,
+   "dp": 24,
+   "rot": 171,
+   "h": 22,
+   "old": [
+    -325,
+    188.8
+   ],
+   "note": "guild quarter",
+   "col": null,
+   "th": 351,
+   "r": 204
+  },
+  {
+   "id": "GuildHouse_2",
+   "kind": "house",
+   "cx": -353.1,
+   "cz": 72.4,
+   "w": 20,
+   "dp": 24,
+   "rot": 142,
+   "h": 22,
+   "old": [
+    -325,
+    271.2
+   ],
+   "note": "guild quarter",
+   "col": null,
+   "th": 322,
+   "r": 200
+  },
+  {
+   "id": "GuildHouse_3",
+   "kind": "house",
+   "cx": -387.0,
+   "cz": 98.2,
+   "w": 20,
+   "dp": 24,
+   "rot": 130,
+   "h": 22,
+   "old": [
+    -290,
+    188.8
+   ],
+   "note": "guild quarter",
+   "col": null,
+   "th": 310,
+   "r": 205
+  },
+  {
+   "id": "House_A",
+   "kind": "house",
+   "cx": -196.3,
+   "cz": 38.9,
+   "w": 28,
+   "dp": 25,
+   "rot": 190,
+   "h": 22,
+   "old": [
+    -206.0,
+    179.2
+   ],
+   "note": "",
+   "col": null,
+   "th": 10,
+   "r": 194
+  },
+  {
+   "id": "House_B",
+   "kind": "house",
+   "cx": -137.5,
+   "cz": 390.2,
+   "w": 52,
+   "dp": 22,
+   "rot": 330,
+   "h": 22,
+   "old": [
+    -180.0,
+    179.9
+   ],
+   "note": "",
+   "col": null,
+   "th": 150,
+   "r": 185
+  },
+  {
+   "id": "House_C",
+   "kind": "house",
+   "cx": -182.6,
+   "cz": 420.2,
+   "w": 28,
+   "dp": 25,
+   "rot": 346,
+   "h": 22,
+   "old": [
+    -152.0,
+    179.2
+   ],
+   "note": "",
+   "col": null,
+   "th": 166,
+   "r": 196
+  },
+  {
+   "id": "House_D",
+   "kind": "house",
+   "cx": -193.7,
+   "cz": 375.5,
+   "w": 32,
+   "dp": 28,
+   "rot": 346,
+   "h": 22,
+   "old": [
+    -254.0,
+    174.0
+   ],
+   "note": "",
+   "col": null,
+   "th": 166,
+   "r": 150
+  },
+  {
+   "id": "House_E",
+   "kind": "house",
+   "cx": -154.0,
+   "cz": 361.6,
+   "w": 28,
+   "dp": 25,
+   "rot": 330,
+   "h": 22,
+   "old": [
+    -256.0,
+    279.8
+   ],
+   "note": "",
+   "col": null,
+   "th": 150,
+   "r": 152
+  },
+  {
+   "id": "House_F",
+   "kind": "house",
+   "cx": -116.9,
+   "cz": 95.2,
+   "w": 28,
+   "dp": 25,
+   "rot": 220,
+   "h": 22,
+   "old": [
+    -204.0,
+    279.8
+   ],
+   "note": "",
+   "col": null,
+   "th": 40,
+   "r": 176
+  },
+  {
+   "id": "House_Market1",
+   "kind": "house",
+   "cx": -37.0,
+   "cz": 264.0,
+   "w": 28,
+   "dp": 25,
+   "rot": 280,
+   "h": 22,
+   "old": [
+    -124.0,
+    200.0
+   ],
+   "note": "",
+   "col": null,
+   "th": 100,
+   "r": 196
+  },
+  {
+   "id": "House_South1",
+   "kind": "house",
+   "cx": -395.8,
+   "cz": 341.8,
+   "w": 28,
+   "dp": 25,
+   "rot": 56,
+   "h": 22,
+   "old": [
+    -302.0,
+    320.0
+   ],
+   "note": "",
+   "col": null,
+   "th": 236,
+   "r": 200
+  },
+  {
+   "id": "House_South3",
+   "kind": "house",
+   "cx": -415.1,
+   "cz": 262.6,
+   "w": 21,
+   "dp": 44,
+   "rot": 80,
+   "h": 22,
+   "old": [
+    -275.8,
+    345.0
+   ],
+   "note": "",
+   "col": null,
+   "th": 260,
+   "r": 188
+  },
+  {
+   "id": "House_Craft1",
+   "kind": "house",
+   "cx": -37.0,
+   "cz": 196.0,
+   "w": 28,
+   "dp": 25,
+   "rot": 260,
+   "h": 22,
+   "old": [
+    -125.5,
+    334.0
+   ],
+   "note": "",
+   "col": null,
+   "th": 80,
+   "r": 196
+  },
+  {
+   "id": "SchoolGarden",
+   "kind": "yard",
+   "cx": -103.8,
+   "cz": 365.3,
+   "w": 62,
+   "dp": 9,
+   "rot": 47,
+   "h": 3,
+   "old": [
+    -50,
+    251.5
+   ],
+   "note": "100 \u2192 62, rest as hedges",
+   "col": "#9CC28A",
+   "th": 137,
+   "r": 185
+  },
+  {
+   "id": "Lot_1",
+   "kind": "lot",
+   "cx": -159.9,
+   "cz": 37.4,
+   "w": 24,
+   "dp": 25,
+   "rot": 200,
+   "h": 22,
+   "old": null,
+   "note": "NEW house lot (G kit)",
+   "col": null,
+   "th": 20,
+   "r": 205
+  },
+  {
+   "id": "Lot_2",
+   "kind": "lot",
+   "cx": -100.8,
+   "cz": 129.0,
+   "w": 24,
+   "dp": 25,
+   "rot": 232,
+   "h": 22,
+   "old": null,
+   "note": "NEW house lot (G kit)",
+   "col": null,
+   "th": 52,
+   "r": 164
+  },
+  {
+   "id": "Lot_3",
+   "kind": "lot",
+   "cx": -69.0,
+   "cz": 198.7,
+   "w": 24,
+   "dp": 25,
+   "rot": 259,
+   "h": 22,
+   "old": null,
+   "note": "NEW house lot (G kit)",
+   "col": null,
+   "th": 79,
+   "r": 164
+  },
+  {
+   "id": "Lot_4",
+   "kind": "lot",
+   "cx": -83.3,
+   "cz": 261.2,
+   "w": 24,
+   "dp": 25,
+   "rot": 282,
+   "h": 22,
+   "old": null,
+   "note": "NEW house lot (G kit)",
+   "col": null,
+   "th": 102,
+   "r": 150
+  },
+  {
+   "id": "Lot_5",
+   "kind": "lot",
+   "cx": -37.4,
+   "cz": 300.1,
+   "w": 24,
+   "dp": 25,
+   "rot": 290,
+   "h": 22,
+   "old": null,
+   "note": "NEW house lot (G kit)",
+   "col": null,
+   "th": 110,
+   "r": 205
+  },
+  {
+   "id": "Lot_9",
+   "kind": "lot",
+   "cx": -423.8,
+   "cz": 296.7,
+   "w": 24,
+   "dp": 25,
+   "rot": 71,
+   "h": 22,
+   "old": null,
+   "note": "NEW house lot (G kit)",
+   "col": null,
+   "th": 251,
+   "r": 205
+  },
+  {
+   "id": "Lot_10",
+   "kind": "lot",
+   "cx": -362.5,
+   "cz": 118.8,
+   "w": 24,
+   "dp": 25,
+   "rot": 130,
+   "h": 22,
+   "old": null,
+   "note": "NEW house lot (G kit)",
+   "col": null,
+   "th": 310,
+   "r": 173
+  },
+  {
+   "id": "Lot_11",
+   "kind": "lot",
+   "cx": -293.3,
+   "cz": 35.0,
+   "w": 24,
+   "dp": 25,
+   "rot": 162,
+   "h": 22,
+   "old": null,
+   "note": "NEW house lot (G kit)",
+   "col": null,
+   "th": 342,
+   "r": 205
+  },
+  {
+   "id": "Lot_12",
+   "kind": "lot",
+   "cx": -56.2,
+   "cz": 121.4,
+   "w": 24,
+   "dp": 25,
+   "rot": 238,
+   "h": 22,
+   "old": null,
+   "note": "NEW house lot (G kit)",
+   "col": null,
+   "th": 58,
+   "r": 205
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "model": "Barn",
+ "file": "Barn.glb",
+ "pivot": "ground level, centre; LookVector (-Z) = front (the mill's sails, the bridge's south side)",
+ "bbox_min": [
+  -14.0,
+  -1.2,
+  -19.5
+ ],
+ "bbox_max": [
+  14.0,
+  26.6,
+  19.5
+ ],
+ "tris": 392,
+ "collision": [
+  {
+   "name": "Body",
+   "pos": [
+    0.0,
+    5.9,
+    -0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    24.0,
+    14.2,
+    36.0
+   ]
+  },
+  {
+   "name": "Roof",
+   "pos": [
+    0.0,
+    15.75,
+    -0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    18.0,
+    5.5,
+    36.0
+   ]
+  }
+ ],
+ "spots": {
+  "Door": [
+   0.0,
+   0.0,
+   -21.0
+  ]
+ }
+}

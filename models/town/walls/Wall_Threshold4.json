@@ -1,0 +1,32 @@
+{
+ "model": "Wall_Threshold4",
+ "file": "Wall_Threshold4.glb",
+ "pivot": "ground level, wall centre line, middle of the piece; outside = -Z (LookVector)",
+ "bbox_min": [
+  -2.0,
+  0.0,
+  -0.4
+ ],
+ "bbox_max": [
+  2.0,
+  0.2,
+  0.4
+ ],
+ "tris": 12,
+ "parts": {
+  "Stone": {
+   "tris": 12,
+   "centre": [
+    0.0,
+    0.1,
+    -0.0
+   ],
+   "size": [
+    4.0,
+    0.2,
+    0.8
+   ]
+  }
+ },
+ "collision": []
+}

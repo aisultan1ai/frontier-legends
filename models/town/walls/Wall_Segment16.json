@@ -1,0 +1,56 @@
+{
+ "model": "Wall_Segment16",
+ "file": "Wall_Segment16.glb",
+ "pivot": "ground level, wall centre line, middle of the piece; outside = -Z (LookVector)",
+ "bbox_min": [
+  -8.0,
+  -3.0,
+  -1.8
+ ],
+ "bbox_max": [
+  8.0,
+  15.0,
+  1.8
+ ],
+ "tris": 996,
+ "parts": {
+  "Stone": {
+   "tris": 996,
+   "centre": [
+    0.0,
+    6.0,
+    -0.0
+   ],
+   "size": [
+    16.0,
+    18.0,
+    3.6
+   ]
+  }
+ },
+ "collision": [
+  {
+   "name": "Wall",
+   "pos": [
+    0.0,
+    7.5,
+    -0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    16.0,
+    15.0,
+    3.0
+   ]
+  }
+ ]
+}

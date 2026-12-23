@@ -1,0 +1,42 @@
+{
+ "model": "RuinPillar",
+ "file": "RuinPillar.glb",
+ "pivot": "ground level, centre; LookVector (-Z) = front (the mill's sails, the bridge's south side)",
+ "bbox_min": [
+  -3.6,
+  -1.0,
+  -3.6
+ ],
+ "bbox_max": [
+  9.5,
+  16.2,
+  3.6
+ ],
+ "tris": 200,
+ "collision": [
+  {
+   "name": "Pillar",
+   "pos": [
+    0.0,
+    7.3,
+    -0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    5.2,
+    14.6,
+    5.2
+   ]
+  }
+ ],
+ "spots": {}
+}

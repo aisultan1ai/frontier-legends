@@ -1,0 +1,45 @@
+{
+ "model": "Wall_LampBracket",
+ "file": "Wall_LampBracket.glb",
+ "pivot": "ground level, wall centre line, middle of the piece; outside = -Z (LookVector)",
+ "bbox_min": [
+  -0.468,
+  -0.2,
+  -1.918
+ ],
+ "bbox_max": [
+  0.468,
+  1.98,
+  -0.0
+ ],
+ "tris": 162,
+ "parts": {
+  "Stone": {
+   "tris": 150,
+   "centre": [
+    0.0,
+    0.89,
+    -0.959
+   ],
+   "size": [
+    0.935,
+    2.18,
+    1.918
+   ]
+  },
+  "Glow": {
+   "tris": 12,
+   "centre": [
+    0.0,
+    0.459,
+    -1.45
+   ],
+   "size": [
+    0.714,
+    0.977,
+    0.714
+   ]
+  }
+ },
+ "collision": []
+}

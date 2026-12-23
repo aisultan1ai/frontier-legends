@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+<rect width="960" height="540" fill="#24312A"/><text x="24" y="40" font-family="Helvetica" font-weight="bold" font-size="26" fill="#E8B84A">5. Element touches on hit</text><ellipse cx="120" cy="430" rx="100" ry="26" fill="#4F7A45"/><g>
+<ellipse cx="120" cy="404.8" rx="42.0" ry="7.8" fill="#000" opacity="0.25"/>
+<path d="M80.4 403.0 Q75.6 352.0 120 342.4 Q164.4 352.0 159.6 403.0 Z" fill="#6E5B8F"/>
+<path d="M96.0 352.0 L86.4 330.4 L106.8 346.0 Z" fill="#6E5B8F"/>
+<path d="M144.0 352.0 L153.6 330.4 L133.2 346.0 Z" fill="#6E5B8F"/>
+<circle cx="108.0" cy="366.4" r="4.8" fill="#FFF"/>
+<circle cx="132.0" cy="366.4" r="4.8" fill="#FFF"/>
+<circle cx="109.2" cy="366.4" r="2.4" fill="#222"/><circle cx="133.2" cy="366.4" r="2.4" fill="#222"/>
+</g><path d="M122.2 345.2 L93.0 310.3 L106.4 353.8 Z" fill="#9BE7FF" stroke="#E9FBFF" stroke-width="2" opacity="0.92"/>
+<path d="M133.2 352.8 L142.4 310.7 L116.8 345.4 Z" fill="#9BE7FF" stroke="#E9FBFF" stroke-width="2" opacity="0.92"/>
+<path d="M130.2 349.0 L126.4 297.4 L112.3 347.2 Z" fill="#9BE7FF" stroke="#E9FBFF" stroke-width="2" opacity="0.92"/>
+<path d="M111.5 347.7 L56.2 338.8 L105.8 364.8 Z" fill="#9BE7FF" stroke="#E9FBFF" stroke-width="2" opacity="0.92"/>
+<path d="M110.8 348.2 L57.2 343.1 L106.1 365.6 Z" fill="#9BE7FF" stroke="#E9FBFF" stroke-width="2" opacity="0.92"/><defs><linearGradient id="g1013536352" x1="0" x2="1" y1="0" y2="0">
+<stop offset="0" stop-color="#9BE7FF" stop-opacity="0"/><stop offset="0.35" stop-color="#9BE7FF" stop-opacity="0.8"/>
+<stop offset="0.5" stop-color="#FFFCF5" stop-opacity="1"/><stop offset="0.65" stop-color="#9BE7FF" stop-opacity="0.8"/>
+<stop offset="1" stop-color="#9BE7FF" stop-opacity="0"/></linearGradient></defs>
+<g transform="translate(120 350) rotate(8)" opacity="1.0">
+<path d="M-45.0 0 L0 -9.0 L45.0 0 L0 9.0 Z" fill="url(#g1013536352)" transform="rotate(90)"/>
+<path d="M-36.9 0 L0 -9.0 L36.9 0 L0 9.0 Z" fill="url(#g1013536352)" transform="rotate(30)"/>
+<path d="M-36.9 0 L0 -9.0 L36.9 0 L0 9.0 Z" fill="url(#g1013536352)" transform="rotate(150)"/>
+<circle r="10.799999999999999" fill="#FFFCF5" stroke="#9BE7FF" stroke-width="2.25"/>
+</g><text x="120" y="500" text-anchor="middle" font-family="Helvetica" font-size="17" fill="#E9E2CF">Frost: crystal spikes</text><ellipse cx="360" cy="430" rx="100" ry="26" fill="#4F7A45"/><g>
+<ellipse cx="360" cy="404.8" rx="42.0" ry="7.8" fill="#000" opacity="0.25"/>
+<path d="M320.4 403.0 Q315.6 352.0 360 342.4 Q404.4 352.0 399.6 403.0 Z" fill="#6E5B8F"/>
+<path d="M336.0 352.0 L326.4 330.4 L346.8 346.0 Z" fill="#6E5B8F"/>
+<path d="M384.0 352.0 L393.6 330.4 L373.2 346.0 Z" fill="#6E5B8F"/>
+<circle cx="348.0" cy="366.4" r="4.8" fill="#FFF"/>
+<circle cx="372.0" cy="366.4" r="4.8" fill="#FFF"/>
+<circle cx="349.2" cy="366.4" r="2.4" fill="#222"/><circle cx="373.2" cy="366.4" r="2.4" fill="#222"/>
+</g><path d="M316.7204703125726 400 Q314.7204703125726 357.97131205207023 324.7417646909864 315.94262410414046 Q346.7204703125726 362.1741808468632 344.7204703125726 400 Z" fill="#FF7A2E" opacity="0.95"/>
+<path d="M324.7204703125726 400 Q323.7204703125726 374.78278723124214 330.7204703125726 353.7684432572772 Q337.7204703125726 374.78278723124214 336.7204703125726 400 Z" fill="#FFD25A"/>
+<path d="M348.4578030744593 400 Q346.4578030744593 368.93518414936557 358.4168588333247 337.8703682987312 Q378.4578030744593 372.04166573442905 376.4578030744593 400 Z" fill="#FF7A2E" opacity="0.95"/>
+<path d="M356.4578030744593 400 Q355.4578030744593 381.36111048961936 362.4578030744593 365.82870256430215 Q369.4578030744593 381.36111048961936 368.4578030744593 400 Z" fill="#FFD25A"/>
+<path d="M377.98954246995095 400 Q375.98954246995095 367.38252960138857 394.2594374311047 334.7650592027772 Q407.98954246995095 370.64427664124975 405.98954246995095 400 Z" fill="#FF7A2E" opacity="0.95"/>
+<path d="M385.98954246995095 400 Q384.98954246995095 380.42951776083316 391.98954246995095 364.12078256152745 Q398.98954246995095 380.42951776083316 397.98954246995095 400 Z" fill="#FFD25A"/>
+<rect x="354" y="330" width="5" height="5" fill="#FFD27A" transform="rotate(45 354 330)"/>
+<rect x="359" y="359" width="5" height="5" fill="#FFD27A" transform="rotate(45 359 359)"/>
+<rect x="406" y="370" width="5" height="5" fill="#FFD27A" transform="rotate(45 406 370)"/>
+<rect x="323" y="378" width="5" height="5" fill="#FFD27A" transform="rotate(45 323 378)"/>
+<rect x="327" y="335" width="5" height="5" fill="#FFD27A" transform="rotate(45 327 335)"/>
+<rect x="416" y="338" width="5" height="5" fill="#FFD27A" transform="rotate(45 416 338)"/>
+<rect x="306" y="352" width="5" height="5" fill="#FFD27A" transform="rotate(45 306 352)"/>
+<rect x="429" y="373" width="5" height="5" fill="#FFD27A" transform="rotate(45 429 373)"/>
+<rect x="377" y="339" width="5" height="5" fill="#FFD27A" transform="rotate(45 377 339)"/>
+<rect x="383" y="343" width="5" height="5" fill="#FFD27A" transform="rotate(45 383 343)"/>
+<rect x="387" y="325" width="5" height="5" fill="#FFD27A" transform="rotate(45 387 325)"/>
+<rect x="381" y="281" width="5" height="5" fill="#FFD27A" transform="rotate(45 381 281)"/><defs><linearGradient id="g180256872" x1="0" x2="1" y1="0" y2="0">
+<stop offset="0" stop-color="#FF7A2E" stop-opacity="0"/><stop offset="0.35" stop-color="#FF7A2E" stop-opacity="0.8"/>
+<stop offset="0.5" stop-color="#FFFCF5" stop-opacity="1"/><stop offset="0.65" stop-color="#FF7A2E" stop-opacity="0.8"/>
+<stop offset="1" stop-color="#FF7A2E" stop-opacity="0"/></linearGradient></defs>
+<g transform="translate(360 350) rotate(8)" opacity="1.0">
+<path d="M-45.0 0 L0 -9.0 L45.0 0 L0 9.0 Z" fill="url(#g180256872)" transform="rotate(90)"/>
+<path d="M-36.9 0 L0 -9.0 L36.9 0 L0 9.0 Z" fill="url(#g180256872)" transform="rotate(30)"/>
+<path d="M-36.9 0 L0 -9.0 L36.9 0 L0 9.0 Z" fill="url(#g180256872)" transform="rotate(150)"/>
+<circle r="10.799999999999999" fill="#FFFCF5" stroke="#FF7A2E" stroke-width="2.25"/>
+</g><text x="360" y="500" text-anchor="middle" font-family="Helvetica" font-size="17" fill="#E9E2CF">Fire: flame tongues + embers</text><ellipse cx="600" cy="430" rx="100" ry="26" fill="#4F7A45"/><g>
+<ellipse cx="600" cy="404.8" rx="42.0" ry="7.8" fill="#000" opacity="0.25"/>
+<path d="M560.4 403.0 Q555.6 352.0 600 342.4 Q644.4 352.0 639.6 403.0 Z" fill="#6E5B8F"/>
+<path d="M576.0 352.0 L566.4 330.4 L586.8 346.0 Z" fill="#6E5B8F"/>
+<path d="M624.0 352.0 L633.6 330.4 L613.2 346.0 Z" fill="#6E5B8F"/>
+<circle cx="588.0" cy="366.4" r="4.8" fill="#FFF"/>
+<circle cx="612.0" cy="366.4" r="4.8" fill="#FFF"/>
+<circle cx="589.2" cy="366.4" r="2.4" fill="#222"/><circle cx="613.2" cy="366.4" r="2.4" fill="#222"/>
+</g><path d="M546 190 L546 232 L564 275 L563 318 L600 360" fill="none" stroke="#B06CFF" stroke-width="7" stroke-linejoin="miter"/>
+<path d="M546 190 L546 232 L564 275 L563 318 L600 360" fill="none" stroke="#F1E2FF" stroke-width="2.5"/>
+<path d="M640 190 L646 232 L644 275 L618 318 L600 360" fill="none" stroke="#B06CFF" stroke-width="7" stroke-linejoin="miter"/>
+<path d="M640 190 L646 232 L644 275 L618 318 L600 360" fill="none" stroke="#F1E2FF" stroke-width="2.5"/><defs><linearGradient id="g542835310" x1="0" x2="1" y1="0" y2="0">
+<stop offset="0" stop-color="#B06CFF" stop-opacity="0"/><stop offset="0.35" stop-color="#B06CFF" stop-opacity="0.8"/>
+<stop offset="0.5" stop-color="#FFFCF5" stop-opacity="1"/><stop offset="0.65" stop-color="#B06CFF" stop-opacity="0.8"/>
+<stop offset="1" stop-color="#B06CFF" stop-opacity="0"/></linearGradient></defs>
+<g transform="translate(600 350) rotate(8)" opacity="1.0">
+<path d="M-45.0 0 L0 -9.0 L45.0 0 L0 9.0 Z" fill="url(#g542835310)" transform="rotate(90)"/>
+<path d="M-36.9 0 L0 -9.0 L36.9 0 L0 9.0 Z" fill="url(#g542835310)" transform="rotate(30)"/>
+<path d="M-36.9 0 L0 -9.0 L36.9 0 L0 9.0 Z" fill="url(#g542835310)" transform="rotate(150)"/>
+<circle r="10.799999999999999" fill="#FFFCF5" stroke="#B06CFF" stroke-width="2.25"/>
+</g><text x="600" y="500" text-anchor="middle" font-family="Helvetica" font-size="17" fill="#E9E2CF">Storm: broken lightning</text><ellipse cx="840" cy="430" rx="100" ry="26" fill="#4F7A45"/><g>
+<ellipse cx="840" cy="404.8" rx="42.0" ry="7.8" fill="#000" opacity="0.25"/>
+<path d="M800.4 403.0 Q795.6 352.0 840 342.4 Q884.4 352.0 879.6 403.0 Z" fill="#6E5B8F"/>
+<path d="M816.0 352.0 L806.4 330.4 L826.8 346.0 Z" fill="#6E5B8F"/>
+<path d="M864.0 352.0 L873.6 330.4 L853.2 346.0 Z" fill="#6E5B8F"/>
+<circle cx="828.0" cy="366.4" r="4.8" fill="#FFF"/>
+<circle cx="852.0" cy="366.4" r="4.8" fill="#FFF"/>
+<circle cx="829.2" cy="366.4" r="2.4" fill="#222"/><circle cx="853.2" cy="366.4" r="2.4" fill="#222"/>
+</g><circle cx="851" cy="321" r="6.9" fill="#FFF1C2" opacity="0.9"/>
+<circle cx="793" cy="368" r="8.1" fill="#FFF1C2" opacity="0.9"/>
+<circle cx="865" cy="289" r="6.6" fill="#FFF1C2" opacity="0.9"/>
+<circle cx="812" cy="300" r="8.8" fill="#FFF1C2" opacity="0.9"/>
+<circle cx="919" cy="275" r="8.3" fill="#FFF1C2" opacity="0.9"/>
+<circle cx="857" cy="316" r="5.4" fill="#FFF1C2" opacity="0.9"/>
+<circle cx="868" cy="325" r="7.4" fill="#FFF1C2" opacity="0.9"/>
+<circle cx="866" cy="286" r="7.8" fill="#FFF1C2" opacity="0.9"/>
+<circle cx="917" cy="386" r="7.1" fill="#FFF1C2" opacity="0.9"/>
+<circle cx="767" cy="270" r="4.7" fill="#FFF1C2" opacity="0.9"/>
+<circle cx="911" cy="306" r="5.8" fill="#FFF1C2" opacity="0.9"/>
+<circle cx="904" cy="308" r="6.7" fill="#FFF1C2" opacity="0.9"/>
+<circle cx="830" cy="278" r="6.9" fill="#FFF1C2" opacity="0.9"/>
+<circle cx="895" cy="289" r="5.1" fill="#FFF1C2" opacity="0.9"/><defs><linearGradient id="g357717283" x1="0" x2="1" y1="0" y2="0">
+<stop offset="0" stop-color="#FFF1C2" stop-opacity="0"/><stop offset="0.35" stop-color="#FFF1C2" stop-opacity="0.8"/>
+<stop offset="0.5" stop-color="#FFFCF5" stop-opacity="1"/><stop offset="0.65" stop-color="#FFF1C2" stop-opacity="0.8"/>
+<stop offset="1" stop-color="#FFF1C2" stop-opacity="0"/></linearGradient></defs>
+<g transform="translate(840 350) rotate(8)" opacity="1.0">
+<path d="M-45.0 0 L0 -9.0 L45.0 0 L0 9.0 Z" fill="url(#g357717283)" transform="rotate(90)"/>
+<path d="M-36.9 0 L0 -9.0 L36.9 0 L0 9.0 Z" fill="url(#g357717283)" transform="rotate(30)"/>
+<path d="M-36.9 0 L0 -9.0 L36.9 0 L0 9.0 Z" fill="url(#g357717283)" transform="rotate(150)"/>
+<circle r="10.799999999999999" fill="#FFFCF5" stroke="#FFF1C2" stroke-width="2.25"/>
+</g><text x="840" y="500" text-anchor="middle" font-family="Helvetica" font-size="17" fill="#E9E2CF">Celestial: gold motes</text>
+</svg>

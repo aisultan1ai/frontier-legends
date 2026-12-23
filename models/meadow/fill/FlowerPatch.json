@@ -1,0 +1,18 @@
+{
+ "model": "FlowerPatch",
+ "file": "FlowerPatch.glb",
+ "pivot": "ground level, centre; LookVector (-Z) = front (the mill's sails, the bridge's south side)",
+ "bbox_min": [
+  -3.678,
+  -0.542,
+  -2.776
+ ],
+ "bbox_max": [
+  3.756,
+  1.104,
+  2.938
+ ],
+ "tris": 460,
+ "collision": [],
+ "spots": {}
+}

@@ -1,0 +1,76 @@
+{
+ "model": "Windmill2",
+ "file": "Windmill2.glb",
+ "parts": {
+  "Body": {
+   "tris": 584,
+   "centre": [
+    0.0,
+    14.9,
+    -0.0
+   ],
+   "size": [
+    17.2,
+    33.8,
+    17.2
+   ]
+  },
+  "Sails": {
+   "tris": 156,
+   "centre": [
+    1.272,
+    24.887,
+    -6.95
+   ],
+   "size": [
+    41.398,
+    43.089,
+    2.7
+   ]
+  }
+ },
+ "hub": [
+  0.0,
+  25.0,
+  -6.95
+ ],
+ "spin": {
+  "tag": "Spin",
+  "target": "Sails Model, WorldPivot = CFrame.new(hub)",
+  "Axis": "Z",
+  "RPM": 4
+ },
+ "collision": [
+  {
+   "name": "Tower",
+   "pos": [
+    0.0,
+    12.0,
+    -0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    12.8,
+    24,
+    12.8
+   ]
+  }
+ ],
+ "spots": {
+  "Door": [
+   0.0,
+   0.0,
+   -8.5
+  ]
+ },
+ "tris": 740
+}

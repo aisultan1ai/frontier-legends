@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+svg text { font-family: var(--sans); }
+.lg { display: flex; flex-direction: column; gap: 7px; font-size: 14px; color: var(--textdim); }
+.lg div { display: block; line-height: 1.5; }
+.lg i { display: inline-block; width: 16px; height: 12px; margin-right: 8px; vertical-align: -1px; }
+.lg b { color: var(--text); font-weight: 600; }
+.board { width: 420px; background: #2b2118; padding: 12px; border: 3px solid #5a4128; }
+.board .in { background: rgba(14,15,18,.96); border: 1px solid rgba(201,168,92,.7); padding: 10px 12px; }
+.board h3 { font-family: var(--serif); color: var(--gold); font-size: 24px; font-weight: 500; text-align: center; }
+.board .rw { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid rgba(201,168,92,.18); font-size: 14px; }
+.board .rw .p { font-weight: 800; font-size: 11px; letter-spacing: 1px; padding: 1px 5px; border: 1px solid; }
+.board .rw .c { margin-left: auto; color: var(--emerald); font-weight: 700; }
+</style></head>
+<body><div class="sheet">
+<h1>GUILD QUARTER — Greenhaven (sketch for H)</h1>
+<div class="sub">J: Social · top-down plan, 1 stud = 6 px · real coordinates from D-studio-load-playtest.md (guild hall 44 × 40 at (-320, 230), door facing E; plaza x -273..-187) · H builds after the owner approves</div>
+<div class="ornament"><div class="d"></div><div class="l"></div></div>
+
+<div class="row" style="gap:30px">
+<svg width="1080" height="760" viewBox="0 0 1080 760" style="background:#1d221c;border:1px solid #333">
+	<defs>
+		<pattern id="cob" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#5d5749"/><path d="M0 6 H12 M6 0 V6 M0 12 M3 6 V12 M9 6 V12" stroke="#4d4739" stroke-width="1"/></pattern>
+		<pattern id="pav" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#6f6754"/><path d="M0 9 H18 M9 0 V9 M0 18 M4 9 V18 M13 9 V18" stroke="#5a5343" stroke-width="1"/></pattern>
+		<pattern id="grass" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#33442d"/><circle cx="3" cy="4" r="1" fill="#3d5236"/></pattern>
+	</defs>
+	<!-- world x -355..-175 -> px (x+355)*6 ; z 165..290 -> px (z-165)*6 -->
+	<rect width="1080" height="760" fill="url(#grass)"/>
+	<!-- plaza -->
+	<rect x="492" y="132" width="516" height="516" fill="url(#cob)" stroke="#8a7b5a" stroke-width="2"/>
+	<circle cx="750" cy="390" r="54" fill="#3f6f86" stroke="#a69468" stroke-width="5"/>
+	<text x="750" y="395" fill="#e8e0c8" font-size="15" text-anchor="middle">fountain</text>
+	<text x="750" y="620" fill="#c9b98a" font-size="20" text-anchor="middle" font-weight="700">PLAZA (existing)</text>
+	<rect x="580" y="138" width="40" height="8" fill="#7a5a30"/><text x="600" y="162" fill="#c9b98a" font-size="12" text-anchor="middle">notice board</text>
+
+	<!-- guild hall -->
+	<rect x="78" y="270" width="264" height="240" fill="#4a4540" stroke="#2a2622" stroke-width="4"/>
+	<rect x="336" y="366" width="8" height="48" fill="#1d221c"/>
+	<circle cx="30" cy="210" r="36" fill="#4a4540" stroke="#2a2622" stroke-width="4"/><text x="30" y="214" fill="#c9b98a" font-size="12" text-anchor="middle">tower</text>
+	<text x="200" y="460" fill="#e0d6bd" font-size="20" text-anchor="middle" font-weight="700">ADVENTURERS' GUILD</text>
+	<text x="200" y="482" fill="#a99f86" font-size="13" text-anchor="middle">(existing hall, meeting table inside)</text>
+	<!-- Rhea + registry desk -->
+	<circle cx="300" cy="324" r="9" fill="#d8b98e" stroke="#000"/><text x="262" y="305" fill="#fff" font-size="13" font-weight="700">Rhea</text>
+	<rect x="312" y="314" width="12" height="36" fill="#8a6a3a" stroke="#f0d79a" stroke-width="2"/>
+	<circle cx="318" cy="356" r="0"/>
+	<g transform="translate(286,360)"><rect x="-4" y="-4" width="62" height="22" fill="rgba(0,0,0,.55)"/><text x="0" y="12" fill="#f0d79a" font-size="13" font-weight="700">REGISTRY</text></g>
+
+	<!-- guild houses -->
+	<rect x="132" y="90" width="96" height="70" fill="#47423b" stroke="#2a2622" stroke-width="3"/><text x="180" y="130" fill="#a99f86" font-size="12" text-anchor="middle">guild house</text>
+	<rect x="132" y="600" width="96" height="70" fill="#47423b" stroke="#2a2622" stroke-width="3"/><text x="180" y="640" fill="#a99f86" font-size="12" text-anchor="middle">guild house</text>
+	<rect x="342" y="90" width="96" height="70" fill="#47423b" stroke="#2a2622" stroke-width="3"/><text x="390" y="130" fill="#a99f86" font-size="12" text-anchor="middle">guild house</text>
+
+	<!-- courtyard: x -297..-275, z 200..262 -->
+	<rect x="348" y="210" width="132" height="372" fill="url(#pav)" stroke="#c9a85c" stroke-width="2" stroke-dasharray="8 5"/>
+	<text x="414" y="203" fill="#f0d79a" font-size="16" text-anchor="middle" font-weight="700">GUILD QUARTER</text>
+	<!-- banner stands: 3 north (z 214), 3 south (z 246) -->
+	<g id="bn">
+		<g transform="translate(372,250)"><rect x="-14" y="-4" width="28" height="8" fill="#c9a85c"/><rect x="-11" y="4" width="22" height="10" fill="rgb(62,96,180)"/></g>
+		<g transform="translate(414,250)"><rect x="-14" y="-4" width="28" height="8" fill="#c9a85c"/><rect x="-11" y="4" width="22" height="10" fill="rgb(150,40,48)"/></g>
+		<g transform="translate(456,250)"><rect x="-14" y="-4" width="28" height="8" fill="#c9a85c"/><rect x="-11" y="4" width="22" height="10" fill="rgb(46,204,140)"/></g>
+		<g transform="translate(372,530)"><rect x="-14" y="-4" width="28" height="8" fill="#c9a85c"/><rect x="-11" y="-14" width="22" height="10" fill="rgb(120,70,160)"/></g>
+		<g transform="translate(414,530)"><rect x="-14" y="-4" width="28" height="8" fill="#c9a85c"/><rect x="-11" y="-14" width="22" height="10" fill="#d9d2c0"/></g>
+		<g transform="translate(456,530)"><rect x="-14" y="-4" width="28" height="8" fill="#c9a85c"/><rect x="-11" y="-14" width="22" height="10" fill="#d9d2c0"/></g>
+	</g>
+	<text x="490" y="256" fill="#f0d79a" font-size="13">1–3</text><text x="490" y="534" fill="#f0d79a" font-size="13">4–6</text>
+	<!-- guild board on the north side facing south -->
+	<rect x="386" y="222" width="56" height="8" fill="#7a5a30" stroke="#f0d79a" stroke-width="1"/>
+	<!-- benches -->
+	<rect x="358" y="330" width="10" height="44" fill="#6a4a2a"/><rect x="358" y="408" width="10" height="44" fill="#6a4a2a"/>
+	<rect x="462" y="330" width="10" height="44" fill="#6a4a2a"/><rect x="462" y="408" width="10" height="44" fill="#6a4a2a"/>
+	<!-- lamps -->
+	<g fill="#f2c96a"><circle cx="352" cy="296" r="5"/><circle cx="476" cy="296" r="5"/><circle cx="352" cy="490" r="5"/><circle cx="476" cy="490" r="5"/></g>
+	<!-- walking line from plaza to door -->
+	<path d="M492 390 H346" stroke="#f0d79a" stroke-width="2" stroke-dasharray="4 6" fill="none"/>
+	<path d="M352 384 L344 390 L352 396" stroke="#f0d79a" stroke-width="2" fill="none"/>
+
+	<!-- callout numbers -->
+	<g font-size="13" font-weight="800" text-anchor="middle">
+		<g transform="translate(414,238)"><rect x="-10" y="-10" width="20" height="20" transform="rotate(45)" fill="#141414" stroke="#c9a85c"/><text y="5" fill="#c9a85c">B</text></g>
+		<g transform="translate(330,288)"><rect x="-10" y="-10" width="20" height="20" transform="rotate(45)" fill="#141414" stroke="#c9a85c"/><text y="5" fill="#c9a85c">R</text></g>
+	</g>
+	<!-- compass + scale -->
+	<g transform="translate(1000,60)" fill="#c9b98a" font-size="12" text-anchor="middle">
+		<text y="-14">−Z</text><path d="M0 -8 L6 8 L0 4 L-6 8 Z" fill="#c9a85c"/><text y="26">+Z</text>
+	</g>
+	<g transform="translate(40,730)"><rect width="60" height="4" fill="#c9a85c"/><text x="70" y="6" fill="#c9b98a" font-size="12">10 studs</text></g>
+	<text x="1066" y="750" fill="#8a826e" font-size="11" text-anchor="end">x →  (-355 … -175)</text>
+</svg>
+
+<div class="col" style="width:440px">
+	<div class="cap">Plan legend</div>
+	<div class="lg">
+		<div><i style="border:2px dashed #c9a85c;background-color:#6f6754"></i><b>Guild Quarter</b>: the forecourt between the hall door and the plaza, x −297…−275, z 200…262. Paving, 4 benches, 4 lamps.</div>
+		<div><i style="background:#8a6a3a;border:1px solid #f0d79a"></i><b>R · Registry desk</b> (tag <code>GuildRegistrar</code>): a lectern with a ledger just inside the door, in front of Rhea (−305, 219). Prompt "Found a Guild".</div>
+		<div><i style="background:#7a5a30;border:1px solid #f0d79a"></i><b>B · Guild Board</b> (tag <code>GuildBoard</code>): north edge of the court, facing south, about 9 × 5 studs.</div>
+		<div><i style="background:#c9a85c"></i><b>Banner stands 1–6</b> (tag <code>GuildBanner</code>, attribute <code>Slot</code> 1–6): two rows of 3 lining the walk to the door. Slot 1 = the guild with the most members here.</div>
+		<div><i style="background:#f2c96a;border-radius:50%"></i>Lamps; the existing 4 banner spots near the hall can be reused for the stands.</div>
+	</div>
+	<div class="notes" style="margin-top:14px">The court is ~22 × 62 studs: room for about 15 players to stand and sit. It is inside the town SafeZone, so trade works here. Nothing is instanced: everyone on the server sees the same court.</div>
+</div>
+</div>
+
+<div class="ornament" style="margin-top:28px"><div class="d"></div><div class="l"></div></div>
+<div class="row" style="gap:44px;align-items:flex-end">
+	<div class="col"><div class="cap">Banner stand (front view, ~4 × 9 studs)</div>
+		<svg width="560" height="330" viewBox="0 0 560 330">
+			<rect x="0" y="0" width="560" height="330" fill="#20241f"/>
+			<!-- occupied -->
+			<g transform="translate(40,20)">
+				<rect x="0" y="10" width="10" height="290" fill="#5d4a2f"/><rect x="110" y="10" width="10" height="290" fill="#5d4a2f"/>
+				<rect x="-6" y="0" width="132" height="14" fill="#7a643c"/>
+				<circle cx="5" cy="4" r="0"/>
+				<path d="M16 16 H104 V200 L60 232 L16 200 Z" fill="rgb(62,96,180)"/>
+				<rect x="16" y="70" width="88" height="20" fill="rgb(226,218,196)"/>
+				<rect x="32" y="140" width="56" height="26" fill="#1a1a1a" stroke="#c9a85c" stroke-width="2"/>
+				<text x="60" y="159" fill="rgb(226,218,196)" font-size="16" font-weight="800" text-anchor="middle">IRWF</text>
+				<rect x="-14" y="296" width="148" height="14" fill="#4a4033"/>
+				<text x="60" y="326" fill="#c9b98a" font-size="13" text-anchor="middle">occupied: colour 1 field, colour 2 band, tag plate</text>
+			</g>
+			<!-- empty -->
+			<g transform="translate(330,20)">
+				<rect x="0" y="10" width="10" height="290" fill="#5d4a2f"/><rect x="110" y="10" width="10" height="290" fill="#5d4a2f"/>
+				<rect x="-6" y="0" width="132" height="14" fill="#7a643c"/>
+				<path d="M16 16 H104 V200 L60 232 L16 200 Z" fill="#cfc6b0"/>
+				<rect x="16" y="70" width="88" height="20" fill="#b7ad95"/>
+				<rect x="-14" y="296" width="148" height="14" fill="#4a4033"/>
+				<text x="60" y="326" fill="#c9b98a" font-size="13" text-anchor="middle">free: plain linen, no plate</text>
+			</g>
+		</svg>
+		<div class="notes" style="font-size:14px;width:560px">Two posts and a top beam with the cloth hanging inside the frame: no single pole with a crossbar, so the stand never reads as a cross. The cloth ends in a simple point. Blender prop (pole, beam, cloth, plate) or plain parts; the client recolours the cloth.</div>
+	</div>
+
+	<div class="col"><div class="cap">Guild Board (SurfaceGui, client-built)</div>
+		<div class="board"><div class="in">
+			<h3>Guilds in Greenhaven</h3>
+			<div style="text-align:center;font-size:12px;color:var(--textdim);margin:2px 0 8px">on this server now</div>
+			<div class="rw"><span class="p" style="background:rgb(62,96,180);color:rgb(226,218,196);border-color:rgb(226,218,196)">IRWF</span>Iron Wolves<span class="c">6 here</span></div>
+			<div class="rw"><span class="p" style="background:rgb(150,40,48);color:#f0d79a;border-color:#f0d79a">EMBR</span>Embers<span class="c">4 here</span></div>
+			<div class="rw"><span class="p" style="background:rgb(46,204,140);color:#10251b;border-color:#10251b">MOSS</span>Mossguard<span class="c">2 here</span></div>
+			<div class="rw"><span class="p" style="background:rgb(120,70,160);color:#e8e0c8;border-color:#e8e0c8">NITE</span>Nightwatch<span class="c">1 here</span></div>
+			<div style="font-size:12px;color:var(--textdim);margin-top:8px;text-align:center">Found your own guild at the Registry inside · level 10 · <span class="coin"></span> 2 500</div>
+		</div></div>
+	</div>
+
+	<div class="col"><div class="cap">Registry desk</div>
+		<svg width="250" height="250" viewBox="0 0 250 250">
+			<rect width="250" height="250" fill="#20241f"/>
+			<path d="M70 110 L180 95 L190 120 L80 135 Z" fill="#8a6a3a" stroke="#3a2a18" stroke-width="2"/>
+			<rect x="110" y="132" width="26" height="90" fill="#6a4e2a"/>
+			<rect x="80" y="218" width="88" height="14" fill="#4a3620"/>
+			<path d="M98 104 L150 97 L154 111 L102 118 Z" fill="#e8dcc0"/>
+			<path d="M126 100 L128 114" stroke="#b8a888"/>
+			<circle cx="170" cy="100" r="5" fill="#2e2a24"/>
+			<text x="125" y="40" fill="#c9b98a" font-size="13" text-anchor="middle">lectern + open ledger</text>
+			<text x="125" y="58" fill="#c9b98a" font-size="13" text-anchor="middle">+ ink pot · ~3 × 4 studs</text>
+		</svg>
+	</div>
+</div>
+</div></body></html>

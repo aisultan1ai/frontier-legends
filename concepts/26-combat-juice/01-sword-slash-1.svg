@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+<rect width="960" height="540" fill="#2A3A2E"/>
+<ellipse cx="480.0" cy="421.2" rx="595.2" ry="162.0" fill="#4F7A45"/>
+<ellipse cx="480.0" cy="432.0" rx="432.0" ry="108.0" fill="#5E8C4F"/>
+<text x="24" y="40" font-family="Helvetica" font-weight="bold" font-size="26" fill="#E8B84A">1. Sword slash: crescent sweep</text>
+<text x="24" y="66" font-family="Helvetica" font-size="16" fill="#E9E2CF">white core, school-colour edge, thick middle, tapered tips; drawn in 0.05 s, gone in 0.16 s</text><g>
+<ellipse cx="400" cy="370" rx="34" ry="9" fill="#000" opacity="0.25"/>
+<path d="M380 290 L370 360 L408 352 Z" fill="#C8413A" opacity="0.9"/>
+<rect x="384" y="286" width="32" height="66" rx="14" fill="#8C7B66"/>
+<rect x="386" y="340" width="11" height="28" rx="5" fill="#4A4038"/>
+<rect x="403" y="340" width="11" height="28" rx="5" fill="#4A4038"/>
+<circle cx="400" cy="270" r="17" fill="#E2B48C"/>
+<path d="M383 266 Q400 244 417 266 Z" fill="#5A3A28"/>
+</g><path d="M556.8 312.2 L594.1 312.8 L589.7 331.7 L553.3 327.0 Z" fill="#C8413A" opacity="0.75"/>
+<path d="M555.7 326.5 L586.2 330.3 L575.6 347.9 L547.1 341.0 Z" fill="#C8413A" opacity="0.70"/>
+<path d="M550.0 340.9 L571.8 346.0 L555.9 361.8 L536.4 354.4 Z" fill="#C8413A" opacity="0.66"/>
+<path d="M539.6 354.7 L552.3 359.4 L532.0 372.8 L521.2 366.8 Z" fill="#C8413A" opacity="0.62"/>
+<path d="M565.5 312.3 L578.7 312.5 L574.7 329.8 L561.8 328.1 Z" fill="#FFFCF5" opacity="0.88"/>
+<path d="M562.9 327.4 L573.6 328.7 L563.8 345.1 L553.8 342.6 Z" fill="#FFFCF5" opacity="0.83"/>
+<path d="M555.2 342.1 L562.9 343.9 L547.9 358.8 L541.0 356.1 Z" fill="#FFFCF5" opacity="0.78"/>
+<path d="M542.6 355.8 L547.1 357.4 L527.5 370.3 L523.7 368.2 Z" fill="#FFFCF5" opacity="0.72"/><g>
+<ellipse cx="650" cy="372.2" rx="63.0" ry="11.700000000000001" fill="#000" opacity="0.25"/>
+<path d="M590.6 369.5 Q583.4 293.0 650 278.6 Q716.6 293.0 709.4 369.5 Z" fill="#6E5B8F"/>
+<path d="M614.0 293.0 L599.6 260.6 L630.2 284.0 Z" fill="#6E5B8F"/>
+<path d="M686.0 293.0 L700.4 260.6 L669.8 284.0 Z" fill="#6E5B8F"/>
+<circle cx="632.0" cy="314.6" r="7.2" fill="#FFF"/>
+<circle cx="668.0" cy="314.6" r="7.2" fill="#FFF"/>
+<circle cx="633.8" cy="314.6" r="3.6" fill="#222"/><circle cx="669.8" cy="314.6" r="3.6" fill="#222"/>
+</g>
+</svg>

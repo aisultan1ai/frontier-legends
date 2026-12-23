@@ -1,0 +1,18 @@
+{
+ "model": "WheatPatch",
+ "file": "WheatPatch.glb",
+ "pivot": "ground level, centre; LookVector (-Z) = front (the mill's sails, the bridge's south side)",
+ "bbox_min": [
+  -7.7,
+  -0.8,
+  -6.5
+ ],
+ "bbox_max": [
+  7.7,
+  3.29,
+  6.5
+ ],
+ "tris": 664,
+ "collision": [],
+ "spots": {}
+}

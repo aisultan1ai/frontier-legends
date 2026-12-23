@@ -1,0 +1,250 @@
+{
+ "meadow": {
+  "beacon_pct": 85,
+  "worst": {
+   "p": [
+    327,
+    -327
+   ],
+   "beacon": false,
+   "n": 1,
+   "wood": false
+  },
+  "two_places_pct": 95,
+  "p1_ok": true,
+  "places": 18,
+  "longest_edge": [
+   90,
+   [
+    -60,
+    -243
+   ],
+   "",
+   6.5,
+   4.0
+  ],
+  "diam": [
+   1083,
+   "Old orchard",
+   "Hero oak",
+   68,
+   42
+  ],
+  "portal_boss": [
+   754,
+   47,
+   29
+  ],
+  "straight": [
+   800,
+   50,
+   31
+  ],
+  "entries": {
+   "A": 3,
+   "B": 7,
+   "C": 3,
+   "D": 3,
+   "E": 4
+  },
+  "routes": 3,
+  "p5_ok": true,
+  "road_min": [
+   [
+    45,
+    "Spawn_Slime_North"
+   ],
+   [
+    67,
+    "Spawn_Slime_West"
+   ]
+  ],
+  "per_region": {
+   "A": 8,
+   "B": 16,
+   "C": 17,
+   "D": 3,
+   "E": 6
+  },
+  "monsters": 49,
+  "p6_ok": true,
+  "views": [
+   [
+    "Mill lookout",
+    15
+   ],
+   [
+    "Oak crest lookout",
+    13
+   ]
+  ]
+ },
+ "forest": {
+  "beacon_pct": 100,
+  "worst": {
+   "p": [
+    351,
+    -81
+   ],
+   "beacon": true,
+   "n": 1,
+   "wood": false
+  },
+  "two_places_pct": 95,
+  "p1_ok": true,
+  "places": 20,
+  "longest_edge": [
+   86,
+   [
+    -170,
+    150
+   ],
+   "",
+   6.2,
+   3.8
+  ],
+  "diam": [
+   1635,
+   "Deer meadow",
+   "Dead-tree circle",
+   102,
+   63
+  ],
+  "portal_boss": [
+   1330,
+   83,
+   51
+  ],
+  "straight": [
+   1100,
+   69,
+   42
+  ],
+  "entries": {
+   "A": 5,
+   "B": 4,
+   "C": 9,
+   "D": 5,
+   "E": 3,
+   "F": 5
+  },
+  "routes": 3,
+  "p5_ok": true,
+  "road_min": [
+   [
+    61,
+    "Spawn_Wolf_Edge"
+   ],
+   [
+    66,
+    "Spawn_Boar_RingE"
+   ]
+  ],
+  "per_region": {
+   "A": 12,
+   "B": 12,
+   "C": 12,
+   "D": 10,
+   "E": 15,
+   "F": 6
+  },
+  "monsters": 64,
+  "p6_ok": true,
+  "views": [
+   [
+    "Hunter's blind",
+    7
+   ],
+   [
+    "Root bridge (tier 2)",
+    7
+   ],
+   [
+    "Blight cliff lookout",
+    12
+   ]
+  ]
+ },
+ "ironhills": {
+  "beacon_pct": 80,
+  "worst": {
+   "p": [
+    -294,
+    -477
+   ],
+   "beacon": false,
+   "n": 1,
+   "wood": false
+  },
+  "two_places_pct": 80,
+  "p1_ok": true,
+  "places": 20,
+  "longest_edge": [
+   61,
+   [
+    180,
+    -473
+   ],
+   "",
+   4.4,
+   2.7
+  ],
+  "diam": [
+   1710,
+   "ws_pines",
+   "Summit cairn",
+   107,
+   66
+  ],
+  "portal_boss": [
+   1312,
+   82,
+   50
+  ],
+  "straight": [
+   1000,
+   62,
+   38
+  ],
+  "entries": {
+   "A": 4,
+   "B": 3,
+   "C": 4,
+   "D": 4,
+   "E": 8,
+   "F": 5
+  },
+  "routes": 4,
+  "p5_ok": true,
+  "road_min": [
+   [
+    49,
+    "Spawn_FrostWolf_B"
+   ],
+   [
+    59,
+    "Spawn_Goat_Ledge"
+   ]
+  ],
+  "per_region": {
+   "A": 6,
+   "E": 12,
+   "B": 6,
+   "C": 6,
+   "D": 12,
+   "F": 13
+  },
+  "monsters": 54,
+  "p6_ok": true,
+  "views": [
+   [
+    "Old watchtower (Brann)",
+    11
+   ],
+   [
+    "Snowy pass lookout",
+    7
+   ]
+  ]
+ }
+}

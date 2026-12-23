@@ -1,0 +1,42 @@
+{
+ "model": "ThornWall",
+ "file": "ThornWall.glb",
+ "pivot": "ground level, centre; LookVector (-Z) = front (the mill's sails, the bridge's south side)",
+ "bbox_min": [
+  -9.248,
+  -0.606,
+  -4.018
+ ],
+ "bbox_max": [
+  9.496,
+  9.053,
+  4.189
+ ],
+ "tris": 1840,
+ "collision": [
+  {
+   "name": "Wall",
+   "pos": [
+    0.0,
+    4.3,
+    -0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    16.0,
+    8.6,
+    5.2
+   ]
+  }
+ ],
+ "spots": {}
+}

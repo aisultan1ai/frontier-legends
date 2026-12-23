@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Combat juice concept</title>
+<style>body{background:#111;color:#ddd;font-family:Helvetica;margin:20px}</style></head><body>
+<p>Combat juice pack concept (session C, 2026-12-16). Loops the hit sequence; frames are drawn from the code's geometry.</p>
+<img id="f0" src="01-sword-slash-1.svg" style="display:none;width:960px">
+<img id="f1" src="01-sword-slash-2.svg" style="display:none;width:960px">
+<img id="f2" src="01-sword-slash-3.svg" style="display:none;width:960px">
+<img id="f3" src="02-hit-spark.svg" style="display:none;width:960px">
+<img id="f4" src="03-crit.svg" style="display:none;width:960px">
+<img id="f5" src="04-heavy.svg" style="display:none;width:960px">
+<img id="f6" src="05-elements.svg" style="display:none;width:960px">
+<img id="f7" src="06-school-colours.svg" style="display:none;width:960px">
+<img id="f8" src="07-settings.svg" style="display:none;width:960px">
+<script>
+const hold = [120, 120, 400, 1400, 1800, 1800, 3000, 3000, 3000];
+let i = 0;
+function show() {
+  for (let k = 0; k < hold.length; k++) document.getElementById("f" + k).style.display = k === i ? "block" : "none";
+  setTimeout(() => { i = (i + 1) % hold.length; show(); }, hold[i]);
+}
+show();
+</script></body></html>

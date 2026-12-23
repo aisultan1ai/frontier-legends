@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000"><rect width="100%" height="100%" fill="#F3EAD7"/><text x="40.0" y="50.0" font-family="Georgia, serif" font-size="30" fill="#5C4E7E" text-anchor="start" font-weight="bold">S · ANCIENT RUINS  (Place 4 — dungeon)</text>
+<text x="40.0" y="78.0" font-family="Georgia, serif" font-size="15" fill="#3B3226" text-anchor="start" font-weight="normal" font-style="italic">Misty ruins south of town — skeleton approach, sealed door, dungeon below</text>
+<rect x="40.0" y="110.0" width="900.0" height="660.0" rx="10" fill="#E2DEE6" stroke="#3B3226" stroke-width="2" opacity="1"/>
+<circle cx="475.0" cy="725.0" r="16" fill="#FFFFFF" stroke="#5C4E7E" stroke-width="4" opacity="1"/>
+<text x="475.0" y="730.0" font-family="Georgia, serif" font-size="16" fill="#5C4E7E" text-anchor="middle" font-weight="bold">⟲</text>
+<text x="475.0" y="759.0" font-family="Georgia, serif" font-size="12" fill="#5C4E7E" text-anchor="middle" font-weight="bold">Return → Greenhaven S gate</text>
+<polygon points="460.0,593.0 469.0,605.0 460.0,617.0 451.0,605.0" fill="#4FC3C7" stroke="#3B3226" stroke-width="1.5" opacity="1"/>
+<text x="473.0" y="609.0" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="bold">ws_ruins</text>
+<rect x="338.0" y="594.0" width="16.0" height="16.0" rx="3" fill="#C9B79C" stroke="#3B3226" stroke-width="1.2" opacity="1"/>
+<text x="358.0" y="606.0" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Sign_AncientRuins</text>
+<line x1="475.0" y1="725.0" x2="460.0" y2="605.0" stroke="#A88A5C" stroke-width="6" stroke-linecap="round" stroke-dasharray="1,0"/>
+<line x1="460.0" y1="605.0" x2="475.0" y2="485.0" stroke="#A88A5C" stroke-width="6" stroke-linecap="round" stroke-dasharray="1,0"/>
+<line x1="475.0" y1="485.0" x2="478.0" y2="419.0" stroke="#A88A5C" stroke-width="6" stroke-linecap="round" stroke-dasharray="1,0"/>
+<line x1="478.0" y1="419.0" x2="478.0" y2="230.0" stroke="#A88A5C" stroke-width="6" stroke-linecap="round" stroke-dasharray="1,0"/>
+<circle cx="475.0" cy="497.0" r="78.0" fill="#5C4E7E" stroke="#5C4E7E" stroke-width="2" opacity="0.18"/>
+<text x="475.0" y="501.0" font-family="Georgia, serif" font-size="13" fill="#3B3226" text-anchor="middle" font-weight="bold">ruins_approach</text>
+<rect x="458.0" y="474.0" width="16.0" height="16.0" rx="3" fill="#C9B79C" stroke="#3B3226" stroke-width="1.2" opacity="1"/>
+<text x="478.0" y="486.0" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Columns + rubble</text>
+<rect x="437.0" y="444.0" width="16.0" height="16.0" rx="3" fill="#C9B79C" stroke="#3B3226" stroke-width="1.2" opacity="1"/>
+<text x="457.0" y="456.0" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Braziers L/R</text>
+<circle cx="334.0" cy="668.0" r="7" fill="#B23A3A" stroke="#3B3226" stroke-width="1" opacity="1"/>
+<text x="344.0" y="672.0" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Skeleton W</text>
+<circle cx="670.0" cy="518.0" r="7" fill="#B23A3A" stroke="#3B3226" stroke-width="1" opacity="1"/>
+<text x="680.0" y="522.0" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Skeleton E</text>
+<rect x="470.0" y="411.0" width="16.0" height="16.0" rx="3" fill="#C9B79C" stroke="#3B3226" stroke-width="1.2" opacity="1"/>
+<text x="490.0" y="423.0" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Ruins Door / Arch (sealed)</text>
+<circle cx="478.0" cy="260.0" r="120.0" fill="#5C4E7E" stroke="#5C4E7E" stroke-width="2" opacity="0.18"/>
+<text x="478.0" y="264.0" font-family="Georgia, serif" font-size="13" fill="#3B3226" text-anchor="middle" font-weight="bold">DUNGEON (future)</text>
+<rect x="782.0" y="342.0" width="16.0" height="16.0" rx="3" fill="#C9B79C" stroke="#3B3226" stroke-width="1.2" opacity="1"/>
+<text x="802.0" y="354.0" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Broken watchtowers</text>
+<rect x="182.0" y="342.0" width="16.0" height="16.0" rx="3" fill="#C9B79C" stroke="#3B3226" stroke-width="1.2" opacity="1"/>
+<text x="202.0" y="354.0" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Sunken courtyard</text>
+<rect x="980.0" y="110.0" width="480.0" height="860.0" rx="8" fill="#FFFFFF" stroke="#5C4E7E" stroke-width="2" opacity="0.92"/>
+<text x="1000.0" y="145.0" font-family="Georgia, serif" font-size="17" fill="#5C4E7E" text-anchor="start" font-weight="bold">Place size: ≈ 300 × 420 studs (approach) + dungeon interior</text>
+<text x="1000.0" y="180.0" font-family="Georgia, serif" font-size="15" fill="#3B3226" text-anchor="start" font-weight="bold">Arrival:</text>
+<text x="1000.0" y="206.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">Return portal on a cracked causeway;</text>
+<text x="1000.0" y="229.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">low mist, ruined towers in the backdrop.</text>
+<text x="1000.0" y="252.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal"></text>
+<text x="1000.0" y="275.0" font-family="Georgia, serif" font-size="15" fill="#3B3226" text-anchor="start" font-weight="bold">Content moved from hub (as is):</text>
+<text x="1000.0" y="301.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">AncientRuinsEntrance (door, arch, slab,</text>
+<text x="1000.0" y="324.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">threshold, braziers, columns, rubble),</text>
+<text x="1000.0" y="347.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">ruin_skeleton ×2, ws_ruins, ruins_approach</text>
+<text x="1000.0" y="370.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal"></text>
+<text x="1000.0" y="393.0" font-family="Georgia, serif" font-size="15" fill="#3B3226" text-anchor="start" font-weight="bold">Dungeon:</text>
+<text x="1000.0" y="419.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">Door leads into instanced halls (later),</text>
+<text x="1000.0" y="442.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">boss room at the end. Spec by session I.</text>
+<text x="1000.0" y="465.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal"></text>
+<text x="1000.0" y="488.0" font-family="Georgia, serif" font-size="15" fill="#3B3226" text-anchor="start" font-weight="bold">Mood:</text>
+<text x="1000.0" y="514.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">Grey-violet mist, cold light, ivy,</text>
+<text x="1000.0" y="537.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">neutral rune glyphs only.</text>
+<text x="40.0" y="984.0" font-family="Georgia, serif" font-size="12" fill="#3B3226" text-anchor="start" font-weight="normal" font-style="italic">Legend: ◆ Waystone · ● red = monster spawn · ● gold-ring = boss · ⟲ = return portal to Greenhaven · shaded circle = quest area. Positions re-based from the current hub map.</text></svg>

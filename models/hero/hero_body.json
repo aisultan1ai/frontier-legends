@@ -1,0 +1,1130 @@
+{
+ "units": "studs; Roblox axes (x right, y up, -z front); feet on y = 0, body centred on x = z = 0",
+ "HumanoidRootPart": {
+  "Size": [
+   2,
+   2,
+   1
+  ],
+  "Centre": [
+   0,
+   3.62,
+   0
+  ],
+  "Attachments": {
+   "RootRigAttachment": [
+    0,
+    -1,
+    0
+   ],
+   "RootAttachment": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "HipHeight": 2.62,
+ "Parts": {
+  "LowerTorso": {
+   "Size": [
+    1.1893,
+    1.192,
+    0.682
+   ],
+   "Centre": [
+    0.0,
+    2.776,
+    0.011
+   ],
+   "Tris": 396,
+   "LookTint": "Legs",
+   "Attachments": {
+    "RootRigAttachment": [
+     0.0,
+     -0.156,
+     -0.011
+    ],
+    "WaistRigAttachment": [
+     0.0,
+     0.344,
+     -0.011
+    ],
+    "RightHipRigAttachment": [
+     0.3,
+     -0.156,
+     -0.001
+    ],
+    "LeftHipRigAttachment": [
+     -0.3,
+     -0.156,
+     -0.001
+    ],
+    "WaistFrontAttachment": [
+     0.0,
+     0.244,
+     -0.291
+    ],
+    "WaistBackAttachment": [
+     0.0,
+     0.244,
+     0.259
+    ],
+    "WaistCenterAttachment": [
+     0.0,
+     0.244,
+     -0.011
+    ]
+   }
+  },
+  "UpperTorso": {
+   "Size": [
+    1.4474,
+    1.6117,
+    0.8025
+   ],
+   "Centre": [
+    0.0,
+    3.6548,
+    -0.0089
+   ],
+   "Tris": 540,
+   "LookTint": "Torso",
+   "Attachments": {
+    "WaistRigAttachment": [
+     0.0,
+     -0.5348,
+     0.0089
+    ],
+    "NeckRigAttachment": [
+     0.0,
+     0.7252,
+     0.0389
+    ],
+    "RightShoulderRigAttachment": [
+     0.785,
+     0.3552,
+     0.0289
+    ],
+    "LeftShoulderRigAttachment": [
+     -0.785,
+     0.3552,
+     0.0289
+    ],
+    "NeckAttachment": [
+     0.0,
+     0.7252,
+     0.0389
+    ],
+    "BodyFrontAttachment": [
+     0.0,
+     0.1952,
+     -0.3911
+    ],
+    "BodyBackAttachment": [
+     0.0,
+     0.1952,
+     0.3889
+    ],
+    "LeftCollarAttachment": [
+     -0.42,
+     0.6352,
+     0.0289
+    ],
+    "RightCollarAttachment": [
+     0.42,
+     0.6352,
+     0.0289
+    ]
+   }
+  },
+  "Head": {
+   "Size": [
+    1.2159,
+    1.635,
+    1.2078
+   ],
+   "Centre": [
+    0.0,
+    5.0025,
+    -0.0325
+   ],
+   "Tris": 910,
+   "LookTint": "Skin",
+   "Attachments": {
+    "NeckRigAttachment": [
+     0.0,
+     -0.6225,
+     0.0625
+    ],
+    "HatAttachment": [
+     0.0,
+     0.8175,
+     0.0325
+    ],
+    "HairAttachment": [
+     0.0,
+     0.8175,
+     0.0325
+    ],
+    "FaceFrontAttachment": [
+     0.0,
+     0.1175,
+     -0.4975
+    ],
+    "FaceCenterAttachment": [
+     0.0,
+     0.1175,
+     0.0325
+    ]
+   }
+  },
+  "RightUpperArm": {
+   "Size": [
+    0.5411,
+    1.2235,
+    0.5397
+   ],
+   "Centre": [
+    0.8056,
+    3.6438,
+    0.0153
+   ],
+   "Tris": 240,
+   "LookTint": "Arms",
+   "Attachments": {
+    "RightShoulderRigAttachment": [
+     -0.0206,
+     0.3662,
+     0.0047
+    ],
+    "RightElbowRigAttachment": [
+     0.0594,
+     -0.4238,
+     0.0347
+    ],
+    "RightShoulderAttachment": [
+     -0.0206,
+     0.6362,
+     0.0047
+    ]
+   }
+  },
+  "RightLowerArm": {
+   "Size": [
+    0.4117,
+    1.0344,
+    0.4216
+   ],
+   "Centre": [
+    0.874,
+    2.8776,
+    0.0292
+   ],
+   "Tris": 240,
+   "LookTint": "Arms",
+   "Attachments": {
+    "RightElbowRigAttachment": [
+     -0.009,
+     0.3424,
+     0.0208
+    ],
+    "RightWristRigAttachment": [
+     0.011,
+     -0.4076,
+     -0.0292
+    ]
+   }
+  },
+  "RightHand": {
+   "Size": [
+    0.3802,
+    0.6217,
+    0.5001
+   ],
+   "Centre": [
+    0.8466,
+    2.2894,
+    -0.038
+   ],
+   "Tris": 320,
+   "LookTint": "Skin",
+   "Attachments": {
+    "RightWristRigAttachment": [
+     0.0384,
+     0.1806,
+     0.038
+    ],
+    "RightGripAttachment": [
+     -0.0186,
+     -0.0874,
+     0.038
+    ]
+   }
+  },
+  "RightUpperLeg": {
+   "Size": [
+    0.5785,
+    1.637,
+    0.6286
+   ],
+   "Centre": [
+    0.3072,
+    2.0735,
+    -0.0027
+   ],
+   "Tris": 240,
+   "LookTint": "Legs",
+   "Attachments": {
+    "RightHipRigAttachment": [
+     -0.0072,
+     0.5465,
+     0.0127
+    ],
+    "RightKneeRigAttachment": [
+     0.0178,
+     -0.6135,
+     -0.0173
+    ]
+   }
+  },
+  "RightLowerLeg": {
+   "Size": [
+    0.408,
+    1.4357,
+    0.4944
+   ],
+   "Centre": [
+    0.331,
+    0.9328,
+    0.0152
+   ],
+   "Tris": 240,
+   "LookTint": "Legs",
+   "Attachments": {
+    "RightKneeRigAttachment": [
+     -0.006,
+     0.5272,
+     -0.0352
+    ],
+    "RightAnkleRigAttachment": [
+     0.014,
+     -0.5728,
+     0.0348
+    ]
+   }
+  },
+  "RightFoot": {
+   "Size": [
+    0.4522,
+    0.5034,
+    0.965
+   ],
+   "Centre": [
+    0.363,
+    0.2533,
+    -0.1775
+   ],
+   "Tris": 296,
+   "LookTint": "Legs",
+   "Attachments": {
+    "RightAnkleRigAttachment": [
+     -0.018,
+     0.1067,
+     0.2275
+    ],
+    "RightFootAttachment": [
+     -0.018,
+     -0.2533,
+     0.1775
+    ]
+   }
+  },
+  "LeftUpperArm": {
+   "Size": [
+    0.5411,
+    1.2235,
+    0.5397
+   ],
+   "Centre": [
+    -0.8056,
+    3.6438,
+    0.0153
+   ],
+   "Tris": 240,
+   "LookTint": "Arms",
+   "Attachments": {
+    "LeftShoulderRigAttachment": [
+     0.0206,
+     0.3662,
+     0.0047
+    ],
+    "LeftElbowRigAttachment": [
+     -0.0594,
+     -0.4238,
+     0.0347
+    ],
+    "LeftShoulderAttachment": [
+     0.0206,
+     0.6362,
+     0.0047
+    ]
+   }
+  },
+  "LeftLowerArm": {
+   "Size": [
+    0.4117,
+    1.0344,
+    0.4216
+   ],
+   "Centre": [
+    -0.874,
+    2.8776,
+    0.0292
+   ],
+   "Tris": 240,
+   "LookTint": "Arms",
+   "Attachments": {
+    "LeftElbowRigAttachment": [
+     0.009,
+     0.3424,
+     0.0208
+    ],
+    "LeftWristRigAttachment": [
+     -0.011,
+     -0.4076,
+     -0.0292
+    ]
+   }
+  },
+  "LeftHand": {
+   "Size": [
+    0.3802,
+    0.6217,
+    0.5001
+   ],
+   "Centre": [
+    -0.8466,
+    2.2894,
+    -0.038
+   ],
+   "Tris": 320,
+   "LookTint": "Skin",
+   "Attachments": {
+    "LeftWristRigAttachment": [
+     -0.0384,
+     0.1806,
+     0.038
+    ],
+    "LeftGripAttachment": [
+     0.0186,
+     -0.0874,
+     0.038
+    ]
+   }
+  },
+  "LeftUpperLeg": {
+   "Size": [
+    0.5785,
+    1.637,
+    0.6286
+   ],
+   "Centre": [
+    -0.3072,
+    2.0735,
+    -0.0027
+   ],
+   "Tris": 240,
+   "LookTint": "Legs",
+   "Attachments": {
+    "LeftHipRigAttachment": [
+     0.0072,
+     0.5465,
+     0.0127
+    ],
+    "LeftKneeRigAttachment": [
+     -0.0178,
+     -0.6135,
+     -0.0173
+    ]
+   }
+  },
+  "LeftLowerLeg": {
+   "Size": [
+    0.408,
+    1.4357,
+    0.4944
+   ],
+   "Centre": [
+    -0.331,
+    0.9328,
+    0.0152
+   ],
+   "Tris": 240,
+   "LookTint": "Legs",
+   "Attachments": {
+    "LeftKneeRigAttachment": [
+     0.006,
+     0.5272,
+     -0.0352
+    ],
+    "LeftAnkleRigAttachment": [
+     -0.014,
+     -0.5728,
+     0.0348
+    ]
+   }
+  },
+  "LeftFoot": {
+   "Size": [
+    0.4522,
+    0.5034,
+    0.965
+   ],
+   "Centre": [
+    -0.363,
+    0.2533,
+    -0.1775
+   ],
+   "Tris": 296,
+   "LookTint": "Legs",
+   "Attachments": {
+    "LeftAnkleRigAttachment": [
+     0.018,
+     0.1067,
+     0.2275
+    ],
+    "LeftFootAttachment": [
+     0.018,
+     -0.2533,
+     0.1775
+    ]
+   }
+  }
+ },
+ "Joints": {
+  "Root": {
+   "Part0": "HumanoidRootPart",
+   "Part1": "LowerTorso",
+   "World": [
+    0.0,
+    2.62,
+    0.0
+   ],
+   "C0": [
+    0,
+    -1,
+    0
+   ],
+   "C1": [
+    0.0,
+    -0.156,
+    -0.011
+   ]
+  },
+  "Waist": {
+   "Part0": "LowerTorso",
+   "Part1": "UpperTorso",
+   "World": [
+    0.0,
+    3.12,
+    0.0
+   ],
+   "C0": [
+    0.0,
+    0.344,
+    -0.011
+   ],
+   "C1": [
+    0.0,
+    -0.5348,
+    0.0089
+   ]
+  },
+  "Neck": {
+   "Part0": "UpperTorso",
+   "Part1": "Head",
+   "World": [
+    0.0,
+    4.38,
+    0.03
+   ],
+   "C0": [
+    0.0,
+    0.7252,
+    0.0389
+   ],
+   "C1": [
+    0.0,
+    -0.6225,
+    0.0625
+   ]
+  },
+  "RightShoulder": {
+   "Part0": "UpperTorso",
+   "Part1": "RightUpperArm",
+   "World": [
+    0.785,
+    4.01,
+    0.02
+   ],
+   "C0": [
+    0.785,
+    0.3552,
+    0.0289
+   ],
+   "C1": [
+    -0.0206,
+    0.3662,
+    0.0047
+   ]
+  },
+  "RightElbow": {
+   "Part0": "RightUpperArm",
+   "Part1": "RightLowerArm",
+   "World": [
+    0.865,
+    3.22,
+    0.05
+   ],
+   "C0": [
+    0.0594,
+    -0.4238,
+    0.0347
+   ],
+   "C1": [
+    -0.009,
+    0.3424,
+    0.0208
+   ]
+  },
+  "RightWrist": {
+   "Part0": "RightLowerArm",
+   "Part1": "RightHand",
+   "World": [
+    0.885,
+    2.47,
+    0.0
+   ],
+   "C0": [
+    0.011,
+    -0.4076,
+    -0.0292
+   ],
+   "C1": [
+    0.0384,
+    0.1806,
+    0.038
+   ]
+  },
+  "RightHip": {
+   "Part0": "LowerTorso",
+   "Part1": "RightUpperLeg",
+   "World": [
+    0.3,
+    2.62,
+    0.01
+   ],
+   "C0": [
+    0.3,
+    -0.156,
+    -0.001
+   ],
+   "C1": [
+    -0.0072,
+    0.5465,
+    0.0127
+   ]
+  },
+  "RightKnee": {
+   "Part0": "RightUpperLeg",
+   "Part1": "RightLowerLeg",
+   "World": [
+    0.325,
+    1.46,
+    -0.02
+   ],
+   "C0": [
+    0.0178,
+    -0.6135,
+    -0.0173
+   ],
+   "C1": [
+    -0.006,
+    0.5272,
+    -0.0352
+   ]
+  },
+  "RightAnkle": {
+   "Part0": "RightLowerLeg",
+   "Part1": "RightFoot",
+   "World": [
+    0.345,
+    0.36,
+    0.05
+   ],
+   "C0": [
+    0.014,
+    -0.5728,
+    0.0348
+   ],
+   "C1": [
+    -0.018,
+    0.1067,
+    0.2275
+   ]
+  },
+  "LeftShoulder": {
+   "Part0": "UpperTorso",
+   "Part1": "LeftUpperArm",
+   "World": [
+    -0.785,
+    4.01,
+    0.02
+   ],
+   "C0": [
+    -0.785,
+    0.3552,
+    0.0289
+   ],
+   "C1": [
+    0.0206,
+    0.3662,
+    0.0047
+   ]
+  },
+  "LeftElbow": {
+   "Part0": "LeftUpperArm",
+   "Part1": "LeftLowerArm",
+   "World": [
+    -0.865,
+    3.22,
+    0.05
+   ],
+   "C0": [
+    -0.0594,
+    -0.4238,
+    0.0347
+   ],
+   "C1": [
+    0.009,
+    0.3424,
+    0.0208
+   ]
+  },
+  "LeftWrist": {
+   "Part0": "LeftLowerArm",
+   "Part1": "LeftHand",
+   "World": [
+    -0.885,
+    2.47,
+    0.0
+   ],
+   "C0": [
+    -0.011,
+    -0.4076,
+    -0.0292
+   ],
+   "C1": [
+    -0.0384,
+    0.1806,
+    0.038
+   ]
+  },
+  "LeftHip": {
+   "Part0": "LowerTorso",
+   "Part1": "LeftUpperLeg",
+   "World": [
+    -0.3,
+    2.62,
+    0.01
+   ],
+   "C0": [
+    -0.3,
+    -0.156,
+    -0.001
+   ],
+   "C1": [
+    0.0072,
+    0.5465,
+    0.0127
+   ]
+  },
+  "LeftKnee": {
+   "Part0": "LeftUpperLeg",
+   "Part1": "LeftLowerLeg",
+   "World": [
+    -0.325,
+    1.46,
+    -0.02
+   ],
+   "C0": [
+    -0.0178,
+    -0.6135,
+    -0.0173
+   ],
+   "C1": [
+    0.006,
+    0.5272,
+    -0.0352
+   ]
+  },
+  "LeftAnkle": {
+   "Part0": "LeftLowerLeg",
+   "Part1": "LeftFoot",
+   "World": [
+    -0.345,
+    0.36,
+    0.05
+   ],
+   "C0": [
+    -0.014,
+    -0.5728,
+    0.0348
+   ],
+   "C1": [
+    0.018,
+    0.1067,
+    0.2275
+   ]
+  }
+ },
+ "Pieces": {
+  "LeftFoot_Trim": {
+   "Part": "LeftFoot",
+   "LookTint": "Trim",
+   "Cover": "Boots",
+   "Size": [
+    0.544,
+    0.4254,
+    1.0088
+   ],
+   "OffsetFromPart": [
+    0.0,
+    -0.0406,
+    -0.0087
+   ],
+   "Tris": 288
+  },
+  "LeftLowerArm_Accent": {
+   "Part": "LeftLowerArm",
+   "LookTint": "Accent",
+   "Cover": null,
+   "Size": [
+    0.514,
+    0.23,
+    0.509
+   ],
+   "OffsetFromPart": [
+    -0.006,
+    -0.1326,
+    -0.0167
+   ],
+   "Tris": 144
+  },
+  "LeftLowerArm_Trim": {
+   "Part": "LeftLowerArm",
+   "LookTint": "Trim",
+   "Cover": null,
+   "Size": [
+    0.5198,
+    0.41,
+    0.5153
+   ],
+   "OffsetFromPart": [
+    -0.0023,
+    -0.1276,
+    -0.009
+   ],
+   "Tris": 144
+  },
+  "LeftLowerLeg_Accent": {
+   "Part": "LeftLowerLeg",
+   "LookTint": "Accent",
+   "Cover": "Boots",
+   "Size": [
+    0.6019,
+    0.25,
+    0.6475
+   ],
+   "OffsetFromPart": [
+    -0.0046,
+    0.2122,
+    0.0336
+   ],
+   "Tris": 120
+  },
+  "LeftLowerLeg_Trim": {
+   "Part": "LeftLowerLeg",
+   "LookTint": "Trim",
+   "Cover": "Boots",
+   "Size": [
+    0.5204,
+    0.82,
+    0.5546
+   ],
+   "OffsetFromPart": [
+    -0.002,
+    -0.1828,
+    0.0241
+   ],
+   "Tris": 144
+  },
+  "LeftUpperArm_Torso": {
+   "Part": "LeftUpperArm",
+   "LookTint": "Torso",
+   "Cover": null,
+   "Size": [
+    0.6232,
+    0.945,
+    0.6228
+   ],
+   "OffsetFromPart": [
+    -0.0151,
+    0.1837,
+    -0.0026
+   ],
+   "Tris": 300
+  },
+  "LeftUpperLeg_Legs": {
+   "Part": "LeftUpperLeg",
+   "LookTint": "Legs",
+   "Cover": null,
+   "Size": [
+    0.6375,
+    1.07,
+    0.6943
+   ],
+   "OffsetFromPart": [
+    -0.0059,
+    -0.0685,
+    -0.0069
+   ],
+   "Tris": 168
+  },
+  "LowerTorso_Accent": {
+   "Part": "LowerTorso",
+   "LookTint": "Accent",
+   "Cover": "Chest",
+   "Size": [
+    0.224,
+    0.19,
+    0.045
+   ],
+   "OffsetFromPart": [
+    0.0,
+    0.209,
+    -0.3956
+   ],
+   "Tris": 60
+  },
+  "LowerTorso_Torso": {
+   "Part": "LowerTorso",
+   "LookTint": "Torso",
+   "Cover": "Chest",
+   "Size": [
+    1.5011,
+    0.61,
+    1.0186
+   ],
+   "OffsetFromPart": [
+    -0.0112,
+    -0.101,
+    -0.0044
+   ],
+   "Tris": 192
+  },
+  "LowerTorso_Trim": {
+   "Part": "LowerTorso",
+   "LookTint": "Trim",
+   "Cover": "Chest",
+   "Size": [
+    1.2594,
+    0.405,
+    0.7726
+   ],
+   "OffsetFromPart": [
+    -0.0193,
+    0.0815,
+    -0.0225
+   ],
+   "Tris": 248
+  },
+  "RightFoot_Trim": {
+   "Part": "RightFoot",
+   "LookTint": "Trim",
+   "Cover": "Boots",
+   "Size": [
+    0.544,
+    0.4254,
+    1.0088
+   ],
+   "OffsetFromPart": [
+    0.0,
+    -0.0406,
+    -0.0087
+   ],
+   "Tris": 288
+  },
+  "RightLowerArm_Accent": {
+   "Part": "RightLowerArm",
+   "LookTint": "Accent",
+   "Cover": null,
+   "Size": [
+    0.514,
+    0.23,
+    0.509
+   ],
+   "OffsetFromPart": [
+    0.006,
+    -0.1326,
+    -0.0167
+   ],
+   "Tris": 144
+  },
+  "RightLowerArm_Trim": {
+   "Part": "RightLowerArm",
+   "LookTint": "Trim",
+   "Cover": null,
+   "Size": [
+    0.5198,
+    0.41,
+    0.5153
+   ],
+   "OffsetFromPart": [
+    0.0023,
+    -0.1276,
+    -0.009
+   ],
+   "Tris": 144
+  },
+  "RightLowerLeg_Accent": {
+   "Part": "RightLowerLeg",
+   "LookTint": "Accent",
+   "Cover": "Boots",
+   "Size": [
+    0.6019,
+    0.25,
+    0.6475
+   ],
+   "OffsetFromPart": [
+    0.0046,
+    0.2122,
+    0.0336
+   ],
+   "Tris": 120
+  },
+  "RightLowerLeg_Trim": {
+   "Part": "RightLowerLeg",
+   "LookTint": "Trim",
+   "Cover": "Boots",
+   "Size": [
+    0.5204,
+    0.82,
+    0.5546
+   ],
+   "OffsetFromPart": [
+    0.002,
+    -0.1828,
+    0.0241
+   ],
+   "Tris": 144
+  },
+  "RightUpperArm_Torso": {
+   "Part": "RightUpperArm",
+   "LookTint": "Torso",
+   "Cover": null,
+   "Size": [
+    0.6232,
+    0.945,
+    0.6228
+   ],
+   "OffsetFromPart": [
+    0.0151,
+    0.1837,
+    -0.0026
+   ],
+   "Tris": 300
+  },
+  "RightUpperLeg_Legs": {
+   "Part": "RightUpperLeg",
+   "LookTint": "Legs",
+   "Cover": null,
+   "Size": [
+    0.6375,
+    1.07,
+    0.6943
+   ],
+   "OffsetFromPart": [
+    0.0059,
+    -0.0685,
+    -0.0069
+   ],
+   "Tris": 168
+  },
+  "UpperTorso_Accent": {
+   "Part": "UpperTorso",
+   "LookTint": "Accent",
+   "Cover": "Chest",
+   "Size": [
+    0.9521,
+    0.9,
+    0.9563
+   ],
+   "OffsetFromPart": [
+    -0.0035,
+    0.4651,
+    -0.0659
+   ],
+   "Tris": 324
+  },
+  "UpperTorso_Torso": {
+   "Part": "UpperTorso",
+   "LookTint": "Torso",
+   "Cover": null,
+   "Size": [
+    1.5126,
+    1.16,
+    0.8441
+   ],
+   "OffsetFromPart": [
+    0.0,
+    0.0752,
+    0.0151
+   ],
+   "Tris": 208
+  },
+  "UpperTorso_Trim": {
+   "Part": "UpperTorso",
+   "LookTint": "Trim",
+   "Cover": "Chest",
+   "Size": [
+    1.6253,
+    1.172,
+    1.0066
+   ],
+   "OffsetFromPart": [
+    0.0105,
+    0.0612,
+    -0.0215
+   ],
+   "Tris": 378
+  },
+  "Hair": {
+   "Part": "Head",
+   "LookTint": "Hair",
+   "Cover": null,
+   "Size": [
+    1.3831,
+    1.3525,
+    1.4838
+   ],
+   "OffsetFromPart": [
+    -0.0018,
+    0.4159,
+    0.023
+   ],
+   "Tris": 1520
+  }
+ }
+}

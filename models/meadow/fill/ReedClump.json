@@ -1,0 +1,18 @@
+{
+ "model": "ReedClump",
+ "file": "ReedClump.glb",
+ "pivot": "ground level, centre; LookVector (-Z) = front (the mill's sails, the bridge's south side)",
+ "bbox_min": [
+  -2.427,
+  -0.619,
+  -1.921
+ ],
+ "bbox_max": [
+  1.459,
+  5.668,
+  1.535
+ ],
+ "tris": 304,
+ "collision": [],
+ "spots": {}
+}

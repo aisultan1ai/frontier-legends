@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000"><rect width="100%" height="100%" fill="#F3EAD7"/><text x="40.0" y="50.0" font-family="Georgia, serif" font-size="30" fill="#3E5A8C" text-anchor="start" font-weight="bold">W · IRON HILLS &amp; CAVE  (Place 3, levels 8–15)</text>
+<text x="40.0" y="78.0" font-family="Georgia, serif" font-size="15" fill="#3B3226" text-anchor="start" font-weight="normal" font-style="italic">Snowy mountains west of town — Mining Camp, Iron Cave, Spider Nest</text>
+<rect x="40.0" y="110.0" width="900.0" height="780.0" rx="10" fill="#DCE3EE" stroke="#3B3226" stroke-width="2" opacity="1"/>
+<circle cx="820.0" cy="830.0" r="16" fill="#FFFFFF" stroke="#3E5A8C" stroke-width="4" opacity="1"/>
+<text x="820.0" y="835.0" font-family="Georgia, serif" font-size="16" fill="#3E5A8C" text-anchor="middle" font-weight="bold">⟲</text>
+<text x="820.0" y="864.0" font-family="Georgia, serif" font-size="12" fill="#3E5A8C" text-anchor="middle" font-weight="bold">Return → Greenhaven W gate</text>
+<polygon points="430.0,743.0 439.0,755.0 430.0,767.0 421.0,755.0" fill="#4FC3C7" stroke="#3B3226" stroke-width="1.5" opacity="1"/>
+<text x="443.0" y="759.0" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="bold">ws_cave</text>
+<rect x="566.0" y="714.0" width="16.0" height="16.0" rx="3" fill="#C9B79C" stroke="#3B3226" stroke-width="1.2" opacity="1"/>
+<text x="586.0" y="726.0" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Mining Camp</text>
+<line x1="820.0" y1="830.0" x2="574.0" y2="722.0" stroke="#A88A5C" stroke-width="6" stroke-linecap="round" stroke-dasharray="1,0"/>
+<line x1="574.0" y1="722.0" x2="475.0" y2="683.0" stroke="#A88A5C" stroke-width="6" stroke-linecap="round" stroke-dasharray="1,0"/>
+<line x1="475.0" y1="683.0" x2="490.0" y2="530.0" stroke="#A88A5C" stroke-width="6" stroke-linecap="round" stroke-dasharray="1,0"/>
+<line x1="490.0" y1="530.0" x2="460.0" y2="260.0" stroke="#A88A5C" stroke-width="6" stroke-linecap="round" stroke-dasharray="1,0"/>
+<rect x="467.0" y="675.0" width="16.0" height="16.0" rx="3" fill="#C9B79C" stroke="#3B3226" stroke-width="1.2" opacity="1"/>
+<text x="487.0" y="687.0" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Cave entrance frame</text>
+<circle cx="505.0" cy="734.0" r="42.0" fill="#3E5A8C" stroke="#3E5A8C" stroke-width="2" opacity="0.18"/>
+<text x="505.0" y="738.0" font-family="Georgia, serif" font-size="13" fill="#3B3226" text-anchor="middle" font-weight="bold">cave_entrance</text>
+<circle cx="466.0" cy="530.0" r="84.0" fill="#3E5A8C" stroke="#3E5A8C" stroke-width="2" opacity="0.18"/>
+<text x="466.0" y="534.0" font-family="Georgia, serif" font-size="13" fill="#3B3226" text-anchor="middle" font-weight="bold">cave_depths</text>
+<circle cx="490.0" cy="635.0" r="7" fill="#B23A3A" stroke="#3B3226" stroke-width="1" opacity="1"/>
+<text x="500.0" y="639.0" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Spider tunnel</text>
+<circle cx="415.0" cy="500.0" r="7" fill="#B23A3A" stroke="#3B3226" stroke-width="1" opacity="1"/>
+<text x="425.0" y="504.0" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Spider alcove</text>
+<rect x="515.0" y="657.0" width="16.0" height="16.0" rx="3" fill="#C9B79C" stroke="#3B3226" stroke-width="1.2" opacity="1"/>
+<text x="535.0" y="669.0" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Iron ore ×5</text>
+<rect x="434.0" y="417.0" width="16.0" height="16.0" rx="3" fill="#C9B79C" stroke="#3B3226" stroke-width="1.2" opacity="1"/>
+<text x="454.0" y="429.0" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Silver ore ×2</text>
+<rect x="242.0" y="477.0" width="16.0" height="16.0" rx="3" fill="#C9B79C" stroke="#3B3226" stroke-width="1.2" opacity="1"/>
+<text x="262.0" y="489.0" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Mana crystals ×3</text>
+<circle cx="460.0" cy="221.0" r="13" fill="#7A1F1F" stroke="#FFD27A" stroke-width="3" opacity="1"/>
+<text x="477.0" y="226.0" font-family="Georgia, serif" font-size="13" fill="#7A1F1F" text-anchor="start" font-weight="bold">SPIDER NEST — Ancient Spider</text>
+<rect x="182.0" y="252.0" width="16.0" height="16.0" rx="3" fill="#C9B79C" stroke="#3B3226" stroke-width="1.2" opacity="1"/>
+<text x="202.0" y="264.0" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Snow peaks ridge</text>
+<rect x="152.0" y="732.0" width="16.0" height="16.0" rx="3" fill="#C9B79C" stroke="#3B3226" stroke-width="1.2" opacity="1"/>
+<text x="172.0" y="744.0" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Frozen waterfall</text>
+<rect x="662.0" y="582.0" width="16.0" height="16.0" rx="3" fill="#C9B79C" stroke="#3B3226" stroke-width="1.2" opacity="1"/>
+<text x="682.0" y="594.0" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Ore cart rails</text>
+<rect x="980.0" y="110.0" width="480.0" height="860.0" rx="8" fill="#FFFFFF" stroke="#3E5A8C" stroke-width="2" opacity="0.92"/>
+<text x="1000.0" y="145.0" font-family="Georgia, serif" font-size="17" fill="#3E5A8C" text-anchor="start" font-weight="bold">Place size: ≈ 560 × 600 studs (+ cave under the ridge)</text>
+<text x="1000.0" y="180.0" font-family="Georgia, serif" font-size="15" fill="#3B3226" text-anchor="start" font-weight="bold">Arrival:</text>
+<text x="1000.0" y="206.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">Return portal on a pine-lined mountain</text>
+<text x="1000.0" y="229.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">road; snow starts above the camp.</text>
+<text x="1000.0" y="252.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal"></text>
+<text x="1000.0" y="275.0" font-family="Georgia, serif" font-size="15" fill="#3B3226" text-anchor="start" font-weight="bold">Content moved from hub (as is):</text>
+<text x="1000.0" y="301.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">IronCave folder (ores, crystals, torches,</text>
+<text x="1000.0" y="324.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">Spider Nest), spider spawns ×2,</text>
+<text x="1000.0" y="347.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">Ancient Spider boss, MiningCamp, ws_cave,</text>
+<text x="1000.0" y="370.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">areas cave_entrance / cave_depths / spider_nest</text>
+<text x="1000.0" y="393.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal"></text>
+<text x="1000.0" y="416.0" font-family="Georgia, serif" font-size="15" fill="#3B3226" text-anchor="start" font-weight="bold">New surface:</text>
+<text x="1000.0" y="442.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">Snowy peaks (#7D8FB0 haze), pine slopes,</text>
+<text x="1000.0" y="465.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">frozen waterfall, ore-cart rails into cave.</text>
+<text x="1000.0" y="488.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal"></text>
+<text x="1000.0" y="511.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">Torches: keep the 3 shadow torches,</text>
+<text x="1000.0" y="534.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">rest stay shadows-off (v63).</text>
+<text x="1000.0" y="557.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal"></text>
+<text x="1000.0" y="580.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">Place id 122570930330717</text>
+<text x="40.0" y="984.0" font-family="Georgia, serif" font-size="12" fill="#3B3226" text-anchor="start" font-weight="normal" font-style="italic">Legend: ◆ Waystone · ● red = monster spawn · ● gold-ring = boss · ⟲ = return portal to Greenhaven · shaded circle = quest area. Positions re-based from the current hub map.</text></svg>

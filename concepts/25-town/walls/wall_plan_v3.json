@@ -1,0 +1,1436 @@
+{
+ "centre": [
+  -230.0,
+  230.0
+ ],
+ "circumradius": 231.0,
+ "apothem": 228.156,
+ "side": 72.273,
+ "corners_deg": [
+  9,
+  27,
+  45,
+  63,
+  81,
+  99,
+  117,
+  135,
+  153,
+  171,
+  189,
+  207,
+  225,
+  243,
+  261,
+  279,
+  297,
+  315,
+  333,
+  351
+ ],
+ "corner_kind": {
+  "9": "TowerRound",
+  "27": "Bend",
+  "45": "Bend",
+  "63": "Bend",
+  "81": "TowerRound",
+  "99": "TowerRound",
+  "117": "Bend",
+  "135": "TowerRound",
+  "153": "Bend",
+  "171": "TowerRound",
+  "189": "TowerRound",
+  "207": "Bend",
+  "225": "TowerRound",
+  "243": "Bend",
+  "261": "TowerRound",
+  "279": "TowerRound",
+  "297": "Bend",
+  "315": "TowerRound",
+  "333": "Bend",
+  "351": "TowerRound"
+ },
+ "counts": {
+  "TowerRound": 11,
+  "Bend": 9,
+  "Segment16": 72,
+  "Segment4": 24,
+  "Portal_Meadow": 1,
+  "Portal_Forest": 1,
+  "Portal_Ruins": 1,
+  "Portal_Iron": 1
+ },
+ "pieces": [
+  {
+   "piece": "TowerRound",
+   "pos": [
+    -193.864,
+    2.0,
+    1.844
+   ],
+   "yaw": -9,
+   "at": "corner 9"
+  },
+  {
+   "piece": "Bend",
+   "pos": [
+    -125.128,
+    2.0,
+    24.177
+   ],
+   "yaw": -27,
+   "at": "corner 27"
+  },
+  {
+   "piece": "Bend",
+   "pos": [
+    -66.658,
+    2.0,
+    66.658
+   ],
+   "yaw": -45,
+   "at": "corner 45"
+  },
+  {
+   "piece": "Bend",
+   "pos": [
+    -24.177,
+    2.0,
+    125.128
+   ],
+   "yaw": -63,
+   "at": "corner 63"
+  },
+  {
+   "piece": "TowerRound",
+   "pos": [
+    -1.844,
+    2.0,
+    193.864
+   ],
+   "yaw": -81,
+   "at": "corner 81"
+  },
+  {
+   "piece": "TowerRound",
+   "pos": [
+    -1.844,
+    2.0,
+    266.136
+   ],
+   "yaw": -99,
+   "at": "corner 99"
+  },
+  {
+   "piece": "Bend",
+   "pos": [
+    -24.177,
+    2.0,
+    334.872
+   ],
+   "yaw": -117,
+   "at": "corner 117"
+  },
+  {
+   "piece": "TowerRound",
+   "pos": [
+    -66.658,
+    2.0,
+    393.342
+   ],
+   "yaw": -135,
+   "at": "corner 135"
+  },
+  {
+   "piece": "Bend",
+   "pos": [
+    -125.128,
+    2.0,
+    435.823
+   ],
+   "yaw": -153,
+   "at": "corner 153"
+  },
+  {
+   "piece": "TowerRound",
+   "pos": [
+    -193.864,
+    2.0,
+    458.156
+   ],
+   "yaw": -171,
+   "at": "corner 171"
+  },
+  {
+   "piece": "TowerRound",
+   "pos": [
+    -266.136,
+    2.0,
+    458.156
+   ],
+   "yaw": 171,
+   "at": "corner 189"
+  },
+  {
+   "piece": "Bend",
+   "pos": [
+    -334.872,
+    2.0,
+    435.823
+   ],
+   "yaw": 153,
+   "at": "corner 207"
+  },
+  {
+   "piece": "TowerRound",
+   "pos": [
+    -393.342,
+    2.0,
+    393.342
+   ],
+   "yaw": 135,
+   "at": "corner 225"
+  },
+  {
+   "piece": "Bend",
+   "pos": [
+    -435.823,
+    2.0,
+    334.872
+   ],
+   "yaw": 117,
+   "at": "corner 243"
+  },
+  {
+   "piece": "TowerRound",
+   "pos": [
+    -458.156,
+    2.0,
+    266.136
+   ],
+   "yaw": 99,
+   "at": "corner 261"
+  },
+  {
+   "piece": "TowerRound",
+   "pos": [
+    -458.156,
+    2.0,
+    193.864
+   ],
+   "yaw": 81,
+   "at": "corner 279"
+  },
+  {
+   "piece": "Bend",
+   "pos": [
+    -435.823,
+    2.0,
+    125.128
+   ],
+   "yaw": 63,
+   "at": "corner 297"
+  },
+  {
+   "piece": "TowerRound",
+   "pos": [
+    -393.342,
+    2.0,
+    66.658
+   ],
+   "yaw": 45,
+   "at": "corner 315"
+  },
+  {
+   "piece": "Bend",
+   "pos": [
+    -334.872,
+    2.0,
+    24.177
+   ],
+   "yaw": 27,
+   "at": "corner 333"
+  },
+  {
+   "piece": "TowerRound",
+   "pos": [
+    -266.136,
+    2.0,
+    1.844
+   ],
+   "yaw": 9,
+   "at": "corner 351"
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -254.668,
+    2.0,
+    1.844
+   ],
+   "yaw": 0,
+   "at": "side 0 left of Portal_Meadow"
+  },
+  {
+   "piece": "Segment4",
+   "pos": [
+    -244.668,
+    2.0,
+    1.844
+   ],
+   "yaw": 0,
+   "at": "side 0 left of Portal_Meadow"
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -209.332,
+    2.0,
+    1.844
+   ],
+   "yaw": 0,
+   "at": "side 0 right of Portal_Meadow"
+  },
+  {
+   "piece": "Segment4",
+   "pos": [
+    -199.332,
+    2.0,
+    1.844
+   ],
+   "yaw": 0,
+   "at": "side 0 right of Portal_Meadow"
+  },
+  {
+   "piece": "Portal_Meadow",
+   "pos": [
+    -230.0,
+    2.0,
+    1.844
+   ],
+   "yaw": 0,
+   "at": "gate N, side 0"
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -183.476,
+    2.0,
+    5.219
+   ],
+   "yaw": -18,
+   "at": "side 18 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -168.259,
+    2.0,
+    10.164
+   ],
+   "yaw": -18,
+   "at": "side 18 "
+  },
+  {
+   "piece": "Segment4",
+   "pos": [
+    -158.748,
+    2.0,
+    13.254
+   ],
+   "yaw": -18,
+   "at": "side 18 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -149.237,
+    2.0,
+    16.344
+   ],
+   "yaw": -18,
+   "at": "side 18 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -134.021,
+    2.0,
+    21.288
+   ],
+   "yaw": -18,
+   "at": "side 18 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -116.93,
+    2.0,
+    30.14
+   ],
+   "yaw": -36,
+   "at": "side 36 (as placed by H)"
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -103.98,
+    2.0,
+    39.54
+   ],
+   "yaw": -36,
+   "at": "side 36 (as placed by H)"
+  },
+  {
+   "piece": "Segment4",
+   "pos": [
+    -96.7,
+    2.0,
+    44.83
+   ],
+   "yaw": -36,
+   "at": "side 36 (as placed by H)"
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -89.42,
+    2.0,
+    50.12
+   ],
+   "yaw": -36,
+   "at": "side 36 (as placed by H)"
+  },
+  {
+   "piece": "Segment4",
+   "pos": [
+    -68.39,
+    2.0,
+    65.4
+   ],
+   "yaw": -36,
+   "at": "side 36 (as placed by H), flush between the Viewpoint tower and Bend 45"
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -60.7,
+    2.0,
+    74.859
+   ],
+   "yaw": -54,
+   "at": "side 54 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -51.296,
+    2.0,
+    87.803
+   ],
+   "yaw": -54,
+   "at": "side 54 "
+  },
+  {
+   "piece": "Segment4",
+   "pos": [
+    -45.418,
+    2.0,
+    95.893
+   ],
+   "yaw": -54,
+   "at": "side 54 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -39.54,
+    2.0,
+    103.983
+   ],
+   "yaw": -54,
+   "at": "side 54 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -30.135,
+    2.0,
+    116.928
+   ],
+   "yaw": -54,
+   "at": "side 54 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -21.288,
+    2.0,
+    134.021
+   ],
+   "yaw": -72,
+   "at": "side 72 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -16.344,
+    2.0,
+    149.237
+   ],
+   "yaw": -72,
+   "at": "side 72 "
+  },
+  {
+   "piece": "Segment4",
+   "pos": [
+    -13.254,
+    2.0,
+    158.748
+   ],
+   "yaw": -72,
+   "at": "side 72 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -10.164,
+    2.0,
+    168.259
+   ],
+   "yaw": -72,
+   "at": "side 72 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -5.219,
+    2.0,
+    183.476
+   ],
+   "yaw": -72,
+   "at": "side 72 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -1.844,
+    2.0,
+    205.332
+   ],
+   "yaw": -90,
+   "at": "side 90 left of Portal_Forest"
+  },
+  {
+   "piece": "Segment4",
+   "pos": [
+    -1.844,
+    2.0,
+    215.332
+   ],
+   "yaw": -90,
+   "at": "side 90 left of Portal_Forest"
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -1.844,
+    2.0,
+    250.668
+   ],
+   "yaw": -90,
+   "at": "side 90 right of Portal_Forest"
+  },
+  {
+   "piece": "Segment4",
+   "pos": [
+    -1.844,
+    2.0,
+    260.668
+   ],
+   "yaw": -90,
+   "at": "side 90 right of Portal_Forest"
+  },
+  {
+   "piece": "Portal_Forest",
+   "pos": [
+    -1.844,
+    2.0,
+    230.0
+   ],
+   "yaw": -90,
+   "at": "gate E, side 90"
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -5.219,
+    2.0,
+    276.524
+   ],
+   "yaw": -108,
+   "at": "side 108 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -10.164,
+    2.0,
+    291.741
+   ],
+   "yaw": -108,
+   "at": "side 108 "
+  },
+  {
+   "piece": "Segment4",
+   "pos": [
+    -13.254,
+    2.0,
+    301.252
+   ],
+   "yaw": -108,
+   "at": "side 108 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -16.344,
+    2.0,
+    310.763
+   ],
+   "yaw": -108,
+   "at": "side 108 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -21.288,
+    2.0,
+    325.979
+   ],
+   "yaw": -108,
+   "at": "side 108 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -29.673,
+    2.0,
+    342.436
+   ],
+   "yaw": -126,
+   "at": "side 126 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -39.078,
+    2.0,
+    355.38
+   ],
+   "yaw": -126,
+   "at": "side 126 "
+  },
+  {
+   "piece": "Segment4",
+   "pos": [
+    -44.956,
+    2.0,
+    363.471
+   ],
+   "yaw": -126,
+   "at": "side 126 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -50.834,
+    2.0,
+    371.561
+   ],
+   "yaw": -126,
+   "at": "side 126 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -60.238,
+    2.0,
+    384.505
+   ],
+   "yaw": -126,
+   "at": "side 126 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -75.495,
+    2.0,
+    399.762
+   ],
+   "yaw": -144,
+   "at": "side 144 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -88.439,
+    2.0,
+    409.166
+   ],
+   "yaw": -144,
+   "at": "side 144 "
+  },
+  {
+   "piece": "Segment4",
+   "pos": [
+    -96.529,
+    2.0,
+    415.044
+   ],
+   "yaw": -144,
+   "at": "side 144 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -104.62,
+    2.0,
+    420.922
+   ],
+   "yaw": -144,
+   "at": "side 144 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -117.564,
+    2.0,
+    430.327
+   ],
+   "yaw": -144,
+   "at": "side 144 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -134.021,
+    2.0,
+    438.712
+   ],
+   "yaw": -162,
+   "at": "side 162 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -149.237,
+    2.0,
+    443.656
+   ],
+   "yaw": -162,
+   "at": "side 162 "
+  },
+  {
+   "piece": "Segment4",
+   "pos": [
+    -158.748,
+    2.0,
+    446.746
+   ],
+   "yaw": -162,
+   "at": "side 162 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -168.259,
+    2.0,
+    449.836
+   ],
+   "yaw": -162,
+   "at": "side 162 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -183.476,
+    2.0,
+    454.781
+   ],
+   "yaw": -162,
+   "at": "side 162 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -205.332,
+    2.0,
+    458.156
+   ],
+   "yaw": 180,
+   "at": "side 180 left of Portal_Ruins"
+  },
+  {
+   "piece": "Segment4",
+   "pos": [
+    -215.332,
+    2.0,
+    458.156
+   ],
+   "yaw": 180,
+   "at": "side 180 left of Portal_Ruins"
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -250.668,
+    2.0,
+    458.156
+   ],
+   "yaw": 180,
+   "at": "side 180 right of Portal_Ruins"
+  },
+  {
+   "piece": "Segment4",
+   "pos": [
+    -260.668,
+    2.0,
+    458.156
+   ],
+   "yaw": 180,
+   "at": "side 180 right of Portal_Ruins"
+  },
+  {
+   "piece": "Portal_Ruins",
+   "pos": [
+    -230.0,
+    2.0,
+    458.156
+   ],
+   "yaw": 180,
+   "at": "gate S, side 180"
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -276.524,
+    2.0,
+    454.781
+   ],
+   "yaw": 162,
+   "at": "side 198 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -291.741,
+    2.0,
+    449.836
+   ],
+   "yaw": 162,
+   "at": "side 198 "
+  },
+  {
+   "piece": "Segment4",
+   "pos": [
+    -301.252,
+    2.0,
+    446.746
+   ],
+   "yaw": 162,
+   "at": "side 198 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -310.763,
+    2.0,
+    443.656
+   ],
+   "yaw": 162,
+   "at": "side 198 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -325.979,
+    2.0,
+    438.712
+   ],
+   "yaw": 162,
+   "at": "side 198 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -342.436,
+    2.0,
+    430.327
+   ],
+   "yaw": 144,
+   "at": "side 216 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -355.38,
+    2.0,
+    420.922
+   ],
+   "yaw": 144,
+   "at": "side 216 "
+  },
+  {
+   "piece": "Segment4",
+   "pos": [
+    -363.471,
+    2.0,
+    415.044
+   ],
+   "yaw": 144,
+   "at": "side 216 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -371.561,
+    2.0,
+    409.166
+   ],
+   "yaw": 144,
+   "at": "side 216 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -384.505,
+    2.0,
+    399.762
+   ],
+   "yaw": 144,
+   "at": "side 216 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -399.762,
+    2.0,
+    384.505
+   ],
+   "yaw": 126,
+   "at": "side 234 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -409.166,
+    2.0,
+    371.561
+   ],
+   "yaw": 126,
+   "at": "side 234 "
+  },
+  {
+   "piece": "Segment4",
+   "pos": [
+    -415.044,
+    2.0,
+    363.471
+   ],
+   "yaw": 126,
+   "at": "side 234 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -420.922,
+    2.0,
+    355.38
+   ],
+   "yaw": 126,
+   "at": "side 234 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -430.327,
+    2.0,
+    342.436
+   ],
+   "yaw": 126,
+   "at": "side 234 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -438.712,
+    2.0,
+    325.979
+   ],
+   "yaw": 108,
+   "at": "side 252 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -443.656,
+    2.0,
+    310.763
+   ],
+   "yaw": 108,
+   "at": "side 252 "
+  },
+  {
+   "piece": "Segment4",
+   "pos": [
+    -446.746,
+    2.0,
+    301.252
+   ],
+   "yaw": 108,
+   "at": "side 252 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -449.836,
+    2.0,
+    291.741
+   ],
+   "yaw": 108,
+   "at": "side 252 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -454.781,
+    2.0,
+    276.524
+   ],
+   "yaw": 108,
+   "at": "side 252 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -458.156,
+    2.0,
+    254.668
+   ],
+   "yaw": 90,
+   "at": "side 270 left of Portal_Iron"
+  },
+  {
+   "piece": "Segment4",
+   "pos": [
+    -458.156,
+    2.0,
+    244.668
+   ],
+   "yaw": 90,
+   "at": "side 270 left of Portal_Iron"
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -458.156,
+    2.0,
+    209.332
+   ],
+   "yaw": 90,
+   "at": "side 270 right of Portal_Iron"
+  },
+  {
+   "piece": "Segment4",
+   "pos": [
+    -458.156,
+    2.0,
+    199.332
+   ],
+   "yaw": 90,
+   "at": "side 270 right of Portal_Iron"
+  },
+  {
+   "piece": "Portal_Iron",
+   "pos": [
+    -458.156,
+    2.0,
+    230.0
+   ],
+   "yaw": 90,
+   "at": "gate W, side 270"
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -454.781,
+    2.0,
+    183.476
+   ],
+   "yaw": 72,
+   "at": "side 288 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -449.836,
+    2.0,
+    168.259
+   ],
+   "yaw": 72,
+   "at": "side 288 "
+  },
+  {
+   "piece": "Segment4",
+   "pos": [
+    -446.746,
+    2.0,
+    158.748
+   ],
+   "yaw": 72,
+   "at": "side 288 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -443.656,
+    2.0,
+    149.237
+   ],
+   "yaw": 72,
+   "at": "side 288 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -438.712,
+    2.0,
+    134.021
+   ],
+   "yaw": 72,
+   "at": "side 288 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -430.327,
+    2.0,
+    117.564
+   ],
+   "yaw": 54,
+   "at": "side 306 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -420.922,
+    2.0,
+    104.62
+   ],
+   "yaw": 54,
+   "at": "side 306 "
+  },
+  {
+   "piece": "Segment4",
+   "pos": [
+    -415.044,
+    2.0,
+    96.529
+   ],
+   "yaw": 54,
+   "at": "side 306 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -409.166,
+    2.0,
+    88.439
+   ],
+   "yaw": 54,
+   "at": "side 306 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -399.762,
+    2.0,
+    75.495
+   ],
+   "yaw": 54,
+   "at": "side 306 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -384.505,
+    2.0,
+    60.238
+   ],
+   "yaw": 36,
+   "at": "side 324 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -371.561,
+    2.0,
+    50.834
+   ],
+   "yaw": 36,
+   "at": "side 324 "
+  },
+  {
+   "piece": "Segment4",
+   "pos": [
+    -363.471,
+    2.0,
+    44.956
+   ],
+   "yaw": 36,
+   "at": "side 324 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -355.38,
+    2.0,
+    39.078
+   ],
+   "yaw": 36,
+   "at": "side 324 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -342.436,
+    2.0,
+    29.673
+   ],
+   "yaw": 36,
+   "at": "side 324 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -325.979,
+    2.0,
+    21.288
+   ],
+   "yaw": 18,
+   "at": "side 342 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -310.763,
+    2.0,
+    16.344
+   ],
+   "yaw": 18,
+   "at": "side 342 "
+  },
+  {
+   "piece": "Segment4",
+   "pos": [
+    -301.252,
+    2.0,
+    13.254
+   ],
+   "yaw": 18,
+   "at": "side 342 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -291.741,
+    2.0,
+    10.164
+   ],
+   "yaw": 18,
+   "at": "side 342 "
+  },
+  {
+   "piece": "Segment16",
+   "pos": [
+    -276.524,
+    2.0,
+    5.219
+   ],
+   "yaw": 18,
+   "at": "side 342 "
+  }
+ ],
+ "runs": [
+  {
+   "side": 0,
+   "run": "left",
+   "length": 20,
+   "corner_gap": 3.468,
+   "end_gap": 0.332
+  },
+  {
+   "side": 0,
+   "run": "right",
+   "length": 20,
+   "corner_gap": 0.332,
+   "end_gap": 3.468
+  },
+  {
+   "side": 18,
+   "run": "full",
+   "length": 68,
+   "corner_gap": 2.923,
+   "end_gap": 1.35
+  },
+  {
+   "side": 36,
+   "run": "full",
+   "length": 68,
+   "corner_gap": 2.136,
+   "end_gap": 2.136
+  },
+  {
+   "side": 54,
+   "run": "full",
+   "length": 68,
+   "corner_gap": 2.136,
+   "end_gap": 2.136
+  },
+  {
+   "side": 72,
+   "run": "full",
+   "length": 68,
+   "corner_gap": 1.35,
+   "end_gap": 2.923
+  },
+  {
+   "side": 90,
+   "run": "left",
+   "length": 20,
+   "corner_gap": 3.468,
+   "end_gap": 0.332
+  },
+  {
+   "side": 90,
+   "run": "right",
+   "length": 20,
+   "corner_gap": 0.332,
+   "end_gap": 3.468
+  },
+  {
+   "side": 108,
+   "run": "full",
+   "length": 68,
+   "corner_gap": 2.923,
+   "end_gap": 1.35
+  },
+  {
+   "side": 126,
+   "run": "full",
+   "length": 68,
+   "corner_gap": 1.35,
+   "end_gap": 2.923
+  },
+  {
+   "side": 144,
+   "run": "full",
+   "length": 68,
+   "corner_gap": 2.923,
+   "end_gap": 1.35
+  },
+  {
+   "side": 162,
+   "run": "full",
+   "length": 68,
+   "corner_gap": 1.35,
+   "end_gap": 2.923
+  },
+  {
+   "side": 180,
+   "run": "left",
+   "length": 20,
+   "corner_gap": 3.468,
+   "end_gap": 0.332
+  },
+  {
+   "side": 180,
+   "run": "right",
+   "length": 20,
+   "corner_gap": 0.332,
+   "end_gap": 3.468
+  },
+  {
+   "side": 198,
+   "run": "full",
+   "length": 68,
+   "corner_gap": 2.923,
+   "end_gap": 1.35
+  },
+  {
+   "side": 216,
+   "run": "full",
+   "length": 68,
+   "corner_gap": 1.35,
+   "end_gap": 2.923
+  },
+  {
+   "side": 234,
+   "run": "full",
+   "length": 68,
+   "corner_gap": 2.923,
+   "end_gap": 1.35
+  },
+  {
+   "side": 252,
+   "run": "full",
+   "length": 68,
+   "corner_gap": 1.35,
+   "end_gap": 2.923
+  },
+  {
+   "side": 270,
+   "run": "left",
+   "length": 20,
+   "corner_gap": 3.468,
+   "end_gap": 0.332
+  },
+  {
+   "side": 270,
+   "run": "right",
+   "length": 20,
+   "corner_gap": 0.332,
+   "end_gap": 3.468
+  },
+  {
+   "side": 288,
+   "run": "full",
+   "length": 68,
+   "corner_gap": 2.923,
+   "end_gap": 1.35
+  },
+  {
+   "side": 306,
+   "run": "full",
+   "length": 68,
+   "corner_gap": 1.35,
+   "end_gap": 2.923
+  },
+  {
+   "side": 324,
+   "run": "full",
+   "length": 68,
+   "corner_gap": 2.923,
+   "end_gap": 1.35
+  },
+  {
+   "side": 342,
+   "run": "full",
+   "length": 68,
+   "corner_gap": 1.35,
+   "end_gap": 2.923
+  }
+ ],
+ "viewpoint_note": "Side 36 is closed: H's Viewpoint TowerBody (16 x 16, deck on top) sits on the wall line at about (-76.5, 59.5) in place of one Segment16; the wall runs into the tower on both sides. Positions on side 36 are read back from workspace (H, slot B v69/v70)."
+}

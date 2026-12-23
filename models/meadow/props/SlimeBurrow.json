@@ -1,0 +1,18 @@
+{
+ "model": "SlimeBurrow",
+ "file": "SlimeBurrow.glb",
+ "pivot": "ground level, centre; LookVector (-Z) = front (the mill's sails, the bridge's south side)",
+ "bbox_min": [
+  -6.86,
+  -0.4,
+  -6.86
+ ],
+ "bbox_max": [
+  6.86,
+  2.3,
+  6.86
+ ],
+ "tris": 220,
+ "collision": [],
+ "spots": {}
+}

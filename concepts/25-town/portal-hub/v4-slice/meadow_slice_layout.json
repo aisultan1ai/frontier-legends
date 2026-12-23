@@ -1,0 +1,7637 @@
+{
+ "ambient": [
+  {
+   "name": "Amb_Butterflies_White",
+   "tag": "Ambient",
+   "pos": [
+    -274,
+    4.5,
+    -44
+   ],
+   "size": [
+    12,
+    5,
+    12
+   ],
+   "yaw": 0,
+   "attributes": {
+    "Effect": "Butterflies"
+   }
+  },
+  {
+   "name": "Amb_Butterflies_Blue",
+   "tag": "Ambient",
+   "pos": [
+    -293,
+    4.5,
+    -58
+   ],
+   "size": [
+    12,
+    5,
+    12
+   ],
+   "yaw": 0,
+   "attributes": {
+    "Effect": "Butterflies"
+   }
+  },
+  {
+   "name": "Amb_Butterflies_Pink",
+   "tag": "Ambient",
+   "pos": [
+    -335,
+    4.5,
+    -40
+   ],
+   "size": [
+    14,
+    5,
+    14
+   ],
+   "yaw": 0,
+   "attributes": {
+    "Effect": "Butterflies"
+   }
+  },
+  {
+   "name": "Amb_OakFlock",
+   "tag": "Ambient",
+   "pos": [
+    -335,
+    108,
+    -131
+   ],
+   "size": [
+    100,
+    12,
+    100
+   ],
+   "yaw": 0,
+   "attributes": {
+    "Effect": "BirdFlock"
+   }
+  },
+  {
+   "name": "Amb_FordBirds",
+   "tag": "Ambient",
+   "pos": [
+    -247,
+    2.5,
+    -79
+   ],
+   "size": [
+    4,
+    1,
+    4
+   ],
+   "yaw": 0,
+   "attributes": {
+    "Effect": "BirdsTakeoff"
+   }
+  },
+  {
+   "name": "Amb_OakLeaves",
+   "tag": "Ambient",
+   "pos": [
+    -335,
+    72,
+    -131
+   ],
+   "size": [
+    60,
+    2,
+    60
+   ],
+   "yaw": 0,
+   "attributes": {
+    "Effect": "Leaves",
+    "Fall": 36
+   }
+  },
+  {
+   "name": "Amb_Stream_1",
+   "tag": "Ambient",
+   "pos": [
+    -281.5,
+    1,
+    -69.0
+   ],
+   "size": [
+    7,
+    2,
+    16.2
+   ],
+   "yaw": -111.8,
+   "attributes": {
+    "Effect": "Sound",
+    "Sound": "Stream"
+   }
+  },
+  {
+   "name": "Amb_Stream_2",
+   "tag": "Ambient",
+   "pos": [
+    -260.0,
+    1,
+    -78.0
+   ],
+   "size": [
+    7,
+    2,
+    36.9
+   ],
+   "yaw": -49.4,
+   "attributes": {
+    "Effect": "Sound",
+    "Sound": "Stream"
+   }
+  },
+  {
+   "name": "Amb_Stream_3",
+   "tag": "Ambient",
+   "pos": [
+    -228.0,
+    1,
+    -95.0
+   ],
+   "size": [
+    7,
+    2,
+    37.4
+   ],
+   "yaw": -74.5,
+   "attributes": {
+    "Effect": "Sound",
+    "Sound": "Stream"
+   }
+  },
+  {
+   "name": "Amb_Birds_Meadow",
+   "tag": "Ambient",
+   "pos": [
+    -285,
+    14,
+    -35
+   ],
+   "size": [
+    130,
+    16,
+    26
+   ],
+   "yaw": 0,
+   "attributes": {
+    "Effect": "Sound",
+    "Sound": "Birds"
+   }
+  },
+  {
+   "name": "Amb_Wind_Hill",
+   "tag": "Ambient",
+   "pos": [
+    -328,
+    42,
+    -115
+   ],
+   "size": [
+    50,
+    8,
+    90
+   ],
+   "yaw": 0,
+   "attributes": {
+    "Effect": "Sound",
+    "Sound": "Wind"
+   }
+  },
+  {
+   "name": "Falls_Vfx",
+   "tag": "HorizonVfx",
+   "pos": [
+    -313,
+    18.2,
+    -84
+   ],
+   "size": [
+    9,
+    35.5,
+    4
+   ],
+   "yaw": -113.0,
+   "attributes": {
+    "Effect": "Waterfall",
+    "WaterSheet": false,
+    "SoundVolume": 0.6,
+    "SoundFar": 170
+   },
+   "note": "attachments Top y 36 and Bottom y 0.5; WaterSheet off: the falling water is G's mesh. Brings spray, mist and its own water sound, so there is no Ambient Waterfall box"
+  }
+ ],
+ "sway": {
+  "tag": "Sway",
+  "on": "kit prefabs: bushes, grass, flowers, reeds, and whole tree models if crown and trunk are separate parts with collision only on the trunk",
+  "tree": {
+   "SwayAngle": 1,
+   "SwayRange": 160
+  },
+  "other": "C's defaults",
+  "not_on": "trees that are one mesh, giant oak, backdrop trees"
+ },
+ "slopes": [
+  {
+   "x": -331,
+   "half_width": 15,
+   "from_z": -24,
+   "to_z": -13,
+   "from_y": 2,
+   "to_y": 16
+  },
+  {
+   "x": -265,
+   "half_width": 8,
+   "from_z": -24,
+   "to_z": -13,
+   "from_y": 2,
+   "to_y": 16
+  }
+ ],
+ "kit": {
+  "GiantOak": {
+   "size": "76x90x76",
+   "max_tris": 14000,
+   "used": 1
+  },
+  "Waterfall": {
+   "size": "9x35x4",
+   "max_tris": 900,
+   "used": 1
+  },
+  "CliffSpur": {
+   "size": "12x43x12",
+   "max_tris": 1200,
+   "used": 1
+  },
+  "CliffTall": {
+   "size": "17x38x7",
+   "max_tris": 1000,
+   "used": 6
+  },
+  "CliffWallA": {
+   "size": "17x20x6",
+   "max_tris": 700,
+   "used": 19
+  },
+  "CliffWallB": {
+   "size": "17x20x6",
+   "max_tris": 700,
+   "used": 21
+  },
+  "CliffCorner": {
+   "size": "11x20x11",
+   "max_tris": 700,
+   "used": 8
+  },
+  "TreeOakS": {
+   "size": "8x12x8",
+   "max_tris": 500,
+   "used": 2
+  },
+  "TreeOakM": {
+   "size": "12x20x12",
+   "max_tris": 800,
+   "used": 6
+  },
+  "TreeOakL": {
+   "size": "16x30x16",
+   "max_tris": 1200,
+   "used": 18
+  },
+  "TreeBirchS": {
+   "size": "6x13x6",
+   "max_tris": 400,
+   "used": 10
+  },
+  "TreeBirchM": {
+   "size": "8.5x20x8.5",
+   "max_tris": 650,
+   "used": 7
+  },
+  "TreeBirchL": {
+   "size": "11x28x11",
+   "max_tris": 900,
+   "used": 8
+  },
+  "TreePineS": {
+   "size": "6x14x6",
+   "max_tris": 350,
+   "used": 6
+  },
+  "TreePineM": {
+   "size": "8.5x24x8.5",
+   "max_tris": 550,
+   "used": 18
+  },
+  "TreePineL": {
+   "size": "11x36x11",
+   "max_tris": 750,
+   "used": 27
+  },
+  "BushRound": {
+   "size": "5x4x5",
+   "max_tris": 220,
+   "used": 27
+  },
+  "BushBerry": {
+   "size": "5x4.5x5",
+   "max_tris": 300,
+   "used": 9
+  },
+  "BushLow": {
+   "size": "6x2.2x5",
+   "max_tris": 200,
+   "used": 25
+  },
+  "BoulderA": {
+   "size": "7x6x6",
+   "max_tris": 180,
+   "used": 23
+  },
+  "BoulderB": {
+   "size": "6x4x5",
+   "max_tris": 160,
+   "used": 3
+  },
+  "BoulderC": {
+   "size": "3x2x3",
+   "max_tris": 90,
+   "used": 42
+  },
+  "BoulderD": {
+   "size": "8x3x7",
+   "max_tris": 160,
+   "used": 8
+  },
+  "GrassShort": {
+   "size": "2x1x2",
+   "max_tris": 40,
+   "used": 43
+  },
+  "GrassTall": {
+   "size": "2x2.6x2",
+   "max_tris": 60,
+   "used": 24
+  },
+  "GrassSeed": {
+   "size": "2x3.2x2",
+   "max_tris": 70,
+   "used": 6
+  },
+  "FlowerWhite": {
+   "size": "2.2x1.4x2.2",
+   "max_tris": 110,
+   "used": 49
+  },
+  "FlowerYellow": {
+   "size": "2.2x1.6x2.2",
+   "max_tris": 110,
+   "used": 24
+  },
+  "FlowerBlue": {
+   "size": "2.2x2x2.2",
+   "max_tris": 110,
+   "used": 27
+  },
+  "FlowerPink": {
+   "size": "2.2x2.2x2.2",
+   "max_tris": 110,
+   "used": 20
+  },
+  "Reeds": {
+   "size": "3x5x3",
+   "max_tris": 140,
+   "used": 18
+  }
+ },
+ "tris_budget_total": 173720,
+ "name": "Meadow benchmark slice",
+ "version": 5,
+ "date": "2026-12-23",
+ "place": "Meadow Fields (139481899045341)",
+ "bounds": {
+  "x": [
+   -360,
+   -210
+  ],
+  "z": [
+   -170,
+   -20
+  ]
+ },
+ "units": "studs; y up; north = -Z; yaw = CFrame.Angles(0, yaw, 0), front = local -Z",
+ "blender": "x = x, y = -z, z = y; rotate about Z by yaw",
+ "levels": {
+  "L0_meadow": 2.0,
+  "L1_terrace": 16.0,
+  "L2_hill": 36.0,
+  "viewpoint": 41.0,
+  "pool_bed": -4.0,
+  "water": 0.5
+ },
+ "shapes": {
+  "hill_edge": [
+   [
+    -360,
+    -170
+   ],
+   [
+    -296,
+    -170
+   ],
+   [
+    -292,
+    -152
+   ],
+   [
+    -299,
+    -128
+   ],
+   [
+    -305,
+    -108
+   ],
+   [
+    -311,
+    -92
+   ],
+   [
+    -318,
+    -76
+   ],
+   [
+    -331,
+    -62
+   ],
+   [
+    -346,
+    -53
+   ],
+   [
+    -360,
+    -49
+   ]
+  ],
+  "terrace_edge": [
+   [
+    -296,
+    -170
+   ],
+   [
+    -210,
+    -170
+   ],
+   [
+    -210,
+    -117
+   ],
+   [
+    -236,
+    -110
+   ],
+   [
+    -262,
+    -114
+   ],
+   [
+    -284,
+    -111
+   ],
+   [
+    -299,
+    -124
+   ],
+   [
+    -292,
+    -152
+   ]
+  ],
+  "pool": {
+   "x": -300,
+   "z": -78,
+   "r": 13,
+   "bed": -4.0,
+   "water": 0.5
+  },
+  "stream": {
+   "pts": [
+    [
+     -289,
+     -72
+    ],
+    [
+     -274,
+     -66
+    ],
+    [
+     -262,
+     -76
+    ],
+    [
+     -246,
+     -90
+    ],
+    [
+     -228,
+     -96
+    ],
+    [
+     -210,
+     -100
+    ]
+   ],
+   "width": 7,
+   "bed": -1.5,
+   "water": 0.5
+  },
+  "hill_brook": {
+   "pts": [
+    [
+     -364,
+     -104
+    ],
+    [
+     -350,
+     -103
+    ],
+    [
+     -333,
+     -95
+    ],
+    [
+     -314,
+     -84
+    ]
+   ],
+   "width": 4,
+   "bed": 34.3,
+   "water": 35.4
+  },
+  "path": {
+   "pts": [
+    [
+     -206,
+     -32
+    ],
+    [
+     -224,
+     -45
+    ],
+    [
+     -236,
+     -64
+    ],
+    [
+     -258,
+     -78
+    ],
+    [
+     -268,
+     -96
+    ],
+    [
+     -276,
+     -120
+    ],
+    [
+     -268,
+     -138
+    ],
+    [
+     -284,
+     -153
+    ],
+    [
+     -299,
+     -159
+    ],
+    [
+     -314,
+     -150
+    ],
+    [
+     -322,
+     -138
+    ],
+    [
+     -312,
+     -112
+    ],
+    [
+     -304,
+     -101
+    ]
+   ],
+   "y": [
+    2,
+    2,
+    2,
+    1.2,
+    2,
+    16,
+    16,
+    16,
+    25,
+    36,
+    36,
+    36,
+    41
+   ],
+   "width": 5
+  },
+  "ford": [
+   -260,
+   -77
+  ],
+  "ramps": [
+   {
+    "at": [
+     -276,
+     -112
+    ],
+    "from_y": 2.0,
+    "to_y": 16.0,
+    "width": 9,
+    "kind": "earth ramp, about 30 deg"
+   },
+   {
+    "at": [
+     -292,
+     -157
+    ],
+    "from_y": 16.0,
+    "to_y": 36.0,
+    "width": 8,
+    "kind": "stone steps in two flights, about 35 deg"
+   }
+  ],
+  "gateway": {
+   "at": [
+    -207,
+    -32
+   ],
+   "width": 22,
+   "between": "two cliff posts 16-18 high; the rockslide closure is opened here"
+  }
+ },
+ "combat": {
+  "slime_clearing": {
+   "x": -250,
+   "z": -43,
+   "r": 18
+  },
+  "wolf_ground": {
+   "x": -243,
+   "z": -140,
+   "r": 15
+  },
+  "rule": "short light grass only, nothing taller than 1 inside the ring"
+ },
+ "ground_paint": [
+  {
+   "tone": "GrassSun",
+   "where": "slime clearing, wolf ground, path edges"
+  },
+  {
+   "tone": "GrassMeadow",
+   "where": "base of L0 and L2"
+  },
+  {
+   "tone": "GrassShade",
+   "where": "under trees, cliff feet, north sides"
+  },
+  {
+   "tone": "GrassDry",
+   "where": "cliff lips, terrace edge, spur"
+  },
+  {
+   "tone": "Path",
+   "where": "path, 5 wide, soft edge"
+  },
+  {
+   "tone": "Sand",
+   "where": "pool rim 2-3 wide, inner stream bends"
+  },
+  {
+   "tone": "Rock",
+   "where": "under cliff meshes only"
+  }
+ ],
+ "fov_note": "fov is vertical (Roblox FieldOfView), frame 16:9",
+ "snap_note": "item y is the height of its level; on ramps, steps and banks snap to the terrain by ray",
+ "zones": [
+  {
+   "id": "grove_gate_south",
+   "x": -238,
+   "z": -14,
+   "r": 26,
+   "plants": {
+    "TreeOakL": 2,
+    "TreeOakM": 3,
+    "TreeBirchM": 3,
+    "TreeBirchS": 3
+   }
+  },
+  {
+   "id": "grove_southwest",
+   "x": -318,
+   "z": -38,
+   "r": 30,
+   "plants": {
+    "TreeOakL": 3,
+    "TreeOakM": 4,
+    "TreeBirchL": 2,
+    "TreeBirchS": 4
+   }
+  },
+  {
+   "id": "grove_wolf_north",
+   "x": -252,
+   "z": -163,
+   "r": 40,
+   "plants": {
+    "TreePineL": 6,
+    "TreePineM": 6,
+    "TreePineS": 5
+   }
+  },
+  {
+   "id": "grove_wolf_east",
+   "x": -216,
+   "z": -138,
+   "r": 16,
+   "plants": {
+    "TreePineL": 3,
+    "TreePineM": 3,
+    "TreePineS": 2
+   }
+  },
+  {
+   "id": "grove_hill_back",
+   "x": -354,
+   "z": -164,
+   "r": 12,
+   "plants": {
+    "TreeBirchM": 2,
+    "TreeBirchS": 3
+   }
+  },
+  {
+   "id": "grove_hill_south",
+   "x": -346,
+   "z": -78,
+   "r": 18,
+   "plants": {
+    "TreeBirchL": 2,
+    "TreeBirchM": 3,
+    "TreeOakS": 2
+   }
+  },
+  {
+   "id": "pool_rim_n",
+   "x": -291,
+   "z": -92,
+   "r": 6.6,
+   "plants": {
+    "BoulderC": 3,
+    "GrassShort": 4
+   }
+  },
+  {
+   "id": "pool_rim_s",
+   "x": -297,
+   "z": -62,
+   "r": 5.5,
+   "plants": {
+    "BoulderC": 3,
+    "GrassShort": 4
+   }
+  },
+  {
+   "id": "pool_step",
+   "x": -285,
+   "z": -84,
+   "r": 5.5,
+   "plants": {
+    "BoulderC": 2,
+    "GrassShort": 4
+   }
+  },
+  {
+   "id": "wolf_den",
+   "x": -231,
+   "z": -157,
+   "r": 9.35,
+   "plants": {
+    "BoulderC": 4,
+    "GrassShort": 4
+   }
+  },
+  {
+   "id": "wolf_perch",
+   "x": -262,
+   "z": -152,
+   "r": 7.15,
+   "plants": {
+    "BoulderC": 2,
+    "GrassShort": 4
+   }
+  },
+  {
+   "id": "slime_rock",
+   "x": -271,
+   "z": -31,
+   "r": 6.050000000000001,
+   "plants": {
+    "BoulderC": 2,
+    "GrassShort": 4
+   }
+  },
+  {
+   "id": "gate_rock_n",
+   "x": -218,
+   "z": -58,
+   "r": 5.5,
+   "plants": {
+    "BoulderC": 2,
+    "GrassShort": 4
+   }
+  },
+  {
+   "id": "spur_seat",
+   "x": -315,
+   "z": -106,
+   "r": 4.95,
+   "plants": {
+    "BoulderC": 1,
+    "GrassShort": 4
+   }
+  },
+  {
+   "id": "oak_rock",
+   "x": -319,
+   "z": -119,
+   "r": 4.95,
+   "plants": {
+    "BoulderC": 2,
+    "GrassShort": 4
+   }
+  },
+  {
+   "id": "bush_gate",
+   "x": -216,
+   "z": -20,
+   "r": 7,
+   "plants": {
+    "BushRound": 3,
+    "BushBerry": 1
+   }
+  },
+  {
+   "id": "bush_grove_s",
+   "x": -262,
+   "z": -22,
+   "r": 8,
+   "plants": {
+    "BushRound": 3,
+    "BushLow": 3
+   }
+  },
+  {
+   "id": "bush_pool",
+   "x": -311,
+   "z": -55,
+   "r": 8,
+   "plants": {
+    "BushBerry": 2,
+    "BushLow": 3
+   }
+  },
+  {
+   "id": "bush_ramp1",
+   "x": -287,
+   "z": -100,
+   "r": 6,
+   "plants": {
+    "BushLow": 3,
+    "BushRound": 1
+   }
+  },
+  {
+   "id": "bush_wolf_w",
+   "x": -278,
+   "z": -160,
+   "r": 8,
+   "plants": {
+    "BushRound": 2,
+    "BushBerry": 2
+   }
+  },
+  {
+   "id": "bush_wolf_e",
+   "x": -224,
+   "z": -152,
+   "r": 8,
+   "plants": {
+    "BushLow": 2,
+    "BushBerry": 2
+   }
+  },
+  {
+   "id": "bush_terrace_lip",
+   "x": -240,
+   "z": -117,
+   "r": 9,
+   "plants": {
+    "BushLow": 4,
+    "BushRound": 1
+   }
+  },
+  {
+   "id": "bush_hill_s",
+   "x": -336,
+   "z": -73,
+   "r": 9,
+   "plants": {
+    "BushRound": 3,
+    "BushLow": 2
+   }
+  },
+  {
+   "id": "bush_oak_n",
+   "x": -345,
+   "z": -158,
+   "r": 9,
+   "plants": {
+    "BushBerry": 2,
+    "BushLow": 3
+   }
+  },
+  {
+   "id": "bush_stream_n",
+   "x": -238,
+   "z": -101,
+   "r": 6,
+   "plants": {
+    "BushLow": 2,
+    "BushRound": 1
+   }
+  },
+  {
+   "id": "drift_gate",
+   "x": -217,
+   "z": -41,
+   "r": 7,
+   "plants": {
+    "FlowerWhite": 9,
+    "FlowerYellow": 3
+   }
+  },
+  {
+   "id": "drift_slime_e",
+   "x": -228,
+   "z": -52,
+   "r": 5,
+   "plants": {
+    "FlowerYellow": 7,
+    "FlowerWhite": 2
+   }
+  },
+  {
+   "id": "drift_slime_w",
+   "x": -274,
+   "z": -44,
+   "r": 6,
+   "plants": {
+    "FlowerWhite": 8,
+    "FlowerBlue": 3
+   }
+  },
+  {
+   "id": "drift_grove_s",
+   "x": -246,
+   "z": -21,
+   "r": 6,
+   "plants": {
+    "FlowerPink": 7,
+    "FlowerWhite": 3
+   }
+  },
+  {
+   "id": "drift_ford",
+   "x": -250,
+   "z": -72,
+   "r": 6,
+   "plants": {
+    "FlowerBlue": 7,
+    "FlowerWhite": 2
+   }
+  },
+  {
+   "id": "drift_pool",
+   "x": -293,
+   "z": -58,
+   "r": 6,
+   "plants": {
+    "FlowerBlue": 8,
+    "FlowerYellow": 2
+   }
+  },
+  {
+   "id": "drift_sw",
+   "x": -335,
+   "z": -40,
+   "r": 9,
+   "plants": {
+    "FlowerPink": 8,
+    "FlowerWhite": 3
+   }
+  },
+  {
+   "id": "drift_ramp1",
+   "x": -266,
+   "z": -105,
+   "r": 5,
+   "plants": {
+    "FlowerYellow": 5,
+    "FlowerWhite": 2
+   }
+  },
+  {
+   "id": "drift_oak",
+   "x": -322,
+   "z": -146,
+   "r": 7,
+   "plants": {
+    "FlowerWhite": 9,
+    "FlowerBlue": 4
+   }
+  },
+  {
+   "id": "drift_oak_s",
+   "x": -331,
+   "z": -112,
+   "r": 7,
+   "plants": {
+    "FlowerWhite": 8,
+    "FlowerPink": 3
+   }
+  },
+  {
+   "id": "drift_spur",
+   "x": -311,
+   "z": -98,
+   "r": 4,
+   "plants": {
+    "FlowerYellow": 5,
+    "FlowerWhite": 2
+   }
+  },
+  {
+   "id": "drift_wolf",
+   "x": -262,
+   "z": -127,
+   "r": 6,
+   "plants": {
+    "FlowerBlue": 5,
+    "FlowerPink": 2
+   }
+  },
+  {
+   "id": "tall_gate",
+   "x": -224,
+   "z": -24,
+   "r": 7,
+   "plants": {
+    "GrassTall": 9,
+    "GrassSeed": 3,
+    "GrassShort": 4
+   }
+  },
+  {
+   "id": "tall_grove_s",
+   "x": -252,
+   "z": -16,
+   "r": 9,
+   "plants": {
+    "GrassTall": 10,
+    "GrassSeed": 3,
+    "GrassShort": 5
+   }
+  },
+  {
+   "id": "tall_sw",
+   "x": -300,
+   "z": -36,
+   "r": 12,
+   "plants": {
+    "GrassTall": 14,
+    "GrassSeed": 4,
+    "GrassShort": 7
+   }
+  },
+  {
+   "id": "tall_far_sw",
+   "x": -344,
+   "z": -30,
+   "r": 10,
+   "plants": {
+    "GrassTall": 10,
+    "GrassSeed": 3,
+    "GrassShort": 5
+   }
+  },
+  {
+   "id": "tall_stream_n",
+   "x": -252,
+   "z": -98,
+   "r": 8,
+   "plants": {
+    "GrassTall": 9,
+    "GrassSeed": 3,
+    "GrassShort": 4
+   }
+  },
+  {
+   "id": "tall_stream_e",
+   "x": -221,
+   "z": -82,
+   "r": 9,
+   "plants": {
+    "GrassTall": 10,
+    "GrassSeed": 3,
+    "GrassShort": 5
+   }
+  },
+  {
+   "id": "tall_pool",
+   "x": -278,
+   "z": -90,
+   "r": 6,
+   "plants": {
+    "GrassTall": 7,
+    "GrassSeed": 2,
+    "GrassShort": 3
+   }
+  },
+  {
+   "id": "tall_wolf",
+   "x": -270,
+   "z": -158,
+   "r": 10,
+   "plants": {
+    "GrassTall": 10,
+    "GrassSeed": 3,
+    "GrassShort": 5
+   }
+  },
+  {
+   "id": "tall_wolf_e",
+   "x": -218,
+   "z": -130,
+   "r": 7,
+   "plants": {
+    "GrassTall": 7,
+    "GrassSeed": 2,
+    "GrassShort": 3
+   }
+  },
+  {
+   "id": "tall_hill_n",
+   "x": -330,
+   "z": -160,
+   "r": 10,
+   "plants": {
+    "GrassTall": 11,
+    "GrassSeed": 3,
+    "GrassShort": 5
+   }
+  },
+  {
+   "id": "tall_hill_w",
+   "x": -352,
+   "z": -118,
+   "r": 8,
+   "plants": {
+    "GrassTall": 9,
+    "GrassSeed": 3,
+    "GrassShort": 4
+   }
+  },
+  {
+   "id": "tall_hill_s",
+   "x": -340,
+   "z": -88,
+   "r": 10,
+   "plants": {
+    "GrassTall": 10,
+    "GrassSeed": 3,
+    "GrassShort": 5
+   }
+  }
+ ],
+ "height_grid": {
+  "file": "meadow_slice_height.npy",
+  "x0": -372,
+  "z0": -182,
+  "step": 2,
+  "shape": "[z index][x index], float32, y in studs"
+ },
+ "views": [
+  {
+   "id": "V1_gate_reveal",
+   "eye": [
+    -194,
+    8,
+    -31
+   ],
+   "target": [
+    -322,
+    46,
+    -104
+   ],
+   "fov": 65,
+   "foreground": "north gate post, daisy drift, boulder at (-218, -58)",
+   "middle": "slime clearing left, stream and stepping stones",
+   "landmark": "giant oak above the falls",
+   "far": "hill back grove, then the horizon ring"
+  },
+  {
+   "id": "V2_pool",
+   "eye": [
+    -272,
+    6.5,
+    -53
+   ],
+   "target": [
+    -312,
+    20,
+    -86
+   ],
+   "fov": 65,
+   "foreground": "reeds, lone oak trunk, blue drift",
+   "middle": "pool and stepping boulders",
+   "landmark": "35-stud waterfall",
+   "far": "oak canopy over the lip, sky"
+  },
+  {
+   "id": "V3_wolf_edge",
+   "eye": [
+    -275,
+    22.5,
+    -124
+   ],
+   "target": [
+    -236,
+    20,
+    -152
+   ],
+   "fov": 65,
+   "foreground": "birch and berry bush at the ramp",
+   "middle": "open wolf ground",
+   "landmark": "den boulder with the pack",
+   "far": "pine wall, then the horizon ring"
+  },
+  {
+   "id": "V4_viewpoint",
+   "eye": [
+    -306,
+    46.5,
+    -101
+   ],
+   "target": [
+    -205,
+    4,
+    -60
+   ],
+   "fov": 70,
+   "foreground": "spur edge, yellow drift, an oak branch above",
+   "middle": "whole slice from above: pool, stream, clearing, gate",
+   "landmark": "windmill (60, -250) at the left, gate at the right",
+   "far": "Meadow fields, horizon"
+  },
+  {
+   "id": "V5_oak_roots",
+   "eye": [
+    -311,
+    41,
+    -146
+   ],
+   "target": [
+    -334,
+    52,
+    -131
+   ],
+   "fov": 70,
+   "foreground": "daisy drift, root loops",
+   "middle": "opening between the roots, warm glow inside",
+   "landmark": "trunk and canopy",
+   "far": "sky holes in the canopy"
+  }
+ ],
+ "markers": [
+  {
+   "tag": "MonsterSpawn",
+   "id": "slime",
+   "monster": "forest_slime",
+   "x": -250,
+   "z": -43,
+   "y": 2.0,
+   "radius": 14,
+   "count": 5,
+   "level": "2-3"
+  },
+  {
+   "tag": "MonsterSpawn",
+   "id": "wolf",
+   "monster": "wild_wolf",
+   "x": -243,
+   "z": -140,
+   "y": 16.0,
+   "radius": 11,
+   "count": 3,
+   "level": "3-4"
+  },
+  {
+   "tag": "(later) secret",
+   "id": "oak_hollow",
+   "x": -327,
+   "z": -128,
+   "y": 36.0,
+   "note": "root opening: later the Rabbit Kingdom entrance; no prompt in the slice"
+  }
+ ],
+ "counts": {
+  "BoulderA": 23,
+  "BoulderB": 3,
+  "BoulderC": 42,
+  "BoulderD": 8,
+  "BushBerry": 9,
+  "BushLow": 25,
+  "BushRound": 27,
+  "CliffCorner": 8,
+  "CliffSpur": 1,
+  "CliffTall": 6,
+  "CliffWallA": 19,
+  "CliffWallB": 21,
+  "FlowerBlue": 27,
+  "FlowerPink": 20,
+  "FlowerWhite": 49,
+  "FlowerYellow": 24,
+  "GiantOak": 1,
+  "GrassSeed": 6,
+  "GrassShort": 43,
+  "GrassTall": 24,
+  "Reeds": 18,
+  "TreeBirchL": 8,
+  "TreeBirchM": 7,
+  "TreeBirchS": 10,
+  "TreeOakL": 18,
+  "TreeOakM": 6,
+  "TreeOakS": 2,
+  "TreePineL": 27,
+  "TreePineM": 18,
+  "TreePineS": 6,
+  "Waterfall": 1
+ },
+ "total": 507,
+ "items": [
+  {
+   "id": "GiantOak_001",
+   "kit": "GiantOak",
+   "pos": [
+    -335,
+    35.0,
+    -131
+   ],
+   "yaw": -80,
+   "scale": 1.0,
+   "group": "hero",
+   "note": "about 90 tall, trunk r about 9, canopy r about 38; the root opening (6 wide, 8 high) faces the path, local -Z; yaw -80 (G): the opening faces the top of the steps"
+  },
+  {
+   "id": "Waterfall_001",
+   "kit": "Waterfall",
+   "pos": [
+    -313.5,
+    36.0,
+    -84
+   ],
+   "yaw": -113.0,
+   "scale": 1.0,
+   "group": "hero",
+   "note": "lip at y 36, drops 35 to the pool (water y 0.5), about 9 wide with one ledge at y 20 that splits the water; foam at the foot; G: pivot sits 5.5 in front of this point, clear of the cliff's rock face"
+  },
+  {
+   "id": "CliffSpur_001",
+   "kit": "CliffSpur",
+   "pos": [
+    -303,
+    41.0,
+    -100
+   ],
+   "yaw": -126.9,
+   "scale": 1.0,
+   "group": "hero",
+   "note": "viewpoint: flat top about 12 x 10 at y 41, juts 8 past the cliff edge; the path ends here"
+  },
+  {
+   "id": "CliffTall_001",
+   "kit": "CliffTall",
+   "pos": [
+    -353.0,
+    0.0,
+    -51.0
+   ],
+   "yaw": -164.0,
+   "scale": 0.93,
+   "group": "cliff_hill_south",
+   "note": "face 34 high (sink 2); top must stay level with the ground above, never over the path"
+  },
+  {
+   "id": "CliffTall_002",
+   "kit": "CliffTall",
+   "pos": [
+    -338.4,
+    0.0,
+    -57.4
+   ],
+   "yaw": -154.6,
+   "scale": 1.12,
+   "group": "cliff_hill_south",
+   "note": "face 34 high (sink 2); top must stay level with the ground above, never over the path"
+  },
+  {
+   "id": "CliffTall_003",
+   "kit": "CliffTall",
+   "pos": [
+    -324.1,
+    0.0,
+    -68.6
+   ],
+   "yaw": -130.8,
+   "scale": 1.27,
+   "group": "cliff_hill_south",
+   "note": "face 34 high (sink 2); top must stay level with the ground above, never over the path"
+  },
+  {
+   "id": "CliffTall_004",
+   "kit": "CliffTall",
+   "pos": [
+    -314.4,
+    0.0,
+    -84.0
+   ],
+   "yaw": -115.8,
+   "scale": 1.18,
+   "group": "cliff_hill_falls",
+   "note": "face 34 high (sink 2); top must stay level with the ground above, never over the path"
+  },
+  {
+   "id": "CliffTall_005",
+   "kit": "CliffTall",
+   "pos": [
+    -308.3,
+    0.0,
+    -100.1
+   ],
+   "yaw": -116.5,
+   "scale": 1.14,
+   "group": "cliff_hill_falls",
+   "note": "face 34 high (sink 2); top must stay level with the ground above, never over the path"
+  },
+  {
+   "id": "CliffTall_006",
+   "kit": "CliffTall",
+   "pos": [
+    -301.6,
+    0.0,
+    -115.8
+   ],
+   "yaw": -105.5,
+   "scale": 1.14,
+   "group": "cliff_hill_falls",
+   "note": "face 34 high (sink 2); top must stay level with the ground above, never over the path"
+  },
+  {
+   "id": "CliffWallB_001",
+   "kit": "CliffWallB",
+   "pos": [
+    -297.3,
+    14.0,
+    -131.0
+   ],
+   "yaw": -106.2,
+   "scale": 0.92,
+   "group": "cliff_hill_terrace",
+   "note": "face 20 high (sink 2); top must stay level with the ground above, never over the path"
+  },
+  {
+   "id": "CliffWallA_001",
+   "kit": "CliffWallA",
+   "pos": [
+    -293.6,
+    14.0,
+    -145.0
+   ],
+   "yaw": -107.5,
+   "scale": 0.95,
+   "group": "cliff_hill_terrace",
+   "note": "face 20 high (sink 2); top must stay level with the ground above, never over the path"
+  },
+  {
+   "id": "CliffWallB_002",
+   "kit": "CliffWallB",
+   "pos": [
+    -291.9,
+    0.0,
+    -117.1
+   ],
+   "yaw": 139.3,
+   "scale": 1.27,
+   "group": "cliff_terrace",
+   "note": "face 14 high (sink 2); top must stay level with the ground above, never over the path"
+  },
+  {
+   "id": "CliffWallB_003",
+   "kit": "CliffWallB",
+   "pos": [
+    -255.5,
+    0.0,
+    -113.0
+   ],
+   "yaw": 176.5,
+   "scale": 0.84,
+   "group": "cliff_terrace",
+   "note": "face 14 high (sink 2); top must stay level with the ground above, never over the path"
+  },
+  {
+   "id": "CliffWallA_002",
+   "kit": "CliffWallA",
+   "pos": [
+    -242.4,
+    0.0,
+    -111.4
+   ],
+   "yaw": 164.7,
+   "scale": 0.91,
+   "group": "cliff_terrace",
+   "note": "face 14 high (sink 2); top must stay level with the ground above, never over the path"
+  },
+  {
+   "id": "CliffWallA_003",
+   "kit": "CliffWallA",
+   "pos": [
+    -229.5,
+    0.0,
+    -111.9
+   ],
+   "yaw": -162.9,
+   "scale": 0.92,
+   "group": "cliff_terrace",
+   "note": "face 14 high (sink 2); top must stay level with the ground above, never over the path"
+  },
+  {
+   "id": "CliffWallB_004",
+   "kit": "CliffWallB",
+   "pos": [
+    -216.5,
+    0.0,
+    -115.1
+   ],
+   "yaw": -168.3,
+   "scale": 0.91,
+   "group": "cliff_terrace",
+   "note": "face 14 high (sink 2); top must stay level with the ground above, never over the path"
+  },
+  {
+   "id": "CliffCorner_001",
+   "kit": "CliffCorner",
+   "pos": [
+    -318,
+    0.0,
+    -74
+   ],
+   "yaw": -135.0,
+   "scale": 1.15,
+   "group": "cliff_hill_south",
+   "note": "outer corner of the hill"
+  },
+  {
+   "id": "CliffCorner_002",
+   "kit": "CliffCorner",
+   "pos": [
+    -285,
+    0.0,
+    -109
+   ],
+   "yaw": -156.0,
+   "scale": 0.8,
+   "group": "cliff_terrace",
+   "note": "west shoulder of the first ramp"
+  },
+  {
+   "id": "CliffCorner_003",
+   "kit": "CliffCorner",
+   "pos": [
+    -296,
+    14.0,
+    -167
+   ],
+   "yaw": -101.3,
+   "scale": 0.85,
+   "group": "cliff_hill_terrace",
+   "note": "north shoulder of the steps"
+  },
+  {
+   "id": "CliffCorner_004",
+   "kit": "CliffCorner",
+   "pos": [
+    -265,
+    0.0,
+    -112
+   ],
+   "yaw": 149.5,
+   "scale": 0.8,
+   "group": "cliff_terrace",
+   "note": "east shoulder of the first ramp"
+  },
+  {
+   "id": "CliffCorner_005",
+   "kit": "CliffCorner",
+   "pos": [
+    -206,
+    0.0,
+    -14
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "group": "gateway",
+   "note": "south gate post, 16-18 high; opening about 22 wide"
+  },
+  {
+   "id": "CliffCorner_006",
+   "kit": "CliffCorner",
+   "pos": [
+    -206,
+    0.0,
+    -51
+   ],
+   "yaw": 180.0,
+   "scale": 1.05,
+   "group": "gateway",
+   "note": "north gate post, 16-18 high; opening about 22 wide"
+  },
+  {
+   "id": "CliffCorner_007",
+   "kit": "CliffCorner",
+   "pos": [
+    -212,
+    0.0,
+    -8
+   ],
+   "yaw": 36.9,
+   "scale": 0.8,
+   "group": "gateway",
+   "note": "south gate shoulder, 16-18 high; opening about 22 wide"
+  },
+  {
+   "id": "CliffCorner_008",
+   "kit": "CliffCorner",
+   "pos": [
+    -213,
+    0.0,
+    -58
+   ],
+   "yaw": 143.1,
+   "scale": 0.85,
+   "group": "gateway",
+   "note": "north gate shoulder, 16-18 high; opening about 22 wide"
+  },
+  {
+   "id": "CliffWallB_005",
+   "kit": "CliffWallB",
+   "pos": [
+    -352.7,
+    0.0,
+    -15.6
+   ],
+   "yaw": -10.3,
+   "scale": 1.07,
+   "group": "edge_bank",
+   "note": "rises about 14.7 above y 2; sink 2. Final height, please don't randomise",
+   "rise": 14.7,
+   "top_y": 16.7
+  },
+  {
+   "id": "CliffWallB_006",
+   "kit": "CliffWallB",
+   "pos": [
+    -308.9,
+    0.0,
+    -16.0
+   ],
+   "yaw": 1.4,
+   "scale": 1.13,
+   "group": "edge_bank",
+   "note": "rises about 17.2 above y 2; sink 2. Final height, please don't randomise",
+   "rise": 17.2,
+   "top_y": 19.2
+  },
+  {
+   "id": "CliffWallB_007",
+   "kit": "CliffWallB",
+   "pos": [
+    -294.3,
+    0.0,
+    -16.0
+   ],
+   "yaw": -5.7,
+   "scale": 1.12,
+   "group": "edge_bank",
+   "note": "rises about 19.9 above y 2; sink 2. Final height, please don't randomise",
+   "rise": 19.9,
+   "top_y": 21.9
+  },
+  {
+   "id": "CliffWallB_008",
+   "kit": "CliffWallB",
+   "pos": [
+    -279.7,
+    0.0,
+    -17.5
+   ],
+   "yaw": 0.3,
+   "scale": 1.05,
+   "group": "edge_bank",
+   "note": "rises about 17.2 above y 2; sink 2. Final height, please don't randomise",
+   "rise": 17.2,
+   "top_y": 19.2
+  },
+  {
+   "id": "CliffWallA_007",
+   "kit": "CliffWallA",
+   "pos": [
+    -250.5,
+    0.0,
+    -16.0
+   ],
+   "yaw": 4.8,
+   "scale": 0.95,
+   "group": "edge_bank",
+   "note": "rises about 12.5 above y 2; sink 2. Final height, please don't randomise",
+   "rise": 12.5,
+   "top_y": 14.5
+  },
+  {
+   "id": "CliffWallB_009",
+   "kit": "CliffWallB",
+   "pos": [
+    -235.9,
+    0.0,
+    -17.0
+   ],
+   "yaw": -5.5,
+   "scale": 1.0,
+   "group": "edge_bank",
+   "note": "rises about 16.4 above y 2; sink 2. Final height, please don't randomise",
+   "rise": 16.4,
+   "top_y": 18.4
+  },
+  {
+   "id": "CliffWallB_010",
+   "kit": "CliffWallB",
+   "pos": [
+    -221.3,
+    0.0,
+    -17.1
+   ],
+   "yaw": 9.2,
+   "scale": 1.08,
+   "group": "edge_bank",
+   "note": "rises about 20.7 above y 2; sink 2. Final height, please don't randomise",
+   "rise": 20.7,
+   "top_y": 22.7
+  },
+  {
+   "id": "CliffWallB_011",
+   "kit": "CliffWallB",
+   "pos": [
+    -285.2,
+    14.0,
+    -174.3
+   ],
+   "yaw": 185.8,
+   "scale": 0.95,
+   "group": "edge_bank",
+   "note": "rises about 12.3 above y 16; sink 2. Final height, please don't randomise",
+   "rise": 12.3,
+   "top_y": 28.3
+  },
+  {
+   "id": "CliffWallA_008",
+   "kit": "CliffWallA",
+   "pos": [
+    -271.5,
+    14.0,
+    -173.0
+   ],
+   "yaw": 182.6,
+   "scale": 0.85,
+   "group": "edge_bank",
+   "note": "rises about 16.9 above y 16; sink 2. Final height, please don't randomise",
+   "rise": 16.9,
+   "top_y": 32.9
+  },
+  {
+   "id": "CliffWallA_009",
+   "kit": "CliffWallA",
+   "pos": [
+    -257.8,
+    14.0,
+    -172.6
+   ],
+   "yaw": 177.8,
+   "scale": 1.0,
+   "group": "edge_bank",
+   "note": "rises about 17.9 above y 16; sink 2. Final height, please don't randomise",
+   "rise": 17.9,
+   "top_y": 33.9
+  },
+  {
+   "id": "CliffWallA_010",
+   "kit": "CliffWallA",
+   "pos": [
+    -244.2,
+    14.0,
+    -172.4
+   ],
+   "yaw": 174.3,
+   "scale": 0.99,
+   "group": "edge_bank",
+   "note": "rises about 17.8 above y 16; sink 2. Final height, please don't randomise",
+   "rise": 17.8,
+   "top_y": 33.8
+  },
+  {
+   "id": "CliffWallA_011",
+   "kit": "CliffWallA",
+   "pos": [
+    -230.5,
+    14.0,
+    -174.4
+   ],
+   "yaw": 189.6,
+   "scale": 0.89,
+   "group": "edge_bank",
+   "note": "rises about 11.7 above y 16; sink 2. Final height, please don't randomise",
+   "rise": 11.7,
+   "top_y": 27.7
+  },
+  {
+   "id": "CliffWallB_012",
+   "kit": "CliffWallB",
+   "pos": [
+    -216.8,
+    14.0,
+    -171.9
+   ],
+   "yaw": 168.4,
+   "scale": 0.88,
+   "group": "edge_bank",
+   "note": "rises about 8.1 above y 16; sink 2. Final height, please don't randomise",
+   "rise": 8.1,
+   "top_y": 24.1
+  },
+  {
+   "id": "CliffWallA_012",
+   "kit": "CliffWallA",
+   "pos": [
+    -354.8,
+    34.0,
+    -171.9
+   ],
+   "yaw": 189.5,
+   "scale": 0.71,
+   "group": "edge_bank",
+   "note": "rises about 9.7 above y 36; sink 2. Final height, please don't randomise",
+   "rise": 9.7,
+   "top_y": 45.7
+  },
+  {
+   "id": "CliffWallA_013",
+   "kit": "CliffWallA",
+   "pos": [
+    -344.5,
+    34.0,
+    -173.6
+   ],
+   "yaw": 182.9,
+   "scale": 0.74,
+   "group": "edge_bank",
+   "note": "rises about 12.5 above y 36; sink 2. Final height, please don't randomise",
+   "rise": 12.5,
+   "top_y": 48.5
+  },
+  {
+   "id": "CliffWallB_013",
+   "kit": "CliffWallB",
+   "pos": [
+    -334.2,
+    34.0,
+    -174.4
+   ],
+   "yaw": 177.9,
+   "scale": 0.71,
+   "group": "edge_bank",
+   "note": "rises about 13.4 above y 36; sink 2. Final height, please don't randomise",
+   "rise": 13.4,
+   "top_y": 49.4
+  },
+  {
+   "id": "CliffWallA_014",
+   "kit": "CliffWallA",
+   "pos": [
+    -323.8,
+    34.0,
+    -172.4
+   ],
+   "yaw": 192.7,
+   "scale": 0.64,
+   "group": "edge_bank",
+   "note": "rises about 11.3 above y 36; sink 2. Final height, please don't randomise",
+   "rise": 11.3,
+   "top_y": 47.3
+  },
+  {
+   "id": "CliffWallB_014",
+   "kit": "CliffWallB",
+   "pos": [
+    -313.5,
+    34.0,
+    -172.8
+   ],
+   "yaw": 184.1,
+   "scale": 0.62,
+   "group": "edge_bank",
+   "note": "rises about 8.3 above y 36; sink 2. Final height, please don't randomise",
+   "rise": 8.3,
+   "top_y": 44.3
+  },
+  {
+   "id": "CliffWallA_015",
+   "kit": "CliffWallA",
+   "pos": [
+    -303.2,
+    34.0,
+    -174.0
+   ],
+   "yaw": 175.5,
+   "scale": 0.64,
+   "group": "edge_bank",
+   "note": "rises about 6 above y 36; sink 2. Final height, please don't randomise",
+   "rise": 6,
+   "top_y": 42
+  },
+  {
+   "id": "CliffWallB_015",
+   "kit": "CliffWallB",
+   "pos": [
+    -363.5,
+    34.0,
+    -165.0
+   ],
+   "yaw": -84.3,
+   "scale": 0.66,
+   "group": "edge_bank",
+   "note": "rises about 7.9 above y 36; sink 2. Final height, please don't randomise",
+   "rise": 7.9,
+   "top_y": 43.9
+  },
+  {
+   "id": "CliffWallA_016",
+   "kit": "CliffWallA",
+   "pos": [
+    -363.9,
+    34.0,
+    -155.0
+   ],
+   "yaw": -88.3,
+   "scale": 0.76,
+   "group": "edge_bank",
+   "note": "rises about 12.0 above y 36; sink 2. Final height, please don't randomise",
+   "rise": 12.0,
+   "top_y": 48.0
+  },
+  {
+   "id": "CliffWallB_016",
+   "kit": "CliffWallB",
+   "pos": [
+    -362.4,
+    34.0,
+    -145.0
+   ],
+   "yaw": -86.9,
+   "scale": 0.72,
+   "group": "edge_bank",
+   "note": "rises about 12.9 above y 36; sink 2. Final height, please don't randomise",
+   "rise": 12.9,
+   "top_y": 48.9
+  },
+  {
+   "id": "CliffWallA_017",
+   "kit": "CliffWallA",
+   "pos": [
+    -363.1,
+    34.0,
+    -135.0
+   ],
+   "yaw": -99.2,
+   "scale": 0.65,
+   "group": "edge_bank",
+   "note": "rises about 11.1 above y 36; sink 2. Final height, please don't randomise",
+   "rise": 11.1,
+   "top_y": 47.1
+  },
+  {
+   "id": "CliffWallA_018",
+   "kit": "CliffWallA",
+   "pos": [
+    -362.9,
+    34.0,
+    -125.0
+   ],
+   "yaw": -101.6,
+   "scale": 0.7,
+   "group": "edge_bank",
+   "note": "rises about 10.5 above y 36; sink 2. Final height, please don't randomise",
+   "rise": 10.5,
+   "top_y": 46.5
+  },
+  {
+   "id": "CliffWallA_019",
+   "kit": "CliffWallA",
+   "pos": [
+    -361.5,
+    34.0,
+    -115.0
+   ],
+   "yaw": -95.6,
+   "scale": 0.67,
+   "group": "edge_bank",
+   "note": "rises about 10.2 above y 36; sink 2. Final height, please don't randomise",
+   "rise": 10.2,
+   "top_y": 46.2
+  },
+  {
+   "id": "CliffWallB_017",
+   "kit": "CliffWallB",
+   "pos": [
+    -364.1,
+    34.0,
+    -95.0
+   ],
+   "yaw": -83.2,
+   "scale": 0.67,
+   "group": "edge_bank",
+   "note": "rises about 7.4 above y 36; sink 2. Final height, please don't randomise",
+   "rise": 7.4,
+   "top_y": 43.4
+  },
+  {
+   "id": "CliffWallA_020",
+   "kit": "CliffWallA",
+   "pos": [
+    -361.6,
+    34.0,
+    -85.0
+   ],
+   "yaw": -91.5,
+   "scale": 0.69,
+   "group": "edge_bank",
+   "note": "rises about 6 above y 36; sink 2. Final height, please don't randomise",
+   "rise": 6,
+   "top_y": 42
+  },
+  {
+   "id": "CliffWallB_018",
+   "kit": "CliffWallB",
+   "pos": [
+    -364.4,
+    34.0,
+    -75.0
+   ],
+   "yaw": -96.2,
+   "scale": 0.7,
+   "group": "edge_bank",
+   "note": "rises about 6 above y 36; sink 2. Final height, please don't randomise",
+   "rise": 6,
+   "top_y": 42
+  },
+  {
+   "id": "CliffWallB_019",
+   "kit": "CliffWallB",
+   "pos": [
+    -361.5,
+    34.0,
+    -65.0
+   ],
+   "yaw": -88.3,
+   "scale": 0.68,
+   "group": "edge_bank",
+   "note": "rises about 7.1 above y 36; sink 2. Final height, please don't randomise",
+   "rise": 7.1,
+   "top_y": 43.1
+  },
+  {
+   "id": "CliffWallA_021",
+   "kit": "CliffWallA",
+   "pos": [
+    -363.9,
+    34.0,
+    -55.0
+   ],
+   "yaw": -95.6,
+   "scale": 0.66,
+   "group": "edge_bank",
+   "note": "rises about 8.4 above y 36; sink 2. Final height, please don't randomise",
+   "rise": 8.4,
+   "top_y": 44.4
+  },
+  {
+   "id": "CliffWallA_022",
+   "kit": "CliffWallA",
+   "pos": [
+    -208.6,
+    0.0,
+    -109.2
+   ],
+   "yaw": 92.0,
+   "scale": 0.93,
+   "group": "edge_bank",
+   "note": "rises about 16.9 above y 2; sink 2. Final height, please don't randomise",
+   "rise": 16.9,
+   "top_y": 18.9
+  },
+  {
+   "id": "CliffWallB_020",
+   "kit": "CliffWallB",
+   "pos": [
+    -208.6,
+    0.0,
+    -82.2
+   ],
+   "yaw": 90.7,
+   "scale": 0.87,
+   "group": "edge_bank",
+   "note": "rises about 8 above y 2; sink 2. Final height, please don't randomise",
+   "rise": 8,
+   "top_y": 10
+  },
+  {
+   "id": "CliffWallB_021",
+   "kit": "CliffWallB",
+   "pos": [
+    -206.5,
+    0.0,
+    -68.8
+   ],
+   "yaw": 92.3,
+   "scale": 0.83,
+   "group": "edge_bank",
+   "note": "rises about 8 above y 2; sink 2. Final height, please don't randomise",
+   "rise": 8,
+   "top_y": 10
+  },
+  {
+   "id": "TreeOakL_001",
+   "kit": "TreeOakL",
+   "pos": [
+    -226,
+    2.0,
+    -21
+   ],
+   "yaw": 103.0,
+   "scale": 1.07,
+   "group": "grove_gate_south",
+   "note": "moved by G: hid the giant oak from view 1"
+  },
+  {
+   "id": "TreeOakL_002",
+   "kit": "TreeOakL",
+   "pos": [
+    -215.4,
+    2.0,
+    -22.9
+   ],
+   "yaw": 117.0,
+   "scale": 1.09,
+   "group": "grove_gate_south"
+  },
+  {
+   "id": "TreeOakM_001",
+   "kit": "TreeOakM",
+   "pos": [
+    -236.7,
+    2.0,
+    -21.7
+   ],
+   "yaw": 90.0,
+   "scale": 0.94,
+   "group": "grove_gate_south"
+  },
+  {
+   "id": "TreeBirchM_001",
+   "kit": "TreeBirchM",
+   "pos": [
+    -262.3,
+    2.0,
+    -23.3
+   ],
+   "yaw": 209.0,
+   "scale": 0.95,
+   "group": "grove_gate_south"
+  },
+  {
+   "id": "TreeBirchS_001",
+   "kit": "TreeBirchS",
+   "pos": [
+    -232.7,
+    2.0,
+    -30.9
+   ],
+   "yaw": 190.0,
+   "scale": 0.92,
+   "group": "grove_gate_south"
+  },
+  {
+   "id": "TreeBirchS_002",
+   "kit": "TreeBirchS",
+   "pos": [
+    -224.1,
+    2.0,
+    -21.0
+   ],
+   "yaw": 5.0,
+   "scale": 0.88,
+   "group": "grove_gate_south"
+  },
+  {
+   "id": "TreeBirchS_003",
+   "kit": "TreeBirchS",
+   "pos": [
+    -253.6,
+    2.0,
+    -21.0
+   ],
+   "yaw": 260.0,
+   "scale": 0.87,
+   "group": "grove_gate_south"
+  },
+  {
+   "id": "TreeOakL_003",
+   "kit": "TreeOakL",
+   "pos": [
+    -312.1,
+    2.0,
+    -34.9
+   ],
+   "yaw": 74.0,
+   "scale": 0.98,
+   "group": "grove_southwest"
+  },
+  {
+   "id": "TreeOakL_004",
+   "kit": "TreeOakL",
+   "pos": [
+    -319.1,
+    2.0,
+    -23.5
+   ],
+   "yaw": 162.0,
+   "scale": 1.04,
+   "group": "grove_southwest"
+  },
+  {
+   "id": "TreeOakL_005",
+   "kit": "TreeOakL",
+   "pos": [
+    -290.4,
+    2.0,
+    -39.4
+   ],
+   "yaw": 76.0,
+   "scale": 1.01,
+   "group": "grove_southwest"
+  },
+  {
+   "id": "TreeOakM_002",
+   "kit": "TreeOakM",
+   "pos": [
+    -293.7,
+    2.0,
+    -49.8
+   ],
+   "yaw": 81.0,
+   "scale": 1.03,
+   "group": "grove_southwest"
+  },
+  {
+   "id": "TreeOakM_003",
+   "kit": "TreeOakM",
+   "pos": [
+    -306.2,
+    2.0,
+    -43.3
+   ],
+   "yaw": 242.0,
+   "scale": 1.02,
+   "group": "grove_southwest"
+  },
+  {
+   "id": "TreeOakM_004",
+   "kit": "TreeOakM",
+   "pos": [
+    -324.9,
+    2.0,
+    -45.2
+   ],
+   "yaw": 232.0,
+   "scale": 1.05,
+   "group": "grove_southwest"
+  },
+  {
+   "id": "TreeOakM_005",
+   "kit": "TreeOakM",
+   "pos": [
+    -311.7,
+    2.0,
+    -50.4
+   ],
+   "yaw": 0.0,
+   "scale": 0.92,
+   "group": "grove_southwest"
+  },
+  {
+   "id": "TreeBirchL_001",
+   "kit": "TreeBirchL",
+   "pos": [
+    -323.1,
+    2.0,
+    -58.4
+   ],
+   "yaw": 19.0,
+   "scale": 1.03,
+   "group": "grove_southwest"
+  },
+  {
+   "id": "TreeBirchL_002",
+   "kit": "TreeBirchL",
+   "pos": [
+    -344.5,
+    2.0,
+    -41.8
+   ],
+   "yaw": 47.0,
+   "scale": 1.04,
+   "group": "grove_southwest"
+  },
+  {
+   "id": "TreeBirchS_004",
+   "kit": "TreeBirchS",
+   "pos": [
+    -342.0,
+    2.0,
+    -50.7
+   ],
+   "yaw": 259.0,
+   "scale": 0.97,
+   "group": "grove_southwest"
+  },
+  {
+   "id": "TreeBirchS_005",
+   "kit": "TreeBirchS",
+   "pos": [
+    -297.6,
+    2.0,
+    -26.3
+   ],
+   "yaw": 312.0,
+   "scale": 1.01,
+   "group": "grove_southwest"
+  },
+  {
+   "id": "TreeBirchS_006",
+   "kit": "TreeBirchS",
+   "pos": [
+    -337.9,
+    2.0,
+    -23.7
+   ],
+   "yaw": 66.0,
+   "scale": 0.87,
+   "group": "grove_southwest"
+  },
+  {
+   "id": "TreeBirchS_007",
+   "kit": "TreeBirchS",
+   "pos": [
+    -328.5,
+    2.0,
+    -32.3
+   ],
+   "yaw": 297.0,
+   "scale": 0.95,
+   "group": "grove_southwest"
+  },
+  {
+   "id": "TreePineL_001",
+   "kit": "TreePineL",
+   "pos": [
+    -219.6,
+    16.0,
+    -160.4
+   ],
+   "yaw": 271.0,
+   "scale": 1.1,
+   "group": "grove_wolf_north"
+  },
+  {
+   "id": "TreePineL_002",
+   "kit": "TreePineL",
+   "pos": [
+    -238.5,
+    16.0,
+    -162.7
+   ],
+   "yaw": 112.0,
+   "scale": 1.1,
+   "group": "grove_wolf_north"
+  },
+  {
+   "id": "TreePineL_003",
+   "kit": "TreePineL",
+   "pos": [
+    -284,
+    16.0,
+    -138
+   ],
+   "yaw": 122.0,
+   "scale": 1.03,
+   "group": "grove_wolf_north",
+   "note": "moved by G: filled half of view 3"
+  },
+  {
+   "id": "TreePineL_004",
+   "kit": "TreePineL",
+   "pos": [
+    -283.2,
+    16.0,
+    -161.3
+   ],
+   "yaw": 289.0,
+   "scale": 0.97,
+   "group": "grove_wolf_north"
+  },
+  {
+   "id": "TreePineL_005",
+   "kit": "TreePineL",
+   "pos": [
+    -246.2,
+    16.0,
+    -165.7
+   ],
+   "yaw": 94.0,
+   "scale": 0.99,
+   "group": "grove_wolf_north"
+  },
+  {
+   "id": "TreePineL_006",
+   "kit": "TreePineL",
+   "pos": [
+    -267.5,
+    16.0,
+    -157.8
+   ],
+   "yaw": 199.0,
+   "scale": 1.03,
+   "group": "grove_wolf_north"
+  },
+  {
+   "id": "TreePineM_001",
+   "kit": "TreePineM",
+   "pos": [
+    -216.5,
+    16.0,
+    -149.7
+   ],
+   "yaw": 150.0,
+   "scale": 1.07,
+   "group": "grove_wolf_north"
+  },
+  {
+   "id": "TreePineM_002",
+   "kit": "TreePineM",
+   "pos": [
+    -272.0,
+    16.0,
+    -164.6
+   ],
+   "yaw": 257.0,
+   "scale": 1.05,
+   "group": "grove_wolf_north"
+  },
+  {
+   "id": "TreePineM_003",
+   "kit": "TreePineM",
+   "pos": [
+    -257.7,
+    16.0,
+    -157.0
+   ],
+   "yaw": 154.0,
+   "scale": 0.96,
+   "group": "grove_wolf_north"
+  },
+  {
+   "id": "TreePineM_004",
+   "kit": "TreePineM",
+   "pos": [
+    -226.9,
+    16.0,
+    -164.5
+   ],
+   "yaw": 219.0,
+   "scale": 0.93,
+   "group": "grove_wolf_north"
+  },
+  {
+   "id": "TreePineM_005",
+   "kit": "TreePineM",
+   "pos": [
+    -227.1,
+    16.0,
+    -153.9
+   ],
+   "yaw": 82.0,
+   "scale": 1.0,
+   "group": "grove_wolf_north"
+  },
+  {
+   "id": "TreePineM_006",
+   "kit": "TreePineM",
+   "pos": [
+    -266.3,
+    16.0,
+    -145.9
+   ],
+   "yaw": 285.0,
+   "scale": 1.05,
+   "group": "grove_wolf_north"
+  },
+  {
+   "id": "TreePineS_001",
+   "kit": "TreePineS",
+   "pos": [
+    -273.1,
+    16.0,
+    -150.0
+   ],
+   "yaw": 33.0,
+   "scale": 0.93,
+   "group": "grove_wolf_north"
+  },
+  {
+   "id": "TreePineS_002",
+   "kit": "TreePineS",
+   "pos": [
+    -258.4,
+    16.0,
+    -165.4
+   ],
+   "yaw": 45.0,
+   "scale": 0.92,
+   "group": "grove_wolf_north"
+  },
+  {
+   "id": "TreePineS_003",
+   "kit": "TreePineS",
+   "pos": [
+    -223.3,
+    16.0,
+    -141.4
+   ],
+   "yaw": 243.0,
+   "scale": 0.87,
+   "group": "grove_wolf_north"
+  },
+  {
+   "id": "TreePineS_004",
+   "kit": "TreePineS",
+   "pos": [
+    -285.3,
+    16.0,
+    -146.6
+   ],
+   "yaw": 225.0,
+   "scale": 0.97,
+   "group": "grove_wolf_north"
+  },
+  {
+   "id": "TreePineS_005",
+   "kit": "TreePineS",
+   "pos": [
+    -225.7,
+    16.0,
+    -133.7
+   ],
+   "yaw": 198.0,
+   "scale": 0.92,
+   "group": "grove_wolf_north"
+  },
+  {
+   "id": "TreePineL_007",
+   "kit": "TreePineL",
+   "pos": [
+    -223.3,
+    16.0,
+    -149.1
+   ],
+   "yaw": 86.0,
+   "scale": 0.95,
+   "group": "grove_wolf_east"
+  },
+  {
+   "id": "TreePineL_008",
+   "kit": "TreePineL",
+   "pos": [
+    -218.6,
+    16.0,
+    -133.9
+   ],
+   "yaw": 296.0,
+   "scale": 0.96,
+   "group": "grove_wolf_east"
+  },
+  {
+   "id": "TreePineL_009",
+   "kit": "TreePineL",
+   "pos": [
+    -224.3,
+    16.0,
+    -127.5
+   ],
+   "yaw": 223.0,
+   "scale": 1.1,
+   "group": "grove_wolf_east"
+  },
+  {
+   "id": "TreePineM_007",
+   "kit": "TreePineM",
+   "pos": [
+    -213.7,
+    16.0,
+    -148.3
+   ],
+   "yaw": 325.0,
+   "scale": 0.97,
+   "group": "grove_wolf_east"
+  },
+  {
+   "id": "TreePineM_008",
+   "kit": "TreePineM",
+   "pos": [
+    -216.7,
+    16.0,
+    -124.2
+   ],
+   "yaw": 97.0,
+   "scale": 0.99,
+   "group": "grove_wolf_east"
+  },
+  {
+   "id": "TreePineM_009",
+   "kit": "TreePineM",
+   "pos": [
+    -213.4,
+    16.0,
+    -140.6
+   ],
+   "yaw": 33.0,
+   "scale": 1.06,
+   "group": "grove_wolf_east"
+  },
+  {
+   "id": "TreePineS_006",
+   "kit": "TreePineS",
+   "pos": [
+    -221.5,
+    16.0,
+    -141.4
+   ],
+   "yaw": 172.0,
+   "scale": 0.98,
+   "group": "grove_wolf_east"
+  },
+  {
+   "id": "TreeBirchM_002",
+   "kit": "TreeBirchM",
+   "pos": [
+    -351.6,
+    36.0,
+    -165.9
+   ],
+   "yaw": 10.0,
+   "scale": 0.91,
+   "group": "grove_hill_back"
+  },
+  {
+   "id": "TreeBirchM_003",
+   "kit": "TreeBirchM",
+   "pos": [
+    -351.4,
+    36.0,
+    -158.3
+   ],
+   "yaw": 70.0,
+   "scale": 0.99,
+   "group": "grove_hill_back"
+  },
+  {
+   "id": "TreeBirchS_008",
+   "kit": "TreeBirchS",
+   "pos": [
+    -343.3,
+    36.0,
+    -162.8
+   ],
+   "yaw": 185.0,
+   "scale": 0.94,
+   "group": "grove_hill_back"
+  },
+  {
+   "id": "TreeBirchL_003",
+   "kit": "TreeBirchL",
+   "pos": [
+    -349.6,
+    36.0,
+    -64.5
+   ],
+   "yaw": 89.0,
+   "scale": 1.0,
+   "group": "grove_hill_south"
+  },
+  {
+   "id": "TreeBirchL_004",
+   "kit": "TreeBirchL",
+   "pos": [
+    -345.0,
+    36.0,
+    -77.3
+   ],
+   "yaw": 53.0,
+   "scale": 1.04,
+   "group": "grove_hill_south"
+  },
+  {
+   "id": "TreeBirchM_004",
+   "kit": "TreeBirchM",
+   "pos": [
+    -339.3,
+    36.0,
+    -86.1
+   ],
+   "yaw": 253.0,
+   "scale": 0.94,
+   "group": "grove_hill_south"
+  },
+  {
+   "id": "TreeBirchM_005",
+   "kit": "TreeBirchM",
+   "pos": [
+    -345.4,
+    36.0,
+    -95.3
+   ],
+   "yaw": 326.0,
+   "scale": 1.09,
+   "group": "grove_hill_south"
+  },
+  {
+   "id": "TreeBirchM_006",
+   "kit": "TreeBirchM",
+   "pos": [
+    -331.1,
+    36.0,
+    -70.2
+   ],
+   "yaw": 235.0,
+   "scale": 0.96,
+   "group": "grove_hill_south"
+  },
+  {
+   "id": "TreeOakS_001",
+   "kit": "TreeOakS",
+   "pos": [
+    -341.1,
+    36.0,
+    -65.8
+   ],
+   "yaw": 294.0,
+   "scale": 0.92,
+   "group": "grove_hill_south"
+  },
+  {
+   "id": "TreeOakS_002",
+   "kit": "TreeOakS",
+   "pos": [
+    -355.7,
+    36.0,
+    -85.2
+   ],
+   "yaw": 214.0,
+   "scale": 0.96,
+   "group": "grove_hill_south"
+  },
+  {
+   "id": "TreeBirchL_005",
+   "kit": "TreeBirchL",
+   "pos": [
+    -229,
+    2.0,
+    -76
+   ],
+   "yaw": 208.0,
+   "scale": 1.0,
+   "group": "loner",
+   "note": "leans over the stream; frames the falls from the path"
+  },
+  {
+   "id": "TreeOakM_006",
+   "kit": "TreeOakM",
+   "pos": [
+    -284,
+    2.0,
+    -47
+   ],
+   "yaw": 51.0,
+   "scale": 1.0,
+   "group": "loner",
+   "note": "alone south of the pool; its trunk frames view 2"
+  },
+  {
+   "id": "TreePineL_010",
+   "kit": "TreePineL",
+   "pos": [
+    -221,
+    16.0,
+    -121
+   ],
+   "yaw": 176.0,
+   "scale": 1.0,
+   "group": "loner",
+   "note": "wolf-edge sentinel on the terrace lip"
+  },
+  {
+   "id": "TreeBirchM_007",
+   "kit": "TreeBirchM",
+   "pos": [
+    -289,
+    16.0,
+    -139
+   ],
+   "yaw": 214.0,
+   "scale": 0.95,
+   "group": "loner",
+   "note": "marks the second ramp"
+  },
+  {
+   "id": "TreePineL_011",
+   "kit": "TreePineL",
+   "pos": [
+    -389.1,
+    45,
+    -185.5
+   ],
+   "yaw": 135.0,
+   "scale": 1.13,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreePineL_012",
+   "kit": "TreePineL",
+   "pos": [
+    -365.4,
+    45,
+    -195.0
+   ],
+   "yaw": 330.0,
+   "scale": 1.16,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreePineL_013",
+   "kit": "TreePineL",
+   "pos": [
+    -377.5,
+    45,
+    -184.4
+   ],
+   "yaw": 350.0,
+   "scale": 1.06,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreePineL_014",
+   "kit": "TreePineL",
+   "pos": [
+    -373.2,
+    45,
+    -183.9
+   ],
+   "yaw": 107.0,
+   "scale": 1.2,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreePineL_015",
+   "kit": "TreePineL",
+   "pos": [
+    -384.6,
+    45,
+    -193.5
+   ],
+   "yaw": 171.0,
+   "scale": 0.95,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreePineM_010",
+   "kit": "TreePineM",
+   "pos": [
+    -383.5,
+    45,
+    -187.0
+   ],
+   "yaw": 163.0,
+   "scale": 0.96,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreePineL_016",
+   "kit": "TreePineL",
+   "pos": [
+    -379.5,
+    45,
+    -179.5
+   ],
+   "yaw": 225.0,
+   "scale": 1.01,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreeOakL_006",
+   "kit": "TreeOakL",
+   "pos": [
+    -377.7,
+    45,
+    -129.0
+   ],
+   "yaw": 263.0,
+   "scale": 1.15,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreePineL_017",
+   "kit": "TreePineL",
+   "pos": [
+    -379.1,
+    45,
+    -133.5
+   ],
+   "yaw": 22.0,
+   "scale": 1.15,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreePineL_018",
+   "kit": "TreePineL",
+   "pos": [
+    -368.9,
+    45,
+    -120.6
+   ],
+   "yaw": 113.0,
+   "scale": 1.12,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreePineL_019",
+   "kit": "TreePineL",
+   "pos": [
+    -373.2,
+    45,
+    -133.1
+   ],
+   "yaw": 47.0,
+   "scale": 1.01,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreePineL_020",
+   "kit": "TreePineL",
+   "pos": [
+    -382.4,
+    45,
+    -115.6
+   ],
+   "yaw": 260.0,
+   "scale": 1.17,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreeOakL_007",
+   "kit": "TreeOakL",
+   "pos": [
+    -368.6,
+    45,
+    -129.6
+   ],
+   "yaw": 48.0,
+   "scale": 1.01,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreePineL_021",
+   "kit": "TreePineL",
+   "pos": [
+    -373.6,
+    45,
+    -103.8
+   ],
+   "yaw": 188.0,
+   "scale": 0.99,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreeOakL_008",
+   "kit": "TreeOakL",
+   "pos": [
+    -370.8,
+    34,
+    -58.9
+   ],
+   "yaw": 50.0,
+   "scale": 1.08,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreeBirchL_006",
+   "kit": "TreeBirchL",
+   "pos": [
+    -365.2,
+    34,
+    -52.5
+   ],
+   "yaw": 305.0,
+   "scale": 1.18,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreeOakL_009",
+   "kit": "TreeOakL",
+   "pos": [
+    -380.4,
+    34,
+    -72.9
+   ],
+   "yaw": 152.0,
+   "scale": 1.16,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreeOakL_010",
+   "kit": "TreeOakL",
+   "pos": [
+    -365.5,
+    34,
+    -63.4
+   ],
+   "yaw": 90.0,
+   "scale": 1.07,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreeOakL_011",
+   "kit": "TreeOakL",
+   "pos": [
+    -386.3,
+    34,
+    -68.7
+   ],
+   "yaw": 307.0,
+   "scale": 1.18,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreeOakL_012",
+   "kit": "TreeOakL",
+   "pos": [
+    -372.6,
+    34,
+    -54.7
+   ],
+   "yaw": 63.0,
+   "scale": 1.19,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreeOakL_013",
+   "kit": "TreeOakL",
+   "pos": [
+    -377.7,
+    34,
+    -60.7
+   ],
+   "yaw": 292.0,
+   "scale": 1.09,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreePineL_022",
+   "kit": "TreePineL",
+   "pos": [
+    -300.5,
+    30,
+    -177.7
+   ],
+   "yaw": 153.0,
+   "scale": 1.14,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreePineL_023",
+   "kit": "TreePineL",
+   "pos": [
+    -298.3,
+    30,
+    -192.3
+   ],
+   "yaw": 220.0,
+   "scale": 1.06,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreePineL_024",
+   "kit": "TreePineL",
+   "pos": [
+    -282.9,
+    30,
+    -175.2
+   ],
+   "yaw": 156.0,
+   "scale": 1.01,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreePineL_025",
+   "kit": "TreePineL",
+   "pos": [
+    -275.2,
+    30,
+    -181.8
+   ],
+   "yaw": 150.0,
+   "scale": 0.97,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreePineM_011",
+   "kit": "TreePineM",
+   "pos": [
+    -308.7,
+    30,
+    -184.6
+   ],
+   "yaw": 146.0,
+   "scale": 1.13,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreePineM_012",
+   "kit": "TreePineM",
+   "pos": [
+    -283.2,
+    30,
+    -183.6
+   ],
+   "yaw": 325.0,
+   "scale": 1.06,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreePineM_013",
+   "kit": "TreePineM",
+   "pos": [
+    -318.9,
+    30,
+    -182.1
+   ],
+   "yaw": 43.0,
+   "scale": 1.1,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreePineL_026",
+   "kit": "TreePineL",
+   "pos": [
+    -236.0,
+    20,
+    -180.9
+   ],
+   "yaw": 161.0,
+   "scale": 1.05,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreePineM_014",
+   "kit": "TreePineM",
+   "pos": [
+    -224.7,
+    20,
+    -188.5
+   ],
+   "yaw": 325.0,
+   "scale": 1.16,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreePineM_015",
+   "kit": "TreePineM",
+   "pos": [
+    -254.0,
+    20,
+    -178.6
+   ],
+   "yaw": 148.0,
+   "scale": 1.15,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreePineM_016",
+   "kit": "TreePineM",
+   "pos": [
+    -212.2,
+    20,
+    -192.5
+   ],
+   "yaw": 152.0,
+   "scale": 1.06,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreePineM_017",
+   "kit": "TreePineM",
+   "pos": [
+    -215.5,
+    20,
+    -185.7
+   ],
+   "yaw": 312.0,
+   "scale": 1.13,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreePineM_018",
+   "kit": "TreePineM",
+   "pos": [
+    -239.5,
+    20,
+    -189.4
+   ],
+   "yaw": 213.0,
+   "scale": 1.12,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreePineL_027",
+   "kit": "TreePineL",
+   "pos": [
+    -241.4,
+    20,
+    -175.3
+   ],
+   "yaw": 181.0,
+   "scale": 1.09,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreeOakL_014",
+   "kit": "TreeOakL",
+   "pos": [
+    -335.5,
+    18,
+    -11.4
+   ],
+   "yaw": 345.0,
+   "scale": 0.98,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreeOakL_015",
+   "kit": "TreeOakL",
+   "pos": [
+    -337.5,
+    18,
+    -4.5
+   ],
+   "yaw": 218.0,
+   "scale": 1.15,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreeOakL_016",
+   "kit": "TreeOakL",
+   "pos": [
+    -347.8,
+    18,
+    3.2
+   ],
+   "yaw": 268.0,
+   "scale": 1.1,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreeBirchL_007",
+   "kit": "TreeBirchL",
+   "pos": [
+    -331.3,
+    18,
+    -6.9
+   ],
+   "yaw": 316.0,
+   "scale": 1.14,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreeBirchL_008",
+   "kit": "TreeBirchL",
+   "pos": [
+    -334.0,
+    18,
+    -10.7
+   ],
+   "yaw": 56.0,
+   "scale": 0.97,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreeOakL_017",
+   "kit": "TreeOakL",
+   "pos": [
+    -327.1,
+    18,
+    -0.9
+   ],
+   "yaw": 92.0,
+   "scale": 1.01,
+   "group": "backdrop"
+  },
+  {
+   "id": "TreeOakL_018",
+   "kit": "TreeOakL",
+   "pos": [
+    -317.7,
+    18,
+    -3.3
+   ],
+   "yaw": 257.0,
+   "scale": 1.02,
+   "group": "backdrop"
+  },
+  {
+   "id": "BoulderA_001",
+   "kit": "BoulderA",
+   "pos": [
+    -291,
+    1.4,
+    -92
+   ],
+   "yaw": 210.0,
+   "scale": 1.2,
+   "group": "pool_rim_n"
+  },
+  {
+   "id": "BoulderC_001",
+   "kit": "BoulderC",
+   "pos": [
+    -286.7,
+    2.0,
+    -89.0
+   ],
+   "yaw": 315.0,
+   "scale": 0.54,
+   "group": "pool_rim_n"
+  },
+  {
+   "id": "BoulderC_002",
+   "kit": "BoulderC",
+   "pos": [
+    -287.0,
+    2.0,
+    -94.5
+   ],
+   "yaw": 105.0,
+   "scale": 0.6,
+   "group": "pool_rim_n"
+  },
+  {
+   "id": "BoulderC_003",
+   "kit": "BoulderC",
+   "pos": [
+    -285.7,
+    2.0,
+    -95.0
+   ],
+   "yaw": 135.0,
+   "scale": 0.61,
+   "group": "pool_rim_n"
+  },
+  {
+   "id": "GrassShort_001",
+   "kit": "GrassShort",
+   "pos": [
+    -290.9,
+    2.0,
+    -92.1
+   ],
+   "yaw": 336.0,
+   "scale": 0.97,
+   "group": "pool_rim_n"
+  },
+  {
+   "id": "GrassShort_002",
+   "kit": "GrassShort",
+   "pos": [
+    -293.8,
+    2.0,
+    -92.5
+   ],
+   "yaw": 147.0,
+   "scale": 1.03,
+   "group": "pool_rim_n"
+  },
+  {
+   "id": "GrassShort_003",
+   "kit": "GrassShort",
+   "pos": [
+    -288.6,
+    2.0,
+    -96.6
+   ],
+   "yaw": 16.0,
+   "scale": 0.83,
+   "group": "pool_rim_n"
+  },
+  {
+   "id": "GrassShort_004",
+   "kit": "GrassShort",
+   "pos": [
+    -290.6,
+    2.0,
+    -98.4
+   ],
+   "yaw": 187.0,
+   "scale": 1.06,
+   "group": "pool_rim_n"
+  },
+  {
+   "id": "BoulderB_001",
+   "kit": "BoulderB",
+   "pos": [
+    -297,
+    1.4,
+    -62
+   ],
+   "yaw": 339.0,
+   "scale": 1.0,
+   "group": "pool_rim_s"
+  },
+  {
+   "id": "BoulderC_004",
+   "kit": "BoulderC",
+   "pos": [
+    -298.5,
+    2.0,
+    -61.9
+   ],
+   "yaw": 337.0,
+   "scale": 0.64,
+   "group": "pool_rim_s"
+  },
+  {
+   "id": "BoulderC_005",
+   "kit": "BoulderC",
+   "pos": [
+    -297.9,
+    2.0,
+    -60.6
+   ],
+   "yaw": 15.0,
+   "scale": 0.53,
+   "group": "pool_rim_s"
+  },
+  {
+   "id": "BoulderC_006",
+   "kit": "BoulderC",
+   "pos": [
+    -300.2,
+    2.0,
+    -62.2
+   ],
+   "yaw": 132.0,
+   "scale": 0.63,
+   "group": "pool_rim_s"
+  },
+  {
+   "id": "GrassShort_005",
+   "kit": "GrassShort",
+   "pos": [
+    -296.2,
+    2.0,
+    -61.6
+   ],
+   "yaw": 234.0,
+   "scale": 0.91,
+   "group": "pool_rim_s"
+  },
+  {
+   "id": "GrassShort_007",
+   "kit": "GrassShort",
+   "pos": [
+    -295.8,
+    2.0,
+    -58.6
+   ],
+   "yaw": 243.0,
+   "scale": 1.0,
+   "group": "pool_rim_s"
+  },
+  {
+   "id": "GrassShort_008",
+   "kit": "GrassShort",
+   "pos": [
+    -302.1,
+    2.0,
+    -63.4
+   ],
+   "yaw": 155.0,
+   "scale": 0.87,
+   "group": "pool_rim_s"
+  },
+  {
+   "id": "BoulderD_001",
+   "kit": "BoulderD",
+   "pos": [
+    -285,
+    1.4,
+    -84
+   ],
+   "yaw": 120.0,
+   "scale": 1.0,
+   "group": "pool_step"
+  },
+  {
+   "id": "BoulderC_007",
+   "kit": "BoulderC",
+   "pos": [
+    -284.0,
+    2.0,
+    -88.7
+   ],
+   "yaw": 125.0,
+   "scale": 0.52,
+   "group": "pool_step"
+  },
+  {
+   "id": "BoulderC_008",
+   "kit": "BoulderC",
+   "pos": [
+    -286.1,
+    2.0,
+    -87.2
+   ],
+   "yaw": 317.0,
+   "scale": 0.53,
+   "group": "pool_step"
+  },
+  {
+   "id": "GrassShort_009",
+   "kit": "GrassShort",
+   "pos": [
+    -284.9,
+    2.0,
+    -84.4
+   ],
+   "yaw": 155.0,
+   "scale": 0.87,
+   "group": "pool_step"
+  },
+  {
+   "id": "BoulderA_002",
+   "kit": "BoulderA",
+   "pos": [
+    -231,
+    15.4,
+    -157
+   ],
+   "yaw": 32.0,
+   "scale": 1.7,
+   "group": "wolf_den"
+  },
+  {
+   "id": "BoulderC_009",
+   "kit": "BoulderC",
+   "pos": [
+    -227.9,
+    16.0,
+    -161.6
+   ],
+   "yaw": 275.0,
+   "scale": 0.55,
+   "group": "wolf_den"
+  },
+  {
+   "id": "BoulderC_010",
+   "kit": "BoulderC",
+   "pos": [
+    -227.8,
+    16.0,
+    -155.0
+   ],
+   "yaw": 112.0,
+   "scale": 0.77,
+   "group": "wolf_den"
+  },
+  {
+   "id": "BoulderC_011",
+   "kit": "BoulderC",
+   "pos": [
+    -225.4,
+    16.0,
+    -159.4
+   ],
+   "yaw": 32.0,
+   "scale": 0.52,
+   "group": "wolf_den"
+  },
+  {
+   "id": "BoulderC_012",
+   "kit": "BoulderC",
+   "pos": [
+    -234.7,
+    16.0,
+    -160.1
+   ],
+   "yaw": 171.0,
+   "scale": 0.76,
+   "group": "wolf_den"
+  },
+  {
+   "id": "GrassShort_013",
+   "kit": "GrassShort",
+   "pos": [
+    -229.5,
+    16.0,
+    -151.2
+   ],
+   "yaw": 306.0,
+   "scale": 1.01,
+   "group": "wolf_den"
+  },
+  {
+   "id": "GrassShort_014",
+   "kit": "GrassShort",
+   "pos": [
+    -224.8,
+    16.0,
+    -153.6
+   ],
+   "yaw": 158.0,
+   "scale": 0.89,
+   "group": "wolf_den"
+  },
+  {
+   "id": "GrassShort_016",
+   "kit": "GrassShort",
+   "pos": [
+    -226.8,
+    16.0,
+    -158.0
+   ],
+   "yaw": 290.0,
+   "scale": 0.92,
+   "group": "wolf_den"
+  },
+  {
+   "id": "BoulderD_002",
+   "kit": "BoulderD",
+   "pos": [
+    -262,
+    15.4,
+    -152
+   ],
+   "yaw": 61.0,
+   "scale": 1.3,
+   "group": "wolf_perch"
+  },
+  {
+   "id": "BoulderC_013",
+   "kit": "BoulderC",
+   "pos": [
+    -258.0,
+    16.0,
+    -151.4
+   ],
+   "yaw": 118.0,
+   "scale": 0.75,
+   "group": "wolf_perch"
+  },
+  {
+   "id": "BoulderC_014",
+   "kit": "BoulderC",
+   "pos": [
+    -260.2,
+    16.0,
+    -149.7
+   ],
+   "yaw": 348.0,
+   "scale": 0.76,
+   "group": "wolf_perch"
+  },
+  {
+   "id": "GrassShort_017",
+   "kit": "GrassShort",
+   "pos": [
+    -261.9,
+    16.0,
+    -147.5
+   ],
+   "yaw": 182.0,
+   "scale": 0.98,
+   "group": "wolf_perch"
+  },
+  {
+   "id": "GrassShort_019",
+   "kit": "GrassShort",
+   "pos": [
+    -263.1,
+    16.0,
+    -153.0
+   ],
+   "yaw": 139.0,
+   "scale": 0.96,
+   "group": "wolf_perch"
+  },
+  {
+   "id": "BoulderB_002",
+   "kit": "BoulderB",
+   "pos": [
+    -271,
+    1.4,
+    -31
+   ],
+   "yaw": 272.0,
+   "scale": 1.1,
+   "group": "slime_rock"
+  },
+  {
+   "id": "BoulderC_015",
+   "kit": "BoulderC",
+   "pos": [
+    -266.5,
+    2.0,
+    -33.4
+   ],
+   "yaw": 87.0,
+   "scale": 0.76,
+   "group": "slime_rock"
+  },
+  {
+   "id": "BoulderC_016",
+   "kit": "BoulderC",
+   "pos": [
+    -272.1,
+    2.0,
+    -30.8
+   ],
+   "yaw": 293.0,
+   "scale": 0.8,
+   "group": "slime_rock"
+  },
+  {
+   "id": "GrassShort_021",
+   "kit": "GrassShort",
+   "pos": [
+    -267.1,
+    2.0,
+    -30.9
+   ],
+   "yaw": 74.0,
+   "scale": 0.95,
+   "group": "slime_rock"
+  },
+  {
+   "id": "GrassShort_022",
+   "kit": "GrassShort",
+   "pos": [
+    -271.0,
+    2.0,
+    -33.1
+   ],
+   "yaw": 225.0,
+   "scale": 0.97,
+   "group": "slime_rock"
+  },
+  {
+   "id": "GrassShort_023",
+   "kit": "GrassShort",
+   "pos": [
+    -274.5,
+    2.0,
+    -33.0
+   ],
+   "yaw": 347.0,
+   "scale": 0.9,
+   "group": "slime_rock"
+  },
+  {
+   "id": "GrassShort_024",
+   "kit": "GrassShort",
+   "pos": [
+    -274.2,
+    2.0,
+    -27.2
+   ],
+   "yaw": 359.0,
+   "scale": 1.06,
+   "group": "slime_rock"
+  },
+  {
+   "id": "BoulderA_003",
+   "kit": "BoulderA",
+   "pos": [
+    -218,
+    1.4,
+    -58
+   ],
+   "yaw": 217.0,
+   "scale": 1.0,
+   "group": "gate_rock_n"
+  },
+  {
+   "id": "BoulderC_017",
+   "kit": "BoulderC",
+   "pos": [
+    -221.2,
+    2.0,
+    -53.9
+   ],
+   "yaw": 323.0,
+   "scale": 0.79,
+   "group": "gate_rock_n"
+  },
+  {
+   "id": "BoulderC_018",
+   "kit": "BoulderC",
+   "pos": [
+    -214.4,
+    2.0,
+    -54.2
+   ],
+   "yaw": 35.0,
+   "scale": 0.53,
+   "group": "gate_rock_n"
+  },
+  {
+   "id": "GrassShort_025",
+   "kit": "GrassShort",
+   "pos": [
+    -216.2,
+    2.0,
+    -58.8
+   ],
+   "yaw": 97.0,
+   "scale": 1.0,
+   "group": "gate_rock_n"
+  },
+  {
+   "id": "GrassShort_026",
+   "kit": "GrassShort",
+   "pos": [
+    -219.4,
+    2.0,
+    -62.7
+   ],
+   "yaw": 157.0,
+   "scale": 0.91,
+   "group": "gate_rock_n"
+  },
+  {
+   "id": "GrassShort_027",
+   "kit": "GrassShort",
+   "pos": [
+    -217.1,
+    2.0,
+    -55.8
+   ],
+   "yaw": 31.0,
+   "scale": 1.08,
+   "group": "gate_rock_n"
+  },
+  {
+   "id": "GrassShort_028",
+   "kit": "GrassShort",
+   "pos": [
+    -221.9,
+    2.0,
+    -58.1
+   ],
+   "yaw": 159.0,
+   "scale": 1.09,
+   "group": "gate_rock_n"
+  },
+  {
+   "id": "BoulderD_003",
+   "kit": "BoulderD",
+   "pos": [
+    -315,
+    35.4,
+    -106
+   ],
+   "yaw": 145.0,
+   "scale": 0.9,
+   "group": "spur_seat"
+  },
+  {
+   "id": "BoulderC_019",
+   "kit": "BoulderC",
+   "pos": [
+    -314.4,
+    36.0,
+    -105.5
+   ],
+   "yaw": 290.0,
+   "scale": 0.77,
+   "group": "spur_seat"
+  },
+  {
+   "id": "GrassShort_029",
+   "kit": "GrassShort",
+   "pos": [
+    -315.9,
+    36.0,
+    -110.5
+   ],
+   "yaw": 153.0,
+   "scale": 0.83,
+   "group": "spur_seat"
+  },
+  {
+   "id": "GrassShort_030",
+   "kit": "GrassShort",
+   "pos": [
+    -313.1,
+    36.0,
+    -102.5
+   ],
+   "yaw": 78.0,
+   "scale": 0.97,
+   "group": "spur_seat"
+  },
+  {
+   "id": "GrassShort_031",
+   "kit": "GrassShort",
+   "pos": [
+    -317.0,
+    36.0,
+    -102.0
+   ],
+   "yaw": 129.0,
+   "scale": 1.06,
+   "group": "spur_seat"
+  },
+  {
+   "id": "GrassShort_032",
+   "kit": "GrassShort",
+   "pos": [
+    -314.3,
+    36.0,
+    -107.5
+   ],
+   "yaw": 300.0,
+   "scale": 1.0,
+   "group": "spur_seat"
+  },
+  {
+   "id": "BoulderB_003",
+   "kit": "BoulderB",
+   "pos": [
+    -319,
+    35.4,
+    -119
+   ],
+   "yaw": 50.0,
+   "scale": 0.9,
+   "group": "oak_rock"
+  },
+  {
+   "id": "BoulderC_020",
+   "kit": "BoulderC",
+   "pos": [
+    -319.5,
+    36.0,
+    -118.3
+   ],
+   "yaw": 272.0,
+   "scale": 0.77,
+   "group": "oak_rock"
+  },
+  {
+   "id": "BoulderC_021",
+   "kit": "BoulderC",
+   "pos": [
+    -319.5,
+    36.0,
+    -121.5
+   ],
+   "yaw": 73.0,
+   "scale": 0.52,
+   "group": "oak_rock"
+  },
+  {
+   "id": "GrassShort_033",
+   "kit": "GrassShort",
+   "pos": [
+    -318.7,
+    36.0,
+    -120.2
+   ],
+   "yaw": 24.0,
+   "scale": 0.88,
+   "group": "oak_rock"
+  },
+  {
+   "id": "GrassShort_034",
+   "kit": "GrassShort",
+   "pos": [
+    -321.9,
+    36.0,
+    -122.2
+   ],
+   "yaw": 92.0,
+   "scale": 0.96,
+   "group": "oak_rock"
+  },
+  {
+   "id": "GrassShort_035",
+   "kit": "GrassShort",
+   "pos": [
+    -322.0,
+    36.0,
+    -116.0
+   ],
+   "yaw": 253.0,
+   "scale": 0.97,
+   "group": "oak_rock"
+  },
+  {
+   "id": "GrassShort_036",
+   "kit": "GrassShort",
+   "pos": [
+    -318.8,
+    36.0,
+    -115.7
+   ],
+   "yaw": 280.0,
+   "scale": 1.05,
+   "group": "oak_rock"
+  },
+  {
+   "id": "BoulderD_004",
+   "kit": "BoulderD",
+   "pos": [
+    -254.5,
+    0.2,
+    -73.5
+   ],
+   "yaw": 265.0,
+   "scale": 0.32,
+   "group": "ford",
+   "note": "flat stepping stone, top about y 1.2"
+  },
+  {
+   "id": "BoulderD_005",
+   "kit": "BoulderD",
+   "pos": [
+    -257.2,
+    0.2,
+    -75.2
+   ],
+   "yaw": 194.0,
+   "scale": 0.32,
+   "group": "ford",
+   "note": "flat stepping stone, top about y 1.2"
+  },
+  {
+   "id": "BoulderD_006",
+   "kit": "BoulderD",
+   "pos": [
+    -260.0,
+    0.2,
+    -77.0
+   ],
+   "yaw": 255.0,
+   "scale": 0.32,
+   "group": "ford",
+   "note": "flat stepping stone, top about y 1.2"
+  },
+  {
+   "id": "BoulderD_007",
+   "kit": "BoulderD",
+   "pos": [
+    -262.8,
+    0.2,
+    -78.8
+   ],
+   "yaw": 210.0,
+   "scale": 0.32,
+   "group": "ford",
+   "note": "flat stepping stone, top about y 1.2"
+  },
+  {
+   "id": "BoulderD_008",
+   "kit": "BoulderD",
+   "pos": [
+    -265.5,
+    0.2,
+    -80.5
+   ],
+   "yaw": 260.0,
+   "scale": 0.32,
+   "group": "ford",
+   "note": "flat stepping stone, top about y 1.2"
+  },
+  {
+   "id": "Reeds_001",
+   "kit": "Reeds",
+   "pos": [
+    -283.5,
+    -0.3,
+    -72.5
+   ],
+   "yaw": 198.0,
+   "scale": 0.93,
+   "group": "reeds_pool_e"
+  },
+  {
+   "id": "Reeds_002",
+   "kit": "Reeds",
+   "pos": [
+    -282.7,
+    -0.3,
+    -72.5
+   ],
+   "yaw": 182.0,
+   "scale": 1.03,
+   "group": "reeds_pool_e"
+  },
+  {
+   "id": "Reeds_003",
+   "kit": "Reeds",
+   "pos": [
+    -282.5,
+    -0.3,
+    -71.8
+   ],
+   "yaw": 203.0,
+   "scale": 0.99,
+   "group": "reeds_pool_e"
+  },
+  {
+   "id": "Reeds_004",
+   "kit": "Reeds",
+   "pos": [
+    -288.2,
+    -0.3,
+    -80.0
+   ],
+   "yaw": 15.0,
+   "scale": 1.19,
+   "group": "reeds_pool_e"
+  },
+  {
+   "id": "Reeds_005",
+   "kit": "Reeds",
+   "pos": [
+    -282.9,
+    -0.3,
+    -72.5
+   ],
+   "yaw": 357.0,
+   "scale": 1.16,
+   "group": "reeds_pool_e"
+  },
+  {
+   "id": "Reeds_006",
+   "kit": "Reeds",
+   "pos": [
+    -302.1,
+    -0.3,
+    -65.3
+   ],
+   "yaw": 195.0,
+   "scale": 0.99,
+   "group": "reeds_pool_s"
+  },
+  {
+   "id": "Reeds_007",
+   "kit": "Reeds",
+   "pos": [
+    -306.5,
+    -0.3,
+    -66.8
+   ],
+   "yaw": 299.0,
+   "scale": 1.07,
+   "group": "reeds_pool_s"
+  },
+  {
+   "id": "Reeds_008",
+   "kit": "Reeds",
+   "pos": [
+    -300.2,
+    -0.3,
+    -65.0
+   ],
+   "yaw": 348.0,
+   "scale": 1.14,
+   "group": "reeds_pool_s"
+  },
+  {
+   "id": "Reeds_009",
+   "kit": "Reeds",
+   "pos": [
+    -304.3,
+    -0.3,
+    -65.7
+   ],
+   "yaw": 180.0,
+   "scale": 1.18,
+   "group": "reeds_pool_s"
+  },
+  {
+   "id": "Reeds_010",
+   "kit": "Reeds",
+   "pos": [
+    -274.5,
+    -0.3,
+    -63.4
+   ],
+   "yaw": 129.0,
+   "scale": 1.0,
+   "group": "reeds_bend"
+  },
+  {
+   "id": "Reeds_011",
+   "kit": "Reeds",
+   "pos": [
+    -274.9,
+    -0.3,
+    -62.9
+   ],
+   "yaw": 218.0,
+   "scale": 1.07,
+   "group": "reeds_bend"
+  },
+  {
+   "id": "Reeds_012",
+   "kit": "Reeds",
+   "pos": [
+    -273.1,
+    -0.3,
+    -61.9
+   ],
+   "yaw": 203.0,
+   "scale": 1.02,
+   "group": "reeds_bend"
+  },
+  {
+   "id": "Reeds_013",
+   "kit": "Reeds",
+   "pos": [
+    -265.5,
+    -0.3,
+    -69.8
+   ],
+   "yaw": 348.0,
+   "scale": 1.06,
+   "group": "reeds_bend"
+  },
+  {
+   "id": "Reeds_014",
+   "kit": "Reeds",
+   "pos": [
+    -217.6,
+    -0.3,
+    -101.4
+   ],
+   "yaw": 310.0,
+   "scale": 0.94,
+   "group": "reeds_out"
+  },
+  {
+   "id": "Reeds_015",
+   "kit": "Reeds",
+   "pos": [
+    -218.4,
+    -0.3,
+    -102.0
+   ],
+   "yaw": 42.0,
+   "scale": 1.1,
+   "group": "reeds_out"
+  },
+  {
+   "id": "Reeds_016",
+   "kit": "Reeds",
+   "pos": [
+    -223.0,
+    -0.3,
+    -100.7
+   ],
+   "yaw": 44.0,
+   "scale": 0.9,
+   "group": "reeds_out"
+  },
+  {
+   "id": "Reeds_017",
+   "kit": "Reeds",
+   "pos": [
+    -223.6,
+    -0.3,
+    -99.2
+   ],
+   "yaw": 260.0,
+   "scale": 0.93,
+   "group": "reeds_out"
+  },
+  {
+   "id": "Reeds_018",
+   "kit": "Reeds",
+   "pos": [
+    -227.2,
+    -0.3,
+    -98.8
+   ],
+   "yaw": 360.0,
+   "scale": 0.9,
+   "group": "reeds_out"
+  },
+  {
+   "id": "BushRound_001",
+   "kit": "BushRound",
+   "pos": [
+    -219.6,
+    2.0,
+    -23.7
+   ],
+   "yaw": 48.0,
+   "scale": 1.01,
+   "group": "bush_gate"
+  },
+  {
+   "id": "BushRound_002",
+   "kit": "BushRound",
+   "pos": [
+    -214.7,
+    2.0,
+    -24.6
+   ],
+   "yaw": 213.0,
+   "scale": 1.16,
+   "group": "bush_gate"
+  },
+  {
+   "id": "BushBerry_001",
+   "kit": "BushBerry",
+   "pos": [
+    -211.6,
+    2.0,
+    -21.1
+   ],
+   "yaw": 177.0,
+   "scale": 0.84,
+   "group": "bush_gate"
+  },
+  {
+   "id": "BushRound_003",
+   "kit": "BushRound",
+   "pos": [
+    -258.8,
+    2.0,
+    -24.8
+   ],
+   "yaw": 247.0,
+   "scale": 1.12,
+   "group": "bush_grove_s"
+  },
+  {
+   "id": "BushRound_004",
+   "kit": "BushRound",
+   "pos": [
+    -264.3,
+    2.0,
+    -25.8
+   ],
+   "yaw": 328.0,
+   "scale": 1.05,
+   "group": "bush_grove_s"
+  },
+  {
+   "id": "BushRound_005",
+   "kit": "BushRound",
+   "pos": [
+    -269.2,
+    2.0,
+    -24.6
+   ],
+   "yaw": 11.0,
+   "scale": 1.09,
+   "group": "bush_grove_s"
+  },
+  {
+   "id": "BushLow_001",
+   "kit": "BushLow",
+   "pos": [
+    -264.2,
+    2.0,
+    -21.1
+   ],
+   "yaw": 266.0,
+   "scale": 0.83,
+   "group": "bush_grove_s"
+  },
+  {
+   "id": "BushLow_002",
+   "kit": "BushLow",
+   "pos": [
+    -255.3,
+    2.0,
+    -21.3
+   ],
+   "yaw": 75.0,
+   "scale": 0.85,
+   "group": "bush_grove_s"
+  },
+  {
+   "id": "BushBerry_002",
+   "kit": "BushBerry",
+   "pos": [
+    -314.2,
+    2.0,
+    -57.4
+   ],
+   "yaw": 73.0,
+   "scale": 1.06,
+   "group": "bush_pool"
+  },
+  {
+   "id": "BushBerry_003",
+   "kit": "BushBerry",
+   "pos": [
+    -311.2,
+    2.0,
+    -49.0
+   ],
+   "yaw": 253.0,
+   "scale": 1.09,
+   "group": "bush_pool"
+  },
+  {
+   "id": "BushLow_003",
+   "kit": "BushLow",
+   "pos": [
+    -307.7,
+    2.0,
+    -55.1
+   ],
+   "yaw": 313.0,
+   "scale": 1.06,
+   "group": "bush_pool"
+  },
+  {
+   "id": "BushLow_004",
+   "kit": "BushLow",
+   "pos": [
+    -317.5,
+    2.0,
+    -53.8
+   ],
+   "yaw": 142.0,
+   "scale": 1.07,
+   "group": "bush_pool"
+  },
+  {
+   "id": "BushLow_005",
+   "kit": "BushLow",
+   "pos": [
+    -303.3,
+    2.0,
+    -56.6
+   ],
+   "yaw": 185.0,
+   "scale": 0.96,
+   "group": "bush_pool"
+  },
+  {
+   "id": "BushLow_006",
+   "kit": "BushLow",
+   "pos": [
+    -287.7,
+    2.0,
+    -101.8
+   ],
+   "yaw": 28.0,
+   "scale": 1.09,
+   "group": "bush_ramp1"
+  },
+  {
+   "id": "BushLow_007",
+   "kit": "BushLow",
+   "pos": [
+    -287.4,
+    2.0,
+    -97.1
+   ],
+   "yaw": 33.0,
+   "scale": 0.93,
+   "group": "bush_ramp1"
+  },
+  {
+   "id": "BushLow_008",
+   "kit": "BushLow",
+   "pos": [
+    -281.9,
+    2.0,
+    -100.9
+   ],
+   "yaw": 185.0,
+   "scale": 1.19,
+   "group": "bush_ramp1"
+  },
+  {
+   "id": "BushRound_006",
+   "kit": "BushRound",
+   "pos": [
+    -292.2,
+    2.0,
+    -98.2
+   ],
+   "yaw": 224.0,
+   "scale": 0.98,
+   "group": "bush_ramp1"
+  },
+  {
+   "id": "BushRound_007",
+   "kit": "BushRound",
+   "pos": [
+    -276.2,
+    16.0,
+    -157.5
+   ],
+   "yaw": 343.0,
+   "scale": 0.97,
+   "group": "bush_wolf_w"
+  },
+  {
+   "id": "BushRound_008",
+   "kit": "BushRound",
+   "pos": [
+    -279.3,
+    16.0,
+    -161.4
+   ],
+   "yaw": 85.0,
+   "scale": 1.19,
+   "group": "bush_wolf_w"
+  },
+  {
+   "id": "BushBerry_004",
+   "kit": "BushBerry",
+   "pos": [
+    -271.2,
+    16.0,
+    -163.0
+   ],
+   "yaw": 32.0,
+   "scale": 0.89,
+   "group": "bush_wolf_w"
+  },
+  {
+   "id": "BushBerry_005",
+   "kit": "BushBerry",
+   "pos": [
+    -284.9,
+    16.0,
+    -161.3
+   ],
+   "yaw": 154.0,
+   "scale": 0.83,
+   "group": "bush_wolf_w"
+  },
+  {
+   "id": "BushLow_009",
+   "kit": "BushLow",
+   "pos": [
+    -225.1,
+    16.0,
+    -157.7
+   ],
+   "yaw": 3.0,
+   "scale": 0.96,
+   "group": "bush_wolf_e"
+  },
+  {
+   "id": "BushLow_010",
+   "kit": "BushLow",
+   "pos": [
+    -221.4,
+    16.0,
+    -148.1
+   ],
+   "yaw": 261.0,
+   "scale": 0.99,
+   "group": "bush_wolf_e"
+  },
+  {
+   "id": "BushBerry_006",
+   "kit": "BushBerry",
+   "pos": [
+    -224.0,
+    16.0,
+    -151.2
+   ],
+   "yaw": 347.0,
+   "scale": 0.82,
+   "group": "bush_wolf_e"
+  },
+  {
+   "id": "BushBerry_007",
+   "kit": "BushBerry",
+   "pos": [
+    -227.4,
+    16.0,
+    -147.2
+   ],
+   "yaw": 220.0,
+   "scale": 0.87,
+   "group": "bush_wolf_e"
+  },
+  {
+   "id": "BushLow_011",
+   "kit": "BushLow",
+   "pos": [
+    -234.3,
+    16.0,
+    -118.6
+   ],
+   "yaw": 289.0,
+   "scale": 1.14,
+   "group": "bush_terrace_lip"
+  },
+  {
+   "id": "BushLow_012",
+   "kit": "BushLow",
+   "pos": [
+    -241.7,
+    16.0,
+    -118.7
+   ],
+   "yaw": 3.0,
+   "scale": 1.16,
+   "group": "bush_terrace_lip"
+  },
+  {
+   "id": "BushLow_013",
+   "kit": "BushLow",
+   "pos": [
+    -246.7,
+    16.0,
+    -118.1
+   ],
+   "yaw": 218.0,
+   "scale": 1.07,
+   "group": "bush_terrace_lip"
+  },
+  {
+   "id": "BushLow_014",
+   "kit": "BushLow",
+   "pos": [
+    -240.1,
+    16.0,
+    -114.2
+   ],
+   "yaw": 182.0,
+   "scale": 0.91,
+   "group": "bush_terrace_lip"
+  },
+  {
+   "id": "BushRound_009",
+   "kit": "BushRound",
+   "pos": [
+    -231.7,
+    16.0,
+    -113.9
+   ],
+   "yaw": 188.0,
+   "scale": 0.81,
+   "group": "bush_terrace_lip"
+  },
+  {
+   "id": "BushRound_010",
+   "kit": "BushRound",
+   "pos": [
+    -333.8,
+    36.0,
+    -70.4
+   ],
+   "yaw": 348.0,
+   "scale": 1.12,
+   "group": "bush_hill_s"
+  },
+  {
+   "id": "BushRound_011",
+   "kit": "BushRound",
+   "pos": [
+    -335.8,
+    36.0,
+    -77.7
+   ],
+   "yaw": 185.0,
+   "scale": 0.91,
+   "group": "bush_hill_s"
+  },
+  {
+   "id": "BushRound_012",
+   "kit": "BushRound",
+   "pos": [
+    -328.8,
+    36.0,
+    -76.8
+   ],
+   "yaw": 336.0,
+   "scale": 1.14,
+   "group": "bush_hill_s"
+  },
+  {
+   "id": "BushLow_015",
+   "kit": "BushLow",
+   "pos": [
+    -340.2,
+    36.0,
+    -75.0
+   ],
+   "yaw": 350.0,
+   "scale": 0.98,
+   "group": "bush_hill_s"
+  },
+  {
+   "id": "BushLow_016",
+   "kit": "BushLow",
+   "pos": [
+    -332.2,
+    36.0,
+    -66.4
+   ],
+   "yaw": 241.0,
+   "scale": 0.81,
+   "group": "bush_hill_s"
+  },
+  {
+   "id": "BushBerry_008",
+   "kit": "BushBerry",
+   "pos": [
+    -353.4,
+    36.0,
+    -156.3
+   ],
+   "yaw": 168.0,
+   "scale": 1.16,
+   "group": "bush_oak_n"
+  },
+  {
+   "id": "BushBerry_009",
+   "kit": "BushBerry",
+   "pos": [
+    -347.3,
+    36.0,
+    -166.5
+   ],
+   "yaw": 49.0,
+   "scale": 1.13,
+   "group": "bush_oak_n"
+  },
+  {
+   "id": "BushLow_017",
+   "kit": "BushLow",
+   "pos": [
+    -347.6,
+    36.0,
+    -155.1
+   ],
+   "yaw": 11.0,
+   "scale": 0.87,
+   "group": "bush_oak_n"
+  },
+  {
+   "id": "BushLow_018",
+   "kit": "BushLow",
+   "pos": [
+    -337.4,
+    36.0,
+    -158.4
+   ],
+   "yaw": 77.0,
+   "scale": 0.81,
+   "group": "bush_oak_n"
+  },
+  {
+   "id": "BushLow_019",
+   "kit": "BushLow",
+   "pos": [
+    -341.0,
+    36.0,
+    -155.7
+   ],
+   "yaw": 178.0,
+   "scale": 0.92,
+   "group": "bush_oak_n"
+  },
+  {
+   "id": "BushLow_020",
+   "kit": "BushLow",
+   "pos": [
+    -239.9,
+    2.0,
+    -100.3
+   ],
+   "yaw": 147.0,
+   "scale": 0.91,
+   "group": "bush_stream_n"
+  },
+  {
+   "id": "BushLow_021",
+   "kit": "BushLow",
+   "pos": [
+    -234.1,
+    2.0,
+    -104.4
+   ],
+   "yaw": 286.0,
+   "scale": 1.19,
+   "group": "bush_stream_n"
+  },
+  {
+   "id": "BushRound_013",
+   "kit": "BushRound",
+   "pos": [
+    -232.3,
+    2.0,
+    -100.0
+   ],
+   "yaw": 44.0,
+   "scale": 0.9,
+   "group": "bush_stream_n"
+  },
+  {
+   "id": "FlowerWhite_001",
+   "kit": "FlowerWhite",
+   "pos": [
+    -220.2,
+    2.0,
+    -38.6
+   ],
+   "yaw": 141.0,
+   "scale": 1.0,
+   "group": "drift_gate"
+  },
+  {
+   "id": "FlowerWhite_002",
+   "kit": "FlowerWhite",
+   "pos": [
+    -215.9,
+    2.0,
+    -42.8
+   ],
+   "yaw": 112.0,
+   "scale": 0.9,
+   "group": "drift_gate"
+  },
+  {
+   "id": "FlowerWhite_003",
+   "kit": "FlowerWhite",
+   "pos": [
+    -221.7,
+    2.0,
+    -37.3
+   ],
+   "yaw": 327.0,
+   "scale": 0.9,
+   "group": "drift_gate"
+  },
+  {
+   "id": "FlowerWhite_004",
+   "kit": "FlowerWhite",
+   "pos": [
+    -219.5,
+    2.0,
+    -45.9
+   ],
+   "yaw": 199.0,
+   "scale": 1.04,
+   "group": "drift_gate"
+  },
+  {
+   "id": "FlowerWhite_005",
+   "kit": "FlowerWhite",
+   "pos": [
+    -216.8,
+    2.0,
+    -34.6
+   ],
+   "yaw": 191.0,
+   "scale": 1.12,
+   "group": "drift_gate"
+  },
+  {
+   "id": "FlowerWhite_006",
+   "kit": "FlowerWhite",
+   "pos": [
+    -215.0,
+    2.0,
+    -47.4
+   ],
+   "yaw": 294.0,
+   "scale": 1.19,
+   "group": "drift_gate"
+  },
+  {
+   "id": "FlowerWhite_007",
+   "kit": "FlowerWhite",
+   "pos": [
+    -216.5,
+    2.0,
+    -45.5
+   ],
+   "yaw": 136.0,
+   "scale": 1.05,
+   "group": "drift_gate"
+  },
+  {
+   "id": "FlowerWhite_008",
+   "kit": "FlowerWhite",
+   "pos": [
+    -222.3,
+    2.0,
+    -39.5
+   ],
+   "yaw": 71.0,
+   "scale": 1.13,
+   "group": "drift_gate"
+  },
+  {
+   "id": "FlowerWhite_009",
+   "kit": "FlowerWhite",
+   "pos": [
+    -219.3,
+    2.0,
+    -35.9
+   ],
+   "yaw": 48.0,
+   "scale": 0.83,
+   "group": "drift_gate"
+  },
+  {
+   "id": "FlowerYellow_001",
+   "kit": "FlowerYellow",
+   "pos": [
+    -213.8,
+    2.0,
+    -44.8
+   ],
+   "yaw": 93.0,
+   "scale": 0.81,
+   "group": "drift_gate"
+  },
+  {
+   "id": "FlowerYellow_002",
+   "kit": "FlowerYellow",
+   "pos": [
+    -211.1,
+    2.0,
+    -40.7
+   ],
+   "yaw": 170.0,
+   "scale": 1.0,
+   "group": "drift_gate"
+  },
+  {
+   "id": "FlowerYellow_003",
+   "kit": "FlowerYellow",
+   "pos": [
+    -211.9,
+    2.0,
+    -45.7
+   ],
+   "yaw": 134.0,
+   "scale": 1.05,
+   "group": "drift_gate"
+  },
+  {
+   "id": "FlowerYellow_004",
+   "kit": "FlowerYellow",
+   "pos": [
+    -225.6,
+    2.0,
+    -53.1
+   ],
+   "yaw": 292.0,
+   "scale": 1.19,
+   "group": "drift_slime_e"
+  },
+  {
+   "id": "FlowerYellow_005",
+   "kit": "FlowerYellow",
+   "pos": [
+    -229.3,
+    2.0,
+    -47.8
+   ],
+   "yaw": 6.0,
+   "scale": 1.0,
+   "group": "drift_slime_e"
+  },
+  {
+   "id": "FlowerYellow_006",
+   "kit": "FlowerYellow",
+   "pos": [
+    -224.2,
+    2.0,
+    -55.2
+   ],
+   "yaw": 200.0,
+   "scale": 0.96,
+   "group": "drift_slime_e"
+  },
+  {
+   "id": "FlowerYellow_007",
+   "kit": "FlowerYellow",
+   "pos": [
+    -227.8,
+    2.0,
+    -56.7
+   ],
+   "yaw": 5.0,
+   "scale": 0.87,
+   "group": "drift_slime_e"
+  },
+  {
+   "id": "FlowerYellow_008",
+   "kit": "FlowerYellow",
+   "pos": [
+    -231.3,
+    2.0,
+    -50.8
+   ],
+   "yaw": 291.0,
+   "scale": 1.2,
+   "group": "drift_slime_e"
+  },
+  {
+   "id": "FlowerYellow_009",
+   "kit": "FlowerYellow",
+   "pos": [
+    -224.0,
+    2.0,
+    -51.2
+   ],
+   "yaw": 276.0,
+   "scale": 1.04,
+   "group": "drift_slime_e"
+  },
+  {
+   "id": "FlowerYellow_010",
+   "kit": "FlowerYellow",
+   "pos": [
+    -226.1,
+    2.0,
+    -55.4
+   ],
+   "yaw": 321.0,
+   "scale": 0.82,
+   "group": "drift_slime_e"
+  },
+  {
+   "id": "FlowerWhite_010",
+   "kit": "FlowerWhite",
+   "pos": [
+    -232.4,
+    2.0,
+    -52.8
+   ],
+   "yaw": 232.0,
+   "scale": 1.03,
+   "group": "drift_slime_e"
+  },
+  {
+   "id": "FlowerWhite_011",
+   "kit": "FlowerWhite",
+   "pos": [
+    -231.3,
+    2.0,
+    -48.6
+   ],
+   "yaw": 122.0,
+   "scale": 0.93,
+   "group": "drift_slime_e"
+  },
+  {
+   "id": "FlowerWhite_012",
+   "kit": "FlowerWhite",
+   "pos": [
+    -274.2,
+    2.0,
+    -43.2
+   ],
+   "yaw": 202.0,
+   "scale": 0.97,
+   "group": "drift_slime_w"
+  },
+  {
+   "id": "FlowerWhite_013",
+   "kit": "FlowerWhite",
+   "pos": [
+    -271.7,
+    2.0,
+    -49.0
+   ],
+   "yaw": 88.0,
+   "scale": 1.0,
+   "group": "drift_slime_w"
+  },
+  {
+   "id": "FlowerWhite_014",
+   "kit": "FlowerWhite",
+   "pos": [
+    -274.5,
+    2.0,
+    -49.0
+   ],
+   "yaw": 168.0,
+   "scale": 1.07,
+   "group": "drift_slime_w"
+  },
+  {
+   "id": "FlowerWhite_015",
+   "kit": "FlowerWhite",
+   "pos": [
+    -272.4,
+    2.0,
+    -40.9
+   ],
+   "yaw": 58.0,
+   "scale": 1.03,
+   "group": "drift_slime_w"
+  },
+  {
+   "id": "FlowerWhite_016",
+   "kit": "FlowerWhite",
+   "pos": [
+    -272.9,
+    2.0,
+    -46.0
+   ],
+   "yaw": 103.0,
+   "scale": 0.94,
+   "group": "drift_slime_w"
+  },
+  {
+   "id": "FlowerWhite_017",
+   "kit": "FlowerWhite",
+   "pos": [
+    -275.8,
+    2.0,
+    -44.7
+   ],
+   "yaw": 37.0,
+   "scale": 0.84,
+   "group": "drift_slime_w"
+  },
+  {
+   "id": "FlowerWhite_018",
+   "kit": "FlowerWhite",
+   "pos": [
+    -270.7,
+    2.0,
+    -45.8
+   ],
+   "yaw": 345.0,
+   "scale": 0.81,
+   "group": "drift_slime_w"
+  },
+  {
+   "id": "FlowerWhite_019",
+   "kit": "FlowerWhite",
+   "pos": [
+    -269.6,
+    2.0,
+    -40.1
+   ],
+   "yaw": 88.0,
+   "scale": 1.19,
+   "group": "drift_slime_w"
+  },
+  {
+   "id": "FlowerBlue_001",
+   "kit": "FlowerBlue",
+   "pos": [
+    -278.0,
+    2.0,
+    -39.8
+   ],
+   "yaw": 320.0,
+   "scale": 0.98,
+   "group": "drift_slime_w"
+  },
+  {
+   "id": "FlowerBlue_002",
+   "kit": "FlowerBlue",
+   "pos": [
+    -278.9,
+    2.0,
+    -42.6
+   ],
+   "yaw": 311.0,
+   "scale": 1.0,
+   "group": "drift_slime_w"
+  },
+  {
+   "id": "FlowerBlue_003",
+   "kit": "FlowerBlue",
+   "pos": [
+    -274.5,
+    2.0,
+    -39.3
+   ],
+   "yaw": 260.0,
+   "scale": 0.87,
+   "group": "drift_slime_w"
+  },
+  {
+   "id": "FlowerPink_001",
+   "kit": "FlowerPink",
+   "pos": [
+    -247.9,
+    2.0,
+    -22.4
+   ],
+   "yaw": 329.0,
+   "scale": 0.93,
+   "group": "drift_grove_s"
+  },
+  {
+   "id": "FlowerPink_002",
+   "kit": "FlowerPink",
+   "pos": [
+    -244.8,
+    2.0,
+    -22.3
+   ],
+   "yaw": 168.0,
+   "scale": 1.09,
+   "group": "drift_grove_s"
+  },
+  {
+   "id": "FlowerPink_003",
+   "kit": "FlowerPink",
+   "pos": [
+    -250.0,
+    2.0,
+    -21.3
+   ],
+   "yaw": 30.0,
+   "scale": 1.09,
+   "group": "drift_grove_s"
+  },
+  {
+   "id": "FlowerPink_004",
+   "kit": "FlowerPink",
+   "pos": [
+    -250.1,
+    2.0,
+    -23.9
+   ],
+   "yaw": 17.0,
+   "scale": 1.18,
+   "group": "drift_grove_s"
+  },
+  {
+   "id": "FlowerPink_005",
+   "kit": "FlowerPink",
+   "pos": [
+    -241.0,
+    2.0,
+    -23.1
+   ],
+   "yaw": 72.0,
+   "scale": 1.12,
+   "group": "drift_grove_s"
+  },
+  {
+   "id": "FlowerPink_006",
+   "kit": "FlowerPink",
+   "pos": [
+    -242.6,
+    2.0,
+    -25.0
+   ],
+   "yaw": 156.0,
+   "scale": 0.98,
+   "group": "drift_grove_s"
+  },
+  {
+   "id": "FlowerPink_007",
+   "kit": "FlowerPink",
+   "pos": [
+    -251.9,
+    2.0,
+    -22.1
+   ],
+   "yaw": 144.0,
+   "scale": 0.89,
+   "group": "drift_grove_s"
+  },
+  {
+   "id": "FlowerWhite_020",
+   "kit": "FlowerWhite",
+   "pos": [
+    -242.8,
+    2.0,
+    -21.0
+   ],
+   "yaw": 109.0,
+   "scale": 0.96,
+   "group": "drift_grove_s"
+  },
+  {
+   "id": "FlowerWhite_021",
+   "kit": "FlowerWhite",
+   "pos": [
+    -245.9,
+    2.0,
+    -24.4
+   ],
+   "yaw": 33.0,
+   "scale": 1.07,
+   "group": "drift_grove_s"
+  },
+  {
+   "id": "FlowerWhite_022",
+   "kit": "FlowerWhite",
+   "pos": [
+    -246.5,
+    2.0,
+    -21.0
+   ],
+   "yaw": 67.0,
+   "scale": 0.94,
+   "group": "drift_grove_s"
+  },
+  {
+   "id": "FlowerBlue_004",
+   "kit": "FlowerBlue",
+   "pos": [
+    -250.8,
+    2.0,
+    -69.3
+   ],
+   "yaw": 131.0,
+   "scale": 1.1,
+   "group": "drift_ford"
+  },
+  {
+   "id": "FlowerBlue_005",
+   "kit": "FlowerBlue",
+   "pos": [
+    -253.8,
+    2.0,
+    -70.8
+   ],
+   "yaw": 274.0,
+   "scale": 0.85,
+   "group": "drift_ford"
+  },
+  {
+   "id": "FlowerBlue_006",
+   "kit": "FlowerBlue",
+   "pos": [
+    -255.4,
+    2.0,
+    -72.5
+   ],
+   "yaw": 345.0,
+   "scale": 0.85,
+   "group": "drift_ford"
+  },
+  {
+   "id": "FlowerBlue_007",
+   "kit": "FlowerBlue",
+   "pos": [
+    -247.6,
+    2.0,
+    -74.8
+   ],
+   "yaw": 257.0,
+   "scale": 0.92,
+   "group": "drift_ford"
+  },
+  {
+   "id": "FlowerBlue_008",
+   "kit": "FlowerBlue",
+   "pos": [
+    -245.2,
+    2.0,
+    -74.6
+   ],
+   "yaw": 265.0,
+   "scale": 1.2,
+   "group": "drift_ford"
+  },
+  {
+   "id": "FlowerBlue_009",
+   "kit": "FlowerBlue",
+   "pos": [
+    -248.0,
+    2.0,
+    -68.1
+   ],
+   "yaw": 81.0,
+   "scale": 0.95,
+   "group": "drift_ford"
+  },
+  {
+   "id": "FlowerBlue_010",
+   "kit": "FlowerBlue",
+   "pos": [
+    -254.6,
+    2.0,
+    -69.0
+   ],
+   "yaw": 284.0,
+   "scale": 0.81,
+   "group": "drift_ford"
+  },
+  {
+   "id": "FlowerWhite_023",
+   "kit": "FlowerWhite",
+   "pos": [
+    -246.7,
+    2.0,
+    -76.6
+   ],
+   "yaw": 290.0,
+   "scale": 0.89,
+   "group": "drift_ford"
+  },
+  {
+   "id": "FlowerWhite_024",
+   "kit": "FlowerWhite",
+   "pos": [
+    -250.7,
+    2.0,
+    -77.8
+   ],
+   "yaw": 292.0,
+   "scale": 0.96,
+   "group": "drift_ford"
+  },
+  {
+   "id": "FlowerBlue_011",
+   "kit": "FlowerBlue",
+   "pos": [
+    -293.1,
+    2.0,
+    -52.8
+   ],
+   "yaw": 276.0,
+   "scale": 0.94,
+   "group": "drift_pool"
+  },
+  {
+   "id": "FlowerBlue_012",
+   "kit": "FlowerBlue",
+   "pos": [
+    -298.7,
+    2.0,
+    -56.9
+   ],
+   "yaw": 231.0,
+   "scale": 1.07,
+   "group": "drift_pool"
+  },
+  {
+   "id": "FlowerBlue_013",
+   "kit": "FlowerBlue",
+   "pos": [
+    -294.6,
+    2.0,
+    -59.8
+   ],
+   "yaw": 54.0,
+   "scale": 1.18,
+   "group": "drift_pool"
+  },
+  {
+   "id": "FlowerBlue_014",
+   "kit": "FlowerBlue",
+   "pos": [
+    -293.0,
+    2.0,
+    -57.6
+   ],
+   "yaw": 13.0,
+   "scale": 0.84,
+   "group": "drift_pool"
+  },
+  {
+   "id": "FlowerBlue_015",
+   "kit": "FlowerBlue",
+   "pos": [
+    -292.1,
+    2.0,
+    -62.5
+   ],
+   "yaw": 137.0,
+   "scale": 0.99,
+   "group": "drift_pool"
+  },
+  {
+   "id": "FlowerBlue_016",
+   "kit": "FlowerBlue",
+   "pos": [
+    -290.0,
+    2.0,
+    -56.9
+   ],
+   "yaw": 105.0,
+   "scale": 1.13,
+   "group": "drift_pool"
+  },
+  {
+   "id": "FlowerBlue_017",
+   "kit": "FlowerBlue",
+   "pos": [
+    -287.7,
+    2.0,
+    -56.4
+   ],
+   "yaw": 223.0,
+   "scale": 1.0,
+   "group": "drift_pool"
+  },
+  {
+   "id": "FlowerBlue_018",
+   "kit": "FlowerBlue",
+   "pos": [
+    -290.8,
+    2.0,
+    -60.3
+   ],
+   "yaw": 109.0,
+   "scale": 1.15,
+   "group": "drift_pool"
+  },
+  {
+   "id": "FlowerYellow_011",
+   "kit": "FlowerYellow",
+   "pos": [
+    -296.4,
+    2.0,
+    -61.4
+   ],
+   "yaw": 224.0,
+   "scale": 0.99,
+   "group": "drift_pool"
+  },
+  {
+   "id": "FlowerYellow_012",
+   "kit": "FlowerYellow",
+   "pos": [
+    -290.9,
+    2.0,
+    -52.8
+   ],
+   "yaw": 131.0,
+   "scale": 1.01,
+   "group": "drift_pool"
+  },
+  {
+   "id": "FlowerPink_008",
+   "kit": "FlowerPink",
+   "pos": [
+    -336.2,
+    2.0,
+    -43.2
+   ],
+   "yaw": 71.0,
+   "scale": 1.19,
+   "group": "drift_sw"
+  },
+  {
+   "id": "FlowerPink_009",
+   "kit": "FlowerPink",
+   "pos": [
+    -338.4,
+    2.0,
+    -46.2
+   ],
+   "yaw": 98.0,
+   "scale": 0.97,
+   "group": "drift_sw"
+  },
+  {
+   "id": "FlowerPink_010",
+   "kit": "FlowerPink",
+   "pos": [
+    -328.0,
+    2.0,
+    -45.1
+   ],
+   "yaw": 96.0,
+   "scale": 1.03,
+   "group": "drift_sw"
+  },
+  {
+   "id": "FlowerPink_011",
+   "kit": "FlowerPink",
+   "pos": [
+    -327.6,
+    2.0,
+    -36.6
+   ],
+   "yaw": 88.0,
+   "scale": 0.97,
+   "group": "drift_sw"
+  },
+  {
+   "id": "FlowerPink_012",
+   "kit": "FlowerPink",
+   "pos": [
+    -334.7,
+    2.0,
+    -39.3
+   ],
+   "yaw": 47.0,
+   "scale": 1.08,
+   "group": "drift_sw"
+  },
+  {
+   "id": "FlowerPink_013",
+   "kit": "FlowerPink",
+   "pos": [
+    -336.3,
+    2.0,
+    -36.1
+   ],
+   "yaw": 59.0,
+   "scale": 0.97,
+   "group": "drift_sw"
+  },
+  {
+   "id": "FlowerPink_014",
+   "kit": "FlowerPink",
+   "pos": [
+    -333.8,
+    2.0,
+    -31.8
+   ],
+   "yaw": 121.0,
+   "scale": 0.84,
+   "group": "drift_sw"
+  },
+  {
+   "id": "FlowerPink_015",
+   "kit": "FlowerPink",
+   "pos": [
+    -338.1,
+    2.0,
+    -39.1
+   ],
+   "yaw": 189.0,
+   "scale": 1.16,
+   "group": "drift_sw"
+  },
+  {
+   "id": "FlowerWhite_025",
+   "kit": "FlowerWhite",
+   "pos": [
+    -332.8,
+    2.0,
+    -39.7
+   ],
+   "yaw": 211.0,
+   "scale": 0.82,
+   "group": "drift_sw"
+  },
+  {
+   "id": "FlowerWhite_026",
+   "kit": "FlowerWhite",
+   "pos": [
+    -334.0,
+    2.0,
+    -45.0
+   ],
+   "yaw": 44.0,
+   "scale": 0.91,
+   "group": "drift_sw"
+  },
+  {
+   "id": "FlowerWhite_027",
+   "kit": "FlowerWhite",
+   "pos": [
+    -338.0,
+    2.0,
+    -34.9
+   ],
+   "yaw": 21.0,
+   "scale": 0.97,
+   "group": "drift_sw"
+  },
+  {
+   "id": "FlowerYellow_013",
+   "kit": "FlowerYellow",
+   "pos": [
+    -266.6,
+    2.0,
+    -105.2
+   ],
+   "yaw": 341.0,
+   "scale": 0.83,
+   "group": "drift_ramp1"
+  },
+  {
+   "id": "FlowerYellow_014",
+   "kit": "FlowerYellow",
+   "pos": [
+    -262.1,
+    2.0,
+    -102.6
+   ],
+   "yaw": 241.0,
+   "scale": 1.16,
+   "group": "drift_ramp1"
+  },
+  {
+   "id": "FlowerYellow_015",
+   "kit": "FlowerYellow",
+   "pos": [
+    -266.5,
+    2.0,
+    -108.1
+   ],
+   "yaw": 187.0,
+   "scale": 0.95,
+   "group": "drift_ramp1"
+  },
+  {
+   "id": "FlowerYellow_016",
+   "kit": "FlowerYellow",
+   "pos": [
+    -264.0,
+    2.0,
+    -100.7
+   ],
+   "yaw": 44.0,
+   "scale": 1.16,
+   "group": "drift_ramp1"
+  },
+  {
+   "id": "FlowerYellow_017",
+   "kit": "FlowerYellow",
+   "pos": [
+    -263.3,
+    2.0,
+    -106.9
+   ],
+   "yaw": 348.0,
+   "scale": 0.93,
+   "group": "drift_ramp1"
+  },
+  {
+   "id": "FlowerWhite_028",
+   "kit": "FlowerWhite",
+   "pos": [
+    -263.1,
+    2.0,
+    -104.9
+   ],
+   "yaw": 252.0,
+   "scale": 0.98,
+   "group": "drift_ramp1"
+  },
+  {
+   "id": "FlowerWhite_029",
+   "kit": "FlowerWhite",
+   "pos": [
+    -266.0,
+    2.0,
+    -101.0
+   ],
+   "yaw": 16.0,
+   "scale": 0.87,
+   "group": "drift_ramp1"
+  },
+  {
+   "id": "FlowerWhite_030",
+   "kit": "FlowerWhite",
+   "pos": [
+    -322.8,
+    36.0,
+    -151.9
+   ],
+   "yaw": 14.0,
+   "scale": 1.19,
+   "group": "drift_oak"
+  },
+  {
+   "id": "FlowerWhite_031",
+   "kit": "FlowerWhite",
+   "pos": [
+    -321.0,
+    36.0,
+    -146.5
+   ],
+   "yaw": 177.0,
+   "scale": 1.13,
+   "group": "drift_oak"
+  },
+  {
+   "id": "FlowerWhite_032",
+   "kit": "FlowerWhite",
+   "pos": [
+    -323.4,
+    36.0,
+    -147.3
+   ],
+   "yaw": 227.0,
+   "scale": 1.05,
+   "group": "drift_oak"
+  },
+  {
+   "id": "FlowerWhite_033",
+   "kit": "FlowerWhite",
+   "pos": [
+    -326.1,
+    36.0,
+    -151.6
+   ],
+   "yaw": 53.0,
+   "scale": 0.82,
+   "group": "drift_oak"
+  },
+  {
+   "id": "FlowerWhite_034",
+   "kit": "FlowerWhite",
+   "pos": [
+    -323.8,
+    36.0,
+    -143.6
+   ],
+   "yaw": 333.0,
+   "scale": 0.97,
+   "group": "drift_oak"
+  },
+  {
+   "id": "FlowerWhite_035",
+   "kit": "FlowerWhite",
+   "pos": [
+    -317.3,
+    36.0,
+    -151.1
+   ],
+   "yaw": 139.0,
+   "scale": 1.06,
+   "group": "drift_oak"
+  },
+  {
+   "id": "FlowerWhite_036",
+   "kit": "FlowerWhite",
+   "pos": [
+    -319.2,
+    36.0,
+    -152.2
+   ],
+   "yaw": 72.0,
+   "scale": 1.05,
+   "group": "drift_oak"
+  },
+  {
+   "id": "FlowerWhite_037",
+   "kit": "FlowerWhite",
+   "pos": [
+    -327.6,
+    36.0,
+    -143.3
+   ],
+   "yaw": 45.0,
+   "scale": 0.9,
+   "group": "drift_oak"
+  },
+  {
+   "id": "FlowerWhite_038",
+   "kit": "FlowerWhite",
+   "pos": [
+    -325.6,
+    36.0,
+    -145.8
+   ],
+   "yaw": 275.0,
+   "scale": 1.07,
+   "group": "drift_oak"
+  },
+  {
+   "id": "FlowerBlue_019",
+   "kit": "FlowerBlue",
+   "pos": [
+    -325.9,
+    36.0,
+    -142.8
+   ],
+   "yaw": 292.0,
+   "scale": 0.85,
+   "group": "drift_oak"
+  },
+  {
+   "id": "FlowerBlue_020",
+   "kit": "FlowerBlue",
+   "pos": [
+    -327.4,
+    36.0,
+    -149.6
+   ],
+   "yaw": 266.0,
+   "scale": 1.04,
+   "group": "drift_oak"
+  },
+  {
+   "id": "FlowerBlue_021",
+   "kit": "FlowerBlue",
+   "pos": [
+    -320.7,
+    36.0,
+    -149.9
+   ],
+   "yaw": 207.0,
+   "scale": 1.02,
+   "group": "drift_oak"
+  },
+  {
+   "id": "FlowerBlue_022",
+   "kit": "FlowerBlue",
+   "pos": [
+    -327.1,
+    36.0,
+    -147.0
+   ],
+   "yaw": 41.0,
+   "scale": 0.95,
+   "group": "drift_oak"
+  },
+  {
+   "id": "FlowerWhite_039",
+   "kit": "FlowerWhite",
+   "pos": [
+    -328.8,
+    36.0,
+    -112.8
+   ],
+   "yaw": 70.0,
+   "scale": 0.95,
+   "group": "drift_oak_s"
+  },
+  {
+   "id": "FlowerWhite_040",
+   "kit": "FlowerWhite",
+   "pos": [
+    -337.3,
+    36.0,
+    -114.8
+   ],
+   "yaw": 87.0,
+   "scale": 0.81,
+   "group": "drift_oak_s"
+  },
+  {
+   "id": "FlowerWhite_041",
+   "kit": "FlowerWhite",
+   "pos": [
+    -331.1,
+    36.0,
+    -112.4
+   ],
+   "yaw": 208.0,
+   "scale": 0.93,
+   "group": "drift_oak_s"
+  },
+  {
+   "id": "FlowerWhite_042",
+   "kit": "FlowerWhite",
+   "pos": [
+    -329.9,
+    36.0,
+    -117.1
+   ],
+   "yaw": 189.0,
+   "scale": 1.03,
+   "group": "drift_oak_s"
+  },
+  {
+   "id": "FlowerWhite_043",
+   "kit": "FlowerWhite",
+   "pos": [
+    -327.9,
+    36.0,
+    -107.6
+   ],
+   "yaw": 25.0,
+   "scale": 0.89,
+   "group": "drift_oak_s"
+  },
+  {
+   "id": "FlowerWhite_044",
+   "kit": "FlowerWhite",
+   "pos": [
+    -333.7,
+    36.0,
+    -111.9
+   ],
+   "yaw": 229.0,
+   "scale": 1.14,
+   "group": "drift_oak_s"
+  },
+  {
+   "id": "FlowerWhite_045",
+   "kit": "FlowerWhite",
+   "pos": [
+    -326.4,
+    36.0,
+    -116.2
+   ],
+   "yaw": 270.0,
+   "scale": 0.92,
+   "group": "drift_oak_s"
+  },
+  {
+   "id": "FlowerWhite_046",
+   "kit": "FlowerWhite",
+   "pos": [
+    -329.7,
+    36.0,
+    -109.6
+   ],
+   "yaw": 121.0,
+   "scale": 0.81,
+   "group": "drift_oak_s"
+  },
+  {
+   "id": "FlowerPink_016",
+   "kit": "FlowerPink",
+   "pos": [
+    -327.1,
+    36.0,
+    -111.6
+   ],
+   "yaw": 39.0,
+   "scale": 0.97,
+   "group": "drift_oak_s"
+  },
+  {
+   "id": "FlowerPink_017",
+   "kit": "FlowerPink",
+   "pos": [
+    -332.3,
+    36.0,
+    -109.5
+   ],
+   "yaw": 2.0,
+   "scale": 1.08,
+   "group": "drift_oak_s"
+  },
+  {
+   "id": "FlowerPink_018",
+   "kit": "FlowerPink",
+   "pos": [
+    -325.1,
+    36.0,
+    -108.9
+   ],
+   "yaw": 16.0,
+   "scale": 0.93,
+   "group": "drift_oak_s"
+  },
+  {
+   "id": "FlowerYellow_018",
+   "kit": "FlowerYellow",
+   "pos": [
+    -310.2,
+    36.0,
+    -98.7
+   ],
+   "yaw": 251.0,
+   "scale": 1.1,
+   "group": "drift_spur"
+  },
+  {
+   "id": "FlowerYellow_019",
+   "kit": "FlowerYellow",
+   "pos": [
+    -312.8,
+    36.0,
+    -97.4
+   ],
+   "yaw": 314.0,
+   "scale": 1.0,
+   "group": "drift_spur"
+  },
+  {
+   "id": "FlowerYellow_020",
+   "kit": "FlowerYellow",
+   "pos": [
+    -314.1,
+    36.0,
+    -99.8
+   ],
+   "yaw": 279.0,
+   "scale": 0.97,
+   "group": "drift_spur"
+  },
+  {
+   "id": "FlowerYellow_021",
+   "kit": "FlowerYellow",
+   "pos": [
+    -310.2,
+    36.0,
+    -101.8
+   ],
+   "yaw": 79.0,
+   "scale": 1.0,
+   "group": "drift_spur"
+  },
+  {
+   "id": "FlowerYellow_022",
+   "kit": "FlowerYellow",
+   "pos": [
+    -312.3,
+    36.0,
+    -95.0
+   ],
+   "yaw": 335.0,
+   "scale": 0.81,
+   "group": "drift_spur"
+  },
+  {
+   "id": "FlowerWhite_047",
+   "kit": "FlowerWhite",
+   "pos": [
+    -312.4,
+    36.0,
+    -101.6
+   ],
+   "yaw": 201.0,
+   "scale": 0.97,
+   "group": "drift_spur"
+  },
+  {
+   "id": "FlowerWhite_048",
+   "kit": "FlowerWhite",
+   "pos": [
+    -310.7,
+    36.0,
+    -96.4
+   ],
+   "yaw": 198.0,
+   "scale": 0.97,
+   "group": "drift_spur"
+  },
+  {
+   "id": "FlowerBlue_023",
+   "kit": "FlowerBlue",
+   "pos": [
+    -262.6,
+    16.0,
+    -126.2
+   ],
+   "yaw": 31.0,
+   "scale": 0.89,
+   "group": "drift_wolf"
+  },
+  {
+   "id": "FlowerBlue_024",
+   "kit": "FlowerBlue",
+   "pos": [
+    -262.0,
+    16.0,
+    -122.7
+   ],
+   "yaw": 11.0,
+   "scale": 0.96,
+   "group": "drift_wolf"
+  },
+  {
+   "id": "FlowerBlue_025",
+   "kit": "FlowerBlue",
+   "pos": [
+    -265.2,
+    16.0,
+    -122.1
+   ],
+   "yaw": 172.0,
+   "scale": 1.04,
+   "group": "drift_wolf"
+  },
+  {
+   "id": "FlowerBlue_026",
+   "kit": "FlowerBlue",
+   "pos": [
+    -259.6,
+    16.0,
+    -123.7
+   ],
+   "yaw": 107.0,
+   "scale": 1.01,
+   "group": "drift_wolf"
+  },
+  {
+   "id": "FlowerBlue_027",
+   "kit": "FlowerBlue",
+   "pos": [
+    -263.4,
+    16.0,
+    -124.2
+   ],
+   "yaw": 262.0,
+   "scale": 1.04,
+   "group": "drift_wolf"
+  },
+  {
+   "id": "FlowerPink_019",
+   "kit": "FlowerPink",
+   "pos": [
+    -265.3,
+    16.0,
+    -126.6
+   ],
+   "yaw": 27.0,
+   "scale": 0.87,
+   "group": "drift_wolf"
+  },
+  {
+   "id": "FlowerPink_020",
+   "kit": "FlowerPink",
+   "pos": [
+    -264.6,
+    16.0,
+    -129.9
+   ],
+   "yaw": 165.0,
+   "scale": 1.08,
+   "group": "drift_wolf"
+  },
+  {
+   "id": "GrassTall_001",
+   "kit": "GrassTall",
+   "pos": [
+    -222.2,
+    2.0,
+    -22.2
+   ],
+   "yaw": 130.0,
+   "scale": 1.2,
+   "group": "tall_gate"
+  },
+  {
+   "id": "GrassTall_002",
+   "kit": "GrassTall",
+   "pos": [
+    -219.8,
+    2.0,
+    -23.6
+   ],
+   "yaw": 127.0,
+   "scale": 1.19,
+   "group": "tall_gate"
+  },
+  {
+   "id": "GrassTall_005",
+   "kit": "GrassTall",
+   "pos": [
+    -224.7,
+    2.0,
+    -23.5
+   ],
+   "yaw": 234.0,
+   "scale": 1.06,
+   "group": "tall_gate"
+  },
+  {
+   "id": "GrassTall_007",
+   "kit": "GrassTall",
+   "pos": [
+    -220.8,
+    2.0,
+    -26.2
+   ],
+   "yaw": 49.0,
+   "scale": 1.13,
+   "group": "tall_gate"
+  },
+  {
+   "id": "GrassTall_009",
+   "kit": "GrassTall",
+   "pos": [
+    -223.3,
+    2.0,
+    -27.5
+   ],
+   "yaw": 331.0,
+   "scale": 0.87,
+   "group": "tall_gate"
+  },
+  {
+   "id": "GrassSeed_002",
+   "kit": "GrassSeed",
+   "pos": [
+    -229.8,
+    2.0,
+    -27.1
+   ],
+   "yaw": 332.0,
+   "scale": 1.04,
+   "group": "tall_gate"
+  },
+  {
+   "id": "GrassShort_038",
+   "kit": "GrassShort",
+   "pos": [
+    -225.7,
+    2.0,
+    -26.1
+   ],
+   "yaw": 111.0,
+   "scale": 0.86,
+   "group": "tall_gate"
+  },
+  {
+   "id": "GrassShort_040",
+   "kit": "GrassShort",
+   "pos": [
+    -229.4,
+    2.0,
+    -23.1
+   ],
+   "yaw": 219.0,
+   "scale": 0.95,
+   "group": "tall_gate"
+  },
+  {
+   "id": "GrassTall_010",
+   "kit": "GrassTall",
+   "pos": [
+    -244.9,
+    2.0,
+    -21.3
+   ],
+   "yaw": 127.0,
+   "scale": 1.04,
+   "group": "tall_grove_s"
+  },
+  {
+   "id": "GrassTall_019",
+   "kit": "GrassTall",
+   "pos": [
+    -301.4,
+    2.0,
+    -27.3
+   ],
+   "yaw": 26.0,
+   "scale": 1.05,
+   "group": "tall_sw"
+  },
+  {
+   "id": "GrassSeed_007",
+   "kit": "GrassSeed",
+   "pos": [
+    -304.4,
+    2.0,
+    -26.1
+   ],
+   "yaw": 358.0,
+   "scale": 1.1,
+   "group": "tall_sw"
+  },
+  {
+   "id": "GrassShort_043",
+   "kit": "GrassShort",
+   "pos": [
+    -293.4,
+    2.0,
+    -26.5
+   ],
+   "yaw": 45.0,
+   "scale": 0.91,
+   "group": "tall_sw"
+  },
+  {
+   "id": "GrassTall_041",
+   "kit": "GrassTall",
+   "pos": [
+    -248.9,
+    2.0,
+    -97.1
+   ],
+   "yaw": 287.0,
+   "scale": 0.89,
+   "group": "tall_stream_n"
+  },
+  {
+   "id": "GrassTall_044",
+   "kit": "GrassTall",
+   "pos": [
+    -251.5,
+    2.0,
+    -95.8
+   ],
+   "yaw": 138.0,
+   "scale": 1.08,
+   "group": "tall_stream_n"
+  },
+  {
+   "id": "GrassSeed_011",
+   "kit": "GrassSeed",
+   "pos": [
+    -252.9,
+    2.0,
+    -90.8
+   ],
+   "yaw": 234.0,
+   "scale": 1.07,
+   "group": "tall_stream_n"
+  },
+  {
+   "id": "GrassShort_056",
+   "kit": "GrassShort",
+   "pos": [
+    -244.7,
+    2.0,
+    -97.5
+   ],
+   "yaw": 247.0,
+   "scale": 1.02,
+   "group": "tall_stream_n"
+  },
+  {
+   "id": "GrassTall_051",
+   "kit": "GrassTall",
+   "pos": [
+    -215.1,
+    2.0,
+    -77.2
+   ],
+   "yaw": 52.0,
+   "scale": 1.18,
+   "group": "tall_stream_e"
+  },
+  {
+   "id": "GrassTall_053",
+   "kit": "GrassTall",
+   "pos": [
+    -219.5,
+    2.0,
+    -78.1
+   ],
+   "yaw": 62.0,
+   "scale": 1.19,
+   "group": "tall_stream_e"
+  },
+  {
+   "id": "GrassTall_055",
+   "kit": "GrassTall",
+   "pos": [
+    -215.7,
+    2.0,
+    -79.8
+   ],
+   "yaw": 122.0,
+   "scale": 1.15,
+   "group": "tall_stream_e"
+  },
+  {
+   "id": "GrassSeed_016",
+   "kit": "GrassSeed",
+   "pos": [
+    -217.0,
+    2.0,
+    -74.4
+   ],
+   "yaw": 15.0,
+   "scale": 0.91,
+   "group": "tall_stream_e"
+  },
+  {
+   "id": "GrassShort_058",
+   "kit": "GrassShort",
+   "pos": [
+    -216.5,
+    2.0,
+    -82.3
+   ],
+   "yaw": 54.0,
+   "scale": 0.85,
+   "group": "tall_stream_e"
+  },
+  {
+   "id": "GrassTall_060",
+   "kit": "GrassTall",
+   "pos": [
+    -279.0,
+    2.0,
+    -90.8
+   ],
+   "yaw": 98.0,
+   "scale": 0.82,
+   "group": "tall_pool"
+  },
+  {
+   "id": "GrassShort_063",
+   "kit": "GrassShort",
+   "pos": [
+    -281.7,
+    2.0,
+    -87.0
+   ],
+   "yaw": 177.0,
+   "scale": 0.98,
+   "group": "tall_pool"
+  },
+  {
+   "id": "GrassShort_065",
+   "kit": "GrassShort",
+   "pos": [
+    -282.0,
+    2.0,
+    -92.2
+   ],
+   "yaw": 21.0,
+   "scale": 0.94,
+   "group": "tall_pool"
+  },
+  {
+   "id": "GrassTall_069",
+   "kit": "GrassTall",
+   "pos": [
+    -276.1,
+    16.0,
+    -162.8
+   ],
+   "yaw": 75.0,
+   "scale": 0.98,
+   "group": "tall_wolf"
+  },
+  {
+   "id": "GrassTall_070",
+   "kit": "GrassTall",
+   "pos": [
+    -267.3,
+    16.0,
+    -166.5
+   ],
+   "yaw": 179.0,
+   "scale": 1.16,
+   "group": "tall_wolf"
+  },
+  {
+   "id": "GrassTall_074",
+   "kit": "GrassTall",
+   "pos": [
+    -264.4,
+    16.0,
+    -155.4
+   ],
+   "yaw": 166.0,
+   "scale": 0.91,
+   "group": "tall_wolf"
+  },
+  {
+   "id": "GrassShort_068",
+   "kit": "GrassShort",
+   "pos": [
+    -278.1,
+    16.0,
+    -152.9
+   ],
+   "yaw": 96.0,
+   "scale": 0.94,
+   "group": "tall_wolf"
+  },
+  {
+   "id": "GrassShort_069",
+   "kit": "GrassShort",
+   "pos": [
+    -272.5,
+    16.0,
+    -164.4
+   ],
+   "yaw": 163.0,
+   "scale": 0.94,
+   "group": "tall_wolf"
+  },
+  {
+   "id": "GrassSeed_026",
+   "kit": "GrassSeed",
+   "pos": [
+    -322.4,
+    36.0,
+    -165.5
+   ],
+   "yaw": 13.0,
+   "scale": 1.06,
+   "group": "tall_hill_n"
+  },
+  {
+   "id": "GrassTall_095",
+   "kit": "GrassTall",
+   "pos": [
+    -351.5,
+    36.0,
+    -118.6
+   ],
+   "yaw": 81.0,
+   "scale": 0.95,
+   "group": "tall_hill_w"
+  },
+  {
+   "id": "GrassTall_096",
+   "kit": "GrassTall",
+   "pos": [
+    -355.3,
+    36.0,
+    -122.6
+   ],
+   "yaw": 353.0,
+   "scale": 0.93,
+   "group": "tall_hill_w"
+  },
+  {
+   "id": "GrassTall_100",
+   "kit": "GrassTall",
+   "pos": [
+    -356.0,
+    36.0,
+    -118.7
+   ],
+   "yaw": 327.0,
+   "scale": 1.16,
+   "group": "tall_hill_w"
+  },
+  {
+   "id": "GrassSeed_027",
+   "kit": "GrassSeed",
+   "pos": [
+    -356.3,
+    36.0,
+    -114.7
+   ],
+   "yaw": 197.0,
+   "scale": 0.83,
+   "group": "tall_hill_w"
+  },
+  {
+   "id": "GrassShort_081",
+   "kit": "GrassShort",
+   "pos": [
+    -352.5,
+    36.0,
+    -115.0
+   ],
+   "yaw": 210.0,
+   "scale": 0.82,
+   "group": "tall_hill_w"
+  },
+  {
+   "id": "GrassTall_105",
+   "kit": "GrassTall",
+   "pos": [
+    -341.7,
+    36.0,
+    -91.9
+   ],
+   "yaw": 21.0,
+   "scale": 1.03,
+   "group": "tall_hill_s"
+  },
+  {
+   "id": "GrassTall_107",
+   "kit": "GrassTall",
+   "pos": [
+    -335.0,
+    36.0,
+    -90.0
+   ],
+   "yaw": 267.0,
+   "scale": 1.07,
+   "group": "tall_hill_s"
+  },
+  {
+   "id": "GrassTall_109",
+   "kit": "GrassTall",
+   "pos": [
+    -344.7,
+    36.0,
+    -96.3
+   ],
+   "yaw": 344.0,
+   "scale": 1.14,
+   "group": "tall_hill_s"
+  },
+  {
+   "id": "GrassTall_112",
+   "kit": "GrassTall",
+   "pos": [
+    -333.4,
+    36.0,
+    -87.1
+   ],
+   "yaw": 317.0,
+   "scale": 1.02,
+   "group": "tall_hill_s"
+  },
+  {
+   "id": "GrassShort_085",
+   "kit": "GrassShort",
+   "pos": [
+    -340.6,
+    36.0,
+    -94.5
+   ],
+   "yaw": 9.0,
+   "scale": 1.06,
+   "group": "tall_hill_s"
+  },
+  {
+   "id": "GrassShort_086",
+   "kit": "GrassShort",
+   "pos": [
+    -331.1,
+    36.0,
+    -89.3
+   ],
+   "yaw": 63.0,
+   "scale": 0.93,
+   "group": "tall_hill_s"
+  },
+  {
+   "id": "BoulderC_201",
+   "kit": "BoulderC",
+   "pos": [
+    -305.0,
+    1.5,
+    -21.4
+   ],
+   "yaw": 304,
+   "scale": 0.95,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderA_201",
+   "kit": "BoulderA",
+   "pos": [
+    -302.8,
+    1.5,
+    -22.5
+   ],
+   "yaw": 19,
+   "scale": 0.68,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderC_202",
+   "kit": "BoulderC",
+   "pos": [
+    -287.5,
+    1.5,
+    -22.2
+   ],
+   "yaw": 81,
+   "scale": 1.08,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderA_202",
+   "kit": "BoulderA",
+   "pos": [
+    -290.3,
+    1.5,
+    -23.2
+   ],
+   "yaw": 298,
+   "scale": 0.89,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BushLow_201",
+   "kit": "BushLow",
+   "pos": [
+    -288.2,
+    2.0,
+    -24.7
+   ],
+   "yaw": 16,
+   "scale": 0.95,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderC_203",
+   "kit": "BoulderC",
+   "pos": [
+    -241.5,
+    1.5,
+    -22.2
+   ],
+   "yaw": 137,
+   "scale": 1.22,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderC_204",
+   "kit": "BoulderC",
+   "pos": [
+    -229.8,
+    1.5,
+    -22.7
+   ],
+   "yaw": 220,
+   "scale": 0.94,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderA_203",
+   "kit": "BoulderA",
+   "pos": [
+    -224.6,
+    1.5,
+    -23.2
+   ],
+   "yaw": 81,
+   "scale": 0.65,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BushRound_201",
+   "kit": "BushRound",
+   "pos": [
+    -226.7,
+    2.0,
+    -24.9
+   ],
+   "yaw": 107,
+   "scale": 1.06,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderC_205",
+   "kit": "BoulderC",
+   "pos": [
+    -275.1,
+    15.5,
+    -168.5
+   ],
+   "yaw": 137,
+   "scale": 1.05,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderA_204",
+   "kit": "BoulderA",
+   "pos": [
+    -274.2,
+    15.5,
+    -167.5
+   ],
+   "yaw": 332,
+   "scale": 1.06,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderC_206",
+   "kit": "BoulderC",
+   "pos": [
+    -264.4,
+    15.5,
+    -167.3
+   ],
+   "yaw": 337,
+   "scale": 1.48,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderA_205",
+   "kit": "BoulderA",
+   "pos": [
+    -263.2,
+    15.5,
+    -166.4
+   ],
+   "yaw": 83,
+   "scale": 0.84,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BushLow_202",
+   "kit": "BushLow",
+   "pos": [
+    -266.3,
+    16.0,
+    -164.7
+   ],
+   "yaw": 243,
+   "scale": 0.96,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderC_207",
+   "kit": "BoulderC",
+   "pos": [
+    -248.0,
+    15.5,
+    -166.9
+   ],
+   "yaw": 70,
+   "scale": 1.28,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderA_206",
+   "kit": "BoulderA",
+   "pos": [
+    -248.4,
+    15.5,
+    -165.9
+   ],
+   "yaw": 253,
+   "scale": 1.07,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BushLow_203",
+   "kit": "BushLow",
+   "pos": [
+    -250.9,
+    16.0,
+    -164.5
+   ],
+   "yaw": 179,
+   "scale": 0.86,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderC_208",
+   "kit": "BoulderC",
+   "pos": [
+    -233.7,
+    15.5,
+    -168.4
+   ],
+   "yaw": 275,
+   "scale": 1.03,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BushRound_202",
+   "kit": "BushRound",
+   "pos": [
+    -232.9,
+    16.0,
+    -166.0
+   ],
+   "yaw": 113,
+   "scale": 0.99,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderC_209",
+   "kit": "BoulderC",
+   "pos": [
+    -225.6,
+    15.5,
+    -167.9
+   ],
+   "yaw": 198,
+   "scale": 1.37,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderC_210",
+   "kit": "BoulderC",
+   "pos": [
+    -351.9,
+    35.5,
+    -166.8
+   ],
+   "yaw": 203,
+   "scale": 1.3,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BushRound_203",
+   "kit": "BushRound",
+   "pos": [
+    -347.5,
+    36.0,
+    -165.0
+   ],
+   "yaw": 49,
+   "scale": 0.89,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderC_211",
+   "kit": "BoulderC",
+   "pos": [
+    -338.2,
+    35.5,
+    -168.6
+   ],
+   "yaw": 111,
+   "scale": 1.22,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderA_207",
+   "kit": "BoulderA",
+   "pos": [
+    -338.8,
+    35.5,
+    -167.5
+   ],
+   "yaw": 39,
+   "scale": 0.8,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderC_212",
+   "kit": "BoulderC",
+   "pos": [
+    -317.7,
+    35.5,
+    -167.2
+   ],
+   "yaw": 51,
+   "scale": 1.38,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BushRound_204",
+   "kit": "BushRound",
+   "pos": [
+    -319.2,
+    36.0,
+    -164.3
+   ],
+   "yaw": 119,
+   "scale": 0.92,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderC_213",
+   "kit": "BoulderC",
+   "pos": [
+    -305.3,
+    35.5,
+    -167.6
+   ],
+   "yaw": 133,
+   "scale": 1.1,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderC_214",
+   "kit": "BoulderC",
+   "pos": [
+    -358.3,
+    35.5,
+    -160.9
+   ],
+   "yaw": 70,
+   "scale": 1.1,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderA_208",
+   "kit": "BoulderA",
+   "pos": [
+    -357.0,
+    35.5,
+    -158.2
+   ],
+   "yaw": 320,
+   "scale": 1.05,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BushRound_205",
+   "kit": "BushRound",
+   "pos": [
+    -355.5,
+    36.0,
+    -158.4
+   ],
+   "yaw": 355,
+   "scale": 0.94,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderC_215",
+   "kit": "BoulderC",
+   "pos": [
+    -357.1,
+    35.5,
+    -137.5
+   ],
+   "yaw": 154,
+   "scale": 1.45,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderA_209",
+   "kit": "BoulderA",
+   "pos": [
+    -356.4,
+    35.5,
+    -143.5
+   ],
+   "yaw": 88,
+   "scale": 1.07,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BushRound_206",
+   "kit": "BushRound",
+   "pos": [
+    -354.9,
+    36.0,
+    -143.6
+   ],
+   "yaw": 228,
+   "scale": 0.88,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderC_216",
+   "kit": "BoulderC",
+   "pos": [
+    -357.5,
+    35.5,
+    -129.3
+   ],
+   "yaw": 178,
+   "scale": 1.3,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderA_210",
+   "kit": "BoulderA",
+   "pos": [
+    -356.3,
+    35.5,
+    -130.6
+   ],
+   "yaw": 323,
+   "scale": 0.83,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BushRound_207",
+   "kit": "BushRound",
+   "pos": [
+    -355.2,
+    36.0,
+    -127.9
+   ],
+   "yaw": 123,
+   "scale": 0.99,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderC_217",
+   "kit": "BoulderC",
+   "pos": [
+    -356.6,
+    35.5,
+    -120.4
+   ],
+   "yaw": 23,
+   "scale": 0.94,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderA_211",
+   "kit": "BoulderA",
+   "pos": [
+    -355.8,
+    35.5,
+    -118.8
+   ],
+   "yaw": 252,
+   "scale": 0.78,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderC_218",
+   "kit": "BoulderC",
+   "pos": [
+    -357.0,
+    35.5,
+    -87.2
+   ],
+   "yaw": 17,
+   "scale": 1.2,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderA_212",
+   "kit": "BoulderA",
+   "pos": [
+    -356.1,
+    35.5,
+    -88.2
+   ],
+   "yaw": 153,
+   "scale": 0.81,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BushLow_204",
+   "kit": "BushLow",
+   "pos": [
+    -354.9,
+    36.0,
+    -91.3
+   ],
+   "yaw": 332,
+   "scale": 0.87,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderC_219",
+   "kit": "BoulderC",
+   "pos": [
+    -357.7,
+    35.5,
+    -77.9
+   ],
+   "yaw": 131,
+   "scale": 1.33,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderA_213",
+   "kit": "BoulderA",
+   "pos": [
+    -356.7,
+    35.5,
+    -78.2
+   ],
+   "yaw": 317,
+   "scale": 0.98,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BushRound_208",
+   "kit": "BushRound",
+   "pos": [
+    -355.0,
+    36,
+    -79.1
+   ],
+   "yaw": 224,
+   "scale": 0.88,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderC_220",
+   "kit": "BoulderC",
+   "pos": [
+    -357.2,
+    35.5,
+    -61.2
+   ],
+   "yaw": 86,
+   "scale": 1.36,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderA_214",
+   "kit": "BoulderA",
+   "pos": [
+    -356.1,
+    35.5,
+    -57.9
+   ],
+   "yaw": 329,
+   "scale": 0.94,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderC_221",
+   "kit": "BoulderC",
+   "pos": [
+    -213.1,
+    1.5,
+    -75.8
+   ],
+   "yaw": 38,
+   "scale": 1.03,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderA_215",
+   "kit": "BoulderA",
+   "pos": [
+    -214.1,
+    1.5,
+    -78.2
+   ],
+   "yaw": 188,
+   "scale": 0.99,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BushRound_209",
+   "kit": "BushRound",
+   "pos": [
+    -215.6,
+    2,
+    -78.3
+   ],
+   "yaw": 113,
+   "scale": 1.05,
+   "group": "bank_rubble"
+  },
+  {
+   "id": "BoulderA_216",
+   "kit": "BoulderA",
+   "pos": [
+    -341.0,
+    15.5,
+    -15.3
+   ],
+   "yaw": 179,
+   "scale": 1.7,
+   "group": "spur_thicket",
+   "note": "top of a grassy slope; collision needed"
+  },
+  {
+   "id": "BushRound_210",
+   "kit": "BushRound",
+   "pos": [
+    -343.0,
+    14,
+    -18.5
+   ],
+   "yaw": 3,
+   "scale": 1.15,
+   "group": "spur_thicket"
+  },
+  {
+   "id": "BoulderA_217",
+   "kit": "BoulderA",
+   "pos": [
+    -331.0,
+    15.5,
+    -15.4
+   ],
+   "yaw": 9,
+   "scale": 1.7,
+   "group": "spur_thicket",
+   "note": "top of a grassy slope; collision needed"
+  },
+  {
+   "id": "BushRound_211",
+   "kit": "BushRound",
+   "pos": [
+    -329.8,
+    14,
+    -18.5
+   ],
+   "yaw": 31,
+   "scale": 1.15,
+   "group": "spur_thicket"
+  },
+  {
+   "id": "BoulderA_218",
+   "kit": "BoulderA",
+   "pos": [
+    -321.0,
+    15.5,
+    -13.7
+   ],
+   "yaw": 160,
+   "scale": 1.7,
+   "group": "spur_thicket",
+   "note": "top of a grassy slope; collision needed"
+  },
+  {
+   "id": "BushRound_212",
+   "kit": "BushRound",
+   "pos": [
+    -320.7,
+    14,
+    -18.5
+   ],
+   "yaw": 91,
+   "scale": 1.15,
+   "group": "spur_thicket"
+  },
+  {
+   "id": "TreeBirchS_201",
+   "kit": "TreeBirchS",
+   "pos": [
+    -329,
+    16,
+    -13
+   ],
+   "yaw": 40,
+   "scale": 1.05,
+   "group": "spur_thicket"
+  },
+  {
+   "id": "BoulderA_219",
+   "kit": "BoulderA",
+   "pos": [
+    -269.0,
+    15.5,
+    -15.2
+   ],
+   "yaw": 2,
+   "scale": 1.4,
+   "group": "spur_thicket",
+   "note": "top of a grassy slope; collision needed"
+  },
+  {
+   "id": "BushRound_213",
+   "kit": "BushRound",
+   "pos": [
+    -267.2,
+    14,
+    -18.5
+   ],
+   "yaw": 298,
+   "scale": 1.15,
+   "group": "spur_thicket"
+  },
+  {
+   "id": "BoulderA_220",
+   "kit": "BoulderA",
+   "pos": [
+    -261.0,
+    15.5,
+    -14.1
+   ],
+   "yaw": 219,
+   "scale": 1.4,
+   "group": "spur_thicket",
+   "note": "top of a grassy slope; collision needed"
+  },
+  {
+   "id": "BushRound_214",
+   "kit": "BushRound",
+   "pos": [
+    -259.6,
+    14,
+    -18.5
+   ],
+   "yaw": 349,
+   "scale": 1.15,
+   "group": "spur_thicket"
+  },
+  {
+   "id": "TreeBirchS_202",
+   "kit": "TreeBirchS",
+   "pos": [
+    -263,
+    16,
+    -13
+   ],
+   "yaw": 40,
+   "scale": 1.05,
+   "group": "spur_thicket"
+  },
+  {
+   "id": "GrassShort_201",
+   "kit": "GrassShort",
+   "pos": [
+    -301,
+    41.6,
+    -98
+   ],
+   "yaw": 20,
+   "scale": 0.6,
+   "group": "spur_top",
+   "note": "on the viewpoint rock (G)"
+  },
+  {
+   "id": "GrassShort_202",
+   "kit": "GrassShort",
+   "pos": [
+    -305,
+    41.6,
+    -101.5
+   ],
+   "yaw": 140,
+   "scale": 0.66,
+   "group": "spur_top",
+   "note": "on the viewpoint rock (G)"
+  },
+  {
+   "id": "GrassTall_201",
+   "kit": "GrassTall",
+   "pos": [
+    -303,
+    41.6,
+    -103.5
+   ],
+   "yaw": 70,
+   "scale": 0.54,
+   "group": "spur_top",
+   "note": "on the viewpoint rock (G)"
+  },
+  {
+   "id": "FlowerYellow_201",
+   "kit": "FlowerYellow",
+   "pos": [
+    -300.5,
+    41.6,
+    -101
+   ],
+   "yaw": 10,
+   "scale": 0.6,
+   "group": "spur_top",
+   "note": "on the viewpoint rock (G)"
+  },
+  {
+   "id": "FlowerYellow_202",
+   "kit": "FlowerYellow",
+   "pos": [
+    -304.5,
+    41.6,
+    -97.5
+   ],
+   "yaw": 200,
+   "scale": 0.66,
+   "group": "spur_top",
+   "note": "on the viewpoint rock (G)"
+  },
+  {
+   "id": "FlowerWhite_201",
+   "kit": "FlowerWhite",
+   "pos": [
+    -302,
+    41.6,
+    -100
+   ],
+   "yaw": 90,
+   "scale": 0.54,
+   "group": "spur_top",
+   "note": "on the viewpoint rock (G)"
+  }
+ ]
+}

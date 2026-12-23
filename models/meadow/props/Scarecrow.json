@@ -1,0 +1,42 @@
+{
+ "model": "Scarecrow",
+ "file": "Scarecrow.glb",
+ "pivot": "ground level, centre; LookVector (-Z) = front (the mill's sails, the bridge's south side)",
+ "bbox_min": [
+  -2.564,
+  -1.0,
+  -1.902
+ ],
+ "bbox_max": [
+  2.65,
+  10.9,
+  1.902
+ ],
+ "tris": 298,
+ "collision": [
+  {
+   "name": "Pole",
+   "pos": [
+    0.0,
+    4.5,
+    -0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    1.2,
+    9.0,
+    1.2
+   ]
+  }
+ ],
+ "spots": {}
+}

@@ -1,0 +1,1666 @@
+{
+ "OakS": {
+  "file": "OakS.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 1208,
+  "parts": [
+   {
+    "part": "Trunk",
+    "material": "bark",
+    "tris": 486,
+    "size": [
+     6.28,
+     9.09,
+     6.34
+    ],
+    "min": [
+     -3.69,
+     -0.4,
+     -3.19
+    ],
+    "collision": true,
+    "roblox": "TextureID only (keeps vertex shading)"
+   },
+   {
+    "part": "Crown",
+    "material": "leaf_oak",
+    "tris": 562,
+    "size": [
+     16.35,
+     6.97,
+     13.09
+    ],
+    "min": [
+     -10.07,
+     4.48,
+     -5.8
+    ],
+    "collision": false,
+    "roblox": "SurfaceAppearance ColorMap=TextureID, AlphaMode=Transparency, DoubleSided"
+   },
+   {
+    "part": "CrownInner",
+    "material": "vc",
+    "tris": 160,
+    "size": [
+     10.31,
+     4.31,
+     9.01
+    ],
+    "min": [
+     -5.6,
+     5.91,
+     -4.05
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "111658667781629"
+ },
+ "OakM": {
+  "file": "OakM.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 1212,
+  "parts": [
+   {
+    "part": "Trunk",
+    "material": "bark",
+    "tris": 486,
+    "size": [
+     9.74,
+     14.05,
+     10.12
+    ],
+    "min": [
+     -4.4,
+     -0.4,
+     -5.42
+    ],
+    "collision": true,
+    "roblox": "TextureID only (keeps vertex shading)"
+   },
+   {
+    "part": "Crown",
+    "material": "leaf_oak",
+    "tris": 560,
+    "size": [
+     23.3,
+     10.97,
+     24.0
+    ],
+    "min": [
+     -8.88,
+     6.74,
+     -10.36
+    ],
+    "collision": false,
+    "roblox": "SurfaceAppearance ColorMap=TextureID, AlphaMode=Transparency, DoubleSided"
+   },
+   {
+    "part": "CrownInner",
+    "material": "vc",
+    "tris": 166,
+    "size": [
+     14.26,
+     6.97,
+     15.02
+    ],
+    "min": [
+     -6.39,
+     9.13,
+     -7.86
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "137571054047370"
+ },
+ "OakL": {
+  "file": "OakL.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 1792,
+  "parts": [
+   {
+    "part": "Trunk",
+    "material": "bark",
+    "tris": 486,
+    "size": [
+     16.09,
+     20.26,
+     14.95
+    ],
+    "min": [
+     -7.73,
+     -0.4,
+     -7.08
+    ],
+    "collision": true,
+    "roblox": "TextureID only (keeps vertex shading)"
+   },
+   {
+    "part": "Crown",
+    "material": "leaf_oak",
+    "tris": 1012,
+    "size": [
+     30.07,
+     16.29,
+     36.44
+    ],
+    "min": [
+     -13.94,
+     10.0,
+     -20.69
+    ],
+    "collision": false,
+    "roblox": "SurfaceAppearance ColorMap=TextureID, AlphaMode=Transparency, DoubleSided"
+   },
+   {
+    "part": "CrownInner",
+    "material": "vc",
+    "tris": 294,
+    "size": [
+     23.74,
+     10.44,
+     29.33
+    ],
+    "min": [
+     -11.31,
+     13.13,
+     -17.01
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "89476914113137"
+ },
+ "BirchS": {
+  "file": "BirchS.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 1166,
+  "parts": [
+   {
+    "part": "Trunk",
+    "material": "vc",
+    "tris": 322,
+    "size": [
+     4.68,
+     10.52,
+     3.24
+    ],
+    "min": [
+     -2.54,
+     -0.31,
+     -2.63
+    ],
+    "collision": true,
+    "roblox": "vertex colour only"
+   },
+   {
+    "part": "Crown",
+    "material": "leaf_birch",
+    "tris": 674,
+    "size": [
+     10.5,
+     13.04,
+     7.64
+    ],
+    "min": [
+     -5.28,
+     3.02,
+     -4.73
+    ],
+    "collision": false,
+    "roblox": "SurfaceAppearance ColorMap=TextureID, AlphaMode=Transparency, DoubleSided"
+   },
+   {
+    "part": "CrownInner",
+    "material": "vc",
+    "tris": 170,
+    "size": [
+     7.85,
+     10.09,
+     5.92
+    ],
+    "min": [
+     -3.96,
+     4.18,
+     -3.93
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "104614023225688"
+ },
+ "BirchM": {
+  "file": "BirchM.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 1170,
+  "parts": [
+   {
+    "part": "Trunk",
+    "material": "vc",
+    "tris": 322,
+    "size": [
+     7.21,
+     15.63,
+     5.54
+    ],
+    "min": [
+     -2.6,
+     -0.31,
+     -0.9
+    ],
+    "collision": true,
+    "roblox": "vertex colour only"
+   },
+   {
+    "part": "Crown",
+    "material": "leaf_birch",
+    "tris": 696,
+    "size": [
+     15.26,
+     18.84,
+     12.54
+    ],
+    "min": [
+     -6.66,
+     4.86,
+     -4.18
+    ],
+    "collision": false,
+    "roblox": "SurfaceAppearance ColorMap=TextureID, AlphaMode=Transparency, DoubleSided"
+   },
+   {
+    "part": "CrownInner",
+    "material": "vc",
+    "tris": 152,
+    "size": [
+     9.28,
+     14.68,
+     7.85
+    ],
+    "min": [
+     -3.65,
+     6.41,
+     -1.92
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "71793615614990"
+ },
+ "BirchL": {
+  "file": "BirchL.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 1712,
+  "parts": [
+   {
+    "part": "Trunk",
+    "material": "vc",
+    "tris": 322,
+    "size": [
+     9.36,
+     20.74,
+     6.92
+    ],
+    "min": [
+     -3.86,
+     -0.32,
+     -3.12
+    ],
+    "collision": true,
+    "roblox": "vertex colour only"
+   },
+   {
+    "part": "Crown",
+    "material": "leaf_birch",
+    "tris": 1090,
+    "size": [
+     20.02,
+     26.33,
+     16.63
+    ],
+    "min": [
+     -9.03,
+     6.38,
+     -7.43
+    ],
+    "collision": false,
+    "roblox": "SurfaceAppearance ColorMap=TextureID, AlphaMode=Transparency, DoubleSided"
+   },
+   {
+    "part": "CrownInner",
+    "material": "vc",
+    "tris": 300,
+    "size": [
+     15.17,
+     21.6,
+     11.96
+    ],
+    "min": [
+     -6.98,
+     8.58,
+     -5.27
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "80623277851244"
+ },
+ "FirS": {
+  "file": "FirS.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 1054,
+  "parts": [
+   {
+    "part": "Trunk",
+    "material": "bark",
+    "tris": 108,
+    "size": [
+     1.59,
+     13.22,
+     1.56
+    ],
+    "min": [
+     -0.72,
+     -0.3,
+     -0.67
+    ],
+    "collision": true,
+    "roblox": "TextureID only (keeps vertex shading)"
+   },
+   {
+    "part": "Crown",
+    "material": "needle",
+    "tris": 776,
+    "size": [
+     9.4,
+     16.28,
+     9.5
+    ],
+    "min": [
+     -4.66,
+     -0.09,
+     -4.84
+    ],
+    "collision": false,
+    "roblox": "SurfaceAppearance ColorMap=TextureID, AlphaMode=Transparency, DoubleSided"
+   },
+   {
+    "part": "CrownInner",
+    "material": "vc",
+    "tris": 170,
+    "size": [
+     2.14,
+     13.03,
+     2.09
+    ],
+    "min": [
+     -1.07,
+     2.08,
+     -1.03
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "134339823770798"
+ },
+ "FirM": {
+  "file": "FirM.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 1052,
+  "parts": [
+   {
+    "part": "Trunk",
+    "material": "bark",
+    "tris": 108,
+    "size": [
+     2.64,
+     21.29,
+     2.23
+    ],
+    "min": [
+     -1.18,
+     -0.3,
+     -1.07
+    ],
+    "collision": true,
+    "roblox": "TextureID only (keeps vertex shading)"
+   },
+   {
+    "part": "Crown",
+    "material": "needle",
+    "tris": 774,
+    "size": [
+     14.89,
+     26.75,
+     15.48
+    ],
+    "min": [
+     -7.52,
+     -0.55,
+     -7.63
+    ],
+    "collision": false,
+    "roblox": "SurfaceAppearance ColorMap=TextureID, AlphaMode=Transparency, DoubleSided"
+   },
+   {
+    "part": "CrownInner",
+    "material": "vc",
+    "tris": 170,
+    "size": [
+     3.47,
+     21.17,
+     3.4
+    ],
+    "min": [
+     -1.74,
+     3.38,
+     -1.67
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "114178910714537"
+ },
+ "FirL": {
+  "file": "FirL.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 1756,
+  "parts": [
+   {
+    "part": "Trunk",
+    "material": "bark",
+    "tris": 108,
+    "size": [
+     3.74,
+     30.98,
+     3.84
+    ],
+    "min": [
+     -1.56,
+     -0.3,
+     -2.17
+    ],
+    "collision": true,
+    "roblox": "TextureID only (keeps vertex shading)"
+   },
+   {
+    "part": "Crown",
+    "material": "needle",
+    "tris": 1360,
+    "size": [
+     22.93,
+     38.01,
+     22.65
+    ],
+    "min": [
+     -11.05,
+     0.25,
+     -10.96
+    ],
+    "collision": false,
+    "roblox": "SurfaceAppearance ColorMap=TextureID, AlphaMode=Transparency, DoubleSided"
+   },
+   {
+    "part": "CrownInner",
+    "material": "vc",
+    "tris": 288,
+    "size": [
+     5.03,
+     27.41,
+     5.03
+    ],
+    "min": [
+     -2.51,
+     4.95,
+     -2.51
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "92430367452232"
+ },
+ "OakL_far": {
+  "file": "OakL_far.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 368,
+  "parts": [
+   {
+    "part": "Trunk",
+    "material": "bark",
+    "tris": 110,
+    "size": [
+     15.98,
+     20.29,
+     14.85
+    ],
+    "min": [
+     -7.63,
+     -0.4,
+     -7.0
+    ],
+    "collision": true,
+    "roblox": "TextureID only (keeps vertex shading)"
+   },
+   {
+    "part": "Crown",
+    "material": "leaf_oak",
+    "tris": 168,
+    "size": [
+     32.72,
+     17.45,
+     39.88
+    ],
+    "min": [
+     -15.53,
+     8.97,
+     -22.19
+    ],
+    "collision": false,
+    "roblox": "SurfaceAppearance ColorMap=TextureID, AlphaMode=Transparency, DoubleSided"
+   },
+   {
+    "part": "CrownInner",
+    "material": "vc",
+    "tris": 90,
+    "size": [
+     23.53,
+     10.62,
+     28.77
+    ],
+    "min": [
+     -11.79,
+     13.1,
+     -16.57
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "76079473048485"
+ },
+ "OakM_far": {
+  "file": "OakM_far.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 364,
+  "parts": [
+   {
+    "part": "Trunk",
+    "material": "bark",
+    "tris": 110,
+    "size": [
+     9.7,
+     14.07,
+     9.99
+    ],
+    "min": [
+     -4.36,
+     -0.39,
+     -5.36
+    ],
+    "collision": true,
+    "roblox": "TextureID only (keeps vertex shading)"
+   },
+   {
+    "part": "Crown",
+    "material": "leaf_oak",
+    "tris": 164,
+    "size": [
+     26.31,
+     12.77,
+     24.35
+    ],
+    "min": [
+     -10.62,
+     6.08,
+     -11.62
+    ],
+    "collision": false,
+    "roblox": "SurfaceAppearance ColorMap=TextureID, AlphaMode=Transparency, DoubleSided"
+   },
+   {
+    "part": "CrownInner",
+    "material": "vc",
+    "tris": 90,
+    "size": [
+     17.48,
+     7.3,
+     18.17
+    ],
+    "min": [
+     -6.15,
+     8.99,
+     -7.69
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "82592426025883"
+ },
+ "BirchL_far": {
+  "file": "BirchL_far.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 382,
+  "parts": [
+   {
+    "part": "Trunk",
+    "material": "vc",
+    "tris": 110,
+    "size": [
+     9.41,
+     20.74,
+     6.88
+    ],
+    "min": [
+     -3.87,
+     -0.32,
+     -3.05
+    ],
+    "collision": true,
+    "roblox": "vertex colour only"
+   },
+   {
+    "part": "Crown",
+    "material": "leaf_birch",
+    "tris": 182,
+    "size": [
+     22.25,
+     30.54,
+     19.05
+    ],
+    "min": [
+     -10.09,
+     5.93,
+     -8.07
+    ],
+    "collision": false,
+    "roblox": "SurfaceAppearance ColorMap=TextureID, AlphaMode=Transparency, DoubleSided"
+   },
+   {
+    "part": "CrownInner",
+    "material": "vc",
+    "tris": 90,
+    "size": [
+     15.02,
+     21.36,
+     11.89
+    ],
+    "min": [
+     -6.88,
+     8.74,
+     -5.35
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "97466538633940"
+ },
+ "FirL_far": {
+  "file": "FirL_far.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 418,
+  "parts": [
+   {
+    "part": "Trunk",
+    "material": "bark",
+    "tris": 108,
+    "size": [
+     3.74,
+     30.98,
+     3.84
+    ],
+    "min": [
+     -1.56,
+     -0.3,
+     -2.17
+    ],
+    "collision": true,
+    "roblox": "TextureID only (keeps vertex shading)"
+   },
+   {
+    "part": "Crown",
+    "material": "needle",
+    "tris": 220,
+    "size": [
+     23.83,
+     41.35,
+     24.79
+    ],
+    "min": [
+     -11.51,
+     -1.8,
+     -12.46
+    ],
+    "collision": false,
+    "roblox": "SurfaceAppearance ColorMap=TextureID, AlphaMode=Transparency, DoubleSided"
+   },
+   {
+    "part": "CrownInner",
+    "material": "vc",
+    "tris": 90,
+    "size": [
+     4.37,
+     27.19,
+     4.54
+    ],
+    "min": [
+     -2.18,
+     4.97,
+     -2.36
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "123714882501498"
+ },
+ "FirM_far": {
+  "file": "FirM_far.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 418,
+  "parts": [
+   {
+    "part": "Trunk",
+    "material": "bark",
+    "tris": 108,
+    "size": [
+     2.64,
+     21.29,
+     2.23
+    ],
+    "min": [
+     -1.18,
+     -0.3,
+     -1.07
+    ],
+    "collision": true,
+    "roblox": "TextureID only (keeps vertex shading)"
+   },
+   {
+    "part": "Crown",
+    "material": "needle",
+    "tris": 220,
+    "size": [
+     17.45,
+     28.32,
+     16.87
+    ],
+    "min": [
+     -7.84,
+     -1.31,
+     -8.46
+    ],
+    "collision": false,
+    "roblox": "SurfaceAppearance ColorMap=TextureID, AlphaMode=Transparency, DoubleSided"
+   },
+   {
+    "part": "CrownInner",
+    "material": "vc",
+    "tris": 90,
+    "size": [
+     3.04,
+     18.6,
+     3.11
+    ],
+    "min": [
+     -1.49,
+     3.4,
+     -1.62
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "110400640947146"
+ },
+ "BushRound": {
+  "file": "BushRound.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 456,
+  "parts": [
+   {
+    "part": "BushRound",
+    "material": "leaf_oak",
+    "tris": 324,
+    "size": [
+     10.81,
+     6.71,
+     10.51
+    ],
+    "min": [
+     -5.67,
+     -0.01,
+     -5.5
+    ],
+    "collision": false,
+    "roblox": "SurfaceAppearance ColorMap=TextureID, AlphaMode=Transparency, DoubleSided"
+   },
+   {
+    "part": "Inner",
+    "material": "vc",
+    "tris": 132,
+    "size": [
+     6.98,
+     3.9,
+     6.55
+    ],
+    "min": [
+     -3.15,
+     1.21,
+     -3.32
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "92961036738474"
+ },
+ "BushFlower": {
+  "file": "BushFlower.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 552,
+  "parts": [
+   {
+    "part": "BushFlower",
+    "material": "leaf_oak",
+    "tris": 196,
+    "size": [
+     9.32,
+     5.56,
+     7.78
+    ],
+    "min": [
+     -5.0,
+     -0.32,
+     -3.58
+    ],
+    "collision": false,
+    "roblox": "SurfaceAppearance ColorMap=TextureID, AlphaMode=Transparency, DoubleSided"
+   },
+   {
+    "part": "Inner",
+    "material": "vc",
+    "tris": 136,
+    "size": [
+     4.48,
+     3.52,
+     4.15
+    ],
+    "min": [
+     -2.38,
+     1.13,
+     -2.08
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   },
+   {
+    "part": "Buds",
+    "material": "vc",
+    "tris": 220,
+    "size": [
+     6.36,
+     2.77,
+     5.99
+    ],
+    "min": [
+     -3.64,
+     1.9,
+     -3.2
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "91315322016500"
+ },
+ "BushLow": {
+  "file": "BushLow.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 388,
+  "parts": [
+   {
+    "part": "BushLow",
+    "material": "leaf_oak",
+    "tris": 248,
+    "size": [
+     15.62,
+     6.26,
+     6.13
+    ],
+    "min": [
+     -7.7,
+     -0.12,
+     -2.86
+    ],
+    "collision": false,
+    "roblox": "SurfaceAppearance ColorMap=TextureID, AlphaMode=Transparency, DoubleSided"
+   },
+   {
+    "part": "Inner",
+    "material": "vc",
+    "tris": 140,
+    "size": [
+     11.67,
+     2.72,
+     3.33
+    ],
+    "min": [
+     -5.82,
+     1.03,
+     -1.65
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "87943911033120"
+ },
+ "CliffWall": {
+  "file": "CliffWall.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 1382,
+  "parts": [
+   {
+    "part": "CliffWall",
+    "material": "rock",
+    "tris": 754,
+    "size": [
+     17.65,
+     12.88,
+     10.59
+    ],
+    "min": [
+     -8.96,
+     -0.0,
+     -4.91
+    ],
+    "collision": true,
+    "roblox": "TextureID only (keeps vertex shading)"
+   },
+   {
+    "part": "Turf",
+    "material": "vc",
+    "tris": 628,
+    "size": [
+     18.25,
+     4.35,
+     9.8
+    ],
+    "min": [
+     -9.24,
+     8.7,
+     -4.03
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "115362138443264"
+ },
+ "CliffWallB": {
+  "file": "CliffWallB.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 999,
+  "parts": [
+   {
+    "part": "CliffWallb",
+    "material": "rock",
+    "tris": 554,
+    "size": [
+     17.09,
+     13.25,
+     9.59
+    ],
+    "min": [
+     -8.62,
+     0.0,
+     -4.87
+    ],
+    "collision": true,
+    "roblox": "TextureID only (keeps vertex shading)"
+   },
+   {
+    "part": "Turf",
+    "material": "vc",
+    "tris": 445,
+    "size": [
+     17.01,
+     5.38,
+     8.89
+    ],
+    "min": [
+     -8.95,
+     8.05,
+     -3.9
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "97666311959963"
+ },
+ "CliffTall": {
+  "file": "CliffTall.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 1043,
+  "parts": [
+   {
+    "part": "CliffTall",
+    "material": "rock",
+    "tris": 548,
+    "size": [
+     17.16,
+     25.81,
+     11.38
+    ],
+    "min": [
+     -8.49,
+     0.0,
+     -5.38
+    ],
+    "collision": true,
+    "roblox": "TextureID only (keeps vertex shading)"
+   },
+   {
+    "part": "Turf",
+    "material": "vc",
+    "tris": 495,
+    "size": [
+     17.55,
+     5.71,
+     10.75
+    ],
+    "min": [
+     -8.71,
+     20.28,
+     -5.37
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "136924679601814"
+ },
+ "CliffCorner": {
+  "file": "CliffCorner.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 969,
+  "parts": [
+   {
+    "part": "CliffCorner",
+    "material": "rock",
+    "tris": 444,
+    "size": [
+     14.12,
+     13.46,
+     13.18
+    ],
+    "min": [
+     -7.08,
+     -0.0,
+     -7.29
+    ],
+    "collision": true,
+    "roblox": "TextureID only (keeps vertex shading)"
+   },
+   {
+    "part": "Turf",
+    "material": "vc",
+    "tris": 525,
+    "size": [
+     14.38,
+     6.43,
+     12.33
+    ],
+    "min": [
+     -7.27,
+     7.2,
+     -6.71
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "122179997030894"
+ },
+ "CliffSpur": {
+  "file": "CliffSpur.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 630,
+  "parts": [
+   {
+    "part": "CliffSpur",
+    "material": "rock",
+    "tris": 584,
+    "size": [
+     13.49,
+     34.92,
+     12.41
+    ],
+    "min": [
+     -6.74,
+     -0.0,
+     -6.18
+    ],
+    "collision": true,
+    "roblox": "TextureID only (keeps vertex shading)"
+   },
+   {
+    "part": "Turf",
+    "material": "vc",
+    "tris": 46,
+    "size": [
+     14.28,
+     2.1,
+     13.01
+    ],
+    "min": [
+     -7.13,
+     32.99,
+     -6.35
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "75585889540242"
+ },
+ "Waterfall": {
+  "file": "Waterfall.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 1326,
+  "parts": [
+   {
+    "part": "Sheets",
+    "material": "water",
+    "tris": 768,
+    "size": [
+     11.58,
+     35.4,
+     5.25
+    ],
+    "min": [
+     -6.06,
+     0.2,
+     -4.85
+    ],
+    "collision": false,
+    "roblox": "SurfaceAppearance ColorMap=TextureID, AlphaMode=Transparency"
+   },
+   {
+    "part": "Foam",
+    "material": "foam",
+    "tris": 38,
+    "size": [
+     16.2,
+     4.01,
+     28.9
+    ],
+    "min": [
+     -8.1,
+     -0.55,
+     -25.0
+    ],
+    "collision": false,
+    "roblox": "SurfaceAppearance ColorMap=TextureID, AlphaMode=Transparency"
+   },
+   {
+    "part": "Mist",
+    "material": "mist",
+    "tris": 14,
+    "size": [
+     15.44,
+     11.15,
+     4.32
+    ],
+    "min": [
+     -7.83,
+     -2.12,
+     -7.23
+    ],
+    "collision": false,
+    "roblox": "SurfaceAppearance ColorMap=TextureID, AlphaMode=Transparency"
+   },
+   {
+    "part": "Rocks",
+    "material": "vc",
+    "tris": 506,
+    "size": [
+     23.16,
+     36.83,
+     9.98
+    ],
+    "min": [
+     -11.64,
+     -0.71,
+     -8.25
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "94028302348999"
+ },
+ "GiantOak": {
+  "file": "GiantOak.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 18802,
+  "parts": [
+   {
+    "part": "Bark",
+    "material": "vc",
+    "tris": 9292,
+    "size": [
+     51.88,
+     61.83,
+     47.34
+    ],
+    "min": [
+     -24.66,
+     -2.71,
+     -21.8
+    ],
+    "collision": true,
+    "roblox": "vertex colour only"
+   },
+   {
+    "part": "Crown",
+    "material": "leaf_oak",
+    "tris": 7640,
+    "size": [
+     71.77,
+     47.13,
+     70.23
+    ],
+    "min": [
+     -33.53,
+     36.97,
+     -37.02
+    ],
+    "collision": false,
+    "roblox": "SurfaceAppearance ColorMap=TextureID, AlphaMode=Transparency, DoubleSided"
+   },
+   {
+    "part": "CrownInner",
+    "material": "vc",
+    "tris": 1870,
+    "size": [
+     58.96,
+     33.66,
+     56.22
+    ],
+    "min": [
+     -28.38,
+     41.82,
+     -30.39
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "93094309693297"
+ },
+ "FlowersDaisy": {
+  "file": "FlowersDaisy.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 159,
+  "parts": [
+   {
+    "part": "FlowersDaisy",
+    "material": "vc",
+    "tris": 159,
+    "size": [
+     1.75,
+     1.53,
+     1.47
+    ],
+    "min": [
+     -0.76,
+     -0.05,
+     -0.82
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "124589886959944"
+ },
+ "FlowersButtercup": {
+  "file": "FlowersButtercup.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 153,
+  "parts": [
+   {
+    "part": "FlowersButtercup",
+    "material": "vc",
+    "tris": 153,
+    "size": [
+     1.5,
+     1.15,
+     1.22
+    ],
+    "min": [
+     -0.78,
+     -0.05,
+     -0.82
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "74034540207390"
+ },
+ "FlowersLavender": {
+  "file": "FlowersLavender.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 124,
+  "parts": [
+   {
+    "part": "FlowersLavender",
+    "material": "vc",
+    "tris": 124,
+    "size": [
+     0.92,
+     1.91,
+     1.31
+    ],
+    "min": [
+     -0.5,
+     -0.05,
+     -0.65
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "135930750705314"
+ },
+ "FlowersPoppy": {
+  "file": "FlowersPoppy.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 105,
+  "parts": [
+   {
+    "part": "FlowersPoppy",
+    "material": "vc",
+    "tris": 105,
+    "size": [
+     1.26,
+     1.49,
+     1.7
+    ],
+    "min": [
+     -0.4,
+     -0.05,
+     -0.8
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "104107271280669"
+ },
+ "FlowersPink": {
+  "file": "FlowersPink.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 144,
+  "parts": [
+   {
+    "part": "FlowersPink",
+    "material": "vc",
+    "tris": 144,
+    "size": [
+     1.36,
+     1.46,
+     1.64
+    ],
+    "min": [
+     -0.98,
+     -0.05,
+     -0.88
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "90428230329651"
+ },
+ "FlowersBlue": {
+  "file": "FlowersBlue.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 153,
+  "parts": [
+   {
+    "part": "FlowersBlue",
+    "material": "vc",
+    "tris": 153,
+    "size": [
+     1.6,
+     1.34,
+     1.24
+    ],
+    "min": [
+     -0.77,
+     -0.05,
+     -0.7
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "77376235236890"
+ },
+ "BoulderA": {
+  "file": "BoulderA.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 48,
+  "parts": [
+   {
+    "part": "BoulderA",
+    "material": "vc",
+    "tris": 48,
+    "size": [
+     3.59,
+     2.12,
+     2.88
+    ],
+    "min": [
+     -1.6,
+     0.0,
+     -1.61
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "87076029933872"
+ },
+ "BoulderB": {
+  "file": "BoulderB.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 64,
+  "parts": [
+   {
+    "part": "BoulderB",
+    "material": "vc",
+    "tris": 64,
+    "size": [
+     6.58,
+     3.61,
+     6.0
+    ],
+    "min": [
+     -3.11,
+     0.0,
+     -3.07
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "84233478111514"
+ },
+ "BoulderC": {
+  "file": "BoulderC.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 130,
+  "parts": [
+   {
+    "part": "BoulderC",
+    "material": "vc",
+    "tris": 130,
+    "size": [
+     12.31,
+     5.84,
+     8.78
+    ],
+    "min": [
+     -5.54,
+     0.0,
+     -4.21
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "103582327362123"
+ },
+ "BoulderD": {
+  "file": "BoulderD.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 140,
+  "parts": [
+   {
+    "part": "BoulderD",
+    "material": "vc",
+    "tris": 140,
+    "size": [
+     17.98,
+     8.49,
+     11.73
+    ],
+    "min": [
+     -8.04,
+     0.0,
+     -5.9
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "83264030925654"
+ },
+ "GrassA": {
+  "file": "GrassA.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 99,
+  "parts": [
+   {
+    "part": "GrassA",
+    "material": "vc",
+    "tris": 99,
+    "size": [
+     2.57,
+     1.63,
+     2.34
+    ],
+    "min": [
+     -1.32,
+     -0.05,
+     -1.16
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "89791836668077"
+ },
+ "GrassB": {
+  "file": "GrassB.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 84,
+  "parts": [
+   {
+    "part": "GrassB",
+    "material": "vc",
+    "tris": 84,
+    "size": [
+     2.47,
+     2.44,
+     2.59
+    ],
+    "min": [
+     -1.16,
+     -0.05,
+     -1.35
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "96145206087029"
+ },
+ "GrassC": {
+  "file": "GrassC.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 99,
+  "parts": [
+   {
+    "part": "GrassC",
+    "material": "vc",
+    "tris": 99,
+    "size": [
+     2.52,
+     1.24,
+     2.31
+    ],
+    "min": [
+     -1.44,
+     -0.05,
+     -1.17
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "106650522039679"
+ },
+ "Reeds": {
+  "file": "Reeds.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 122,
+  "parts": [
+   {
+    "part": "Reeds",
+    "material": "vc",
+    "tris": 122,
+    "size": [
+     2.94,
+     5.47,
+     3.3
+    ],
+    "min": [
+     -1.38,
+     -0.1,
+     -1.44
+    ],
+    "collision": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": "101161670020480"
+ }
+}

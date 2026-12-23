@@ -1,0 +1,56 @@
+{
+ "model": "Wall_FloorPlank4",
+ "file": "Wall_FloorPlank4.glb",
+ "pivot": "ground level, wall centre line, middle of the piece; outside = -Z (LookVector)",
+ "bbox_min": [
+  -2.0,
+  0.0,
+  -4.0
+ ],
+ "bbox_max": [
+  2.0,
+  0.199,
+  4.0
+ ],
+ "tris": 132,
+ "parts": {
+  "Stone": {
+   "tris": 132,
+   "centre": [
+    0.0,
+    0.1,
+    -0.0
+   ],
+   "size": [
+    4.0,
+    0.199,
+    8.0
+   ]
+  }
+ },
+ "collision": [
+  {
+   "name": "Floor",
+   "pos": [
+    0.0,
+    0.1,
+    -0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    4.0,
+    0.2,
+    8.0
+   ]
+  }
+ ]
+}

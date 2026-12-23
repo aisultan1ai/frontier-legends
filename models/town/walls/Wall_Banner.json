@@ -1,0 +1,32 @@
+{
+ "model": "Wall_Banner",
+ "file": "Wall_Banner.glb",
+ "pivot": "ground level, wall centre line, middle of the piece; outside = -Z (LookVector)",
+ "bbox_min": [
+  -1.8,
+  -7.0,
+  -0.45
+ ],
+ "bbox_max": [
+  1.8,
+  0.3,
+  -0.0
+ ],
+ "tris": 224,
+ "parts": {
+  "Stone": {
+   "tris": 224,
+   "centre": [
+    0.0,
+    -3.35,
+    -0.225
+   ],
+   "size": [
+    3.6,
+    7.3,
+    0.45
+   ]
+  }
+ },
+ "collision": []
+}

@@ -1,0 +1,4586 @@
+{
+ "place": "MeadowFields",
+ "grid": {
+  "x": [
+   -700.0,
+   700.0
+  ],
+  "z": [
+   -700.0,
+   700.0
+  ],
+  "cell": 4.0,
+  "n": 350,
+  "y0": -16.0,
+  "row": "Z (north -Z at row 0)",
+  "col": "X"
+ },
+ "materials": {
+  "Grass": 0,
+  "LeafyGrass": 1,
+  "Ground": 2,
+  "Sand": 3,
+  "Mud": 4,
+  "Rock": 5,
+  "Cobblestone": 6,
+  "Salt": 7
+ },
+ "features": {
+  "placements": [
+   {
+    "model": "Windmill",
+    "pos": [
+     60,
+     52.0,
+     -250
+    ],
+    "yaw": 180,
+    "scale": 1.5,
+    "note": "town Windmill (props); sails face S, toward the portal"
+   },
+   {
+    "model": "Bridge",
+    "pos": [
+     -170,
+     1.5,
+     170
+    ],
+    "yaw": 0,
+    "note": "town Bridge (props); deck E-W across the bottom of the stream bend"
+   },
+   {
+    "model": "WashedOutBridge",
+    "pos": [
+     20,
+     1.03,
+     -150
+    ],
+    "yaw": 0,
+    "note": "road runs N-S over the E-W gully; pivot = road level at the rim"
+   },
+   {
+    "model": "Barn",
+    "pos": [
+     250,
+     8.0,
+     150
+    ],
+    "yaw": 135,
+    "note": "door (front) faces SW, bearing 225, toward ws_farm"
+   },
+   {
+    "model": "RuneStone",
+    "pos": [
+     110.0,
+     1.81,
+     316.0
+    ],
+    "yaw": 0.0,
+    "note": "stone circle, rune faces the centre"
+   },
+   {
+    "model": "RuneStone",
+    "pos": [
+     122.5,
+     1.71,
+     310.0
+    ],
+    "yaw": 51.4
+   },
+   {
+    "model": "RuneStone",
+    "pos": [
+     125.6,
+     1.69,
+     296.4
+    ],
+    "yaw": 102.9
+   },
+   {
+    "model": "RuneStone",
+    "pos": [
+     116.9,
+     1.83,
+     285.6
+    ],
+    "yaw": 154.3
+   },
+   {
+    "model": "RuneStone",
+    "pos": [
+     103.1,
+     2.04,
+     285.6
+    ],
+    "yaw": 205.7
+   },
+   {
+    "model": "RuneStone",
+    "pos": [
+     94.4,
+     2.09,
+     296.4
+    ],
+    "yaw": 257.1
+   },
+   {
+    "model": "RuneStone",
+    "pos": [
+     97.5,
+     2.0,
+     310.0
+    ],
+    "yaw": 308.6
+   },
+   {
+    "model": "Signpost",
+    "pos": [
+     4,
+     2.44,
+     270
+    ],
+    "yaw": 0,
+    "note": "yaw 0 always, on the junction's south edge: its 3 boards fan north over the crossroads (peddler 320, bowl/mill 20, stones/farm 75)"
+   },
+   {
+    "model": "Scarecrow",
+    "pos": [
+     200,
+     2.26,
+     250
+    ],
+    "yaw": 205,
+    "note": "Wil's field marker: sack-head pole, drooping arms"
+   },
+   {
+    "model": "Haystack",
+    "pos": [
+     290,
+     6.48,
+     110
+    ],
+    "yaw": 10
+   },
+   {
+    "model": "Haystack",
+    "pos": [
+     302,
+     4.48,
+     104
+    ],
+    "yaw": 70
+   },
+   {
+    "model": "Haystack",
+    "pos": [
+     284,
+     7.69,
+     124
+    ],
+    "yaw": 140
+   },
+   {
+    "model": "Beehives",
+    "pos": [
+     330,
+     2.38,
+     200
+    ],
+    "yaw": 160
+   },
+   {
+    "model": "Well",
+    "pos": [
+     180,
+     1.76,
+     300
+    ],
+    "yaw": 20
+   },
+   {
+    "model": "FishingJetty",
+    "pos": [
+     -170,
+     0.05,
+     -20
+    ],
+    "yaw": 225.0,
+    "note": "pivot at the shore end; deck runs out over the pond"
+   },
+   {
+    "model": "Bench",
+    "pos": [
+     -10,
+     2.46,
+     330
+    ],
+    "yaw": 180,
+    "note": "town kit Bench"
+   },
+   {
+    "model": "RuinPillar",
+    "pos": [
+     120,
+     -0.49,
+     60
+    ],
+    "yaw": 30,
+    "note": "ruined wall spot: town RuinPillar + a FieldWall"
+   },
+   {
+    "model": "FieldWall",
+    "pos": [
+     130,
+     0.68,
+     64
+    ],
+    "yaw": 340
+   },
+   {
+    "model": "SlimeBurrow",
+    "pos": [
+     -25,
+     -6.0,
+     40
+    ],
+    "yaw": 0,
+    "note": "Slime Swarm burrow at SlimeSwarm_Bowl"
+   },
+   {
+    "model": "SlimeBurrow",
+    "pos": [
+     130,
+     1.34,
+     20
+    ],
+    "yaw": 0,
+    "note": "Slime Swarm burrow at SlimeSwarm_Ruin"
+   },
+   {
+    "model": "SlimeBurrow",
+    "pos": [
+     -110,
+     -0.17,
+     170
+    ],
+    "yaw": 0,
+    "note": "Slime Swarm burrow at SlimeSwarm_Bridge"
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     -376,
+     31.79,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     -360,
+     32.06,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     -344,
+     32.13,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     -328,
+     31.96,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     -312,
+     31.45,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     -296,
+     30.5,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     -280,
+     29.47,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     -264,
+     28.76,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     -248,
+     27.8,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     -232,
+     25.4,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     -216,
+     21.65,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     -200,
+     16.5,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     -184,
+     11.34,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     -168,
+     6.83,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     -152,
+     3.46,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     -136,
+     1.83,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     -120,
+     1.77,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     -104,
+     1.7,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     -88,
+     1.66,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     -72,
+     1.66,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "FieldWall",
+    "pos": [
+     -56,
+     1.7,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "FieldWall",
+    "pos": [
+     -40,
+     1.73,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "FieldWall",
+    "pos": [
+     -24,
+     1.72,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "FieldWall",
+    "pos": [
+     24,
+     1.62,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "FieldWall",
+    "pos": [
+     40,
+     1.54,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "FieldWall",
+    "pos": [
+     56,
+     1.43,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     72,
+     1.32,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     88,
+     1.26,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     104,
+     1.25,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     120,
+     1.27,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     136,
+     1.3,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     152,
+     1.33,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     168,
+     1.35,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     184,
+     1.41,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     200,
+     1.5,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     216,
+     1.63,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     232,
+     1.8,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     248,
+     1.97,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     264,
+     2.1,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     280,
+     2.22,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     296,
+     2.3,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     312,
+     2.31,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     328,
+     2.2,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     344,
+     1.98,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     360,
+     1.73,
+     400
+    ],
+    "yaw": 0
+   },
+   {
+    "model": "Hedgerow",
+    "pos": [
+     376,
+     1.51,
+     400
+    ],
+    "yaw": 0
+   }
+  ],
+  "water_note": "Per-cell water depth (band field). Stream pools at 27/23/15/11/7/3/-1/-5, pond -5 over bed -8, ditch and gully brook 2 deep, marsh 1 deep.",
+  "trees": [
+   {
+    "x": -320.0,
+    "y": 29.85,
+    "z": 164.9,
+    "yaw": 114.7,
+    "scale": 1.0,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -371.4,
+    "y": 28.35,
+    "z": 281.3,
+    "yaw": 284.9,
+    "scale": 1.02,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -289.2,
+    "y": 31.34,
+    "z": 165.4,
+    "yaw": 316.3,
+    "scale": 0.92,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -311.6,
+    "y": 31.91,
+    "z": 274.6,
+    "yaw": 41.8,
+    "scale": 1.02,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -309.4,
+    "y": 32.02,
+    "z": 301.9,
+    "yaw": 1.0,
+    "scale": 1.03,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -347.2,
+    "y": 30.1,
+    "z": 236.3,
+    "yaw": 74.3,
+    "scale": 1.22,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -318.3,
+    "y": 31.37,
+    "z": 186.8,
+    "yaw": 241.5,
+    "scale": 1.05,
+    "kind": "ForestOak"
+   },
+   {
+    "x": -303.0,
+    "y": 32.37,
+    "z": 223.4,
+    "yaw": 167.4,
+    "scale": 0.89,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -292.8,
+    "y": 32.49,
+    "z": 256.7,
+    "yaw": 170.7,
+    "scale": 1.2,
+    "kind": "ForestOak"
+   },
+   {
+    "x": -293.1,
+    "y": 31.98,
+    "z": 200.0,
+    "yaw": 294.4,
+    "scale": 0.91,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -301.6,
+    "y": 32.01,
+    "z": 288.7,
+    "yaw": 270.7,
+    "scale": 0.97,
+    "kind": "ForestOak"
+   },
+   {
+    "x": -321.5,
+    "y": 31.72,
+    "z": 241.6,
+    "yaw": 342.4,
+    "scale": 1.04,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -282.0,
+    "y": 31.55,
+    "z": 199.3,
+    "yaw": 272.8,
+    "scale": 1.16,
+    "kind": "ForestOak"
+   },
+   {
+    "x": -349.9,
+    "y": 29.97,
+    "z": 312.9,
+    "yaw": 10.9,
+    "scale": 1.23,
+    "kind": "ForestOak"
+   },
+   {
+    "x": -328.4,
+    "y": 31.18,
+    "z": 280.6,
+    "yaw": 243.9,
+    "scale": 1.1,
+    "kind": "ForestOak"
+   },
+   {
+    "x": -371.0,
+    "y": 28.36,
+    "z": 227.4,
+    "yaw": 311.4,
+    "scale": 1.09,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -298.3,
+    "y": 30.63,
+    "z": 157.0,
+    "yaw": 101.9,
+    "scale": 0.87,
+    "kind": "ForestOak"
+   },
+   {
+    "x": -336.7,
+    "y": 30.48,
+    "z": 259.6,
+    "yaw": 155.8,
+    "scale": 1.23,
+    "kind": "ForestOak"
+   },
+   {
+    "x": -387.8,
+    "y": 28.46,
+    "z": 252.8,
+    "yaw": 130.4,
+    "scale": 0.88,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -363.0,
+    "y": 28.82,
+    "z": 240.0,
+    "yaw": 28.0,
+    "scale": 1.29,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -335.4,
+    "y": 29.69,
+    "z": 164.0,
+    "yaw": 23.3,
+    "scale": 1.16,
+    "kind": "ForestOak"
+   },
+   {
+    "x": -312.6,
+    "y": 32.15,
+    "z": 234.6,
+    "yaw": 57.1,
+    "scale": 0.92,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -336.2,
+    "y": 30.78,
+    "z": 239.1,
+    "yaw": 230.2,
+    "scale": 1.17,
+    "kind": "ForestOak"
+   },
+   {
+    "x": -315.3,
+    "y": 29.32,
+    "z": 142.7,
+    "yaw": 302.4,
+    "scale": 1.21,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -365.2,
+    "y": 29.32,
+    "z": 177.1,
+    "yaw": 238.6,
+    "scale": 0.89,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -352.2,
+    "y": 29.7,
+    "z": 204.7,
+    "yaw": 285.2,
+    "scale": 1.24,
+    "kind": "ForestOak"
+   },
+   {
+    "x": -290.7,
+    "y": 31.92,
+    "z": 289.1,
+    "yaw": 271.7,
+    "scale": 1.21,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -383.6,
+    "y": 28.53,
+    "z": 191.5,
+    "yaw": 332.2,
+    "scale": 1.23,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -335.9,
+    "y": 29.07,
+    "z": 145.4,
+    "yaw": 199.3,
+    "scale": 1.16,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -344.5,
+    "y": 29.87,
+    "z": 267.1,
+    "yaw": 306.9,
+    "scale": 0.91,
+    "kind": "ForestOak"
+   },
+   {
+    "x": -288.7,
+    "y": 32.18,
+    "z": 223.5,
+    "yaw": 218.8,
+    "scale": 1.12,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -373.6,
+    "y": 28.33,
+    "z": 270.7,
+    "yaw": 17.9,
+    "scale": 1.19,
+    "kind": "ForestOak"
+   },
+   {
+    "x": -343.4,
+    "y": 30.09,
+    "z": 176.2,
+    "yaw": 283.6,
+    "scale": 1.19,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -366.3,
+    "y": 29.1,
+    "z": 187.6,
+    "yaw": 292.8,
+    "scale": 1.15,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -300.8,
+    "y": 32.29,
+    "z": 245.8,
+    "yaw": 108.3,
+    "scale": 1.03,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -358.3,
+    "y": 29.02,
+    "z": 259.2,
+    "yaw": 254.2,
+    "scale": 0.98,
+    "kind": "ForestOak"
+   },
+   {
+    "x": -297.6,
+    "y": 31.79,
+    "z": 302.8,
+    "yaw": 276.2,
+    "scale": 1.18,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -291.8,
+    "y": 31.57,
+    "z": 180.1,
+    "yaw": 205.0,
+    "scale": 1.1,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -310.4,
+    "y": 32.24,
+    "z": 202.9,
+    "yaw": 347.8,
+    "scale": 1.24,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -286.3,
+    "y": 32.31,
+    "z": 278.5,
+    "yaw": 297.3,
+    "scale": 0.99,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -323.1,
+    "y": 32.17,
+    "z": 205.7,
+    "yaw": 149.3,
+    "scale": 1.05,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -272.9,
+    "y": 32.49,
+    "z": 241.3,
+    "yaw": 148.4,
+    "scale": 0.99,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -294.5,
+    "y": 32.4,
+    "z": 234.7,
+    "yaw": 84.7,
+    "scale": 1.09,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -277.2,
+    "y": 32.77,
+    "z": 262.7,
+    "yaw": 180.6,
+    "scale": 0.98,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -277.1,
+    "y": 31.5,
+    "z": 209.8,
+    "yaw": 20.7,
+    "scale": 0.89,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -341.3,
+    "y": 30.32,
+    "z": 286.3,
+    "yaw": 118.0,
+    "scale": 1.28,
+    "kind": "ForestOak"
+   },
+   {
+    "x": 346.1,
+    "y": 2.43,
+    "z": -106.4,
+    "yaw": 210.2,
+    "scale": 0.89,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 322.3,
+    "y": 3.89,
+    "z": -84.8,
+    "yaw": 183.7,
+    "scale": 1.21,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 299.3,
+    "y": 3.48,
+    "z": -44.7,
+    "yaw": 35.1,
+    "scale": 1.18,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 304.3,
+    "y": 3.61,
+    "z": -108.9,
+    "yaw": 124.5,
+    "scale": 1.05,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 294.5,
+    "y": 2.07,
+    "z": 20.3,
+    "yaw": 109.6,
+    "scale": 1.29,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 372.1,
+    "y": 2.44,
+    "z": 18.3,
+    "yaw": 122.2,
+    "scale": 0.98,
+    "kind": "ForestOak"
+   },
+   {
+    "x": 354.1,
+    "y": 2.18,
+    "z": -125.7,
+    "yaw": 318.7,
+    "scale": 1.03,
+    "kind": "ForestOak"
+   },
+   {
+    "x": 308.7,
+    "y": 4.43,
+    "z": -80.4,
+    "yaw": 134.1,
+    "scale": 0.9,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 374.4,
+    "y": 2.25,
+    "z": -11.7,
+    "yaw": 274.8,
+    "scale": 1.08,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 342.5,
+    "y": 2.24,
+    "z": 31.9,
+    "yaw": 42.1,
+    "scale": 0.88,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 288.6,
+    "y": 4.19,
+    "z": -68.9,
+    "yaw": 64.2,
+    "scale": 1.14,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 332.2,
+    "y": 2.39,
+    "z": -10.5,
+    "yaw": 286.3,
+    "scale": 1.04,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 286.4,
+    "y": 2.8,
+    "z": -1.9,
+    "yaw": 113.0,
+    "scale": 0.88,
+    "kind": "ForestOak"
+   },
+   {
+    "x": 352.0,
+    "y": 2.34,
+    "z": -30.6,
+    "yaw": 213.0,
+    "scale": 0.86,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 282.4,
+    "y": 2.78,
+    "z": -17.6,
+    "yaw": 39.2,
+    "scale": 1.24,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 364.2,
+    "y": 2.42,
+    "z": 27.3,
+    "yaw": 190.7,
+    "scale": 0.91,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 335.4,
+    "y": 2.26,
+    "z": 14.4,
+    "yaw": 167.4,
+    "scale": 0.96,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 316.0,
+    "y": 3.79,
+    "z": -62.8,
+    "yaw": 304.6,
+    "scale": 1.11,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 359.0,
+    "y": 2.25,
+    "z": -18.4,
+    "yaw": 28.6,
+    "scale": 0.94,
+    "kind": "ForestOak"
+   },
+   {
+    "x": 332.5,
+    "y": 3.13,
+    "z": -47.3,
+    "yaw": 60.4,
+    "scale": 0.94,
+    "kind": "ForestOak"
+   },
+   {
+    "x": 322.2,
+    "y": 3.47,
+    "z": -38.7,
+    "yaw": 97.9,
+    "scale": 1.29,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 328.0,
+    "y": 2.38,
+    "z": -117.2,
+    "yaw": 175.2,
+    "scale": 0.9,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 337.3,
+    "y": 2.02,
+    "z": 53.2,
+    "yaw": 183.7,
+    "scale": 0.99,
+    "kind": "ForestOak"
+   },
+   {
+    "x": 335.4,
+    "y": 2.31,
+    "z": -0.4,
+    "yaw": 38.7,
+    "scale": 0.93,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 296.5,
+    "y": 3.3,
+    "z": -19.4,
+    "yaw": 216.0,
+    "scale": 1.23,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 318.8,
+    "y": 2.23,
+    "z": 8.6,
+    "yaw": 267.5,
+    "scale": 1.25,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 335.4,
+    "y": 3.13,
+    "z": -65.9,
+    "yaw": 242.8,
+    "scale": 1.23,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 334.6,
+    "y": 3.13,
+    "z": -86.4,
+    "yaw": 139.0,
+    "scale": 1.18,
+    "kind": "ForestOak"
+   },
+   {
+    "x": 348.4,
+    "y": 2.04,
+    "z": 61.4,
+    "yaw": 104.7,
+    "scale": 1.2,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 349.1,
+    "y": 2.33,
+    "z": 16.2,
+    "yaw": 187.3,
+    "scale": 1.2,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 311.0,
+    "y": 2.11,
+    "z": 23.8,
+    "yaw": 311.9,
+    "scale": 1.09,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 312.7,
+    "y": 2.81,
+    "z": -5.9,
+    "yaw": 130.3,
+    "scale": 1.16,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 307.7,
+    "y": 2.35,
+    "z": 6.4,
+    "yaw": 283.7,
+    "scale": 1.12,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 292.4,
+    "y": 4.46,
+    "z": -92.3,
+    "yaw": 96.4,
+    "scale": 1.05,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 303.7,
+    "y": 4.07,
+    "z": -66.1,
+    "yaw": 82.7,
+    "scale": 0.9,
+    "kind": "ForestOak"
+   },
+   {
+    "x": 290.2,
+    "y": 3.83,
+    "z": -56.3,
+    "yaw": 72.0,
+    "scale": 0.86,
+    "kind": "ForestOak"
+   },
+   {
+    "x": -172.1,
+    "y": 48.43,
+    "z": -273.4,
+    "yaw": 128.7,
+    "scale": 0.98,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -145.3,
+    "y": 47.77,
+    "z": -301.9,
+    "yaw": 281.6,
+    "scale": 0.99,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -208.7,
+    "y": 30.47,
+    "z": -272.5,
+    "yaw": 186.8,
+    "scale": 0.97,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -226.1,
+    "y": 26.78,
+    "z": -303.7,
+    "yaw": 287.6,
+    "scale": 1.29,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -213.3,
+    "y": 28.52,
+    "z": -286.3,
+    "yaw": 138.3,
+    "scale": 0.97,
+    "kind": "ForestOak"
+   },
+   {
+    "x": -142.6,
+    "y": 51.05,
+    "z": -286.6,
+    "yaw": 155.6,
+    "scale": 1.07,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -210.8,
+    "y": 26.56,
+    "z": -315.6,
+    "yaw": 252.0,
+    "scale": 0.91,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -259.7,
+    "y": 32.34,
+    "z": -293.9,
+    "yaw": 134.5,
+    "scale": 0.93,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -180.8,
+    "y": 30.06,
+    "z": -329.6,
+    "yaw": 131.2,
+    "scale": 1.04,
+    "kind": "ForestOak"
+   },
+   {
+    "x": -222.7,
+    "y": 25.4,
+    "z": -329.9,
+    "yaw": 338.9,
+    "scale": 0.87,
+    "kind": "ForestOak"
+   },
+   {
+    "x": -155.0,
+    "y": 52.4,
+    "z": -265.0,
+    "yaw": 77.7,
+    "scale": 1.0,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -177.5,
+    "y": 26.3,
+    "z": -342.0,
+    "yaw": 26.9,
+    "scale": 1.14,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -240.3,
+    "y": 30.3,
+    "z": -334.3,
+    "yaw": 314.8,
+    "scale": 1.12,
+    "kind": "ForestOak"
+   },
+   {
+    "x": -205.6,
+    "y": 29.77,
+    "z": -297.2,
+    "yaw": 185.1,
+    "scale": 1.16,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -192.0,
+    "y": 38.52,
+    "z": -258.5,
+    "yaw": 253.0,
+    "scale": 0.97,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -236.2,
+    "y": 30.61,
+    "z": -292.2,
+    "yaw": 25.8,
+    "scale": 1.15,
+    "kind": "ForestOak"
+   },
+   {
+    "x": -209.2,
+    "y": 30.84,
+    "z": -253.1,
+    "yaw": 268.7,
+    "scale": 1.11,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -208.9,
+    "y": 24.89,
+    "z": -335.0,
+    "yaw": 35.5,
+    "scale": 0.99,
+    "kind": "ForestOak"
+   },
+   {
+    "x": -228.2,
+    "y": 27.18,
+    "z": -315.2,
+    "yaw": 17.4,
+    "scale": 1.18,
+    "kind": "ForestOak"
+   },
+   {
+    "x": -223.2,
+    "y": 28.91,
+    "z": -255.7,
+    "yaw": 256.6,
+    "scale": 1.25,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -156.8,
+    "y": 33.94,
+    "z": -330.9,
+    "yaw": 111.2,
+    "scale": 0.99,
+    "kind": "ForestOak"
+   },
+   {
+    "x": -166.8,
+    "y": 39.68,
+    "z": -318.6,
+    "yaw": 252.0,
+    "scale": 1.19,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -182.5,
+    "y": 44.52,
+    "z": -253.2,
+    "yaw": 165.9,
+    "scale": 0.94,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -246.6,
+    "y": 31.9,
+    "z": -294.7,
+    "yaw": 165.6,
+    "scale": 1.08,
+    "kind": "ForestOak"
+   },
+   {
+    "x": -162.7,
+    "y": 52.24,
+    "z": -281.9,
+    "yaw": 142.0,
+    "scale": 1.24,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -225.8,
+    "y": 28.62,
+    "z": -279.0,
+    "yaw": 209.0,
+    "scale": 1.11,
+    "kind": "ForestOak"
+   },
+   {
+    "x": -236.0,
+    "y": 31.79,
+    "z": -263.3,
+    "yaw": 15.9,
+    "scale": 1.1,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 85.2,
+    "y": 2.16,
+    "z": 303.2,
+    "yaw": 339.3,
+    "scale": 1.21,
+    "kind": "ForestOak"
+   },
+   {
+    "x": 76.3,
+    "y": 2.13,
+    "z": 317.5,
+    "yaw": 296.4,
+    "scale": 1.25,
+    "kind": "ForestOak"
+   },
+   {
+    "x": 174.4,
+    "y": 1.51,
+    "z": 350.2,
+    "yaw": 51.4,
+    "scale": 1.07,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 145.2,
+    "y": 1.39,
+    "z": 345.5,
+    "yaw": 165.6,
+    "scale": 0.87,
+    "kind": "ForestOak"
+   },
+   {
+    "x": 151.9,
+    "y": 1.47,
+    "z": 335.3,
+    "yaw": 139.6,
+    "scale": 1.06,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 93.2,
+    "y": 1.64,
+    "z": 346.9,
+    "yaw": 52.4,
+    "scale": 0.98,
+    "kind": "ForestOak"
+   },
+   {
+    "x": 162.0,
+    "y": 1.6,
+    "z": 312.9,
+    "yaw": 281.0,
+    "scale": 0.92,
+    "kind": "ForestOak"
+   },
+   {
+    "x": 138.4,
+    "y": 1.29,
+    "z": 362.4,
+    "yaw": 236.0,
+    "scale": 1.28,
+    "kind": "ForestOak"
+   },
+   {
+    "x": 114.7,
+    "y": 1.45,
+    "z": 350.3,
+    "yaw": 281.3,
+    "scale": 0.88,
+    "kind": "ForestOak"
+   },
+   {
+    "x": 108.1,
+    "y": 1.29,
+    "z": 367.8,
+    "yaw": 345.3,
+    "scale": 1.29,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 157.6,
+    "y": 1.57,
+    "z": 300.6,
+    "yaw": 285.6,
+    "scale": 1.18,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 105.4,
+    "y": 1.6,
+    "z": 342.2,
+    "yaw": 63.4,
+    "scale": 1.16,
+    "kind": "ForestOak"
+   },
+   {
+    "x": 93.6,
+    "y": 1.92,
+    "z": 328.0,
+    "yaw": 324.4,
+    "scale": 1.04,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 141.9,
+    "y": 1.55,
+    "z": 315.4,
+    "yaw": 280.6,
+    "scale": 0.88,
+    "kind": "ForestOak"
+   },
+   {
+    "x": 165.8,
+    "y": 1.51,
+    "z": 340.6,
+    "yaw": 319.6,
+    "scale": 1.18,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 71.8,
+    "y": 2.24,
+    "z": 306.5,
+    "yaw": 132.8,
+    "scale": 1.01,
+    "kind": "ForestOak"
+   },
+   {
+    "x": 171.7,
+    "y": 1.64,
+    "z": 324.1,
+    "yaw": 255.8,
+    "scale": 0.87,
+    "kind": "ForestOak"
+   },
+   {
+    "x": 82.4,
+    "y": 1.79,
+    "z": 344.0,
+    "yaw": 227.8,
+    "scale": 1.26,
+    "kind": "ForestOak"
+   },
+   {
+    "x": 394.7,
+    "y": 1.97,
+    "z": -108.5,
+    "yaw": 332.5,
+    "scale": 1.0,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 426.4,
+    "y": 2.28,
+    "z": 170.5,
+    "yaw": 40.6,
+    "scale": 1.16,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 403.7,
+    "y": 2.17,
+    "z": 157.1,
+    "yaw": 139.4,
+    "scale": 1.23,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 430.0,
+    "y": 1.4,
+    "z": -130.1,
+    "yaw": 252.7,
+    "scale": 1.1,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 429.7,
+    "y": 1.49,
+    "z": -180.5,
+    "yaw": 245.7,
+    "scale": 0.95,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 447.8,
+    "y": 2.02,
+    "z": -198.4,
+    "yaw": 126.6,
+    "scale": 1.26,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 460.2,
+    "y": 3.2,
+    "z": -185.6,
+    "yaw": 321.2,
+    "scale": 1.33,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 403.4,
+    "y": 2.09,
+    "z": 78.4,
+    "yaw": 251.8,
+    "scale": 1.35,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 400.2,
+    "y": 1.88,
+    "z": 262.7,
+    "yaw": 156.2,
+    "scale": 0.95,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 467.8,
+    "y": 4.26,
+    "z": 174.5,
+    "yaw": 300.8,
+    "scale": 1.11,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 462.8,
+    "y": 3.71,
+    "z": 218.1,
+    "yaw": 218.4,
+    "scale": 1.06,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 424.0,
+    "y": 2.06,
+    "z": 79.9,
+    "yaw": 278.2,
+    "scale": 1.01,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 435.1,
+    "y": 1.58,
+    "z": -189.8,
+    "yaw": 29.0,
+    "scale": 0.92,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 436.5,
+    "y": 2.37,
+    "z": 49.8,
+    "yaw": 282.8,
+    "scale": 1.28,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 445.5,
+    "y": 1.81,
+    "z": -131.1,
+    "yaw": 119.3,
+    "scale": 1.08,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 420.8,
+    "y": 1.05,
+    "z": 371.3,
+    "yaw": 144.9,
+    "scale": 1.16,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 395.4,
+    "y": 2.18,
+    "z": -243.7,
+    "yaw": 116.4,
+    "scale": 1.18,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 426.5,
+    "y": 2.29,
+    "z": 135.1,
+    "yaw": 347.1,
+    "scale": 1.01,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 402.1,
+    "y": 2.38,
+    "z": -278.0,
+    "yaw": 75.9,
+    "scale": 1.33,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 389.4,
+    "y": 2.35,
+    "z": -268.1,
+    "yaw": 5.0,
+    "scale": 1.3,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 425.5,
+    "y": 1.95,
+    "z": -229.0,
+    "yaw": 283.9,
+    "scale": 1.1,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 412.4,
+    "y": 2.04,
+    "z": 218.2,
+    "yaw": 200.4,
+    "scale": 1.09,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 402.7,
+    "y": 2.09,
+    "z": 120.8,
+    "yaw": 160.6,
+    "scale": 1.24,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 399.4,
+    "y": 1.45,
+    "z": 331.2,
+    "yaw": 61.6,
+    "scale": 0.96,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 410.3,
+    "y": 2.11,
+    "z": -240.2,
+    "yaw": 262.2,
+    "scale": 1.15,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 417.0,
+    "y": 2.35,
+    "z": -272.6,
+    "yaw": 160.7,
+    "scale": 1.07,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 416.5,
+    "y": 2.19,
+    "z": 187.6,
+    "yaw": 227.7,
+    "scale": 0.96,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 409.6,
+    "y": 1.41,
+    "z": 300.0,
+    "yaw": 180.9,
+    "scale": 1.19,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 436.5,
+    "y": 1.9,
+    "z": -216.2,
+    "yaw": 247.5,
+    "scale": 1.09,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 466.7,
+    "y": 4.43,
+    "z": 83.3,
+    "yaw": 43.0,
+    "scale": 1.13,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 426.6,
+    "y": 2.36,
+    "z": 37.7,
+    "yaw": 194.8,
+    "scale": 1.26,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 383.7,
+    "y": 1.43,
+    "z": 394.6,
+    "yaw": 280.9,
+    "scale": 1.19,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 449.6,
+    "y": 2.95,
+    "z": 174.3,
+    "yaw": 152.2,
+    "scale": 1.14,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 442.3,
+    "y": 2.45,
+    "z": 119.8,
+    "yaw": 266.8,
+    "scale": 1.25,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 401.7,
+    "y": 1.24,
+    "z": 353.4,
+    "yaw": 101.9,
+    "scale": 0.97,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 426.4,
+    "y": 2.05,
+    "z": 210.0,
+    "yaw": 68.5,
+    "scale": 1.19,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 454.5,
+    "y": 3.44,
+    "z": -13.2,
+    "yaw": 219.6,
+    "scale": 1.25,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 395.9,
+    "y": 2.07,
+    "z": 137.4,
+    "yaw": 90.1,
+    "scale": 1.08,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 433.2,
+    "y": 1.35,
+    "z": -148.0,
+    "yaw": 325.3,
+    "scale": 1.17,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 394.5,
+    "y": 2.02,
+    "z": 110.9,
+    "yaw": 310.5,
+    "scale": 1.12,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 459.1,
+    "y": 2.84,
+    "z": -116.6,
+    "yaw": 49.7,
+    "scale": 1.3,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 420.7,
+    "y": 1.74,
+    "z": -204.1,
+    "yaw": 33.9,
+    "scale": 1.1,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 385.0,
+    "y": 2.03,
+    "z": 266.3,
+    "yaw": 273.7,
+    "scale": 1.0,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 412.2,
+    "y": 1.73,
+    "z": 266.2,
+    "yaw": 34.1,
+    "scale": 0.97,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 451.2,
+    "y": 3.12,
+    "z": -31.7,
+    "yaw": 33.0,
+    "scale": 0.96,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 468.7,
+    "y": 4.17,
+    "z": -207.9,
+    "yaw": 212.7,
+    "scale": 0.91,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 406.8,
+    "y": 2.34,
+    "z": -15.3,
+    "yaw": 248.6,
+    "scale": 1.35,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 436.8,
+    "y": 1.15,
+    "z": 381.1,
+    "yaw": 240.0,
+    "scale": 0.91,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 439.2,
+    "y": 2.28,
+    "z": 63.1,
+    "yaw": 332.3,
+    "scale": 0.98,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 417.1,
+    "y": 1.17,
+    "z": 391.8,
+    "yaw": 114.4,
+    "scale": 1.3,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 441.6,
+    "y": 1.14,
+    "z": 352.3,
+    "yaw": 197.0,
+    "scale": 0.92,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 446.8,
+    "y": 1.59,
+    "z": 291.9,
+    "yaw": 275.2,
+    "scale": 1.16,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 384.3,
+    "y": 2.02,
+    "z": 159.4,
+    "yaw": 238.9,
+    "scale": 0.93,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 468.8,
+    "y": 4.87,
+    "z": -11.5,
+    "yaw": 328.8,
+    "scale": 1.12,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 455.2,
+    "y": 1.81,
+    "z": 349.2,
+    "yaw": 334.3,
+    "scale": 1.29,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 390.5,
+    "y": 2.02,
+    "z": 92.7,
+    "yaw": 248.8,
+    "scale": 1.08,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 460.0,
+    "y": 3.46,
+    "z": 105.6,
+    "yaw": 40.2,
+    "scale": 1.09,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 458.7,
+    "y": 3.5,
+    "z": 156.6,
+    "yaw": 40.3,
+    "scale": 1.32,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 468.0,
+    "y": 3.8,
+    "z": -232.4,
+    "yaw": 319.6,
+    "scale": 1.15,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 389.4,
+    "y": 2.13,
+    "z": 203.7,
+    "yaw": 31.4,
+    "scale": 1.12,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 435.6,
+    "y": 1.52,
+    "z": 269.3,
+    "yaw": 333.6,
+    "scale": 1.16,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 415.8,
+    "y": 2.11,
+    "z": 201.1,
+    "yaw": 45.0,
+    "scale": 1.06,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 393.7,
+    "y": 2.4,
+    "z": -287.8,
+    "yaw": 233.5,
+    "scale": 1.15,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 430.9,
+    "y": 1.8,
+    "z": 241.8,
+    "yaw": 286.1,
+    "scale": 1.11,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 441.5,
+    "y": 2.17,
+    "z": -236.0,
+    "yaw": 41.4,
+    "scale": 1.33,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 459.8,
+    "y": 3.24,
+    "z": -74.5,
+    "yaw": 355.5,
+    "scale": 1.0,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 464.0,
+    "y": 3.5,
+    "z": -247.0,
+    "yaw": 65.8,
+    "scale": 1.23,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 396.3,
+    "y": 2.4,
+    "z": 1.2,
+    "yaw": 248.6,
+    "scale": 1.13,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 446.3,
+    "y": 2.45,
+    "z": 212.3,
+    "yaw": 147.3,
+    "scale": 1.28,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 464.0,
+    "y": 3.77,
+    "z": 139.1,
+    "yaw": 161.0,
+    "scale": 0.98,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 388.5,
+    "y": 1.74,
+    "z": -148.8,
+    "yaw": 285.9,
+    "scale": 1.09,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 400.1,
+    "y": 1.93,
+    "z": -213.0,
+    "yaw": 23.3,
+    "scale": 1.29,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 404.9,
+    "y": 2.11,
+    "z": -71.5,
+    "yaw": 315.4,
+    "scale": 1.23,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 450.7,
+    "y": 2.43,
+    "z": 237.3,
+    "yaw": 62.3,
+    "scale": 1.18,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 462.7,
+    "y": 3.34,
+    "z": 236.8,
+    "yaw": 273.4,
+    "scale": 1.24,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 427.3,
+    "y": 1.63,
+    "z": -106.3,
+    "yaw": 315.9,
+    "scale": 1.13,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 431.7,
+    "y": 2.31,
+    "z": -271.6,
+    "yaw": 35.7,
+    "scale": 1.19,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 405.9,
+    "y": 2.24,
+    "z": -32.8,
+    "yaw": 140.7,
+    "scale": 0.94,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 408.0,
+    "y": 1.13,
+    "z": 364.2,
+    "yaw": 76.6,
+    "scale": 1.03,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 419.1,
+    "y": 2.11,
+    "z": 68.6,
+    "yaw": 235.6,
+    "scale": 0.98,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 459.0,
+    "y": 3.63,
+    "z": -290.5,
+    "yaw": 337.8,
+    "scale": 1.0,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 468.9,
+    "y": 4.51,
+    "z": -81.0,
+    "yaw": 96.8,
+    "scale": 1.27,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 412.3,
+    "y": 2.22,
+    "z": 176.6,
+    "yaw": 152.4,
+    "scale": 1.04,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 385.1,
+    "y": 2.13,
+    "z": 73.5,
+    "yaw": 179.6,
+    "scale": 1.3,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 417.3,
+    "y": 2.1,
+    "z": 110.9,
+    "yaw": 14.7,
+    "scale": 1.28,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 405.4,
+    "y": 1.81,
+    "z": -201.2,
+    "yaw": 17.0,
+    "scale": 1.08,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 397.1,
+    "y": 1.24,
+    "z": 380.5,
+    "yaw": 106.4,
+    "scale": 1.26,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 399.9,
+    "y": 2.02,
+    "z": 97.9,
+    "yaw": 149.8,
+    "scale": 1.2,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 410.7,
+    "y": 1.91,
+    "z": -94.6,
+    "yaw": 66.2,
+    "scale": 1.04,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 467.1,
+    "y": 3.22,
+    "z": 316.7,
+    "yaw": 205.7,
+    "scale": 0.91,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 457.5,
+    "y": 3.49,
+    "z": 68.8,
+    "yaw": 47.5,
+    "scale": 1.23,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 395.5,
+    "y": 1.68,
+    "z": 305.2,
+    "yaw": 262.2,
+    "scale": 1.34,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 438.0,
+    "y": 1.28,
+    "z": 398.8,
+    "yaw": 330.4,
+    "scale": 0.97,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 388.6,
+    "y": 1.93,
+    "z": 278.7,
+    "yaw": 185.2,
+    "scale": 1.01,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 467.9,
+    "y": 4.32,
+    "z": 207.7,
+    "yaw": 149.9,
+    "scale": 0.97,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 396.7,
+    "y": 1.69,
+    "z": -172.5,
+    "yaw": 271.0,
+    "scale": 0.92,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 447.8,
+    "y": 2.76,
+    "z": 150.4,
+    "yaw": 150.3,
+    "scale": 1.16,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 406.5,
+    "y": 2.2,
+    "z": -44.0,
+    "yaw": 89.8,
+    "scale": 0.92,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 411.1,
+    "y": 1.58,
+    "z": -128.2,
+    "yaw": 78.5,
+    "scale": 0.95,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 446.5,
+    "y": 2.41,
+    "z": -70.1,
+    "yaw": 148.8,
+    "scale": 0.91,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 421.4,
+    "y": 2.31,
+    "z": 157.1,
+    "yaw": 116.3,
+    "scale": 1.02,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 390.4,
+    "y": 1.94,
+    "z": -118.5,
+    "yaw": 89.3,
+    "scale": 1.24,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 423.4,
+    "y": 2.14,
+    "z": -56.6,
+    "yaw": 153.7,
+    "scale": 1.23,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 447.0,
+    "y": 2.56,
+    "z": 104.4,
+    "yaw": 63.9,
+    "scale": 1.03,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 399.6,
+    "y": 1.64,
+    "z": -152.9,
+    "yaw": 123.8,
+    "scale": 1.3,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 385.0,
+    "y": 2.01,
+    "z": -208.2,
+    "yaw": 330.7,
+    "scale": 1.33,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 393.2,
+    "y": 1.76,
+    "z": 293.2,
+    "yaw": 264.9,
+    "scale": 1.13,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 445.3,
+    "y": 2.77,
+    "z": 33.2,
+    "yaw": 21.7,
+    "scale": 1.17,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 432.4,
+    "y": 1.12,
+    "z": 303.9,
+    "yaw": 139.0,
+    "scale": 0.9,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 412.9,
+    "y": 2.18,
+    "z": -53.1,
+    "yaw": 282.9,
+    "scale": 1.02,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 413.4,
+    "y": 2.41,
+    "z": 32.8,
+    "yaw": 115.3,
+    "scale": 1.32,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 451.9,
+    "y": 2.92,
+    "z": -274.5,
+    "yaw": 121.6,
+    "scale": 0.91,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 402.1,
+    "y": 2.17,
+    "z": 172.4,
+    "yaw": 28.0,
+    "scale": 0.96,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 446.9,
+    "y": 2.16,
+    "z": -90.6,
+    "yaw": 215.6,
+    "scale": 0.93,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 388.9,
+    "y": 3.33,
+    "z": -327.0,
+    "yaw": 63.0,
+    "scale": 1.12,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 407.2,
+    "y": 2.43,
+    "z": 5.3,
+    "yaw": 127.2,
+    "scale": 1.07,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 439.8,
+    "y": 2.2,
+    "z": -250.1,
+    "yaw": 237.7,
+    "scale": 1.31,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 451.5,
+    "y": 4.08,
+    "z": -328.0,
+    "yaw": 85.5,
+    "scale": 1.26,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 454.4,
+    "y": 2.34,
+    "z": -163.3,
+    "yaw": 216.5,
+    "scale": 1.16,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 439.6,
+    "y": 1.01,
+    "z": 334.7,
+    "yaw": 89.4,
+    "scale": 0.96,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 396.3,
+    "y": 2.05,
+    "z": 232.8,
+    "yaw": 202.1,
+    "scale": 0.96,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 433.1,
+    "y": 3.07,
+    "z": -317.3,
+    "yaw": 91.7,
+    "scale": 1.23,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 433.4,
+    "y": 2.51,
+    "z": -6.8,
+    "yaw": 262.3,
+    "scale": 1.04,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 436.9,
+    "y": 2.37,
+    "z": 177.5,
+    "yaw": 293.0,
+    "scale": 1.32,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 454.2,
+    "y": 3.1,
+    "z": 78.8,
+    "yaw": 232.5,
+    "scale": 1.2,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 450.4,
+    "y": 1.58,
+    "z": 318.2,
+    "yaw": 222.2,
+    "scale": 1.29,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 463.0,
+    "y": 3.82,
+    "z": 120.0,
+    "yaw": 52.4,
+    "scale": 1.23,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 398.8,
+    "y": 2.73,
+    "z": -312.1,
+    "yaw": 241.1,
+    "scale": 0.97,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 433.2,
+    "y": 2.37,
+    "z": 151.2,
+    "yaw": 78.7,
+    "scale": 1.14,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 423.5,
+    "y": 2.45,
+    "z": 15.5,
+    "yaw": 50.6,
+    "scale": 1.09,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 409.8,
+    "y": 1.62,
+    "z": -183.1,
+    "yaw": 348.3,
+    "scale": 1.13,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 415.6,
+    "y": 1.96,
+    "z": -225.0,
+    "yaw": 261.9,
+    "scale": 1.28,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 442.3,
+    "y": 2.46,
+    "z": 187.7,
+    "yaw": 358.6,
+    "scale": 1.14,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 398.2,
+    "y": 2.1,
+    "z": 219.1,
+    "yaw": 150.2,
+    "scale": 1.16,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 468.3,
+    "y": 4.64,
+    "z": -64.9,
+    "yaw": 90.9,
+    "scale": 0.97,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 418.4,
+    "y": 1.06,
+    "z": 340.1,
+    "yaw": 238.3,
+    "scale": 1.1,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 414.7,
+    "y": 1.47,
+    "z": -142.0,
+    "yaw": 236.5,
+    "scale": 1.23,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 452.9,
+    "y": 3.09,
+    "z": 94.3,
+    "yaw": 265.4,
+    "scale": 1.16,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 460.3,
+    "y": 4.02,
+    "z": 7.7,
+    "yaw": 318.0,
+    "scale": 1.01,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 403.3,
+    "y": 2.12,
+    "z": 205.6,
+    "yaw": 64.2,
+    "scale": 1.08,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 412.1,
+    "y": 1.49,
+    "z": -166.1,
+    "yaw": 148.0,
+    "scale": 0.92,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 398.3,
+    "y": 2.47,
+    "z": 19.5,
+    "yaw": 11.7,
+    "scale": 0.95,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 387.6,
+    "y": 1.39,
+    "z": 364.8,
+    "yaw": 89.9,
+    "scale": 1.15,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 405.6,
+    "y": 2.25,
+    "z": -256.0,
+    "yaw": 294.2,
+    "scale": 1.15,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 421.0,
+    "y": 1.56,
+    "z": 274.0,
+    "yaw": 67.9,
+    "scale": 1.28,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 461.0,
+    "y": 2.54,
+    "z": 380.4,
+    "yaw": 99.8,
+    "scale": 1.2,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 390.1,
+    "y": 1.84,
+    "z": -184.2,
+    "yaw": 143.4,
+    "scale": 1.32,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 464.3,
+    "y": 4.35,
+    "z": -44.3,
+    "yaw": 0.9,
+    "scale": 1.24,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 412.6,
+    "y": 1.17,
+    "z": 325.1,
+    "yaw": 128.2,
+    "scale": 0.93,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 419.7,
+    "y": 2.44,
+    "z": -6.4,
+    "yaw": 67.5,
+    "scale": 1.31,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 389.3,
+    "y": 2.17,
+    "z": -28.9,
+    "yaw": 210.4,
+    "scale": 1.26,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 382.0,
+    "y": 2.13,
+    "z": 213.3,
+    "yaw": 146.6,
+    "scale": 1.21,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 418.4,
+    "y": 2.29,
+    "z": 51.1,
+    "yaw": 144.2,
+    "scale": 1.24,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 208.3,
+    "y": 48.08,
+    "z": -595.8,
+    "yaw": 55.6,
+    "scale": 1.39,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -651.7,
+    "y": 91.37,
+    "z": -473.5,
+    "yaw": 356.3,
+    "scale": 1.35,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -651.1,
+    "y": 88.37,
+    "z": -234.7,
+    "yaw": 187.6,
+    "scale": 1.37,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 489.8,
+    "y": 13.24,
+    "z": 587.6,
+    "yaw": 154.0,
+    "scale": 1.47,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 667.4,
+    "y": 61.55,
+    "z": 7.7,
+    "yaw": 25.7,
+    "scale": 1.28,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 545.0,
+    "y": 18.97,
+    "z": -430.2,
+    "yaw": 338.3,
+    "scale": 1.44,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 667.0,
+    "y": 56.8,
+    "z": -275.8,
+    "yaw": 47.0,
+    "scale": 1.11,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 525.7,
+    "y": 28.74,
+    "z": -527.3,
+    "yaw": 289.2,
+    "scale": 1.3,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 621.9,
+    "y": 54.19,
+    "z": -615.2,
+    "yaw": 173.4,
+    "scale": 1.17,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -601.9,
+    "y": 74.92,
+    "z": 436.4,
+    "yaw": 305.5,
+    "scale": 1.17,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 489.0,
+    "y": 9.98,
+    "z": -412.4,
+    "yaw": 342.8,
+    "scale": 1.49,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -630.2,
+    "y": 84.71,
+    "z": -243.5,
+    "yaw": 87.4,
+    "scale": 1.28,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 284.7,
+    "y": 32.83,
+    "z": -543.8,
+    "yaw": 292.1,
+    "scale": 1.21,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 617.3,
+    "y": 38.4,
+    "z": -360.4,
+    "yaw": 130.2,
+    "scale": 1.25,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -3.2,
+    "y": 13.04,
+    "z": -459.5,
+    "yaw": 20.9,
+    "scale": 1.21,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -582.9,
+    "y": 70.33,
+    "z": 204.7,
+    "yaw": 274.5,
+    "scale": 1.2,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 512.2,
+    "y": 12.49,
+    "z": 99.3,
+    "yaw": 259.6,
+    "scale": 1.39,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 494.1,
+    "y": 8.69,
+    "z": 203.2,
+    "yaw": 5.9,
+    "scale": 1.11,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 643.2,
+    "y": 42.26,
+    "z": 522.2,
+    "yaw": 127.5,
+    "scale": 1.49,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 651.0,
+    "y": 63.03,
+    "z": -625.3,
+    "yaw": 137.4,
+    "scale": 1.11,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 498.7,
+    "y": 8.14,
+    "z": -281.5,
+    "yaw": 269.2,
+    "scale": 1.33,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 106.8,
+    "y": 68.09,
+    "z": -660.9,
+    "yaw": 347.3,
+    "scale": 1.2,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -153.5,
+    "y": 11.75,
+    "z": -449.0,
+    "yaw": 348.9,
+    "scale": 1.22,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 586.3,
+    "y": 27.36,
+    "z": 175.6,
+    "yaw": 55.5,
+    "scale": 1.45,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -456.2,
+    "y": 35.02,
+    "z": 336.9,
+    "yaw": 150.3,
+    "scale": 1.26,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 562.4,
+    "y": 22.18,
+    "z": 358.2,
+    "yaw": 164.0,
+    "scale": 1.23,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 577.8,
+    "y": 29.03,
+    "z": 601.5,
+    "yaw": 49.5,
+    "scale": 1.47,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -592.1,
+    "y": 76.57,
+    "z": 74.0,
+    "yaw": 195.5,
+    "scale": 1.33,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -72.7,
+    "y": 59.44,
+    "z": -641.1,
+    "yaw": 82.4,
+    "scale": 1.26,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -476.3,
+    "y": 37.73,
+    "z": -41.0,
+    "yaw": 89.7,
+    "scale": 1.34,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 642.2,
+    "y": 41.78,
+    "z": 462.0,
+    "yaw": 51.9,
+    "scale": 1.4,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -145.9,
+    "y": 17.7,
+    "z": -483.6,
+    "yaw": 268.6,
+    "scale": 1.42,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -676.2,
+    "y": 89.47,
+    "z": 54.3,
+    "yaw": 218.0,
+    "scale": 1.25,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 530.4,
+    "y": 16.38,
+    "z": -66.6,
+    "yaw": 4.9,
+    "scale": 1.18,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -447.0,
+    "y": 30.27,
+    "z": -69.4,
+    "yaw": 296.9,
+    "scale": 1.17,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 210.5,
+    "y": 67.89,
+    "z": -663.6,
+    "yaw": 320.2,
+    "scale": 1.34,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 678.7,
+    "y": 66.21,
+    "z": 168.3,
+    "yaw": 210.3,
+    "scale": 1.41,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 334.6,
+    "y": 57.43,
+    "z": -624.2,
+    "yaw": 81.6,
+    "scale": 1.25,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 365.6,
+    "y": 48.38,
+    "z": -588.4,
+    "yaw": 233.7,
+    "scale": 1.31,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -442.7,
+    "y": 36.64,
+    "z": 531.1,
+    "yaw": 354.4,
+    "scale": 1.46,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -230.4,
+    "y": 57.08,
+    "z": -638.8,
+    "yaw": 212.5,
+    "scale": 1.38,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 556.9,
+    "y": 19.49,
+    "z": -281.3,
+    "yaw": 124.3,
+    "scale": 1.33,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 480.6,
+    "y": 5.89,
+    "z": -277.6,
+    "yaw": 223.2,
+    "scale": 1.14,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 616.9,
+    "y": 32.74,
+    "z": -268.7,
+    "yaw": 252.2,
+    "scale": 1.26,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -46.3,
+    "y": 41.77,
+    "z": -571.0,
+    "yaw": 228.2,
+    "scale": 1.37,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 407.4,
+    "y": 63.07,
+    "z": -646.0,
+    "yaw": 316.4,
+    "scale": 1.33,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -542.2,
+    "y": 59.33,
+    "z": 48.9,
+    "yaw": 284.2,
+    "scale": 1.49,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -539.1,
+    "y": 55.48,
+    "z": -439.0,
+    "yaw": 336.1,
+    "scale": 1.25,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -527.6,
+    "y": 50.98,
+    "z": 282.4,
+    "yaw": 9.7,
+    "scale": 1.13,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 614.9,
+    "y": 37.62,
+    "z": -191.9,
+    "yaw": 215.8,
+    "scale": 1.45,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -548.3,
+    "y": 59.56,
+    "z": -476.2,
+    "yaw": 188.3,
+    "scale": 1.26,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 503.4,
+    "y": 7.73,
+    "z": 147.3,
+    "yaw": 28.5,
+    "scale": 1.38,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 515.6,
+    "y": 10.72,
+    "z": -237.1,
+    "yaw": 76.2,
+    "scale": 1.3,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 542.7,
+    "y": 17.51,
+    "z": -365.4,
+    "yaw": 219.0,
+    "scale": 1.26,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -505.7,
+    "y": 42.76,
+    "z": -122.5,
+    "yaw": 335.9,
+    "scale": 1.37,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 579.7,
+    "y": 26.25,
+    "z": 272.0,
+    "yaw": 16.1,
+    "scale": 1.26,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 659.7,
+    "y": 51.04,
+    "z": -253.4,
+    "yaw": 111.2,
+    "scale": 1.25,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -285.3,
+    "y": 59.06,
+    "z": -637.1,
+    "yaw": 312.2,
+    "scale": 1.16,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 642.3,
+    "y": 56.3,
+    "z": -606.5,
+    "yaw": 7.3,
+    "scale": 1.36,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 653.7,
+    "y": 47.78,
+    "z": -45.7,
+    "yaw": 166.9,
+    "scale": 1.17,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 473.2,
+    "y": 14.24,
+    "z": -465.0,
+    "yaw": 66.9,
+    "scale": 1.21,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -373.6,
+    "y": 27.56,
+    "z": -499.9,
+    "yaw": 35.8,
+    "scale": 1.4,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -522.4,
+    "y": 57.32,
+    "z": -621.5,
+    "yaw": 149.2,
+    "scale": 1.35,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -257.7,
+    "y": 66.68,
+    "z": -667.5,
+    "yaw": 32.6,
+    "scale": 1.38,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 656.4,
+    "y": 52.47,
+    "z": -138.8,
+    "yaw": 59.1,
+    "scale": 1.13,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 230.0,
+    "y": 46.11,
+    "z": -584.5,
+    "yaw": 338.9,
+    "scale": 1.36,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -249.6,
+    "y": 42.08,
+    "z": -582.0,
+    "yaw": 330.7,
+    "scale": 1.3,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -485.4,
+    "y": 53.36,
+    "z": 644.3,
+    "yaw": 44.0,
+    "scale": 1.25,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -43.7,
+    "y": 35.07,
+    "z": -542.0,
+    "yaw": 57.3,
+    "scale": 1.43,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -589.3,
+    "y": 73.28,
+    "z": 520.5,
+    "yaw": 46.2,
+    "scale": 1.29,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 517.7,
+    "y": 12.86,
+    "z": -353.2,
+    "yaw": 154.4,
+    "scale": 1.5,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -421.4,
+    "y": 30.74,
+    "z": -485.3,
+    "yaw": 232.4,
+    "scale": 1.21,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -461.5,
+    "y": 48.42,
+    "z": -585.8,
+    "yaw": 5.5,
+    "scale": 1.34,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 551.7,
+    "y": 17.84,
+    "z": -257.0,
+    "yaw": 309.1,
+    "scale": 1.5,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -612.1,
+    "y": 79.39,
+    "z": 192.6,
+    "yaw": 188.6,
+    "scale": 1.17,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -579.0,
+    "y": 68.75,
+    "z": 162.1,
+    "yaw": 107.1,
+    "scale": 1.18,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 665.0,
+    "y": 56.88,
+    "z": -155.9,
+    "yaw": 333.7,
+    "scale": 1.33,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 663.9,
+    "y": 61.64,
+    "z": 116.1,
+    "yaw": 173.0,
+    "scale": 1.42,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 637.2,
+    "y": 40.77,
+    "z": 315.6,
+    "yaw": 41.8,
+    "scale": 1.2,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -602.3,
+    "y": 73.8,
+    "z": 391.5,
+    "yaw": 212.5,
+    "scale": 1.44,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -659.5,
+    "y": 92.06,
+    "z": 336.6,
+    "yaw": 304.1,
+    "scale": 1.46,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 37.3,
+    "y": 41.73,
+    "z": -570.4,
+    "yaw": 184.8,
+    "scale": 1.29,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 530.0,
+    "y": 16.94,
+    "z": -17.0,
+    "yaw": 194.8,
+    "scale": 1.13,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 676.1,
+    "y": 69.1,
+    "z": 150.7,
+    "yaw": 226.7,
+    "scale": 1.28,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -615.6,
+    "y": 79.38,
+    "z": -499.3,
+    "yaw": 122.8,
+    "scale": 1.47,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 560.2,
+    "y": 37.51,
+    "z": -556.9,
+    "yaw": 231.3,
+    "scale": 1.35,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 651.2,
+    "y": 51.22,
+    "z": -475.6,
+    "yaw": 253.4,
+    "scale": 1.29,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -454.1,
+    "y": 34.42,
+    "z": 262.0,
+    "yaw": 153.2,
+    "scale": 1.41,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 489.9,
+    "y": 7.29,
+    "z": 224.3,
+    "yaw": 142.0,
+    "scale": 1.2,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 483.1,
+    "y": 6.24,
+    "z": -5.6,
+    "yaw": 250.2,
+    "scale": 1.44,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -596.2,
+    "y": 75.8,
+    "z": -60.7,
+    "yaw": 271.5,
+    "scale": 1.44,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 28.6,
+    "y": 61.69,
+    "z": -640.9,
+    "yaw": 174.6,
+    "scale": 1.16,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -270.4,
+    "y": 54.49,
+    "z": -625.8,
+    "yaw": 320.3,
+    "scale": 1.22,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 500.1,
+    "y": 19.6,
+    "z": -491.9,
+    "yaw": 39.2,
+    "scale": 1.28,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -299.5,
+    "y": 34.94,
+    "z": -552.4,
+    "yaw": 13.4,
+    "scale": 1.2,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -449.6,
+    "y": 33.61,
+    "z": -481.5,
+    "yaw": 308.5,
+    "scale": 1.18,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -16.6,
+    "y": 46.25,
+    "z": -589.8,
+    "yaw": 112.1,
+    "scale": 1.25,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 505.8,
+    "y": 10.0,
+    "z": 442.0,
+    "yaw": 212.0,
+    "scale": 1.36,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 504.4,
+    "y": 9.12,
+    "z": 280.5,
+    "yaw": 141.1,
+    "scale": 1.16,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -533.8,
+    "y": 51.4,
+    "z": 455.0,
+    "yaw": 226.2,
+    "scale": 1.43,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -606.7,
+    "y": 79.26,
+    "z": 32.2,
+    "yaw": 126.7,
+    "scale": 1.25,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 520.6,
+    "y": 14.25,
+    "z": -88.2,
+    "yaw": 133.7,
+    "scale": 1.45,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -549.9,
+    "y": 59.34,
+    "z": 488.7,
+    "yaw": 55.6,
+    "scale": 1.2,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -568.5,
+    "y": 69.39,
+    "z": 71.8,
+    "yaw": 122.1,
+    "scale": 1.36,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -577.5,
+    "y": 68.98,
+    "z": 570.5,
+    "yaw": 200.1,
+    "scale": 1.22,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -613.6,
+    "y": 81.41,
+    "z": 260.1,
+    "yaw": 50.5,
+    "scale": 1.21,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 532.2,
+    "y": 14.99,
+    "z": 296.3,
+    "yaw": 263.0,
+    "scale": 1.19,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 334.4,
+    "y": 26.35,
+    "z": -516.5,
+    "yaw": 178.5,
+    "scale": 1.22,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -196.6,
+    "y": 61.77,
+    "z": -654.9,
+    "yaw": 108.9,
+    "scale": 1.36,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -202.4,
+    "y": 54.22,
+    "z": -631.2,
+    "yaw": 150.5,
+    "scale": 1.31,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 535.7,
+    "y": 15.82,
+    "z": 254.7,
+    "yaw": 169.4,
+    "scale": 1.12,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 569.5,
+    "y": 22.52,
+    "z": -256.7,
+    "yaw": 177.1,
+    "scale": 1.41,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 671.9,
+    "y": 65.78,
+    "z": -456.0,
+    "yaw": 171.2,
+    "scale": 1.25,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -492.2,
+    "y": 44.48,
+    "z": -355.4,
+    "yaw": 198.2,
+    "scale": 1.29,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -442.6,
+    "y": 32.92,
+    "z": -528.3,
+    "yaw": 81.6,
+    "scale": 1.28,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 534.7,
+    "y": 15.73,
+    "z": 369.1,
+    "yaw": 58.3,
+    "scale": 1.14,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 550.9,
+    "y": 21.47,
+    "z": -486.4,
+    "yaw": 221.2,
+    "scale": 1.24,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 601.2,
+    "y": 34.36,
+    "z": 572.8,
+    "yaw": 138.5,
+    "scale": 1.12,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 242.1,
+    "y": 11.92,
+    "z": -451.9,
+    "yaw": 13.3,
+    "scale": 1.24,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 486.5,
+    "y": 6.66,
+    "z": -295.1,
+    "yaw": 69.2,
+    "scale": 1.22,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 30.7,
+    "y": 23.87,
+    "z": -513.5,
+    "yaw": 88.1,
+    "scale": 1.19,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 587.0,
+    "y": 33.62,
+    "z": -546.6,
+    "yaw": 254.2,
+    "scale": 1.14,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -96.0,
+    "y": 61.15,
+    "z": -646.0,
+    "yaw": 65.8,
+    "scale": 1.18,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -511.1,
+    "y": 47.63,
+    "z": -6.5,
+    "yaw": 228.9,
+    "scale": 1.29,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 268.9,
+    "y": 55.56,
+    "z": -616.4,
+    "yaw": 75.8,
+    "scale": 1.38,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -516.8,
+    "y": 49.25,
+    "z": 46.7,
+    "yaw": 30.3,
+    "scale": 1.27,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 652.2,
+    "y": 52.89,
+    "z": 98.1,
+    "yaw": 72.3,
+    "scale": 1.36,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -443.6,
+    "y": 64.92,
+    "z": -644.6,
+    "yaw": 264.5,
+    "scale": 1.22,
+    "kind": "ForestFir"
+   },
+   {
+    "x": -665.0,
+    "y": 89.71,
+    "z": 122.4,
+    "yaw": 326.4,
+    "scale": 1.36,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 501.5,
+    "y": 9.04,
+    "z": 526.2,
+    "yaw": 49.0,
+    "scale": 1.33,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 648.7,
+    "y": 52.25,
+    "z": 154.6,
+    "yaw": 138.7,
+    "scale": 1.22,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 541.6,
+    "y": 17.27,
+    "z": -137.5,
+    "yaw": 142.6,
+    "scale": 1.1,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 252.8,
+    "y": 17.72,
+    "z": -486.8,
+    "yaw": 287.8,
+    "scale": 1.18,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 566.8,
+    "y": 24.1,
+    "z": -453.2,
+    "yaw": 281.7,
+    "scale": 1.45,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 650.2,
+    "y": 47.32,
+    "z": 352.1,
+    "yaw": 256.2,
+    "scale": 1.45,
+    "kind": "ForestFir"
+   },
+   {
+    "x": 292.9,
+    "y": 7.62,
+    "z": 137.7,
+    "yaw": 158.4,
+    "scale": 1.01,
+    "kind": "TreeTown"
+   },
+   {
+    "x": 256.5,
+    "y": 7.41,
+    "z": 96.4,
+    "yaw": 9.1,
+    "scale": 1.0,
+    "kind": "TreeTown"
+   },
+   {
+    "x": 282.3,
+    "y": 5.07,
+    "z": 96.0,
+    "yaw": 123.4,
+    "scale": 1.22,
+    "kind": "TreeTown"
+   },
+   {
+    "x": 290.0,
+    "y": 7.22,
+    "z": 116.8,
+    "yaw": 101.8,
+    "scale": 0.95,
+    "kind": "TreeTown"
+   },
+   {
+    "x": 264.8,
+    "y": 7.79,
+    "z": 106.8,
+    "yaw": 321.7,
+    "scale": 1.06,
+    "kind": "TreeTown"
+   },
+   {
+    "x": 226.5,
+    "y": 8.35,
+    "z": 212.7,
+    "yaw": 262.1,
+    "scale": 0.99,
+    "kind": "TreeTown"
+   },
+   {
+    "x": 195.7,
+    "y": 8.52,
+    "z": 184.2,
+    "yaw": 166.5,
+    "scale": 1.1,
+    "kind": "TreeTown"
+   },
+   {
+    "x": 228.8,
+    "y": 8.4,
+    "z": 193.7,
+    "yaw": 249.1,
+    "scale": 1.2,
+    "kind": "TreeTown"
+   },
+   {
+    "x": -106.4,
+    "y": 1.62,
+    "z": 349.9,
+    "yaw": 337.7,
+    "scale": 1.01,
+    "kind": "TreeTown"
+   },
+   {
+    "x": -124.1,
+    "y": 1.64,
+    "z": 345.9,
+    "yaw": 68.8,
+    "scale": 1.18,
+    "kind": "TreeTown"
+   },
+   {
+    "x": -82.1,
+    "y": 1.87,
+    "z": 316.9,
+    "yaw": 263.7,
+    "scale": 1.21,
+    "kind": "TreeTown"
+   },
+   {
+    "x": -91.8,
+    "y": 1.63,
+    "z": 355.6,
+    "yaw": 196.9,
+    "scale": 0.98,
+    "kind": "TreeTown"
+   },
+   {
+    "x": 54.0,
+    "y": 1.61,
+    "z": 368.4,
+    "yaw": 288.8,
+    "scale": 0.92,
+    "kind": "TreeTown"
+   },
+   {
+    "x": 39.7,
+    "y": 1.9,
+    "z": 357.2,
+    "yaw": 3.9,
+    "scale": 1.06,
+    "kind": "TreeTown"
+   }
+  ],
+  "tree_counts": {
+   "ForestFir": 369,
+   "ForestOak": 46,
+   "TreeTown": 14
+  },
+  "checks": {
+   "markers": [
+    {
+     "marker": "Portal_Greenhaven",
+     "pos": [
+      0,
+      365
+     ],
+     "want": 2.0,
+     "ground": 2.0,
+     "ok": true,
+     "wet": false
+    },
+    {
+     "marker": "ZoneArrival_Greenhaven",
+     "pos": [
+      18,
+      340
+     ],
+     "want": 2.0,
+     "ground": 2.0,
+     "ok": true,
+     "wet": false
+    },
+    {
+     "marker": "ZoneArrival_Any",
+     "pos": [
+      -18,
+      340
+     ],
+     "want": 2.0,
+     "ground": 2.0,
+     "ok": true,
+     "wet": false
+    },
+    {
+     "marker": "ws_meadow",
+     "pos": [
+      45,
+      330
+     ],
+     "want": 2.0,
+     "ground": 2.0,
+     "ok": true,
+     "wet": false
+    },
+    {
+     "marker": "ws_bowl",
+     "pos": [
+      40,
+      110
+     ],
+     "want": -6.0,
+     "ground": -6.0,
+     "ok": true,
+     "wet": false
+    },
+    {
+     "marker": "ws_farm",
+     "pos": [
+      190,
+      210
+     ],
+     "want": 8.0,
+     "ground": 8.0,
+     "ok": true,
+     "wet": false
+    },
+    {
+     "marker": "PeddlerCart",
+     "pos": [
+      -70,
+      300
+     ],
+     "want": 2.0,
+     "ground": 2.0,
+     "ok": true,
+     "wet": false
+    },
+    {
+     "marker": "Campfire",
+     "pos": [
+      -30,
+      320
+     ],
+     "want": 2.0,
+     "ground": 2.0,
+     "ok": true,
+     "wet": false
+    },
+    {
+     "marker": "npc_farmer_wil",
+     "pos": [
+      232,
+      128
+     ],
+     "want": 8.0,
+     "ground": 8.0,
+     "ok": true,
+     "wet": false
+    },
+    {
+     "marker": "Spawn_Slime_Green",
+     "pos": [
+      80,
+      250
+     ],
+     "want": 2.0,
+     "ground": 2.0,
+     "ok": true,
+     "wet": false
+    },
+    {
+     "marker": "Spawn_Slime_West",
+     "pos": [
+      -100,
+      90
+     ],
+     "want": -6.0,
+     "ground": -6.0,
+     "ok": true,
+     "wet": false
+    },
+    {
+     "marker": "Spawn_Slime_East",
+     "pos": [
+      40,
+      50
+     ],
+     "want": -6.0,
+     "ground": -6.0,
+     "ok": true,
+     "wet": false
+    },
+    {
+     "marker": "Spawn_Slime_North",
+     "pos": [
+      -60,
+      -10
+     ],
+     "want": -6.0,
+     "ground": -6.0,
+     "ok": true,
+     "wet": false
+    },
+    {
+     "marker": "Spawn_Slime_Field",
+     "pos": [
+      170,
+      90
+     ],
+     "want": 6.8,
+     "ground": 6.8,
+     "ok": true,
+     "wet": false
+    },
+    {
+     "marker": "Spawn_Rabbit_Green",
+     "pos": [
+      -80,
+      220
+     ],
+     "want": 2.0,
+     "ground": 2.0,
+     "ok": true,
+     "wet": false
+    },
+    {
+     "marker": "Spawn_Rabbit_South",
+     "pos": [
+      300,
+      190
+     ],
+     "want": 8.0,
+     "ground": 8.0,
+     "ok": true,
+     "wet": false
+    },
+    {
+     "marker": "Spawn_Rabbit_North",
+     "pos": [
+      300,
+      60
+     ],
+     "want": 4.1,
+     "ground": 4.1,
+     "ok": true,
+     "wet": false
+    },
+    {
+     "marker": "Spawn_Rabbit_Orchard",
+     "pos": [
+      260,
+      300
+     ],
+     "want": 2.0,
+     "ground": 2.0,
+     "ok": true,
+     "wet": false
+    },
+    {
+     "marker": "Spawn_Wolf_Fence",
+     "pos": [
+      370,
+      -60
+     ],
+     "want": 2.0,
+     "ground": 2.0,
+     "ok": true,
+     "wet": false
+    },
+    {
+     "marker": "Spawn_SlimeKing",
+     "pos": [
+      -115,
+      -70
+     ],
+     "want": 0.9,
+     "ground": 0.9,
+     "ok": true,
+     "wet": false
+    },
+    {
+     "marker": "herb",
+     "pos": [
+      -180,
+      140
+     ],
+     "want": -0.2,
+     "ground": -0.2,
+     "ok": true,
+     "wet": false
+    },
+    {
+     "marker": "herb",
+     "pos": [
+      -160,
+      110
+     ],
+     "want": -4.9,
+     "ground": -4.9,
+     "ok": true,
+     "wet": false
+    },
+    {
+     "marker": "herb",
+     "pos": [
+      -150,
+      40
+     ],
+     "want": -6.0,
+     "ground": -6.0,
+     "ok": true,
+     "wet": false
+    },
+    {
+     "marker": "herb",
+     "pos": [
+      -120,
+      -20
+     ],
+     "want": -5.7,
+     "ground": -5.7,
+     "ok": true,
+     "wet": false
+    },
+    {
+     "marker": "herb",
+     "pos": [
+      -60,
+      150
+     ],
+     "want": -6.0,
+     "ground": -6.0,
+     "ok": true,
+     "wet": false
+    },
+    {
+     "marker": "herb",
+     "pos": [
+      -40,
+      170
+     ],
+     "want": -4.4,
+     "ground": -4.4,
+     "ok": true,
+     "wet": false
+    },
+    {
+     "marker": "herb",
+     "pos": [
+      60,
+      70
+     ],
+     "want": -6.0,
+     "ground": -6.0,
+     "ok": true,
+     "wet": false
+    },
+    {
+     "marker": "herb",
+     "pos": [
+      120,
+      85
+     ],
+     "want": -1.4,
+     "ground": -1.4,
+     "ok": true,
+     "wet": false
+    },
+    {
+     "marker": "herb",
+     "pos": [
+      180,
+      115
+     ],
+     "want": 8.0,
+     "ground": 8.0,
+     "ok": true,
+     "wet": false
+    },
+    {
+     "marker": "herb",
+     "pos": [
+      215,
+      135
+     ],
+     "want": 8.0,
+     "ground": 8.0,
+     "ok": true,
+     "wet": false
+    }
+   ],
+   "markers_ok": true,
+   "event_sites": [
+    {
+     "site": "SlimeSwarm_Bowl",
+     "pos": [
+      -25,
+      -4.6,
+      40
+     ],
+     "ground_y": -6.0,
+     "ring_min_max": [
+      -6.0,
+      -6.0
+     ]
+    },
+    {
+     "site": "SlimeSwarm_Ruin",
+     "pos": [
+      130,
+      3.4,
+      20
+     ],
+     "ground_y": 1.34,
+     "ring_min_max": [
+      -4.04,
+      2.3
+     ]
+    },
+    {
+     "site": "SlimeSwarm_Bridge",
+     "pos": [
+      -110,
+      2.1,
+      170
+     ],
+     "ground_y": -0.17,
+     "ring_min_max": [
+      -5.88,
+      1.88
+     ]
+    }
+   ],
+   "bowl_floor_y": -6.0,
+   "farm_plateau_y": 8.03,
+   "west_hills_y": 30.4,
+   "ridge_crest_y": 53.38,
+   "mill_knoll_y": 52.0,
+   "king_hollow_y": 0.9,
+   "gully_bottom_y": -4.0,
+   "pond_bed_y": -8.0,
+   "min_y": -12.0,
+   "max_y": 96.43,
+   "max_water_depth": 3.0
+  }
+ },
+ "bands": {
+  "files": [
+   "band_1.luau",
+   "band_2.luau",
+   "band_3.luau",
+   "band_4.luau",
+   "band_5.luau"
+  ],
+  "rows_per_band": 70,
+  "cols": 350,
+  "ny": 30,
+  "y_range": [
+   -16.0,
+   104.0
+  ],
+  "checksums": [
+   {
+    "band": 1,
+    "rows": [
+     0,
+     69
+    ],
+    "cells": 24500,
+    "chars": 73500,
+    "SUM": 3108398080,
+    "WSUM": 827243088
+   },
+   {
+    "band": 2,
+    "rows": [
+     70,
+     139
+    ],
+    "cells": 24500,
+    "chars": 73500,
+    "SUM": 2507635504,
+    "WSUM": 778867200
+   },
+   {
+    "band": 3,
+    "rows": [
+     140,
+     209
+    ],
+    "cells": 24500,
+    "chars": 73500,
+    "SUM": 1918724864,
+    "WSUM": 757513843
+   },
+   {
+    "band": 4,
+    "rows": [
+     210,
+     279
+    ],
+    "cells": 24500,
+    "chars": 73500,
+    "SUM": 1971198000,
+    "WSUM": 223320973
+   },
+   {
+    "band": 5,
+    "rows": [
+     280,
+     349
+    ],
+    "cells": 24500,
+    "chars": 73500,
+    "SUM": 2562211840,
+    "WSUM": 325157141
+   }
+  ],
+  "cell_code": "18 bits: hq 8 | water depth 5 (0.5) | mat 3 | spare 2; top y = Y0 + hq * 0.5"
+ }
+}

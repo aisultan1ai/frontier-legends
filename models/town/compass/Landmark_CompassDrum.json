@@ -1,0 +1,109 @@
+{
+ "model": "CompassDrum",
+ "file": "Landmark_CompassDrum.glb",
+ "anchor_world_xz": [
+  -243.4,
+  243.4
+ ],
+ "bbox_min": [
+  -4.9,
+  0.0,
+  -4.9
+ ],
+ "bbox_max": [
+  4.9,
+  10.3,
+  4.9
+ ],
+ "tris": 1430,
+ "parts": {
+  "Glow_Meadow": {
+   "tris": 32,
+   "centre": [
+    0.0,
+    3.75,
+    -3.975
+   ],
+   "size": [
+    2.2,
+    6.3,
+    1.05
+   ]
+  },
+  "Glow_Forest": {
+   "tris": 32,
+   "centre": [
+    3.975,
+    3.75,
+    0.0
+   ],
+   "size": [
+    1.05,
+    6.3,
+    2.2
+   ]
+  },
+  "Glow_Iron": {
+   "tris": 32,
+   "centre": [
+    -3.975,
+    3.75,
+    -0.0
+   ],
+   "size": [
+    1.05,
+    6.3,
+    2.2
+   ]
+  },
+  "Glow_Ruins": {
+   "tris": 32,
+   "centre": [
+    -0.0,
+    3.75,
+    3.975
+   ],
+   "size": [
+    2.2,
+    6.3,
+    1.05
+   ]
+  },
+  "Signpost": {
+   "tris": 1302,
+   "centre": [
+    0.0,
+    5.15,
+    -0.0
+   ],
+   "size": [
+    9.8,
+    10.3,
+    9.8
+   ]
+  }
+ },
+ "collision": [],
+ "spots": {
+  "Plaque_Meadow": [
+   0.0,
+   5.025,
+   -3.72
+  ],
+  "Plaque_Forest": [
+   3.72,
+   5.025,
+   -0.0
+  ],
+  "Plaque_Iron": [
+   -3.72,
+   5.025,
+   0.0
+  ],
+  "Plaque_Ruins": [
+   0.0,
+   5.025,
+   3.72
+  ]
+ }
+}

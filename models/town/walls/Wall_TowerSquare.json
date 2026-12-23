@@ -1,0 +1,69 @@
+{
+ "model": "Wall_TowerSquare",
+ "file": "Wall_TowerSquare.glb",
+ "pivot": "ground level, wall centre line, middle of the piece; outside = -Z (LookVector)",
+ "bbox_min": [
+  -4.8,
+  -3.0,
+  -4.8
+ ],
+ "bbox_max": [
+  4.8,
+  24.469,
+  4.8
+ ],
+ "tris": 1666,
+ "parts": {
+  "Stone": {
+   "tris": 1628,
+   "centre": [
+    0.0,
+    10.0,
+    -0.0
+   ],
+   "size": [
+    9.6,
+    26.0,
+    9.6
+   ]
+  },
+  "Roof": {
+   "tris": 38,
+   "centre": [
+    0.0,
+    22.617,
+    -0.0
+   ],
+   "size": [
+    7.4,
+    3.705,
+    7.4
+   ]
+  }
+ },
+ "collision": [
+  {
+   "name": "Tower",
+   "pos": [
+    0.0,
+    11.5,
+    -0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    9.0,
+    23.0,
+    9.0
+   ]
+  }
+ ]
+}

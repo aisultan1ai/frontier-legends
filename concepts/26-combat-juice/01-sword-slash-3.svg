@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+<rect width="960" height="540" fill="#2A3A2E"/>
+<ellipse cx="480.0" cy="421.2" rx="595.2" ry="162.0" fill="#4F7A45"/>
+<ellipse cx="480.0" cy="432.0" rx="432.0" ry="108.0" fill="#5E8C4F"/>
+<text x="24" y="40" font-family="Helvetica" font-weight="bold" font-size="26" fill="#E8B84A">1. Sword slash: crescent sweep</text>
+<text x="24" y="66" font-family="Helvetica" font-size="16" fill="#E9E2CF">white core, school-colour edge, thick middle, tapered tips; drawn in 0.05 s, gone in 0.16 s</text><g>
+<ellipse cx="400" cy="370" rx="34" ry="9" fill="#000" opacity="0.25"/>
+<path d="M380 290 L370 360 L408 352 Z" fill="#C8413A" opacity="0.9"/>
+<rect x="384" y="286" width="32" height="66" rx="14" fill="#8C7B66"/>
+<rect x="386" y="340" width="11" height="28" rx="5" fill="#4A4038"/>
+<rect x="403" y="340" width="11" height="28" rx="5" fill="#4A4038"/>
+<circle cx="400" cy="270" r="17" fill="#E2B48C"/>
+<path d="M383 266 Q400 244 417 266 Z" fill="#5A3A28"/>
+</g><path d="M432.6 230.8 L433.9 222.4 L465.2 225.6 L460.8 233.7 Z" fill="#C8413A" opacity="0.62"/>
+<path d="M458.6 235.1 L465.1 222.5 L495.7 229.1 L484.8 240.7 Z" fill="#C8413A" opacity="0.66"/>
+<path d="M482.4 241.7 L496.4 226.3 L525.0 236.3 L505.7 249.8 Z" fill="#C8413A" opacity="0.70"/>
+<path d="M503.3 250.3 L526.0 234.0 L551.3 247.0 L523.1 260.5 Z" fill="#C8413A" opacity="0.75"/>
+<path d="M521.1 260.5 L552.2 245.3 L572.9 261.0 L536.9 272.5 Z" fill="#C8413A" opacity="0.79"/>
+<path d="M535.5 272.1 L573.2 259.7 L588.3 277.4 L546.8 285.4 Z" fill="#C8413A" opacity="0.83"/>
+<path d="M546.4 284.7 L587.7 276.4 L596.4 295.3 L553.0 298.9 Z" fill="#C8413A" opacity="0.83"/>
+<path d="M553.6 298.1 L594.7 294.5 L596.8 313.8 L555.2 312.9 Z" fill="#C8413A" opacity="0.79"/>
+<path d="M556.8 312.2 L594.1 312.8 L589.7 331.7 L553.3 327.0 Z" fill="#C8413A" opacity="0.75"/>
+<path d="M555.7 326.5 L586.2 330.3 L575.6 347.9 L547.1 341.0 Z" fill="#C8413A" opacity="0.70"/>
+<path d="M550.0 340.9 L571.8 346.0 L555.9 361.8 L536.4 354.4 Z" fill="#C8413A" opacity="0.66"/>
+<path d="M539.6 354.7 L552.3 359.4 L532.0 372.8 L521.2 366.8 Z" fill="#C8413A" opacity="0.62"/>
+<path d="M432.9 228.8 L433.4 225.8 L463.4 229.0 L461.9 231.8 Z" fill="#FFFCF5" opacity="0.73"/>
+<path d="M460.2 232.1 L462.4 227.7 L491.2 233.9 L487.4 238.0 Z" fill="#FFFCF5" opacity="0.78"/>
+<path d="M485.7 238.1 L490.6 232.7 L517.0 241.9 L510.2 246.6 Z" fill="#FFFCF5" opacity="0.83"/>
+<path d="M508.6 246.5 L516.7 240.7 L539.7 252.6 L529.7 257.4 Z" fill="#FFFCF5" opacity="0.88"/>
+<path d="M528.4 256.9 L539.4 251.6 L558.0 265.7 L545.3 269.8 Z" fill="#FFFCF5" opacity="0.93"/>
+<path d="M544.4 269.2 L557.7 264.8 L571.2 280.7 L556.6 283.5 Z" fill="#FFFCF5" opacity="0.97"/>
+<path d="M556.1 282.8 L570.7 279.8 L578.5 296.8 L563.2 298.1 Z" fill="#FFFCF5" opacity="0.97"/>
+<path d="M563.2 297.3 L577.8 296.0 L579.7 313.4 L565.0 313.1 Z" fill="#FFFCF5" opacity="0.93"/>
+<path d="M565.5 312.3 L578.7 312.5 L574.7 329.8 L561.8 328.1 Z" fill="#FFFCF5" opacity="0.88"/>
+<path d="M562.9 327.4 L573.6 328.7 L563.8 345.1 L553.8 342.6 Z" fill="#FFFCF5" opacity="0.83"/>
+<path d="M555.2 342.1 L562.9 343.9 L547.9 358.8 L541.0 356.1 Z" fill="#FFFCF5" opacity="0.78"/>
+<path d="M542.6 355.8 L547.1 357.4 L527.5 370.3 L523.7 368.2 Z" fill="#FFFCF5" opacity="0.72"/><g>
+<ellipse cx="650" cy="372.2" rx="63.0" ry="11.700000000000001" fill="#000" opacity="0.25"/>
+<path d="M590.6 369.5 Q583.4 293.0 650 278.6 Q716.6 293.0 709.4 369.5 Z" fill="#6E5B8F"/>
+<path d="M614.0 293.0 L599.6 260.6 L630.2 284.0 Z" fill="#6E5B8F"/>
+<path d="M686.0 293.0 L700.4 260.6 L669.8 284.0 Z" fill="#6E5B8F"/>
+<circle cx="632.0" cy="314.6" r="7.2" fill="#FFF"/>
+<circle cx="668.0" cy="314.6" r="7.2" fill="#FFF"/>
+<circle cx="633.8" cy="314.6" r="3.6" fill="#222"/><circle cx="669.8" cy="314.6" r="3.6" fill="#222"/>
+</g>
+</svg>

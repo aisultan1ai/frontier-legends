@@ -1,0 +1,1291 @@
+{
+ "pivot_world": [
+  -230.0,
+  2.0,
+  230.0
+ ],
+ "yaw": 0,
+ "sectors": {
+  "N": {
+   "file": "Horizon_N.glb",
+   "parts": {
+    "Land": {
+     "tris": 2338,
+     "centre": [
+      0.0,
+      80.826,
+      -1036.403
+     ],
+     "size": [
+      1148.1,
+      221.7,
+      927.2
+     ]
+    },
+    "Far": {
+     "tris": 540,
+     "centre": [
+      0.0,
+      191.089,
+      -1989.104
+     ],
+     "size": [
+      1913.4,
+      442.2,
+      1021.8
+     ]
+    },
+    "Mist": {
+     "tris": 72,
+     "centre": [
+      0.0,
+      37.84,
+      -1252.32
+     ],
+     "size": [
+      1216.9,
+      115.7,
+      675.4
+     ]
+    },
+    "Hero": {
+     "tris": 2444,
+     "centre": [
+      803.747,
+      550.0,
+      -2208.278
+     ],
+     "size": [
+      1760.0,
+      1180.0,
+      1760.0
+     ]
+    }
+   },
+   "tris": 5394
+  },
+  "NE": {
+   "file": "Horizon_NE.glb",
+   "parts": {
+    "Land": {
+     "tris": 2278,
+     "centre": [
+      853.04,
+      218.615,
+      -811.542
+     ],
+     "size": [
+      1231.6,
+      517.2,
+      1148.6
+     ]
+    },
+    "Far": {
+     "tris": 540,
+     "centre": [
+      1460.996,
+      181.697,
+      -1460.996
+     ],
+     "size": [
+      1697.4,
+      423.4,
+      1697.4
+     ]
+    },
+    "Mist": {
+     "tris": 72,
+     "centre": [
+      923.912,
+      69.66,
+      -923.912
+     ],
+     "size": [
+      1090.1,
+      179.3,
+      1090.1
+     ]
+    }
+   },
+   "tris": 2890
+  },
+  "E": {
+   "file": "Horizon_E.glb",
+   "parts": {
+    "Land": {
+     "tris": 3098,
+     "centre": [
+      1304.017,
+      376.007,
+      -46.292
+     ],
+     "size": [
+      1462.4,
+      832.0,
+      1254.3
+     ]
+    },
+    "Far": {
+     "tris": 540,
+     "centre": [
+      1989.104,
+      106.088,
+      -0.0
+     ],
+     "size": [
+      1021.8,
+      272.2,
+      1913.4
+     ]
+    },
+    "Mist": {
+     "tris": 72,
+     "centre": [
+      1252.32,
+      76.25,
+      -0.0
+     ],
+     "size": [
+      675.4,
+      192.5,
+      1216.9
+     ]
+    },
+    "MoonwoodGlow": {
+     "tris": 2100,
+     "centre": [
+      1756.166,
+      592.318,
+      45.254
+     ],
+     "size": [
+      475.8,
+      392.8,
+      672.5
+     ]
+    }
+   },
+   "tris": 5810
+  },
+  "SE": {
+   "file": "Horizon_SE.glb",
+   "parts": {
+    "Land": {
+     "tris": 2474,
+     "centre": [
+      917.07,
+      233.141,
+      807.106
+     ],
+     "size": [
+      1359.6,
+      546.3,
+      1157.4
+     ]
+    },
+    "Far": {
+     "tris": 540,
+     "centre": [
+      1460.996,
+      134.171,
+      1460.996
+     ],
+     "size": [
+      1697.4,
+      328.3,
+      1697.4
+     ]
+    },
+    "Mist": {
+     "tris": 72,
+     "centre": [
+      923.912,
+      75.152,
+      923.912
+     ],
+     "size": [
+      1090.1,
+      190.3,
+      1090.1
+     ]
+    },
+    "RuneGlyphs": {
+     "tris": 204,
+     "centre": [
+      610.73,
+      163.8,
+      973.237
+     ],
+     "size": [
+      47.9,
+      184.2,
+      31.9
+     ]
+    }
+   },
+   "tris": 3290
+  },
+  "S": {
+   "file": "Horizon_S.glb",
+   "parts": {
+    "Land": {
+     "tris": 1746,
+     "centre": [
+      0.0,
+      270.0,
+      1059.561
+     ],
+     "size": [
+      1148.1,
+      620.0,
+      973.5
+     ]
+    },
+    "Far": {
+     "tris": 540,
+     "centre": [
+      0.0,
+      152.465,
+      1989.104
+     ],
+     "size": [
+      1913.4,
+      364.9,
+      1021.8
+     ]
+    },
+    "Mist": {
+     "tris": 72,
+     "centre": [
+      0.0,
+      69.848,
+      1252.32
+     ],
+     "size": [
+      1216.9,
+      179.7,
+      675.4
+     ]
+    },
+    "RuneGlyphs": {
+     "tris": 204,
+     "centre": [
+      51.141,
+      226.2,
+      1383.611
+     ],
+     "size": [
+      70.3,
+      252.1,
+      6.4
+     ]
+    },
+    "Hero": {
+     "tris": 1400,
+     "centre": [
+      -620.184,
+      374.173,
+      2162.839
+     ],
+     "size": [
+      1920.0,
+      828.3,
+      1920.0
+     ]
+    },
+    "LavaGlow": {
+     "tris": 160,
+     "centre": [
+      -538.829,
+      531.107,
+      1941.166
+     ],
+     "size": [
+      397.9,
+      522.5,
+      678.5
+     ]
+    },
+    "Smoke": {
+     "tris": 640,
+     "centre": [
+      -219.518,
+      1367.277,
+      2053.602
+     ],
+     "size": [
+      1019.2,
+      1231.4,
+      644.6
+     ]
+    }
+   },
+   "tris": 4762
+  },
+  "SW": {
+   "file": "Horizon_SW.glb",
+   "parts": {
+    "Land": {
+     "tris": 1830,
+     "centre": [
+      -811.542,
+      230.0,
+      811.542
+     ],
+     "size": [
+      1148.6,
+      540.0,
+      1148.6
+     ]
+    },
+    "Far": {
+     "tris": 540,
+     "centre": [
+      -1460.996,
+      286.567,
+      1460.996
+     ],
+     "size": [
+      1697.4,
+      633.1,
+      1697.4
+     ]
+    },
+    "Mist": {
+     "tris": 72,
+     "centre": [
+      -923.912,
+      63.258,
+      923.912
+     ],
+     "size": [
+      1090.1,
+      166.5,
+      1090.1
+     ]
+    },
+    "RuneGlyphs": {
+     "tris": 408,
+     "centre": [
+      -688.541,
+      179.98,
+      925.211
+     ],
+     "size": [
+      233.6,
+      248.2,
+      357.0
+     ]
+    }
+   },
+   "tris": 2850
+  },
+  "W": {
+   "file": "Horizon_W.glb",
+   "parts": {
+    "Land": {
+     "tris": 1278,
+     "centre": [
+      -1036.403,
+      154.586,
+      -0.0
+     ],
+     "size": [
+      927.2,
+      369.2,
+      1148.1
+     ]
+    },
+    "Far": {
+     "tris": 540,
+     "centre": [
+      -1989.104,
+      320.468,
+      -0.0
+     ],
+     "size": [
+      1021.8,
+      700.9,
+      1913.4
+     ]
+    },
+    "Mist": {
+     "tris": 72,
+     "centre": [
+      -1252.32,
+      36.742,
+      -0.0
+     ],
+     "size": [
+      675.4,
+      113.5,
+      1216.9
+     ]
+    },
+    "Hero": {
+     "tris": 3240,
+     "centre": [
+      -1950.0,
+      610.0,
+      -80.0
+     ],
+     "size": [
+      1920.0,
+      1300.0,
+      1920.0
+     ]
+    },
+    "Water": {
+     "tris": 14,
+     "centre": [
+      -1577.743,
+      193.599,
+      -150.639
+     ],
+     "size": [
+      82.7,
+      224.7,
+      38.6
+     ]
+    }
+   },
+   "tris": 5144
+  },
+  "NW": {
+   "file": "Horizon_NW.glb",
+   "parts": {
+    "Land": {
+     "tris": 1738,
+     "centre": [
+      -811.542,
+      125.3,
+      -811.542
+     ],
+     "size": [
+      1148.6,
+      310.6,
+      1148.6
+     ]
+    },
+    "Far": {
+     "tris": 540,
+     "centre": [
+      -1460.996,
+      265.171,
+      -1460.996
+     ],
+     "size": [
+      1697.4,
+      590.3,
+      1697.4
+     ]
+    },
+    "Mist": {
+     "tris": 72,
+     "centre": [
+      -923.912,
+      31.25,
+      -923.912
+     ],
+     "size": [
+      1090.1,
+      102.5,
+      1090.1
+     ]
+    }
+   },
+   "tris": 2350
+  },
+  "IslandA": {
+   "file": "IslandA.glb",
+   "parts": {
+    "IslandA": {
+     "tris": 504,
+     "centre": [
+      -346.492,
+      390.537,
+      -1202.399
+     ],
+     "size": [
+      244.4,
+      216.5,
+      254.8
+     ]
+    }
+   },
+   "tris": 504
+  },
+  "IslandB": {
+   "file": "IslandB.glb",
+   "parts": {
+    "IslandB": {
+     "tris": 504,
+     "centre": [
+      967.453,
+      528.259,
+      -1151.737
+     ],
+     "size": [
+      177.5,
+      155.4,
+      178.0
+     ]
+    }
+   },
+   "tris": 504
+  }
+ },
+ "vfx": [
+  {
+   "name": "W_SnowPlume",
+   "effect": "SnowPlume",
+   "side": "W",
+   "color": [
+    245,
+    248,
+    255
+   ],
+   "model": "Horizon_W",
+   "light": null,
+   "note": "spindrift streaming off the summit towards +X (north, across the view)",
+   "pos": [
+    -1950.0,
+    1270.0,
+    -140.0
+   ],
+   "right": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    160,
+    60,
+    60
+   ],
+   "attachments": {}
+  },
+  {
+   "name": "W_Aurora1",
+   "effect": "Aurora",
+   "side": "W",
+   "color": [
+    90,
+    255,
+    170
+   ],
+   "model": "Horizon_NW",
+   "light": null,
+   "note": "curtain Beam along X, width vertical (FaceCamera off), slow scroll + sway; bottom edge just over the skyline (~15 deg), flanking the W peak; 2048 = Roblox max part size",
+   "pos": [
+    -1950.511,
+    1150.0,
+    -1218.814
+   ],
+   "right": [
+    0.53,
+    0.0,
+    -0.848
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    2048,
+    1000,
+    20
+   ],
+   "attachments": {}
+  },
+  {
+   "name": "W_Aurora2",
+   "effect": "Aurora",
+   "side": "W",
+   "color": [
+    80,
+    220,
+    230
+   ],
+   "model": "Horizon_SW",
+   "light": null,
+   "note": "curtain Beam along X, width vertical (FaceCamera off), slow scroll + sway; bottom edge just over the skyline (~15 deg), flanking the W peak; 2048 = Roblox max part size",
+   "pos": [
+    -2031.142,
+    1180.0,
+    1370.023
+   ],
+   "right": [
+    -0.559,
+    0.0,
+    -0.829
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    2048,
+    1000,
+    20
+   ],
+   "attachments": {}
+  },
+  {
+   "name": "W_CitadelGlint",
+   "effect": "Glint",
+   "side": "W",
+   "color": [
+    255,
+    240,
+    200
+   ],
+   "model": "Horizon_W",
+   "light": null,
+   "note": "Spark texture flash on the keep's town-facing corner, 0.4 s, every 6-12 s",
+   "pos": [
+    -1830.0,
+    630.0,
+    -465.0
+   ],
+   "right": [
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    12,
+    12,
+    12
+   ],
+   "attachments": {}
+  },
+  {
+   "name": "W_Lightning",
+   "effect": "Lightning",
+   "side": "W",
+   "color": [
+    225,
+    235,
+    255
+   ],
+   "model": "Horizon_W",
+   "light": null,
+   "note": "ONE straight vertical bolt Top->Bottom (Beam, slight jitter, no branches/forks), 0.15 s + faint sky flash; every 40-90 s, dusk/night only",
+   "pos": [
+    -2426.157,
+    1700.0,
+    340.974
+   ],
+   "right": [
+    -0.139,
+    0.0,
+    -0.99
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    40,
+    1400,
+    40
+   ],
+   "attachments": {
+    "Top": [
+     -2426.157,
+     2400.0,
+     340.974
+    ],
+    "Bottom": [
+     -2426.157,
+     1000.0,
+     340.974
+    ]
+   }
+  },
+  {
+   "name": "E_Canopy",
+   "effect": "Canopy",
+   "side": "E",
+   "color": [
+    150,
+    236,
+    220
+   ],
+   "model": "Horizon_E",
+   "light": {
+    "Range": 60,
+    "Brightness": 2,
+    "Shadows": false
+   },
+   "note": "pulse the MoonwoodGlow Neon (blossoms + seed lights) 4-6 s",
+   "pos": [
+    1748.934,
+    608.4,
+    61.074
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    546.0,
+    273.0,
+    546.0
+   ],
+   "attachments": {}
+  },
+  {
+   "name": "E_Spores",
+   "effect": "Spores",
+   "side": "E",
+   "color": [
+    190,
+    255,
+    220
+   ],
+   "model": "Horizon_E",
+   "light": null,
+   "note": "slow upward glowing spores around the giants",
+   "pos": [
+    1549.056,
+    330.0,
+    54.094
+   ],
+   "right": [
+    -0.035,
+    0.0,
+    0.999
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    900,
+    420,
+    500
+   ],
+   "attachments": {}
+  },
+  {
+   "name": "E_Fireflies",
+   "effect": "Fireflies",
+   "side": "E",
+   "color": [
+    255,
+    240,
+    150
+   ],
+   "model": "Horizon_E",
+   "light": null,
+   "note": "fireflies over the near canopy; strongest at dusk",
+   "pos": [
+    820.0,
+    110.0,
+    -0.0
+   ],
+   "right": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    700,
+    140,
+    220
+   ],
+   "attachments": {}
+  },
+  {
+   "name": "E_LightShaft1",
+   "effect": "LightShaft",
+   "side": "E",
+   "color": [
+    255,
+    236,
+    190
+   ],
+   "model": "Horizon_E",
+   "light": null,
+   "note": "soft additive shaft Beam between the -X and +X faces, slow fade",
+   "pos": [
+    1354.898,
+    335.0,
+    -113.897
+   ],
+   "right": [
+    0.244,
+    0.959,
+    -0.147
+   ],
+   "up": [
+    0.135,
+    0.117,
+    0.984
+   ],
+   "size": [
+    469.5,
+    90,
+    2
+   ],
+   "attachments": {}
+  },
+  {
+   "name": "E_LightShaft2",
+   "effect": "LightShaft",
+   "side": "E",
+   "color": [
+    255,
+    236,
+    190
+   ],
+   "model": "Horizon_E",
+   "light": null,
+   "note": "soft additive shaft Beam between the -X and +X faces, slow fade",
+   "pos": [
+    1392.639,
+    335.0,
+    275.679
+   ],
+   "right": [
+    0.276,
+    0.958,
+    -0.08
+   ],
+   "up": [
+    -0.14,
+    0.122,
+    0.983
+   ],
+   "size": [
+    469.8,
+    90,
+    2
+   ],
+   "attachments": {}
+  },
+  {
+   "name": "IslandA_Waterfall",
+   "effect": "Waterfall",
+   "side": "N",
+   "color": [
+    230,
+    245,
+    255
+   ],
+   "model": "IslandA",
+   "light": null,
+   "note": "Beam Top->Bottom, width ~14, texture scrolls down",
+   "pos": [
+    -262.99,
+    298.5,
+    -1110.307
+   ],
+   "right": [
+    0.746,
+    0.0,
+    -0.666
+   ],
+   "up": [
+    -0.024,
+    0.999,
+    -0.027
+   ],
+   "size": [
+    14.4,
+    265.2,
+    1.0
+   ],
+   "attachments": {
+    "Top": [
+     -266.188,
+     431.0,
+     -1113.886
+    ],
+    "Bottom": [
+     -259.792,
+     166.0,
+     -1106.728
+    ]
+   }
+  },
+  {
+   "name": "IslandA_Clouds",
+   "effect": "Clouds",
+   "side": "N",
+   "color": [
+    250,
+    250,
+    255
+   ],
+   "model": "IslandA",
+   "light": null,
+   "note": "3-5 soft wisps orbiting the island, slow",
+   "pos": [
+    -344.547,
+    388.0,
+    -1201.577
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    384.0,
+    84.0,
+    384.0
+   ],
+   "attachments": {}
+  },
+  {
+   "name": "IslandB_Waterfall",
+   "effect": "Waterfall",
+   "side": "N",
+   "color": [
+    230,
+    245,
+    255
+   ],
+   "model": "IslandB",
+   "light": null,
+   "note": "Beam Top->Bottom, width ~10, texture scrolls down",
+   "pos": [
+    942.888,
+    467.0,
+    -1065.022
+   ],
+   "right": [
+    0.969,
+    0.0,
+    0.246
+   ],
+   "up": [
+    0.009,
+    0.999,
+    -0.035
+   ],
+   "size": [
+    10.2,
+    188.1,
+    1.0
+   ],
+   "attachments": {
+    "Top": [
+     943.724,
+     561.0,
+     -1068.318
+    ],
+    "Bottom": [
+     942.053,
+     373.0,
+     -1061.726
+    ]
+   }
+  },
+  {
+   "name": "IslandB_Clouds",
+   "effect": "Clouds",
+   "side": "N",
+   "color": [
+    250,
+    250,
+    255
+   ],
+   "model": "IslandB",
+   "light": null,
+   "note": "3-5 soft wisps orbiting the island, slow",
+   "pos": [
+    964.181,
+    530.25,
+    -1149.067
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    272.0,
+    59.5,
+    272.0
+   ],
+   "attachments": {}
+  },
+  {
+   "name": "N_Birds",
+   "effect": "Birds",
+   "side": "N",
+   "color": null,
+   "model": "Horizon_N",
+   "light": null,
+   "note": "a flock of 5-9 chevron birds crossing along X every 40-90 s",
+   "pos": [
+    121.554,
+    260.0,
+    -689.365
+   ],
+   "right": [
+    0.985,
+    0.0,
+    0.174
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    1400,
+    160,
+    300
+   ],
+   "attachments": {}
+  },
+  {
+   "name": "S_Runes_1",
+   "effect": "Runes",
+   "side": "S",
+   "color": [
+    150,
+    100,
+    220
+   ],
+   "model": "Horizon_SE",
+   "light": null,
+   "note": "flicker the RuneGlyphs Neon + a dim violet light; random 2-6 s",
+   "pos": [
+    609.424,
+    163.8,
+    974.053
+   ],
+   "right": [
+    0.848,
+    0.0,
+    -0.53
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    50.4,
+    187.6,
+    10
+   ],
+   "attachments": {}
+  },
+  {
+   "name": "S_Runes_2",
+   "effect": "Runes",
+   "side": "S",
+   "color": [
+    150,
+    100,
+    220
+   ],
+   "model": "Horizon_S",
+   "light": null,
+   "note": "flicker the RuneGlyphs Neon + a dim violet light; random 2-6 s",
+   "pos": [
+    49.162,
+    226.2,
+    1383.68
+   ],
+   "right": [
+    0.999,
+    0.0,
+    -0.035
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    64.8,
+    256.4,
+    10
+   ],
+   "attachments": {}
+  },
+  {
+   "name": "S_Runes_3",
+   "effect": "Runes",
+   "side": "S",
+   "color": [
+    150,
+    100,
+    220
+   ],
+   "model": "Horizon_SW",
+   "light": null,
+   "note": "flicker the RuneGlyphs Neon + a dim violet light; random 2-6 s",
+   "pos": [
+    -601.439,
+    195.0,
+    1086.555
+   ],
+   "right": [
+    0.875,
+    0.0,
+    0.485
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    57.6,
+    222.0,
+    10
+   ],
+   "attachments": {}
+  },
+  {
+   "name": "S_Runes_4",
+   "effect": "Runes",
+   "side": "S",
+   "color": [
+    150,
+    100,
+    220
+   ],
+   "model": "Horizon_SW",
+   "light": null,
+   "note": "flicker the RuneGlyphs Neon + a dim violet light; random 2-6 s",
+   "pos": [
+    -789.349,
+    128.7,
+    763.013
+   ],
+   "right": [
+    0.695,
+    0.0,
+    0.719
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    41.4,
+    148.4,
+    10
+   ],
+   "attachments": {}
+  },
+  {
+   "name": "S_VolcanoGlow",
+   "effect": "VolcanoGlow",
+   "side": "S",
+   "color": [
+    255,
+    140,
+    60
+   ],
+   "model": "Horizon_S",
+   "light": {
+    "Range": 60,
+    "Brightness": 4,
+    "Shadows": false
+   },
+   "note": "pulse the LavaGlow Neon (crater ring + lava ribbons) and this PointLight, 3-5 s",
+   "pos": [
+    -620.184,
+    738.346,
+    2162.839
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    240.0,
+    60,
+    240.0
+   ],
+   "attachments": {}
+  },
+  {
+   "name": "S_Smoke",
+   "effect": "Smoke",
+   "side": "S",
+   "color": [
+    150,
+    140,
+    140
+   ],
+   "model": "Horizon_S",
+   "light": null,
+   "note": "rising puffs that drift east (+X) and grow; a few ember sparks near the vent",
+   "pos": [
+    -620.184,
+    818.346,
+    2162.839
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    192.0,
+    40,
+    192.0
+   ],
+   "attachments": {}
+  }
+ ]
+}

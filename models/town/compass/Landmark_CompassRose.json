@@ -1,0 +1,88 @@
+{
+ "model": "CompassRose",
+ "file": "Landmark_CompassRose.glb",
+ "anchor_world_xz": [
+  -230,
+  230
+ ],
+ "bbox_min": [
+  -18.5,
+  0.0,
+  -18.5
+ ],
+ "bbox_max": [
+  18.5,
+  0.255,
+  18.5
+ ],
+ "tris": 1776,
+ "parts": {
+  "Glow_Meadow": {
+   "tris": 32,
+   "centre": [
+    0.0,
+    0.127,
+    -15.05
+   ],
+   "size": [
+    5.2,
+    0.255,
+    6.7
+   ]
+  },
+  "Glow_Forest": {
+   "tris": 32,
+   "centre": [
+    15.05,
+    0.127,
+    0.0
+   ],
+   "size": [
+    6.7,
+    0.255,
+    5.2
+   ]
+  },
+  "Glow_Ruins": {
+   "tris": 32,
+   "centre": [
+    -0.0,
+    0.127,
+    15.05
+   ],
+   "size": [
+    5.2,
+    0.255,
+    6.7
+   ]
+  },
+  "Glow_Iron": {
+   "tris": 32,
+   "centre": [
+    -15.05,
+    0.127,
+    -0.0
+   ],
+   "size": [
+    6.7,
+    0.255,
+    5.2
+   ]
+  },
+  "RoseInlay": {
+   "tris": 1648,
+   "centre": [
+    0.0,
+    0.105,
+    -0.0
+   ],
+   "size": [
+    37.0,
+    0.21,
+    37.0
+   ]
+  }
+ },
+ "collision": [],
+ "spots": {}
+}

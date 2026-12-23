@@ -1,0 +1,209 @@
+{
+ "model": "Portal_Ruins",
+ "file": "Portal_Ruins.glb",
+ "glow": [
+  150,
+  100,
+  220
+ ],
+ "pivot": "ground level, wall centre line, middle of the gate; outside (zone side) = -Z (LookVector)",
+ "bbox_min": [
+  -18.1,
+  -0.352,
+  -7.483
+ ],
+ "bbox_max": [
+  18.453,
+  24.6,
+  7.836
+ ],
+ "tris": 7676,
+ "parts": {
+  "Stone": {
+   "tris": 2792,
+   "centre": [
+    0.177,
+    12.124,
+    0.176
+   ],
+   "size": [
+    36.553,
+    24.952,
+    15.32
+   ]
+  },
+  "Glow": {
+   "tris": 4800,
+   "centre": [
+    -0.05,
+    11.04,
+    0.0
+   ],
+   "size": [
+    20.815,
+    22.08,
+    8.9
+   ]
+  },
+  "PortalSurface": {
+   "tris": 72,
+   "centre": [
+    0.0,
+    7.225,
+    -0.0
+   ],
+   "size": [
+    11.8,
+    14.35,
+    0.24
+   ]
+  },
+  "LevelPlaque": {
+   "tris": 12,
+   "centre": [
+    -9.5,
+    7.0,
+    4.335
+   ],
+   "size": [
+    5.2,
+    3.2,
+    0.17
+   ]
+  }
+ },
+ "collision": [
+  {
+   "name": "PylonW",
+   "pos": [
+    -9.5,
+    11.7,
+    -0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    7.0,
+    23.4,
+    8.0
+   ]
+  },
+  {
+   "name": "PylonE",
+   "pos": [
+    9.5,
+    8.8,
+    -0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    7.0,
+    17.6,
+    8.0
+   ]
+  },
+  {
+   "name": "Lintel",
+   "pos": [
+    0.0,
+    16.35,
+    -0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    12.0,
+    3.7,
+    8.0
+   ]
+  },
+  {
+   "name": "PortalBack",
+   "pos": [
+    0.0,
+    7.25,
+    -0.375
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    12.0,
+    14.5,
+    0.45
+   ]
+  },
+  {
+   "name": "Stub",
+   "pos": [
+    -17.0,
+    2.6,
+    1.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    2.2,
+    5.2,
+    2.2
+   ]
+  }
+ ],
+ "spots": {
+  "Portal surface centre (touch trigger)": [
+   0,
+   6.25,
+   0
+  ],
+  "Town-side approach": [
+   0,
+   0,
+   10
+  ],
+  "LevelPlaque (SurfaceGui Face = Back, town side)": [
+   -9.5,
+   7.0,
+   4.42
+  ]
+ }
+}

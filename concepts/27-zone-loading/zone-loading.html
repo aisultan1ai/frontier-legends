@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- Mock of src/first/ZoneArt.luau (same coordinates and palettes) for owner approval. ?zone=Key&title=1 -->
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#0a0b0e;overflow:hidden}
+#root{position:relative;width:960px;height:540px;overflow:hidden;font-family:"Gotham","Montserrat","Helvetica Neue",Arial,sans-serif}
+.s{position:absolute;transform:translate(-50%,-50%)}
+.g{position:absolute;left:0;width:100%}
+.title{font-family:"EB Garamond",Garamond,"Times New Roman",serif}
+</style></head><body><div id="root"></div><script>
+const W=960,H=540;
+const rgb=(r,g,b)=>`rgb(${r},${g},${b})`;
+const Z={
+Greenhaven:{Name:"Greenhaven",Sub:"The town at the heart of the frontier",Sky:[rgb(64,92,150),rgb(246,198,130)],Far:rgb(122,132,160),Mid:rgb(86,118,86),Near:rgb(40,52,44),Acc:rgb(232,196,110),Scene:"Town"},
+MeadowFields:{Name:"Meadow Fields",Sub:"Lv 1-5  -  beyond the North gate",Sky:[rgb(92,150,210),rgb(255,226,150)],Far:rgb(150,186,140),Mid:rgb(104,160,84),Near:rgb(58,108,52),Acc:rgb(240,200,90),Scene:"Meadow"},
+WhisperingForest:{Name:"Whispering Forest",Sub:"Lv 4-10 \u00b7 deep 16-20  -  beyond the East gate",Sky:[rgb(34,64,70),rgb(150,210,170)],Far:rgb(58,104,92),Mid:rgb(32,76,60),Near:rgb(14,36,30),Acc:rgb(70,200,130),Scene:"Forest"},
+IronHills:{Name:"Iron Hills",Sub:"Lv 7-13  -  beyond the West gate",Sky:[rgb(70,96,140),rgb(214,226,240)],Far:rgb(132,150,178),Mid:rgb(84,96,118),Near:rgb(44,48,60),Acc:rgb(150,200,240),Scene:"Hills"},
+AncientRuins:{Name:"Ancient Ruins",Sub:"Lv 12-16  -  dungeon beyond the South gate",Sky:[rgb(32,22,56),rgb(178,120,214)],Far:rgb(96,74,122),Mid:rgb(62,48,84),Near:rgb(28,22,40),Acc:rgb(150,100,220),Scene:"Ruins"}};
+const q=new URLSearchParams(location.search),key=q.get("zone")||"WhisperingForest",zone=Z[key];
+const root=document.getElementById("root");
+const art=document.createElement("div");art.style.cssText=`position:absolute;inset:0;background:linear-gradient(${zone.Sky[0]},${zone.Sky[1]} 70%,${zone.Sky[1]})`;root.appendChild(art);
+let seed=1;function rng(s){seed=s}function rnd(a,b){seed=(seed*16807)%2147483647;return a+(b-a)*(seed/2147483647)}
+function shape(x,y,h,aspect,color,o={}){const d=document.createElement("div");d.className="s";
+ d.style.cssText+=`left:${x*W}px;top:${y*H}px;width:${h*aspect*H}px;height:${h*H}px;background:${color};z-index:${o.z||1};transform:translate(-50%,-50%) rotate(${o.rot||0}deg);opacity:${1-(o.t||0)};${o.round?"border-radius:50%;":""}`;art.appendChild(d);return d}
+function ground(top,color,z){const d=document.createElement("div");d.className="g";d.style.cssText+=`top:${top*H}px;height:${(1-top+0.01)*H}px;background:${color};z-index:${z}`;art.appendChild(d)}
+function bar(x,y,w,h,color,z){const d=document.createElement("div");d.className="s";d.style.cssText+=`left:${x*W}px;top:${y*H}px;width:${w*W}px;height:${h*H}px;background:${color};z-index:${z}`;art.appendChild(d)}
+function clouds(s,n){rng(s);for(let i=0;i<n;i++){const x=rnd(.05,.95),y=rnd(.1,.3);for(let p=-1;p<=1;p++)shape(x+p*.035,y+Math.abs(p)*.012,rnd(.05,.07),1.8,"#fff",{z:5,t:.55,round:1})}}
+function meadow(){clouds(2,3);for(let i=0;i<=5;i++)shape(i*.22-.05,.66,.5,2.6,zone.Far,{z:20,round:1});ground(.66,zone.Far,21);
+ for(let i=0;i<=4;i++)shape(i*.27+.05,.78,.42,3.2,zone.Mid,{z:30,round:1});ground(.78,zone.Mid,31);
+ for(let i=0;i<=3;i++)shape(i*.36-.02,.95,.36,3.4,zone.Near,{z:40,round:1});ground(.93,zone.Near,41);rng(5);
+ for(let i=0;i<26;i++)shape(rnd(.02,.98),rnd(.82,.97),.012,1,rnd(0,1)<.5?rgb(255,236,150):rgb(255,255,240),{z:50,round:1})}
+function pine(x,base,h,color,z){for(let t=2;t>=0;t--){const s=h*(.42-t*.09);shape(x,base-h*t*.19,s,1,color,{z:z+3-t,rot:45})}}
+function forest(){rng(11);for(let i=0;i<=16;i++)pine(i*.065+rnd(-.02,.02),.72,rnd(.32,.44),zone.Far,20);ground(.72,zone.Far,25);
+ for(let i=0;i<=10;i++)pine(i*.1+rnd(-.03,.03),.82,rnd(.42,.56),zone.Mid,30);ground(.82,zone.Mid,35);
+ for(const x of[-.02,.1,.88,.99])pine(x,.95,.9,zone.Near,40);ground(.95,zone.Near,45);
+ for(let i=0;i<18;i++)shape(rnd(.1,.9),rnd(.35,.85),rnd(.006,.014),1,rgb(190,255,210),{z:60,t:.2,round:1})}
+function hills(){const snow=rgb(240,246,252);[[.12,.62,.62],[.38,.58,.78],[.66,.6,.7],[.9,.63,.58]].forEach(([x,y,h],i)=>{const z=20+(i+1)*4;
+ shape(x,y,h,1,zone.Far,{z,rot:45});const c=h*.36,cy=y-h*.7071+c*.7071;shape(x,cy,c,1,snow,{z:z+1,rot:45});
+ const cut=shape(x,cy+c*.4,c*.8,1.7678,zone.Far,{z:z+2});const cw=c*.8*1.7678*H;
+ for(const a of[.25,.5,.75]){const sz=(a==.5?.375:.28)*c*.8;shape(x+(a-.5)*cw/W,cy,sz,1,snow,{z:z+3,rot:45})}});
+ ground(.7,zone.Far,35);for(const[x,y,h]of[[0,.84,.5],[.3,.82,.44],[.58,.86,.52],[.86,.83,.46]])shape(x,y,h,1,zone.Mid,{z:40,rot:45});ground(.84,zone.Mid,41);ground(.93,zone.Near,50);
+ rng(7);for(let i=0;i<30;i++)shape(rnd(0,1),rnd(.05,.9),rnd(.004,.009),1,snow,{z:60,t:.25,round:1})}
+function ruins(){ground(.72,zone.Far,20);[.24,.4,.4,.4,.4,.3,.14,.22].forEach((h,i)=>{const x=.2+i*.085,top=.72-h;shape(x,.72-h/2,h,.05/h,zone.Mid,{z:30});
+ if(i<6)shape(x,top-.015,.03,2.5,zone.Mid,{z:30});else shape(x+.006,top,.04,1,zone.Mid,{z:30,rot:45})});
+ bar(.2+2.5*.085,.72-.4-.045,.3,.035,zone.Mid,31);ground(.86,zone.Mid,35);shape(.88,.92,.07,2.6,zone.Near,{z:44,rot:-10});ground(.93,zone.Near,45);
+ rng(3);for(let i=0;i<16;i++)shape(rnd(.1,.9),rnd(.3,.9),rnd(.005,.01),1,rgb(214,172,255),{z:60,rot:45})}
+function town(){clouds(4,2);for(let i=0;i<=4;i++)shape(i*.26,.72,.34,3,zone.Far,{z:20,round:1});ground(.7,zone.Far,21);
+ const roof=rgb(150,70,56),stone=rgb(122,104,88),light=rgb(255,210,120);
+ const house=(x,base,h,a,z)=>{const w=h*a;shape(x,base-h,w/1.4142,1,roof,{z,rot:45});shape(x,base-h/2,h,a,stone,{z:z+1});shape(x,base-h*.45,Math.min(h*.22,.03),.7,light,{z:z+2})};
+ rng(9);for(let i=0;i<=9;i++)house(.06+i*.098,.8,rnd(.1,.15),.95,30);house(.5,.8,.44,.3,34);shape(.5,.8-.44*.75,.04,.6,light,{z:37});
+ ground(.8,zone.Mid,40);ground(.93,zone.Near,45)}
+shape(.7,.4,.34,1,zone.Sky[1],{z:1,t:.55,round:1});shape(.7,.4,.16,1,rgb(255,246,220),{z:2,round:1});
+({Meadow:meadow,Forest:forest,Hills:hills,Ruins:ruins,Town:town})[zone.Scene]();
+root.insertAdjacentHTML("beforeend",`
+<div style="position:absolute;left:0;top:55%;width:100%;height:45%;z-index:80;background:linear-gradient(rgba(10,11,14,0),rgba(10,11,14,.65) 55%,rgba(10,11,14,.9))"></div>
+<div style="position:absolute;left:6%;bottom:7%;width:70%;height:30%;z-index:90">
+ <div class="title" style="height:42%;font-size:64px;line-height:68px;color:rgb(255,244,214);text-shadow:0 0 3px #0a0b0e,0 2px 3px #0a0b0e">${zone.Name}</div>
+ <div style="position:absolute;top:46%;width:50%;height:2px;background:linear-gradient(90deg,rgb(201,168,92),rgba(201,168,92,0))"><div style="position:absolute;left:1px;top:-4px;width:10px;height:10px;transform:rotate(45deg);background:${zone.Acc}"></div></div>
+ <div style="position:absolute;top:52%;font-weight:700;font-size:19px;color:${zone.Acc}">${zone.Sub}</div>
+ <div style="position:absolute;top:72%;font-size:16px;color:rgb(236,232,222)">Tip: Waystones you have touched take you anywhere, even to other lands.</div>
+ <div style="position:absolute;top:88%;font-size:13px;color:rgb(160,158,150)">Preparing your hero...</div>
+</div>
+<div style="position:absolute;left:0;bottom:0;width:100%;height:3px;background:#0a0b0e;z-index:90"><div style="position:absolute;left:30%;width:25%;height:3px;background:linear-gradient(90deg,transparent,${zone.Acc},transparent)"></div></div>`);
+if(q.get("title")){art.style.filter="none";root.insertAdjacentHTML("beforeend",`
+
+<div style="position:absolute;left:50%;top:6px;transform:translateX(-50%);z-index:100;background:rgba(18,20,24,.75);border:1px solid rgba(122,102,58,.5);border-radius:6px;padding:0 12px;height:24px;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:rgb(236,232,222)"><span style="width:7px;height:7px;transform:rotate(45deg);background:${zone.Acc}"></span>${zone.Name}<span style="font-weight:400;font-size:12px;color:${zone.Acc}">${zone.Sub.split("  -  ")[0]}</span></div>
+<div style="position:absolute;left:50%;top:30%;width:560px;transform:translate(-50%,-50%);z-index:100;text-align:center">
+ <div class="title" style="font-size:52px;color:rgb(255,244,214);text-shadow:0 0 3px #000,0 0 6px #000">${zone.Name}</div>
+ <div style="position:relative;width:360px;height:12px;margin:2px auto 6px">
+  <div style="position:absolute;right:194px;top:5px;width:154px;height:2px;background:linear-gradient(90deg,rgba(201,168,92,.1),rgb(201,168,92))"></div>
+  <div style="position:absolute;left:194px;top:5px;width:154px;height:2px;background:linear-gradient(90deg,rgb(201,168,92),rgba(201,168,92,.1))"></div>
+  <div style="position:absolute;left:3px;top:3px;width:6px;height:6px;transform:rotate(45deg);background:rgb(201,168,92)"></div>
+  <div style="position:absolute;right:3px;top:3px;width:6px;height:6px;transform:rotate(45deg);background:rgb(201,168,92)"></div>
+  <div style="position:absolute;left:174px;top:0;width:11px;height:11px;transform:rotate(45deg);background:${zone.Acc}"></div></div>
+ <div style="font-size:18px;color:${zone.Acc};text-shadow:0 0 2px #000">${zone.Sub}</div></div>`);
+ document.querySelectorAll("#root > div").forEach((d,i)=>{const z=+d.style.zIndex;if(z>=80&&z<100)d.style.display="none"});}
+</script></body></html>

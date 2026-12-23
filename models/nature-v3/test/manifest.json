@@ -1,0 +1,151 @@
+{
+ "OakL": {
+  "file": "OakL.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 1586,
+  "parts": [
+   {
+    "part": "Trunk",
+    "material": "bark",
+    "tris": 280,
+    "size": [
+     14.43,
+     15.69,
+     13.64
+    ],
+    "min": [
+     -6.35,
+     -0.4,
+     -8.58
+    ],
+    "collision": true
+   },
+   {
+    "part": "Crown",
+    "material": "leaf_oak",
+    "tris": 1024,
+    "size": [
+     32.43,
+     20.56,
+     33.23
+    ],
+    "min": [
+     -16.44,
+     10.26,
+     -16.74
+    ],
+    "collision": false
+   },
+   {
+    "part": "CrownInner",
+    "material": "vc",
+    "tris": 282,
+    "size": [
+     26.76,
+     13.27,
+     27.45
+    ],
+    "min": [
+     -13.21,
+     12.47,
+     -14.52
+    ],
+    "collision": false
+   }
+  ]
+ },
+ "FirL": {
+  "file": "FirL.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 1624,
+  "parts": [
+   {
+    "part": "Trunk",
+    "material": "bark",
+    "tris": 108,
+    "size": [
+     3.74,
+     30.98,
+     3.84
+    ],
+    "min": [
+     -1.56,
+     -0.3,
+     -2.17
+    ],
+    "collision": true
+   },
+   {
+    "part": "Crown",
+    "material": "needle",
+    "tris": 1216,
+    "size": [
+     21.45,
+     39.25,
+     21.63
+    ],
+    "min": [
+     -11.02,
+     -0.24,
+     -11.34
+    ],
+    "collision": false
+   },
+   {
+    "part": "CrownInner",
+    "material": "vc",
+    "tris": 300,
+    "size": [
+     6.27,
+     31.83,
+     6.2
+    ],
+    "min": [
+     -3.13,
+     4.51,
+     -3.07
+    ],
+    "collision": false
+   }
+  ]
+ },
+ "CliffWall": {
+  "file": "CliffWall.glb",
+  "pivot": "origin = bottom centre / trunk base",
+  "tris": 921,
+  "parts": [
+   {
+    "part": "CliffWall",
+    "material": "rock",
+    "tris": 754,
+    "size": [
+     17.65,
+     12.88,
+     10.59
+    ],
+    "min": [
+     -8.96,
+     -0.0,
+     -4.91
+    ],
+    "collision": false
+   },
+   {
+    "part": "Turf",
+    "material": "vc",
+    "tris": 167,
+    "size": [
+     18.07,
+     4.18,
+     9.66
+    ],
+    "min": [
+     -9.15,
+     8.88,
+     -3.99
+    ],
+    "collision": false
+   }
+  ]
+ }
+}

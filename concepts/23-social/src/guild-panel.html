@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+:root { --c1: rgb(62, 96, 180); --c2: rgb(226, 218, 196); }
+.z { zoom: 1.0; }
+.hd .tabs { margin-left: 0; }
+.cnt { position: absolute; left: 12px; top: 8px; font-size: 11px; font-weight: 800; letter-spacing: 1px; color: var(--textdim); }
+.cnt b { color: var(--text); }
+.tagplate { display: inline-block; padding: 1px 6px; font-weight: 800; font-size: 12px; letter-spacing: 1px;
+	background: var(--c1); color: var(--c2); border: 1px solid var(--c2); }
+.st-here { color: var(--emerald) !important; }
+.st-other { color: var(--gold) !important; }
+.st-off { color: var(--textdim) !important; font-weight: 600 !important; font-size: 13px !important; }
+.pane { position: absolute; }
+.pname { font-family: var(--serif); font-size: 22px; line-height: 1.1; color: var(--text); }
+.pl { font-size: 12px; color: var(--textdim); margin-top: 3px; }
+.pl b { color: var(--text); font-weight: 600; }
+.bgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+.bgrid .btn { width: auto; }
+.wide { grid-column: span 2; }
+.motd { background: rgba(6,7,9,.8); border: 1px solid rgba(201,168,92,.35); padding: 8px 10px; font-size: 13px; line-height: 1.4; color: var(--text); }
+.logr { height: 36px; display: flex; align-items: center; justify-content: space-between; padding: 0 10px;
+	background: rgba(30,33,39,.45); margin-bottom: 3px; font-size: 12.5px; }
+.logr span { color: var(--textdim); font-size: 11px; }
+.toggle { width: 56px; height: 28px; border: 1px solid var(--emerald); background: rgba(22,104,72,.6); position: relative; }
+.toggle::after { content: ""; position: absolute; right: 3px; top: 3px; width: 20px; height: 20px; background: var(--emerald); }
+.toggle.offt { border-color: rgba(160,158,150,.5); background: rgba(30,33,39,.8); }
+.toggle.offt::after { left: 3px; right: auto; background: var(--textdim); }
+.chat { width: 420px; background: rgba(20,22,26,.78); border-radius: 6px; padding: 8px 10px; font-size: 14px; line-height: 1.5; }
+.chat .tabsr { display: flex; gap: 6px; margin-bottom: 6px; }
+.chat .tabsr div { padding: 3px 10px; border-radius: 4px; background: rgba(255,255,255,.08); font-size: 13px; color: #ddd; }
+.chat .tabsr .on { background: rgba(255,255,255,.22); color: #fff; }
+.chat .sys { color: rgb(140, 170, 235); font-style: italic; }
+.chat .nm { font-weight: 700; color: #f0c674; }
+.chat .inp { margin-top: 6px; padding: 5px 8px; background: rgba(0,0,0,.35); border-radius: 4px; color: #999; font-size: 13px; }
+.banner { width: 46px; height: 64px; position: relative; }
+</style></head>
+<body><div class="sheet">
+<h1>GUILD — GuildPanel (key G)</h1>
+<div class="sub">J: Social · mock-up for approval · 700 × 316 design units (shown ×1) · tabs Roster / Guild / Invites / Settings · example guild "Iron Wolves" [IRWF], colours Royal Blue + Ivory</div>
+<div class="ornament"><div class="d"></div><div class="l"></div></div>
+
+<div class="row" style="gap:24px">
+	<!-- ROSTER -->
+	<div class="col"><div class="cap">Roster tab (Leader's view, Tor selected)</div>
+	<div class="scene" style="padding:12px"><div class="z"><div class="win">
+		<div class="hd"><div class="title">Guild</div>
+			<div class="tabs"><div class="tab on">Roster</div><div class="tab">Guild</div><div class="tab">Invites</div><div class="tab">Settings</div></div>
+			<div class="close">×</div></div>
+		<div class="body">
+			<div class="cnt"><span class="tagplate">IRWF</span> &nbsp;<b>Iron Wolves</b> · 18 / 30 · 6 online</div>
+			<div class="list" style="left:12px;top:28px;width:410px;height:220px;padding:4px">
+				<div class="r"><div class="t"><span class="pip" style="background:var(--gold)"></span>Aisu (you)</div><div class="s">Lv 16 · Sword · Leader</div><div class="rt st-here">Here</div></div>
+				<div class="r sel"><div class="t"><span class="pip" style="background:var(--emerald)"></span>Tor</div><div class="s">Lv 13 · Staff · Officer</div><div class="rt st-other">Other server</div></div>
+				<div class="r"><div class="t"><span class="pip" style="background:var(--textdim)"></span>Mira</div><div class="s">Lv 14 · Bow · Member</div><div class="rt st-other">Ancient Ruins</div></div>
+				<div class="r"><div class="t"><span class="pip" style="background:var(--textdim)"></span>Bram</div><div class="s">Lv 9 · Daggers · Member</div><div class="rt st-off">Offline 3 d</div></div>
+				<div class="scroll" style="height:50px"></div>
+			</div>
+			<div class="pane" style="left:434px;top:12px;width:254px">
+				<div class="pname">Tor</div>
+				<div class="pl">Officer · Lv 13 · Staff · <b>on another server</b></div>
+				<div class="bgrid">
+					<div class="btn wide">Join their server</div>
+					<div class="btn gold">Demote</div>
+					<div class="btn danger">Kick</div>
+					<div class="btn gold wide">Make leader</div>
+				</div>
+			</div>
+		</div>
+	</div></div></div></div>
+
+	<!-- GUILD -->
+	<div class="col"><div class="cap">Guild tab (info, MOTD, log)</div>
+	<div class="scene" style="padding:12px"><div class="z"><div class="win">
+		<div class="hd"><div class="title">Guild</div>
+			<div class="tabs"><div class="tab">Roster</div><div class="tab on">Guild</div><div class="tab">Invites</div><div class="tab">Settings</div></div>
+			<div class="close">×</div></div>
+		<div class="body">
+			<div class="pane" style="left:12px;top:10px;width:330px">
+				<div style="display:flex;gap:12px;align-items:center">
+					<svg class="banner" viewBox="0 0 46 64">
+						<rect x="2" y="2" width="3" height="62" fill="#6b5a3a"/><rect x="41" y="2" width="3" height="62" fill="#6b5a3a"/>
+						<rect x="2" y="2" width="42" height="3" fill="#8a744a"/>
+						<path d="M7 6 H39 V50 L23 58 L7 50 Z" fill="rgb(62,96,180)"/>
+						<rect x="7" y="22" width="32" height="7" fill="rgb(226,218,196)"/>
+					</svg>
+					<div>
+						<div style="font-family:var(--serif);font-size:26px;color:var(--text)">Iron Wolves</div>
+						<div style="margin-top:3px"><span class="tagplate">IRWF</span> <span class="pl" style="margin-left:6px">Leader <b>Aisu</b> · founded 15 Dec 2026</span></div>
+					</div>
+				</div>
+				<div class="label" style="margin:12px 0 5px">Message of the day</div>
+				<div class="motd">Ruins run tonight at 20:00 from the Guild Quarter. Bring potions!</div>
+				<div style="display:flex;gap:6px;margin-top:8px">
+					<div class="btn gold" style="width:162px">Edit message</div>
+					<div class="btn danger" style="width:162px">Leave guild</div>
+				</div>
+			</div>
+			<div class="pane" style="left:354px;top:10px;width:334px">
+				<div class="label" style="margin-bottom:5px">Guild log</div>
+				<div class="list" style="position:static;padding:4px;height:222px">
+					<div class="logr">Mira joined the guild<span>2 h</span></div>
+					<div class="logr">Tor was promoted to Officer<span>1 d</span></div>
+					<div class="logr">Message of the day updated<span>1 d</span></div>
+					<div class="logr">Bram joined the guild<span>3 d</span></div>
+					<div class="logr">Kell left the guild<span>4 d</span></div>
+				</div>
+			</div>
+		</div>
+	</div></div></div></div>
+</div>
+
+<div class="ornament" style="margin-top:28px"><div class="d"></div><div class="l"></div></div>
+<div class="row" style="gap:24px">
+	<!-- INVITES -->
+	<div class="col"><div class="cap">Invites tab (Officer's view)</div>
+	<div class="scene" style="padding:12px"><div class="z" style="zoom:1"><div class="win">
+		<div class="hd"><div class="title">Guild</div>
+			<div class="tabs"><div class="tab">Roster</div><div class="tab">Guild</div><div class="tab on">Invites</div><div class="tab">Settings</div></div>
+			<div class="close">×</div></div>
+		<div class="body">
+			<div class="pane" style="left:12px;top:12px;width:676px">
+				<div class="label" style="margin-bottom:6px">Invite a player on any server (exact Roblox username)</div>
+				<div style="display:flex;gap:6px;align-items:center">
+					<div class="field" style="width:300px;height:56px">KellTheBold</div>
+					<div class="btn" style="width:140px">Invite</div>
+					<div class="pl" style="margin-left:6px">Open invites 2 / 5 · players here:<br>use the player menu</div>
+				</div>
+				<div class="gline" style="margin:12px 0 8px"></div>
+				<div class="label" style="margin-bottom:6px">Sent invites</div>
+				<div class="r"><div class="t">Kell</div><div class="s">invited by Tor · expires in 4:12</div><div class="rt st-off">Waiting</div></div>
+				<div class="r"><div class="t">Wren</div><div class="s">invited by Aisu · expires in 1:30</div><div class="rt st-off">Waiting</div></div>
+			</div>
+		</div>
+	</div></div></div></div>
+
+	<!-- NO GUILD -->
+	<div class="col"><div class="cap">Not in a guild (invite received)</div>
+	<div class="scene" style="padding:12px"><div class="z" style="zoom:1"><div class="win">
+		<div class="hd"><div class="title">Guild</div>
+			<div class="tabs"><div class="tab on">Invites</div><div class="tab">Settings</div></div>
+			<div class="close">×</div></div>
+		<div class="body">
+			<div class="pane" style="left:12px;top:12px;width:676px">
+				<div class="label" style="margin-bottom:6px">Invites for you</div>
+				<div class="r sel" style="height:64px"><div class="t"><span class="tagplate">IRWF</span> &nbsp;Iron Wolves</div><div class="s">from Aisu · 18 / 30 members · expires in 4:40</div></div>
+				<div style="display:flex;gap:6px;margin-top:8px"><div class="btn" style="width:160px">Join guild</div><div class="btn danger" style="width:160px">Decline</div></div>
+				<div class="gline" style="margin:14px 0 10px"></div>
+				<div style="font-size:14px;color:var(--textdim);line-height:1.5">You are not in a guild. Found your own at the <b style="color:var(--gold)">Guild Registry</b> in the Guild Quarter, next to Guildmaster Rhea<br>(level 10 · <span class="coin"></span> 2 500 Gold).</div>
+			</div>
+		</div>
+	</div></div></div></div>
+</div>
+
+<div class="ornament" style="margin-top:28px"><div class="d"></div><div class="l"></div></div>
+<div class="row" style="gap:40px">
+	<div class="col"><div class="cap">Settings tab (social toggles)</div>
+		<div style="background:rgba(18,20,24,.97);border:1px solid rgba(201,168,92,.7);padding:14px 16px;width:420px;display:flex;flex-direction:column;gap:12px">
+			<div style="display:flex;justify-content:space-between;align-items:center"><div>Trade requests</div><div class="toggle"></div></div>
+			<div style="display:flex;justify-content:space-between;align-items:center"><div>Guild invites</div><div class="toggle"></div></div>
+			<div style="display:flex;justify-content:space-between;align-items:center"><div>Party invites</div><div class="toggle offt"></div></div>
+		</div>
+	</div>
+	<div class="col"><div class="cap">Roblox chat (bottom-right): Guild tab</div>
+		<div class="chat">
+			<div class="tabsr"><div>General</div><div class="on">Guild</div><div>Party</div></div>
+			<div class="sys">[Iron Wolves] Tor came online (another server).</div>
+			<div><span class="nm">[IRWF] Aisu:</span> who is up for the Ruins?</div>
+			<div><span class="nm">[IRWF] Mira:</span> me, at the board in 2 min</div>
+			<div class="sys">[Iron Wolves] Message of the day updated.</div>
+			<div class="inp">/g to talk to the guild · /p party · /s general</div>
+		</div>
+	</div>
+	<div class="notes" style="width:440px">
+		<div class="cap">Notes</div>
+		<ul>
+			<li>Rank pips are small diamonds: <b style="color:var(--gold)">gold</b> Leader, <b style="color:var(--emerald)">emerald</b> Officer, grey Member.</li>
+			<li>Status: <b style="color:var(--emerald)">Here</b>, <b style="color:var(--gold)">Other server</b>, Ancient Ruins, Offline N d.</li>
+			<li>Buttons show by rank: Members see only Join server; Officers can kick Members; only the Leader promotes, demotes and hands over.</li>
+			<li>Chat messages from players are same-server; cross-server lines are system lines (blue, italic).</li>
+		</ul>
+	</div>
+</div>
+</div></body></html>

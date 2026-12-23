@@ -1,0 +1,48 @@
+{
+ "model": "Windmill",
+ "file": "Windmill.glb",
+ "pivot": "ground level, centre; LookVector (-Z) = front (the mill's sails, the bridge's south side)",
+ "bbox_min": [
+  -19.427,
+  -2.0,
+  -8.6
+ ],
+ "bbox_max": [
+  21.971,
+  46.431,
+  8.6
+ ],
+ "tris": 740,
+ "collision": [
+  {
+   "name": "Tower",
+   "pos": [
+    0.0,
+    12.0,
+    -0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    12.8,
+    24,
+    12.8
+   ]
+  }
+ ],
+ "spots": {
+  "Door": [
+   0.0,
+   0.0,
+   -8.5
+  ]
+ }
+}

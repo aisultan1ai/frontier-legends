@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1400" viewBox="0 -250 1400 1400">
+<rect width="100%" height="100%" fill="#FBF7EE"/>
+<text x="40" y="48" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#2B2B2B" text-anchor="start" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Iron Hills · 7–13 · «подъём на три яруса»</text>
+<text x="40" y="76" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >~560×600 studs + пещеры под хребтом · снаружи вверх, внутри вниз — две петли</text>
+<rect x="40" y="96" width="780" height="760" rx="10" fill="#7D8FB0" opacity="0.18" stroke="#3B3226"/>
+<ellipse cx="500" cy="250" rx="300" ry="150" fill="#3B3226" opacity="0.12"/>
+<text x="500" y="118" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#3B3226" text-anchor="middle" font-weight="normal" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >ярус 3: снег</text>
+<ellipse cx="480" cy="470" rx="330" ry="110" fill="#3B3226" opacity="0.08"/>
+<text x="480" y="378" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#3B3226" text-anchor="middle" font-weight="normal" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >ярус 2: уступы</text>
+<line x1="720" y1="800" x2="560" y2="720" stroke="#9C7A45" stroke-width="9" stroke-linecap="round"/>
+<line x1="560" y1="720" x2="620" y2="480" stroke="#9C7A45" stroke-width="9" stroke-linecap="round"/>
+<line x1="620" y1="480" x2="760" y2="400" stroke="#9C7A45" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>
+<line x1="760" y1="400" x2="700" y2="230" stroke="#9C7A45" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>
+<line x1="620" y1="480" x2="430" y2="420" stroke="#9C7A45" stroke-width="9" stroke-linecap="round"/>
+<line x1="430" y1="420" x2="520" y2="220" stroke="#9C7A45" stroke-width="9" stroke-linecap="round"/>
+<line x1="520" y1="220" x2="700" y2="230" stroke="#9C7A45" stroke-width="9" stroke-linecap="round"/>
+<line x1="700" y1="230" x2="650" y2="300" stroke="#9C7A45" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>
+<line x1="560" y1="720" x2="420" y2="600" stroke="#9C7A45" stroke-width="9" stroke-linecap="round"/>
+<line x1="560" y1="720" x2="330" y2="760" stroke="#9C7A45" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>
+<line x1="330" y1="760" x2="200" y2="520" stroke="#9C7A45" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>
+<line x1="200" y1="520" x2="300" y2="330" stroke="#9C7A45" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>
+<line x1="420" y1="600" x2="300" y2="330" stroke="#9C7A45" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>
+<line x1="300" y1="330" x2="260" y2="160" stroke="#9C7A45" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>
+<line x1="520" y1="220" x2="260" y2="160" stroke="#9C7A45" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>
+<line x1="200" y1="520" x2="110" y2="330" stroke="#7A4FB5" stroke-width="3" stroke-dasharray="3 6" stroke-linecap="round"/>
+<line x1="560" y1="720" x2="640" y2="660" stroke="#9C7A45" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>
+<circle cx="720" cy="800" r="12" fill="#FFFFFF" stroke="#3B3226" stroke-width="2.5"/>
+<text x="720" y="830" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Портал (вход)</text>
+<circle cx="560" cy="720" r="16" fill="#E0A92B" stroke="#3B3226" stroke-width="2.5"/>
+<text x="560" y="754" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Лагерь Греты + подъёмник</text>
+<polygon points="640,646 651,660 640,674 629,660" fill="#4FC3C7" stroke="#3B3226" stroke-width="2"/>
+<text x="640" y="690" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >ws_cave</text>
+<circle cx="330" cy="760" r="12" fill="#FFFFFF" stroke="#3B3226" stroke-width="2.5"/>
+<text x="330" y="790" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Горная река, сосны</text>
+<circle cx="420" cy="600" r="12" fill="#FFFFFF" stroke="#3B3226" stroke-width="2.5"/>
+<text x="420" y="630" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Пещера: нижний вход</text>
+<circle cx="620" cy="480" r="12" fill="#FFFFFF" stroke="#3B3226" stroke-width="2.5"/>
+<text x="620" y="510" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Рудные уступы (серпантин)</text>
+<circle cx="430" cy="420" r="12" fill="#FFFFFF" stroke="#3B3226" stroke-width="2.5"/>
+<text x="430" y="450" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Верёвочный мост над ущельем</text>
+<circle cx="200" cy="520" r="12" fill="#FFFFFF" stroke="#3B3226" stroke-width="2.5"/>
+<text x="200" y="550" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Замёрзший водопад</text>
+<circle cx="300" cy="330" r="12" fill="#FFFFFF" stroke="#3B3226" stroke-width="2.5"/>
+<text x="300" y="360" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Пещера: средний выход</text>
+<circle cx="520" cy="220" r="40" fill="#FFD54F" opacity="0.35"/>
+<circle cx="520" cy="220" r="26" fill="#FFFFFF" stroke="#3B3226" stroke-width="2.5"/>
+<text x="520" y="264" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Железный шпиль (пик)</text>
+<polygon points="700,215 714,240 686,240" fill="#FFFFFF" stroke="#3B3226" stroke-width="2"/>
+<text x="700" y="260" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Снежный перевал</text>
+<polygon points="650,286 661,300 650,314 639,300" fill="#4FC3C7" stroke="#3B3226" stroke-width="2"/>
+<text x="650" y="330" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >ws_pass</text>
+<circle cx="260" cy="160" r="18" fill="#C0392B" stroke="#C0392B" stroke-width="2.5"/>
+<text x="260" y="196" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Гнездо Древнего паука</text>
+<circle cx="110" cy="330" r="12" fill="#B39DDB" stroke="#3B3226" stroke-width="2.5"/>
+<text x="110" y="360" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Грот маны (кристаллы)</text>
+<circle cx="760" cy="400" r="12" fill="#FFFFFF" stroke="#3B3226" stroke-width="2.5"/>
+<text x="760" y="430" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Старая сторожевая башня</text>
+<rect x="850" y="96" width="520" height="746" rx="10" fill="#FFFFFF" stroke="#3B3226"/>
+<text x="868" y="124" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#2B2B2B" text-anchor="start" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Как читать</text>
+<text x="872" y="154" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#9C7A45" text-anchor="start" font-weight="bold" >━━</text>
+<text x="920" y="154" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >дорога (широкая, со знаками)</text>
+<text x="872" y="176" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#9C7A45" text-anchor="start" font-weight="bold" >- - -</text>
+<text x="920" y="176" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >тропа (через поле, лес, склон)</text>
+<text x="872" y="198" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#7A4FB5" text-anchor="start" font-weight="bold" >· · ·</text>
+<text x="920" y="198" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >тайный проход</text>
+<text x="872" y="220" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#4FC3C7" text-anchor="start" font-weight="bold" >◆</text>
+<text x="920" y="220" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >Waystone</text>
+<text x="872" y="242" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#C0392B" text-anchor="start" font-weight="bold" >●</text>
+<text x="920" y="242" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >босс / элита</text>
+<text x="872" y="264" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#E0A92B" text-anchor="start" font-weight="bold" >○</text>
+<text x="920" y="264" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >лагерь (квесты, торговец, костёр)</text>
+<text x="872" y="286" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#3B3226" text-anchor="start" font-weight="bold" >▲</text>
+<text x="920" y="286" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >смотровая точка (вид на 3+ места)</text>
+<text x="872" y="308" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#E0A92B" text-anchor="start" font-weight="bold" >◎</text>
+<text x="920" y="308" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >«маяк»: виден из любой точки зоны</text>
+<text x="868" y="344" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#2B2B2B" text-anchor="start" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Почему так</text>
+<text x="872" y="370" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >Маяк: Железный шпиль с жилами светящейся</text>
+<text x="872" y="391" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >руды, виден из лагеря и с любой высоты.</text>
+<text x="872" y="412" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >Ярус 1: лагерь, река, сосны (7–9).</text>
+<text x="872" y="433" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >Ярус 2: серпантин, рудные уступы, мост (9–11).</text>
+<text x="872" y="454" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >Ярус 3: снег, перевал, гнездо паука (11–13).</text>
+<text x="872" y="475" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >Пещера с 2–3 входами соединяет ярусы:</text>
+<text x="872" y="496" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >подняться снаружи — спуститься внутри.</text>
+<text x="872" y="517" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >Подъёмник лагеря — короткий путь назад.</text>
+<text x="872" y="538" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >Перевал = лучший вид игры (вся долина,</text>
+<text x="872" y="559" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >город, лес). Секрет: грот маны за водопадом.</text>
+<text x="872" y="580" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >2 Waystone: лагерь и перевал.</text>
+</svg>

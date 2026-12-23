@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+.z { zoom: 1.6; }
+.pane { position: absolute; }
+.sw { width: 40px; height: 40px; border: 1px solid rgba(0,0,0,.6); position: relative; }
+.sw.s1 { outline: 2px solid var(--gold); outline-offset: 2px; }
+.sw.s2 { outline: 2px solid var(--emerald); outline-offset: 2px; }
+.sw .n { position: absolute; right: 2px; bottom: 1px; font-size: 9px; font-weight: 800; color: #111;
+	background: rgba(255,255,255,.75); padding: 0 2px; }
+.pal { display: grid; grid-template-columns: repeat(6, 40px); gap: 6px; }
+.seg { display: flex; gap: 4px; margin-bottom: 6px; }
+.seg div { height: 32px; padding: 0 10px; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
+	background: rgba(30,33,39,.5); color: var(--textdim); border: 1px solid rgba(201,168,92,.3); }
+.seg .on { color: var(--gold); border-color: var(--gold); }
+.seg i { display: inline-block; width: 12px; height: 12px; }
+.req { font-size: 12px; color: var(--textdim); line-height: 1.7; }
+.req .ok { color: var(--emerald); font-weight: 800; margin-right: 6px; }
+.req .no { color: var(--danger); font-weight: 800; margin-right: 6px; }
+.hint { font-size: 10.5px; color: var(--textdim); margin-top: 3px; }
+.hint.err { color: rgb(230, 120, 110); }
+.nameplate { text-align: center; text-shadow: 0 0 3px #000, 0 0 3px #000; }
+.nameplate .nm { font-size: 14px; font-weight: 700; color: #fff; }
+.nameplate .tg { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: rgb(62,96,180); -webkit-text-stroke: .2px #000; }
+.palette-big { display: grid; grid-template-columns: repeat(6, 92px); gap: 10px; }
+.palette-big div { height: 60px; display: flex; align-items: flex-end; padding: 4px 6px; font-size: 12px; font-weight: 700;
+	color: #111; border: 1px solid #000; }
+</style></head>
+<body><div class="sheet">
+<h1>FOUND A GUILD — GuildCreate</h1>
+<div class="sub">J: Social · opens at the Guild Registry desk ("Found a Guild" prompt) · 700 × 316 design units (shown ×1.6) · two colours, no emblem shapes in v1</div>
+<div class="ornament"><div class="d"></div><div class="l"></div></div>
+
+<div class="row">
+<div class="scene" style="padding:24px"><div class="z"><div class="win">
+	<div class="hd"><div class="title" style="width:auto">Found a Guild</div>
+		<div style="font-size:12px;color:var(--textdim);margin-left:14px">Guild Registry · Guildmaster Rhea</div>
+		<div class="close">×</div></div>
+	<div class="body">
+		<!-- form -->
+		<div class="pane" style="left:12px;top:10px;width:230px">
+			<div class="label">Guild name</div>
+			<div class="field" style="margin-top:4px;height:40px">Iron Wolves</div>
+			<div class="hint">3–20 letters, digits, single spaces</div>
+			<div class="label" style="margin-top:10px">Tag</div>
+			<div class="field" style="margin-top:4px;height:40px;width:110px;letter-spacing:2px">IRWF</div>
+			<div class="hint err">That tag is taken (2–4 letters or digits).</div>
+		</div>
+		<!-- colours -->
+		<div class="pane" style="left:254px;top:10px;width:276px">
+			<div class="seg"><div class="on"><i style="background:rgb(62,96,180)"></i>Colour 1</div><div><i style="background:rgb(226,218,196)"></i>Colour 2</div></div>
+			<div class="pal" id="pal"></div>
+		</div>
+		<!-- preview + cost -->
+		<div class="pane" style="left:540px;top:6px;width:150px;text-align:center">
+			<svg width="62" height="86" viewBox="0 0 46 64" style="display:block;margin:0 auto">
+				<rect x="2" y="2" width="3" height="62" fill="#6b5a3a"/><rect x="41" y="2" width="3" height="62" fill="#6b5a3a"/>
+				<rect x="2" y="2" width="42" height="3" fill="#8a744a"/>
+				<path d="M7 6 H39 V50 L23 58 L7 50 Z" fill="rgb(62,96,180)"/>
+				<rect x="7" y="22" width="32" height="7" fill="rgb(226,218,196)"/>
+				<rect x="13" y="36" width="20" height="8" fill="#1c1c1c" stroke="#c9a85c" stroke-width=".6"/>
+				<text x="23" y="42.3" font-size="5.6" fill="rgb(226,218,196)" text-anchor="middle" font-family="Arial" font-weight="bold">IRWF</text>
+			</svg>
+			<div class="nameplate" style="margin-top:0px"><div class="nm">Aisu</div><div class="tg">[IRWF]</div></div>
+		</div>
+		<div class="pane req" style="left:540px;top:150px;width:156px;font-size:11px;line-height:1.6">
+			<div><span class="ok">✓</span>Level 10+ (you 16)</div>
+			<div><span class="ok">✓</span>Not in a guild</div>
+			<div><span class="ok">✓</span><span class="coin"></span> 2 500 (you 4 120)</div>
+		</div>
+		<div class="pane" style="left:254px;top:192px;display:flex;gap:6px">
+			<div class="btn" style="width:136px">Found guild</div>
+			<div class="btn danger" style="width:134px">Cancel</div>
+		</div>
+	</div>
+</div></div></div>
+
+<div class="notes" style="width:330px">
+	<div class="cap">How it works</div>
+	<ul>
+		<li>Pick <b>Colour 1</b> or <b>Colour 2</b>, then a swatch. Gold ring = colour 1, emerald ring = colour 2.</li>
+		<li>The preview shows the banner cloth (colour 1 field, colour 2 band, tag plate) and the <b>[TAG]</b> under your name.</li>
+		<li>The server filters the name and tag and checks they are free. Errors show under the field.</li>
+		<li>A missing requirement shows a red dot (•) and disables <b>Found guild</b> with the reason.</li>
+		<li>Gold is only taken once the guild exists.</li>
+	</ul>
+</div>
+</div>
+
+<div class="ornament" style="margin-top:30px"><div class="d"></div><div class="l"></div></div>
+<div class="cap">Guild palette (12 colours, Balance.Guild.Colors; final values with C)</div>
+<div class="palette-big" id="big"></div>
+<div class="notes" style="margin-top:14px">Shapes and emblems are deferred: banners and tags only use these colours, so nothing can read as a cross or another symbol.</div>
+</div>
+<script>
+const P = [
+	['Gold', '201,168,92'], ['Emerald', '46,204,140'], ['Crimson', '150,40,48'], ['Royal Blue', '62,96,180'],
+	['Amethyst', '120,70,160'], ['Amber', '212,150,60'], ['Ivory', '226,218,196'], ['Slate', '90,100,112'],
+	['Teal', '40,130,140'], ['Forest', '50,96,58'], ['Rust', '160,80,40'], ['Night', '30,34,48'],
+];
+document.getElementById('pal').innerHTML = P.map((c, i) =>
+	`<div class="sw ${i === 3 ? 's1' : ''} ${i === 6 ? 's2' : ''}" style="background:rgb(${c[1]})"><span class="n">${i + 1}</span></div>`).join('');
+document.getElementById('big').innerHTML = P.map((c, i) =>
+	`<div style="background:rgb(${c[1]});color:${i === 11 || i === 4 || i === 2 || i === 9 ? '#ddd' : '#111'}">${i + 1} · ${c[0]}</div>`).join('');
+</script>
+</body></html>

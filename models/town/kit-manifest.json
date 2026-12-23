@@ -1,0 +1,643 @@
+{
+ "_grid": {
+  "bay": 8.0,
+  "ground_h": 11.0,
+  "ground_t": 1.0,
+  "plinth_h": 1.2,
+  "plinth_out": 0.3,
+  "jetty_h": 1.0,
+  "jetty_out": 1.0,
+  "upper_h": 8.0,
+  "upper_t": 0.8,
+  "roof_span": 20.0,
+  "roof_pitch_deg": 57.0,
+  "eave": 1.8,
+  "ridge_above_plate": 15.399,
+  "door_opening": [
+   4.4,
+   8.200000000000001
+  ]
+ },
+ "StoneWall": {
+  "file": "StoneWall.glb",
+  "objects": [
+   "Wall"
+  ],
+  "size": [
+   8.0,
+   11.0,
+   1.3
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.0,
+   -0.0,
+   -0.35
+  ],
+  "tris": 408
+ },
+ "StoneWallDoor": {
+  "file": "StoneWallDoor.glb",
+  "objects": [
+   "Wall",
+   "DoorLeaf"
+  ],
+  "size": [
+   8.0,
+   11.0,
+   1.3
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.0,
+   -0.0,
+   -0.35
+  ],
+  "tris": 944
+ },
+ "StoneWallWindow": {
+  "file": "StoneWallWindow.glb",
+  "objects": [
+   "Wall",
+   "Glass"
+  ],
+  "size": [
+   8.0,
+   11.0,
+   1.35
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.0,
+   -0.0,
+   -0.325
+  ],
+  "tris": 560
+ },
+ "StoneCorner": {
+  "file": "StoneCorner.glb",
+  "objects": [
+   "Corner"
+  ],
+  "size": [
+   2.3,
+   11.0,
+   2.3
+  ],
+  "snap_from_bbox_bottom_centre": [
+   0.85,
+   -0.0,
+   -0.85
+  ],
+  "tris": 408
+ },
+ "JettyBeam": {
+  "file": "JettyBeam.glb",
+  "objects": [
+   "Jetty"
+  ],
+  "size": [
+   8.0,
+   3.007,
+   2.25
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.0,
+   2.007,
+   0.125
+  ],
+  "tris": 340
+ },
+ "JettyCorner": {
+  "file": "JettyCorner.glb",
+  "objects": [
+   "Jetty"
+  ],
+  "size": [
+   2.25,
+   1.0,
+   2.25
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.125,
+   -0.0,
+   0.125
+  ],
+  "tris": 88
+ },
+ "TimberWall": {
+  "file": "TimberWall.glb",
+  "objects": [
+   "Wall"
+  ],
+  "size": [
+   8.0,
+   8.0,
+   0.85
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.0,
+   -0.0,
+   -0.375
+  ],
+  "tris": 352
+ },
+ "TimberWallWindow": {
+  "file": "TimberWallWindow.glb",
+  "objects": [
+   "Wall",
+   "Glass"
+  ],
+  "size": [
+   8.0,
+   8.0,
+   1.1
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.0,
+   -0.0,
+   -0.25
+  ],
+  "tris": 592
+ },
+ "TimberCorner": {
+  "file": "TimberCorner.glb",
+  "objects": [
+   "Corner"
+  ],
+  "size": [
+   2.05,
+   8.0,
+   2.05
+  ],
+  "snap_from_bbox_bottom_centre": [
+   0.975,
+   -0.0,
+   -0.975
+  ],
+  "tris": 144
+ },
+ "GableInfill": {
+  "file": "GableInfill.glb",
+  "objects": [
+   "Wall",
+   "Glass"
+  ],
+  "size": [
+   20.0,
+   15.199,
+   0.88
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.0,
+   -0.0,
+   -0.36
+  ],
+  "tris": 504
+ },
+ "Dormer": {
+  "file": "Dormer.glb",
+  "objects": [
+   "Dormer",
+   "Glass"
+  ],
+  "size": [
+   5.8,
+   7.888,
+   6.073
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.0,
+   0.077,
+   -2.036
+  ],
+  "tris": 300
+ },
+ "ChimneyTall": {
+  "file": "ChimneyTall.glb",
+  "objects": [
+   "Chimney"
+  ],
+  "size": [
+   3.2,
+   10.65,
+   3.2
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.0,
+   -0.0,
+   0.0
+  ],
+  "tris": 292
+ },
+ "ChimneyShort": {
+  "file": "ChimneyShort.glb",
+  "objects": [
+   "Chimney"
+  ],
+  "size": [
+   3.2,
+   7.65,
+   3.2
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.0,
+   -0.0,
+   0.0
+  ],
+  "tris": 248
+ },
+ "Awning": {
+  "file": "Awning.glb",
+  "objects": [
+   "Awning"
+  ],
+  "size": [
+   6.4,
+   2.572,
+   3.087
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.0,
+   2.222,
+   1.517
+  ],
+  "tris": 516
+ },
+ "SignBracket": {
+  "file": "SignBracket.glb",
+  "objects": [
+   "Bracket",
+   "Board"
+  ],
+  "size": [
+   0.7,
+   5.068,
+   3.6
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.0,
+   0.2,
+   1.8
+  ],
+  "tris": 372
+ },
+ "WallLamp": {
+  "file": "WallLamp.glb",
+  "objects": [
+   "Lamp",
+   "Glow"
+  ],
+  "size": [
+   0.935,
+   2.18,
+   1.918
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.0,
+   0.2,
+   0.959
+  ],
+  "tris": 162
+ },
+ "StreetLamp": {
+  "file": "StreetLamp.glb",
+  "objects": [
+   "Lamp",
+   "Glow"
+  ],
+  "size": [
+   1.5,
+   10.28,
+   3.2
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.0,
+   -0.0,
+   0.85
+  ],
+  "tris": 246
+ },
+ "WindowBox": {
+  "file": "WindowBox.glb",
+  "objects": [
+   "Box"
+  ],
+  "size": [
+   3.648,
+   1.787,
+   1.0
+  ],
+  "snap_from_bbox_bottom_centre": [
+   0.024,
+   -0.0,
+   0.5
+  ],
+  "tris": 336
+ },
+ "Steps": {
+  "file": "Steps.glb",
+  "objects": [
+   "Steps"
+  ],
+  "size": [
+   5.4,
+   1.2,
+   3.0
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.0,
+   -0.0,
+   1.5
+  ],
+  "tris": 132
+ },
+ "Barrel": {
+  "file": "Barrel.glb",
+  "objects": [
+   "Barrel"
+  ],
+  "size": [
+   2.72,
+   3.4,
+   2.652
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.0,
+   -0.0,
+   0.0
+  ],
+  "tris": 344
+ },
+ "Crate": {
+  "file": "Crate.glb",
+  "objects": [
+   "Crate"
+  ],
+  "size": [
+   2.4,
+   2.4,
+   2.4
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.0,
+   -0.0,
+   0.0
+  ],
+  "tris": 320
+ },
+ "Sacks": {
+  "file": "Sacks.glb",
+  "objects": [
+   "Sacks"
+  ],
+  "size": [
+   3.567,
+   2.115,
+   2.673
+  ],
+  "snap_from_bbox_bottom_centre": [
+   0.026,
+   0.079,
+   -0.391
+  ],
+  "tris": 360
+ },
+ "Cart": {
+  "file": "Cart.glb",
+  "objects": [
+   "Cart"
+  ],
+  "size": [
+   5.11,
+   3.32,
+   7.35
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.005,
+   0.02,
+   0.925
+  ],
+  "tris": 720
+ },
+ "RoofBay_Slate": {
+  "file": "RoofBay_Slate.glb",
+  "objects": [
+   "Roof"
+  ],
+  "size": [
+   23.6,
+   20.273,
+   8.0
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.0,
+   2.772,
+   4.0
+  ],
+  "tris": 628
+ },
+ "RoofGableEnd_Slate": {
+  "file": "RoofGableEnd_Slate.glb",
+  "objects": [
+   "Roof"
+  ],
+  "size": [
+   23.6,
+   20.773,
+   4.15
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.0,
+   3.272,
+   0.075
+  ],
+  "tris": 652
+ },
+ "RoofHipEnd_Slate": {
+  "file": "RoofHipEnd_Slate.glb",
+  "objects": [
+   "Roof"
+  ],
+  "size": [
+   23.6,
+   20.273,
+   12.1
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.0,
+   2.772,
+   5.75
+  ],
+  "tris": 246
+ },
+ "RoofBay_Terracotta": {
+  "file": "RoofBay_Terracotta.glb",
+  "objects": [
+   "Roof"
+  ],
+  "size": [
+   23.6,
+   20.273,
+   8.0
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.0,
+   2.772,
+   4.0
+  ],
+  "tris": 628
+ },
+ "RoofGableEnd_Terracotta": {
+  "file": "RoofGableEnd_Terracotta.glb",
+  "objects": [
+   "Roof"
+  ],
+  "size": [
+   23.6,
+   20.773,
+   4.15
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.0,
+   3.272,
+   0.075
+  ],
+  "tris": 652
+ },
+ "RoofHipEnd_Terracotta": {
+  "file": "RoofHipEnd_Terracotta.glb",
+  "objects": [
+   "Roof"
+  ],
+  "size": [
+   23.6,
+   20.273,
+   12.1
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.0,
+   2.772,
+   5.75
+  ],
+  "tris": 246
+ },
+ "RoofBay_Moss": {
+  "file": "RoofBay_Moss.glb",
+  "objects": [
+   "Roof"
+  ],
+  "size": [
+   23.6,
+   20.273,
+   8.0
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.0,
+   2.772,
+   4.0
+  ],
+  "tris": 628
+ },
+ "RoofGableEnd_Moss": {
+  "file": "RoofGableEnd_Moss.glb",
+  "objects": [
+   "Roof"
+  ],
+  "size": [
+   23.6,
+   20.773,
+   4.15
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.0,
+   3.272,
+   0.075
+  ],
+  "tris": 652
+ },
+ "RoofHipEnd_Moss": {
+  "file": "RoofHipEnd_Moss.glb",
+  "objects": [
+   "Roof"
+  ],
+  "size": [
+   23.6,
+   20.273,
+   12.1
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.0,
+   2.772,
+   5.75
+  ],
+  "tris": 246
+ },
+ "Planter": {
+  "file": "Planter.glb",
+  "objects": [
+   "Planter"
+  ],
+  "size": [
+   4.4,
+   3.387,
+   4.4
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.0,
+   -0.0,
+   0.0
+  ],
+  "tris": 380
+ },
+ "Bench": {
+  "file": "Bench.glb",
+  "objects": [
+   "Bench"
+  ],
+  "size": [
+   6.8,
+   4.2,
+   2.2
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.0,
+   -0.0,
+   -0.05
+  ],
+  "tris": 396
+ },
+ "TreeTown": {
+  "file": "TreeTown.glb",
+  "objects": [
+   "Trunk",
+   "Canopy"
+  ],
+  "size": [
+   11.589,
+   13.774,
+   10.893
+  ],
+  "snap_from_bbox_bottom_centre": [
+   -0.11,
+   0.298,
+   -0.159
+  ],
+  "tris": 1790
+ },
+ "TreeTownCloud": {
+  "file": "TreeTownCloud.glb",
+  "objects": [
+   "Trunk",
+   "Canopy"
+  ],
+  "size": [
+   12.913,
+   15.335,
+   13.172
+  ],
+  "snap_from_bbox_bottom_centre": [
+   0.264,
+   0.295,
+   0.269
+  ],
+  "tris": 1630
+ }
+}

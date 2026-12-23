@@ -1,0 +1,42 @@
+{
+ "model": "FenceWattle",
+ "file": "FenceWattle.glb",
+ "pivot": "ground level, centre; LookVector (-Z) = front (the mill's sails, the bridge's south side)",
+ "bbox_min": [
+  -8.113,
+  -0.5,
+  -0.26
+ ],
+ "bbox_max": [
+  8.14,
+  4.19,
+  0.26
+ ],
+ "tris": 720,
+ "collision": [
+  {
+   "name": "Fence",
+   "pos": [
+    0.0,
+    1.75,
+    -0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    16.2,
+    3.5,
+    0.6
+   ]
+  }
+ ],
+ "spots": {}
+}

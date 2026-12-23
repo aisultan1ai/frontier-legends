@@ -1,0 +1,31 @@
+BirchL             tris   1372  x   4  =     5488
+BirchM             tris   1372  x   8  =    10976
+BirchS             tris   1372  x   2  =     2744
+BoulderA           tris     48  x  13  =      624
+BoulderB           tris     64  x  14  =      896
+BoulderC           tris    130  x   9  =     1170
+BoulderD           tris    140  x   3  =      420
+BushFlower         tris    390  x  23  =     8970
+BushLow            tris    380  x  20  =     7600
+BushRound          tris    380  x  18  =     6840
+CliffLedge         tris    508  x   3  =     1524
+CliffSpur          tris    370  x   2  =      740
+CliffTall          tris    896  x   8  =     7168
+FirL               tris   1258  x   5  =     6290
+FirM               tris   1258  x   9  =    11322
+FirS               tris   1258  x   4  =     5032
+FlowersButtercup   tris    191  x  28  =     5348
+FlowersDaisy       tris    191  x  33  =     6303
+FlowersLavender    tris    216  x  21  =     4536
+FlowersPoppy       tris    145  x  14  =     2030
+GiantOak           tris  10982  x   1  =    10982
+GrassA             tris     99  x 536  =    53064
+GrassB             tris     84  x 277  =    23268
+GrassC             tris     99  x 287  =    28413
+OakL               tris   1360  x   3  =     4080
+OakM               tris   1406  x   9  =    12654
+Reeds              tris    122  x  35  =     4270
+Waterfall          tris   1196  x   1  =     1196
+ground (170 x 170 painted mesh, 1.25 grid)  tris 46208
+unique kit tris in slice: 27287
+scene tris in slice (instances, no ground): 233948

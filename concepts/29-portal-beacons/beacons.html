@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- Mock of the PortalVfx beacons seen from the town square: core + halo beams, top motes, ground rings. ?night=1 -->
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;overflow:hidden}#s{position:relative;width:960px;height:540px;overflow:hidden;font-family:Helvetica,Arial,sans-serif}
+.p{position:absolute;bottom:0;transform:translateX(-50%)}
+</style></head><body><div id="s"></div><script>
+const night=new URLSearchParams(location.search).get("night"),S=document.getElementById("s"),k=night?1.4:1;
+S.style.background=night?"linear-gradient(#070a18,#1b2240 70%,#2a2c48)":"linear-gradient(#5b7ab8,#e8b98a 72%,#f2cf9c)";
+const P=[["Meadow Fields",[240,200,90],300,.55,.9],["Whispering Forest",[70,200,130],700,.7,1],["Iron Hills",[150,200,240],120,.45,.75],["Ancient Ruins",[150,100,220],520,.6,.85],["sealed",[128,130,140],860,.4,.6,1]];
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),ca=(c,a)=>`rgba(${c},${a})`;
+let h="";
+for(const [n,c,x,scale,dist,sealed] of P){const H=470*scale+60,core=10*dist,halo=40*dist,a=sealed?.35:1;const top=540-150-H;
+ h+=`<div class="p" style="left:${x}px;bottom:150px;width:${halo}px;height:${H}px;background:linear-gradient(0deg,${ca(c,.32*a*k)},${ca(c,.18*a*k)} 60%,transparent);border-radius:${halo/2}px ${halo/2}px 0 0;filter:blur(6px)"></div>`;
+ h+=`<div class="p" style="left:${x}px;bottom:150px;width:${core}px;height:${H}px;background:linear-gradient(0deg,${ca(mix(c,[255,255,255],.45),Math.min(1,.92*a*k))},${ca(c,.65*a*k)} 70%,transparent);filter:blur(1px)"></div>`;
+ if(!sealed)for(let i=0;i<5;i++){const y=top+20+i*13+(i*37%17),dx=((i*53)%23-11)*dist;h+=`<div style="position:absolute;left:${x+dx}px;top:${y}px;width:${4*dist}px;height:${4*dist}px;border-radius:50%;background:${ca(mix(c,[255,255,255],.5),.9)};box-shadow:0 0 6px ${ca(c,1)}"></div>`}}
+// town skyline (houses with gables) in front
+const roofs=[];let x=-20,seed=3;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+while(x<980){const w=50+r()*60,hh=70+r()*70;roofs.push([x,w,hh]);x+=w-4}
+for(const [x0,w,hh] of roofs){const col=night?"#121522":"#3b3443";h+=`<div style="position:absolute;left:${x0}px;bottom:0;width:${w}px;height:${hh}px;background:${col}"></div><div style="position:absolute;left:${x0+w/2}px;bottom:${hh-1}px;width:0;height:0;border-left:${w/2}px solid transparent;border-right:${w/2}px solid transparent;border-bottom:${w*0.45}px solid ${col};transform:translateX(-50%)"></div><div style="position:absolute;left:${x0+w*0.4}px;bottom:${hh*0.45}px;width:8px;height:11px;background:${night?"#f3c46e":"#6b5a48"}"></div>`}
+h+=`<div style="position:absolute;left:16px;top:14px;color:#ece8de;font-size:13px;text-shadow:0 1px 2px #000">Town square view - ${night?"night (x1.4)":"day"} - gold Meadow, emerald Forest, ice Iron Hills, violet Ruins, dim grey sealed</div>`;
+S.innerHTML=h;
+</script></body></html>

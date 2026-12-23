@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1400" viewBox="0 -250 1400 1400">
+<rect width="100%" height="100%" fill="#FBF7EE"/>
+<text x="40" y="48" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#2B2B2B" text-anchor="start" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Луг (Meadow) · 1–5 · «золотая чаша»</text>
+<text x="40" y="76" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >~520×520 studs · 3 высоты: низина, холмы, гребень мельницы · 3 маршрута-петли вместо одной дороги</text>
+<rect x="40" y="96" width="780" height="760" rx="10" fill="#E8C766" opacity="0.18" stroke="#3B3226"/>
+<ellipse cx="560" cy="230" rx="200" ry="130" fill="#3B3226" opacity="0.1"/>
+<text x="560" y="118" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#3B3226" text-anchor="middle" font-weight="normal" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >гребень</text>
+<ellipse cx="150" cy="330" rx="130" ry="220" fill="#3B3226" opacity="0.07"/>
+<text x="150" y="128" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#3B3226" text-anchor="middle" font-weight="normal" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" ></text>
+<line x1="430" y1="830" x2="430" y2="700" stroke="#9C7A45" stroke-width="9" stroke-linecap="round"/>
+<line x1="430" y1="700" x2="430" y2="520" stroke="#9C7A45" stroke-width="9" stroke-linecap="round"/>
+<line x1="430" y1="520" x2="470" y2="260" stroke="#9C7A45" stroke-width="9" stroke-linecap="round"/>
+<line x1="470" y1="260" x2="560" y2="210" stroke="#9C7A45" stroke-width="9" stroke-linecap="round"/>
+<line x1="430" y1="700" x2="230" y2="600" stroke="#9C7A45" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>
+<line x1="230" y1="600" x2="110" y2="430" stroke="#9C7A45" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>
+<line x1="110" y1="430" x2="170" y2="200" stroke="#9C7A45" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>
+<line x1="170" y1="200" x2="560" y2="210" stroke="#9C7A45" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>
+<line x1="430" y1="700" x2="690" y2="600" stroke="#9C7A45" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>
+<line x1="690" y1="600" x2="660" y2="400" stroke="#9C7A45" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>
+<line x1="660" y1="400" x2="560" y2="210" stroke="#9C7A45" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>
+<line x1="560" y1="210" x2="720" y2="170" stroke="#9C7A45" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>
+<line x1="230" y1="600" x2="430" y2="520" stroke="#9C7A45" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>
+<line x1="430" y1="520" x2="300" y2="360" stroke="#9C7A45" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>
+<line x1="300" y1="360" x2="170" y2="200" stroke="#9C7A45" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>
+<line x1="170" y1="200" x2="110" y2="130" stroke="#7A4FB5" stroke-width="3" stroke-dasharray="3 6" stroke-linecap="round"/>
+<line x1="110" y1="430" x2="90" y2="500" stroke="#7A4FB5" stroke-width="3" stroke-dasharray="3 6" stroke-linecap="round"/>
+<circle cx="430" cy="830" r="12" fill="#FFFFFF" stroke="#3B3226" stroke-width="2.5"/>
+<text x="430" y="860" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Портал (вход)</text>
+<circle cx="430" cy="700" r="12" fill="#FFFFFF" stroke="#3B3226" stroke-width="2.5"/>
+<text x="430" y="730" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Развилка + указатель</text>
+<polygon points="500,746 511,760 500,774 489,760" fill="#4FC3C7" stroke="#3B3226" stroke-width="2"/>
+<text x="500" y="790" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >ws_meadow</text>
+<circle cx="230" cy="600" r="12" fill="#FFFFFF" stroke="#3B3226" stroke-width="2.5"/>
+<text x="230" y="630" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Ручей и каменный мост</text>
+<circle cx="110" cy="430" r="12" fill="#FFFFFF" stroke="#3B3226" stroke-width="2.5"/>
+<text x="110" y="460" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Водопад-терраса</text>
+<circle cx="430" cy="520" r="12" fill="#FFFFFF" stroke="#3B3226" stroke-width="2.5"/>
+<text x="430" y="550" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Чаша слизней (низина)</text>
+<circle cx="690" cy="600" r="16" fill="#E0A92B" stroke="#3B3226" stroke-width="2.5"/>
+<text x="690" y="634" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Ферма, стога, кролики</text>
+<circle cx="660" cy="400" r="12" fill="#FFFFFF" stroke="#3B3226" stroke-width="2.5"/>
+<text x="660" y="430" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Пшеничное море</text>
+<circle cx="560" cy="210" r="40" fill="#FFD54F" opacity="0.35"/>
+<circle cx="560" cy="210" r="26" fill="#FFFFFF" stroke="#3B3226" stroke-width="2.5"/>
+<text x="560" y="254" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Холм мельницы</text>
+<polygon points="720,155 734,180 706,180" fill="#FFFFFF" stroke="#3B3226" stroke-width="2"/>
+<text x="720" y="200" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Смотровая: лес + пики</text>
+<circle cx="170" cy="200" r="12" fill="#FFFFFF" stroke="#3B3226" stroke-width="2.5"/>
+<text x="170" y="230" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Дуб-герой</text>
+<circle cx="110" cy="130" r="12" fill="#B39DDB" stroke="#3B3226" stroke-width="2.5"/>
+<text x="110" y="160" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Норa → Rabbit Kingdom</text>
+<circle cx="90" cy="500" r="12" fill="#B39DDB" stroke="#3B3226" stroke-width="2.5"/>
+<text x="90" y="530" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Грот за водопадом</text>
+<polygon points="470,246 481,260 470,274 459,260" fill="#4FC3C7" stroke="#3B3226" stroke-width="2"/>
+<text x="470" y="290" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >ws_mill</text>
+<circle cx="300" cy="360" r="18" fill="#C0392B" stroke="#C0392B" stroke-width="2.5"/>
+<text x="300" y="396" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="middle" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Элитный слизень-король</text>
+<rect x="850" y="96" width="520" height="746" rx="10" fill="#FFFFFF" stroke="#3B3226"/>
+<text x="868" y="124" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#2B2B2B" text-anchor="start" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Как читать</text>
+<text x="872" y="154" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#9C7A45" text-anchor="start" font-weight="bold" >━━</text>
+<text x="920" y="154" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >дорога (широкая, со знаками)</text>
+<text x="872" y="176" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#9C7A45" text-anchor="start" font-weight="bold" >- - -</text>
+<text x="920" y="176" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >тропа (через поле, лес, склон)</text>
+<text x="872" y="198" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#7A4FB5" text-anchor="start" font-weight="bold" >· · ·</text>
+<text x="920" y="198" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >тайный проход</text>
+<text x="872" y="220" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#4FC3C7" text-anchor="start" font-weight="bold" >◆</text>
+<text x="920" y="220" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >Waystone</text>
+<text x="872" y="242" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#C0392B" text-anchor="start" font-weight="bold" >●</text>
+<text x="920" y="242" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >босс / элита</text>
+<text x="872" y="264" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#E0A92B" text-anchor="start" font-weight="bold" >○</text>
+<text x="920" y="264" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >лагерь (квесты, торговец, костёр)</text>
+<text x="872" y="286" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#3B3226" text-anchor="start" font-weight="bold" >▲</text>
+<text x="920" y="286" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >смотровая точка (вид на 3+ места)</text>
+<text x="872" y="308" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#E0A92B" text-anchor="start" font-weight="bold" >◎</text>
+<text x="920" y="308" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >«маяк»: виден из любой точки зоны</text>
+<text x="868" y="344" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#2B2B2B" text-anchor="start" font-weight="bold" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" >Почему так</text>
+<text x="872" y="370" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >Маяк: мельница на холме видна от портала,</text>
+<text x="872" y="391" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >крылья крутятся — тянет идти.</text>
+<text x="872" y="412" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >От развилки 3 пути (ручей / чаша / ферма),</text>
+<text x="872" y="433" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >все сходятся у мельницы: петля, не тупик.</text>
+<text x="872" y="454" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >Смотровая у мельницы показывает лес и пики</text>
+<text x="872" y="475" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >— «хочу туда» = тяга к следующей зоне.</text>
+<text x="872" y="496" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >Тайники вне дорог: грот за водопадом,</text>
+<text x="872" y="517" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >нора у дуба (Rabbit Kingdom, ночью).</text>
+<text x="872" y="538" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >Слизни и кролики — в полях между</text>
+<text x="872" y="559" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >дорогами, не на дороге.</text>
+<text x="872" y="580" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2B2B2B" text-anchor="start" font-weight="normal" >2 Waystone: у входа и у мельницы.</text>
+</svg>

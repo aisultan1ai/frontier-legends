@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><script src="icons.js"></script>
+<style>
+.zoom { zoom: 1.6; }
+.colh { position: absolute; font-size: 11px; font-weight: 800; letter-spacing: 1.2px; color: var(--textdim); }
+.colh b { color: var(--gold); }
+.grid { position: absolute; display: grid; grid-template-columns: repeat(4, 48px); gap: 6px; }
+.goldrow { position: absolute; display: flex; align-items: center; gap: 6px; }
+.goldrow .field { width: 120px; height: 32px; justify-content: flex-end; gap: 6px; }
+.step { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+	border: 1px solid rgba(201,168,92,.5); color: var(--gold); background: rgba(30,33,39,.9); font-weight: 700; }
+.ready { position: absolute; font-size: 11px; font-weight: 800; letter-spacing: 1px; padding: 2px 6px; }
+.ready.yes { color: #0d1a14; background: var(--emerald); box-shadow: 0 0 8px rgba(46,204,140,.6); }
+.ready.no { color: var(--textdim); border: 1px solid rgba(160,158,150,.4); }
+.bar { position: absolute; left: 252px; right: 8px; bottom: 12px; height: 56px; display: flex; gap: 8px; align-items: center; }
+.status { position: absolute; left: 258px; right: 8px; top: 174px; font-size: 11.5px; color: var(--textdim); white-space: nowrap; }
+.status b { color: var(--emerald); }
+.vsep { position: absolute; top: 12px; bottom: 92px; width: 1px; background: rgba(201,168,92,.25); }
+.mini { zoom: 1.3; }
+.states { display: flex; flex-direction: column; gap: 14px; }
+.stateRow { display: flex; align-items: center; gap: 14px; }
+.stateRow .lbl { width: 150px; font-size: 14px; color: var(--textdim); }
+.stateRow .lbl b { color: var(--text); display: block; font-size: 15px; }
+.popup { width: 300px; height: 56px; background: rgba(18,20,24,.97); border: 1px solid rgba(201,168,92,.7);
+	display: flex; align-items: center; padding: 0 0 0 10px; gap: 8px; }
+.popup .t { flex: 1; font-size: 14px; font-weight: 700; }
+.popup .t small { display: block; font-size: 11px; color: var(--textdim); font-weight: 600; margin-top: 2px; }
+.popup .btn { height: 40px; width: 72px; font-size: 13px; }
+.timer { height: 2px; background: var(--gold); margin-top: 4px; width: 60%; }
+</style></head>
+<body><div class="sheet">
+<h1>TRADE — TradePanel</h1>
+<div class="sub">J: Social · mock-up for approval · 700 × 316 design units (shown ×1.6) · style C tokens from Theme.luau · same window, header and rows as Inventory/Forge</div>
+<div class="ornament"><div class="d"></div><div class="l"></div></div>
+
+<div class="row">
+	<div class="scene" style="padding:26px; width:1172px;">
+	<div class="zoom"><div class="win" id="w">
+		<div class="hd"><div class="title">Trade</div>
+			<div style="font-size:14px;color:var(--textdim);margin-left:8px">with <b style="color:var(--text)">Mira</b> · Lv 14 · Bow</div>
+			<div class="close">×</div></div>
+		<div class="body">
+			<!-- left: your tradeable inventory -->
+			<div class="colh" style="left:12px;top:8px">YOUR INVENTORY</div>
+			<div class="list" style="left:12px;top:24px;width:228px;height:224px;padding:4px">
+				<div class="r sel"><div class="t">Royal Silver Bow</div><div class="s">Fine · +2 · Rare</div><div class="rt">Add</div></div>
+				<div class="r"><div class="t">Iron Ore</div><div class="s">Ore · have 37</div><div class="rt">Add</div></div>
+				<div class="r dis"><div class="t">Training Sword</div><div class="s">Starter</div><div class="rt">Bound</div></div>
+				<div class="r dis"><div class="t">Iron Longsword</div><div class="s">Superior · +4</div><div class="rt">Equipped</div></div>
+				<div class="scroll"></div>
+			</div>
+
+			<div class="vsep" style="left:246px"></div>
+			<!-- middle: your offer -->
+			<div class="colh" style="left:258px;top:8px"><b>YOUR OFFER</b></div>
+			<div class="ready yes" style="left:388px;top:5px">READY</div>
+			<div class="grid" style="left:258px;top:26px" id="mine"></div>
+			<div class="goldrow" style="left:258px;top:136px">
+				<div class="step">−</div><div class="field"><span class="coin"></span>1 200</div><div class="step">+</div>
+			</div>
+
+			<div class="vsep" style="left:474px"></div>
+			<!-- right: their offer -->
+			<div class="colh" style="left:484px;top:8px"><b>MIRA'S OFFER</b></div>
+			<div class="ready no" style="left:610px;top:5px">EDITING</div>
+			<div class="grid" style="left:484px;top:26px" id="theirs"></div>
+			<div class="goldrow" style="left:484px;top:136px">
+				<div class="field" id="theirgold" style="width:120px;border-color:var(--gold);box-shadow:0 0 10px rgba(201,168,92,.85)"><span class="coin"></span>450</div><div class="chg" style="position:static;margin-left:2px">CHANGED</div>
+			</div>
+
+			<div class="status">Mira changed the offer · both sides un-readied · <b>check it again</b></div>
+			<div class="bar">
+				<div class="btn gold on" style="width:140px">Ready ✓</div>
+				<div class="btn off" style="width:150px">Confirm</div>
+				<div class="btn danger" style="width:130px">Cancel</div>
+			</div>
+		</div>
+	</div></div>
+	</div>
+
+	<div class="notes" style="width:330px">
+		<div class="cap">How it works</div>
+		<ul>
+			<li><b>Left:</b> only your tradeable things. Bound, equipped and quest items are greyed with the reason.</li>
+			<li><b>Middle:</b> your offer, 8 slots + Gold. Click a slot to take it back.</li>
+			<li><b>Right:</b> their offer, built by the server. A slot they just changed flashes gold with <b>CHANGED</b>.</li>
+			<li>Any change un-readies <b>both</b> sides and locks Confirm for 3 s.</li>
+			<li>Confirm only after both are Ready, then both press Confirm.</li>
+			<li>Closing the panel = Cancel. Walking away, combat or leaving town cancels too.</li>
+		</ul>
+		<div class="cap" style="margin-top:18px">Phones</div>
+		<div>The same 700 × 316 panel fills the phone canvas (scale ≈ 1). Rows and buttons are 56 tall, slots 48.</div>
+	</div>
+</div>
+
+<div class="ornament" style="margin-top:30px"><div class="d"></div><div class="l"></div></div>
+<div class="row">
+	<div class="col">
+		<div class="cap">Bottom bar states</div>
+		<div class="mini states">
+			<div class="stateRow"><div class="lbl"><b>1 · Editing</b>you add things</div>
+				<div class="btn gold" style="width:140px">Ready</div><div class="btn off" style="width:150px">Confirm</div><div class="btn danger" style="width:110px">Cancel</div></div>
+			<div class="stateRow"><div class="lbl"><b>2 · Both ready</b>3 s lock after the last change</div>
+				<div class="btn gold on" style="width:140px">Ready ✓</div><div class="btn off" style="width:150px">Confirm (2)</div><div class="btn danger" style="width:110px">Cancel</div></div>
+			<div class="stateRow"><div class="lbl"><b>3 · Confirm open</b>summary line above the bar</div>
+				<div class="btn gold on" style="width:140px">Ready ✓</div><div class="btn on" style="width:150px">Confirm</div><div class="btn danger" style="width:110px">Cancel</div></div>
+			<div class="stateRow"><div class="lbl"><b>4 · Waiting</b>you confirmed</div>
+				<div class="btn gold on" style="width:140px">Ready ✓</div><div class="btn off" style="width:150px">Waiting…</div><div class="btn danger" style="width:110px">Cancel</div></div>
+		</div>
+		<div class="notes" style="margin-top:10px;font-size:14px">Summary line (state 3): <span style="color:var(--text)">You give: 2 items, 1 stack, <span class="coin"></span> 1 200 · You get: 1 item, 2 stacks, <span class="coin"></span> 450</span></div>
+	</div>
+	<div class="col">
+		<div class="cap">Request popup (under the player card, like party invites)</div>
+		<div style="zoom:1.3" class="col">
+			<div class="popup"><div class="t">Trade: Mira<small>wants to trade with you</small><div class="timer"></div></div>
+				<div class="btn" style="width:72px">Accept</div><div class="btn danger" style="width:72px;margin-right:6px">Decline</div></div>
+			<div class="popup" style="width:300px"><div class="t" style="color:var(--textdim)">Trade request sent to Mira<small>expires in 14 s</small></div></div>
+		</div>
+		<div class="notes" style="margin-top:12px;font-size:14px;width:420px">Toasts: "Trade complete", "Trade cancelled: Mira walked away", "Mira's inventory is full".</div>
+	</div>
+</div>
+</div>
+<script>
+document.getElementById('mine').innerHTML =
+	slot('bow', '#7fa8d8', 'rare', { en: 2 }) + slot('ore', '#8c8f94', 'common', { ct: 20 }) + empty() + empty() + empty() + empty() + empty() + empty();
+document.getElementById('theirs').innerHTML =
+	slot('staff', '#4fb6e8', 'uncommon', { en: 1 }) + slot('potion', '#c24040', 'common', { ct: 5 }) + slot('crystal', '#5aa0ff', 'uncommon', { ct: 3, changed: true }) + empty() + empty() + empty() + empty() + empty();
+
+</script>
+</body></html>

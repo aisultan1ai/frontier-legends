@@ -1,0 +1,39 @@
+BoulderA      -> BoulderC          tris    130  (H max   180)       x  39 =    5070
+BoulderB      -> BoulderB          tris     64  (H max   160)       x   3 =     192
+BoulderC      -> BoulderA          tris     48  (H max    90)       x  57 =    2736
+BoulderD      -> BoulderD          tris    140  (H max   160)       x   8 =    1120
+BushBerry     -> BushFlower        tris    518  (H max   300) OVER  x   9 =    4662
+BushLow       -> BushLow           tris    330  (H max   200) OVER  x  41 =   13530
+BushRound     -> BushRound         tris    400  (H max   220) OVER  x  29 =   11600
+CliffCorner   -> CliffCorner       tris    593  (H max   700)       x   8 =    4744
+CliffSpur     -> CliffSpur         tris    630  (H max  1200)       x   1 =     630
+CliffTall     -> CliffTall         tris    667  (H max  1000)       x   6 =    4002
+CliffWallA    -> CliffWall         tris    921  (H max   700) OVER  x  22 =   20262
+CliffWallB    -> CliffWallB        tris    712  (H max   700) OVER  x  21 =   14952
+FlowerBlue    -> FlowersBlue       tris    191  (H max   110) OVER  x  27 =    5157
+FlowerPink    -> FlowersPink       tris    145  (H max   110) OVER  x  20 =    2900
+FlowerWhite   -> FlowersDaisy      tris    191  (H max   110) OVER  x  49 =    9359
+FlowerYellow  -> FlowersButtercup  tris    191  (H max   110) OVER  x  24 =    4584
+GiantOak      -> GiantOak          tris  18084  (H max 14000) OVER  x   1 =   18084
+GrassSeed     -> GrassB            tris     84  (H max    70) OVER  x   6 =     504
+GrassShort    -> GrassC            tris     99  (H max    40) OVER  x  47 =    4653
+GrassTall     -> GrassA            tris     99  (H max    60) OVER  x  20 =    1980
+Reeds         -> Reeds             tris    122  (H max   140)       x  18 =    2196
+TreeBirchL    -> BirchL            tris   1204  (H max   900) OVER  x   5 =    6020
+TreeBirchL_far -> BirchL_far        tris    290  (H max   900)       x   3 =     870
+TreeBirchM    -> BirchM            tris    872  (H max   650) OVER  x   7 =    6104
+TreeBirchS    -> BirchS            tris    866  (H max   400) OVER  x   8 =    6928
+TreeOakL      -> OakL              tris   1586  (H max  1200) OVER  x   5 =    7930
+TreeOakL_far  -> OakL_far          tris    372  (H max  1200)       x  13 =    4836
+TreeOakM      -> OakM              tris   1054  (H max   800) OVER  x   6 =    6324
+TreeOakS      -> OakS              tris   1048  (H max   500) OVER  x   2 =    2096
+TreePineL     -> FirL              tris   1624  (H max   750) OVER  x  10 =   16240
+TreePineL_far -> FirL_far          tris    394  (H max   750)       x  17 =    6698
+TreePineM     -> FirM              tris    970  (H max   550) OVER  x   9 =    8730
+TreePineM_far -> FirM_far          tris    394  (H max   550)       x   9 =    3546
+TreePineS     -> FirS              tris    972  (H max   350) OVER  x   6 =    5832
+Waterfall     -> Waterfall         tris   1326  (H max   900) OVER  x   1 =    1326
+GiantOak size (x, y, z before 90/h scale): 73.2 x 72.6 x 86.2
+unique kit tris: 37331
+slice + backdrop pieces (557): 216397 tris (H's budget at full max: 182810)
+render ground mesh (1-stud grid, terrain in game): 61952 tris

@@ -1,0 +1,142 @@
+/* Style C "Elegant Dark Fantasy" mock-up tokens, copied from src/client/UI/Theme.luau and Widgets.luau.
+   Panels are authored in design units (1 unit = 1 px here) and shown with zoom. */
+:root {
+	--panel: rgb(18, 20, 24);
+	--raised: rgb(30, 33, 39);
+	--deep: rgb(10, 11, 14);
+	--gold: rgb(201, 168, 92);
+	--golddim: rgb(122, 102, 58);
+	--emerald: rgb(46, 204, 140);
+	--emdim: rgb(22, 104, 72);
+	--text: rgb(236, 232, 222);
+	--textdim: rgb(160, 158, 150);
+	--danger: rgb(232, 72, 72);
+	--track: rgb(6, 7, 9);
+	--serif: "Cormorant Garamond", "EB Garamond", Garamond, "Hoefler Text", Baskerville, serif;
+	--sans: "Gotham", "Montserrat", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+	/* rarity */
+	--common: rgb(170, 170, 170);
+	--uncommon: rgb(80, 190, 90);
+	--rare: rgb(70, 140, 230);
+	--epic: rgb(170, 90, 220);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+	background: #07080a;
+	color: var(--text);
+	font-family: var(--sans);
+	-webkit-font-smoothing: antialiased;
+}
+.sheet { padding: 36px 48px 40px; width: 1600px; }
+.sheet h1 {
+	font-family: var(--serif); font-weight: 600; color: var(--gold); font-size: 40px; letter-spacing: 3px;
+}
+.sheet .sub { color: var(--textdim); font-size: 16px; margin: 6px 0 22px; }
+.ornament { display: flex; align-items: center; gap: 10px; margin: 0 0 24px; }
+.ornament .l { flex: 1; height: 1px; background: linear-gradient(90deg, var(--golddim), transparent); }
+.ornament .d { width: 7px; height: 7px; border: 1px solid var(--gold); transform: rotate(45deg); }
+.row { display: flex; gap: 40px; align-items: flex-start; }
+.col { display: flex; flex-direction: column; gap: 18px; }
+.cap { font-family: var(--serif); color: var(--gold); font-size: 22px; letter-spacing: 1px; margin-bottom: 8px; }
+.notes { color: var(--textdim); font-size: 15px; line-height: 1.55; }
+.notes b { color: var(--text); font-weight: 600; }
+.notes li { margin-left: 18px; }
+.tagnum {
+	display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px;
+	border: 1px solid var(--gold); color: var(--gold); font-size: 13px; font-weight: 700; transform: rotate(45deg);
+}
+.tagnum span { transform: rotate(-45deg); }
+
+/* --- game backdrop behind a panel --- */
+.scene {
+	position: relative; overflow: hidden;
+	background:
+		radial-gradient(ellipse at 30% 20%, rgba(90, 110, 90, 0.35), transparent 60%),
+		radial-gradient(ellipse at 80% 90%, rgba(60, 50, 40, 0.5), transparent 60%),
+		linear-gradient(180deg, #2a3330 0%, #1c2420 55%, #23201a 100%);
+	border: 1px solid #222;
+}
+
+/* --- window (Widgets.window): 700 x 316, header 56 --- */
+.win {
+	position: relative; width: 700px; height: 316px;
+	background: rgba(18, 20, 24, 0.97);
+	border: 1px solid rgba(201, 168, 92, 0.7);
+	border-radius: 2px;
+	box-shadow: 0 0 0 1px rgba(0,0,0,0.6), 0 10px 40px rgba(0,0,0,0.6);
+}
+.win .hd {
+	position: absolute; left: 0; top: 0; right: 0; height: 56px;
+	display: flex; align-items: center; padding-left: 16px;
+	border-bottom: 1px solid rgba(201, 168, 92, 0.35);
+}
+.win .title { font-family: var(--serif); font-size: 28px; color: var(--gold); width: 160px; white-space: nowrap; }
+.win .close {
+	position: absolute; right: 0; top: 0; width: 56px; height: 56px;
+	display: flex; align-items: center; justify-content: center;
+	color: var(--gold); font-size: 26px; font-weight: 200; font-family: var(--sans);
+}
+.tabs { display: flex; gap: 4px; height: 56px; }
+.tab {
+	position: relative; width: 96px; height: 56px; display: flex; align-items: center; justify-content: center;
+	background: rgba(30, 33, 39, 0.4); color: var(--textdim); font-weight: 700; font-size: 15px;
+}
+.tab.on { color: var(--gold); }
+.tab.on::after {
+	content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--emerald);
+	box-shadow: 0 0 8px var(--emerald);
+}
+.body { position: absolute; left: 0; right: 0; top: 56px; bottom: 0; }
+
+/* list + rows (Widgets.list / Widgets.row) */
+.list { position: absolute; background: rgba(10, 11, 14, 0.5); overflow: hidden; }
+.r {
+	position: relative; height: 56px; background: rgba(30, 33, 39, 0.45); margin-bottom: 4px;
+	padding: 7px 10px; display: flex; flex-direction: column; justify-content: center;
+}
+.r.sel { background: rgba(30, 33, 39, 0.85); outline: 1px solid var(--emerald); outline-offset: -1px; }
+.r .t { font-weight: 700; font-size: 15px; color: var(--text); white-space: nowrap; }
+.r .s { font-size: 12px; color: var(--textdim); margin-top: 3px; white-space: nowrap; }
+.r .rt { position: absolute; right: 10px; top: 0; bottom: 0; display: flex; align-items: center;
+	font-weight: 700; font-size: 15px; color: var(--gold); }
+.r.dis .t, .r.dis .s { color: rgba(160, 158, 150, 0.55); }
+.r.dis .rt { color: var(--textdim); font-size: 12px; font-weight: 600; }
+.scroll { position: absolute; right: 2px; top: 6px; width: 3px; height: 70px; background: var(--golddim); }
+
+/* buttons (Widgets.action) */
+.btn {
+	height: 56px; display: inline-flex; align-items: center; justify-content: center;
+	background: rgba(30, 33, 39, 0.92); border: 1px solid rgba(201, 168, 92, 0.7);
+	color: var(--emerald); font-weight: 700; font-size: 16px; letter-spacing: 0.5px; border-radius: 2px;
+}
+.btn.gold { color: var(--gold); }
+.btn.on { border-color: var(--emerald); box-shadow: 0 0 10px rgba(46, 204, 140, 0.45); }
+.btn.off { color: var(--textdim); background: rgba(30, 33, 39, 0.5); border-color: rgba(201, 168, 92, 0.3); }
+.btn.danger { color: rgb(220, 110, 100); }
+.btn.sm { height: 36px; font-size: 14px; }
+
+/* item slots */
+.slot {
+	position: relative; width: 48px; height: 48px; background: rgba(6, 7, 9, 0.8);
+	border: 1px solid rgba(122, 102, 58, 0.6); display: flex; align-items: center; justify-content: center;
+	font-size: 11px; font-weight: 700; color: var(--textdim);
+}
+.slot.empty { border-style: dashed; border-color: rgba(122, 102, 58, 0.35); }
+.slot .ic { width: 30px; height: 30px; }
+.slot .en { position: absolute; right: 2px; top: 1px; font-size: 11px; color: var(--emerald); font-weight: 700; }
+.slot .ct { position: absolute; right: 3px; bottom: 1px; font-size: 12px; color: var(--text); font-weight: 700;
+	text-shadow: 0 0 3px #000, 0 0 3px #000; }
+.slot.changed { border-color: var(--gold); box-shadow: 0 0 10px rgba(201, 168, 92, 0.85), inset 0 0 8px rgba(201,168,92,0.4); }
+.chg { position: absolute; left: 1px; top: 1px; font-size: 7.5px; font-weight: 800; letter-spacing: 0.5px;
+	background: var(--gold); color: #141414; padding: 0 3px; }
+
+.coin { display: inline-block; width: 13px; height: 13px; border-radius: 50%;
+	background: radial-gradient(circle at 35% 35%, #f6dc8c, #b98a2a 70%); border: 1px solid #6e531c;
+	vertical-align: -1px; }
+.field {
+	height: 36px; background: rgba(6, 7, 9, 0.85); border: 1px solid rgba(201, 168, 92, 0.45);
+	display: flex; align-items: center; padding: 0 10px; font-size: 15px; color: var(--text); font-weight: 600;
+}
+.label { font-size: 12px; color: var(--textdim); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.gline { height: 1px; background: rgba(201, 168, 92, 0.35); }
+.pip { display: inline-block; width: 8px; height: 8px; transform: rotate(45deg); margin-right: 7px; vertical-align: 1px; }

@@ -1,0 +1,13 @@
+GiantOak: Bark 9280 + Crown 6920 + CrownInner 1870 = 18070 tris
+Cliffwall: CliffWall 1024 + Turf 216 = 1240 tris
+Cliffwallb: CliffWallb 1020 + Turf 210 = 1230 tris
+Clifftall: CliffTall 1028 + Turf 200 = 1228 tris
+Clifftall: CliffTall 760 + Turf 110 = 870 tris
+Cliffcorner: CliffCorner 1222 + Turf 272 = 1494 tris
+Waterfall: Sheets 768 + Foam 38 + Mist 14 + Rocks 502 = 1322 tris
+OakM: Trunk 326 + Crown 996 + CrownInner 242 = 1564 tris
+BirchM: Trunk 322 + Crown 676 + CrownInner 264 = 1262 tris
+FirM: Trunk 108 + Crown 1216 + CrownInner 300 = 1624 tris
+Bushround: BushRound 476 + Inner 214 = 690 tris
+Bushflower: BushFlower 286 + Inner 206 + Buds 220 = 712 tris
+Bushlow: BushLow 366 + Inner 198 = 564 tris

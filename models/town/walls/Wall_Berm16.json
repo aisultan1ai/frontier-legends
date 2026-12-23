@@ -1,0 +1,32 @@
+{
+ "model": "Wall_Berm16",
+ "file": "Wall_Berm16.glb",
+ "pivot": "ground level, wall centre line, middle of the piece; outside = -Z (LookVector)",
+ "bbox_min": [
+  -8.0,
+  -1.0,
+  -10.8
+ ],
+ "bbox_max": [
+  8.0,
+  7.0,
+  -1.75
+ ],
+ "tris": 166,
+ "parts": {
+  "Stone": {
+   "tris": 166,
+   "centre": [
+    0.0,
+    3.0,
+    -6.275
+   ],
+   "size": [
+    16.0,
+    8.0,
+    9.05
+   ]
+  }
+ },
+ "collision": []
+}

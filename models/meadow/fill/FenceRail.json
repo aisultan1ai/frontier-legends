@@ -1,0 +1,42 @@
+{
+ "model": "FenceRail",
+ "file": "FenceRail.glb",
+ "pivot": "ground level, centre; LookVector (-Z) = front (the mill's sails, the bridge's south side)",
+ "bbox_min": [
+  -8.3,
+  -0.5,
+  -0.3
+ ],
+ "bbox_max": [
+  8.3,
+  4.231,
+  0.45
+ ],
+ "tris": 84,
+ "collision": [
+  {
+   "name": "Fence",
+   "pos": [
+    0.0,
+    2.1,
+    0.075
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    16.4,
+    4.2,
+    0.75
+   ]
+  }
+ ],
+ "spots": {}
+}

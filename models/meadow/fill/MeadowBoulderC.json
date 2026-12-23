@@ -1,0 +1,42 @@
+{
+ "model": "MeadowBoulderC",
+ "file": "MeadowBoulderC.glb",
+ "pivot": "ground level, centre; LookVector (-Z) = front (the mill's sails, the bridge's south side)",
+ "bbox_min": [
+  -2.95,
+  -2.24,
+  -2.989
+ ],
+ "bbox_max": [
+  4.707,
+  5.544,
+  2.385
+ ],
+ "tris": 160,
+ "collision": [
+  {
+   "name": "Rock",
+   "pos": [
+    1.35,
+    2.438,
+    -0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    7.02,
+    4.875,
+    3.84
+   ]
+  }
+ ],
+ "spots": {}
+}

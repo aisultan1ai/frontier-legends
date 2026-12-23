@@ -1,0 +1,118 @@
+--- src/shared/Data/Origins.luau	2026-12-23 22:36:30
++++ src/shared/Data/Origins.luau (patched)	2026-12-23 23:05:30
+@@ -1,10 +1,11 @@
+ --!strict
+--- Hero origins (E, 2026-12-23). B checks the parity in the combat sim. Not used until OriginService exists.
++-- Hero origins (E, 2026-12-23). Parity: B's values (B-to-E-origins-parity.md, 2026-12-23): every origin lands at
++-- 2.1-3.8 % in a level-10 pack fight and a boss fight, spread < 2 points.
+ -- Design: docs/dev-notes/sessions/E-quests.md "Hero origin and the first 10 minutes" (+ the own-avatar update and
+ -- the coordinator's approval changes).
+ --
+--- Origins (PLAN-1.0 "Hero"): the hero's bloodline, drawn at the Awakening (the town obelisk) and later with Fate
+--- Tokens. Rarity buys looks (trait size, reveal, title, name colour), never power: every Passive + Active pair is
++-- Origins (PLAN-1.0 "Hero"): the hero's bloodline, drawn at the Awakening (the town obelisk) and later with
++-- Awakening tokens. Rarity buys looks (trait size, reveal, title, name colour), never power: every Passive + Active pair is
+ -- budgeted at 2-4 % of combat output over a 3-minute fight (B checks with the combat sim; any two origins < 5 %).
+ -- Traits never change the body's size or silhouette (one body size for everyone; server hitboxes are fixed).
+ --
+@@ -21,7 +22,8 @@
+ --     "NightCrit"      + Value crit chance while the in-game clock is night (Lighting ClockTime < 6 or >= 18)
+ --     "BurnOnHit"      Chance per hit to burn for Percent of the hit's damage per second over Duration seconds
+ --     "BonusCommonDrop" + Value chance of one extra stack from gathering and monster drops (Common items only)
+---   Active = the 5th "Origin" button. Kind follows Data/Skills where it can ("Heal", "Buff", "Dash"); New = true marks
++--   Active = the "Origin" action (its own Net action, not Skill5; B 2026-12-23): same for every school and weapon,
++--     cooldown kept across weapon swaps. Kind follows Data/Skills where it can ("Heal", "Buff", "Dash"); New = true marks
+ --     a mechanic CombatService does not have yet (B).
+ --
+ -- Draw: odds and pity are server-side (OriginService). Free only: tokens come from play and can never be bought
+@@ -39,15 +41,15 @@
+ 		Trait = {
+ 			Stages = { [1] = "hearth_marks_1", [6] = "hearth_marks_2", [12] = "hearth_glow", [18] = "hearth_embers" },
+ 		},
+-		Passive = { Kind = "PotionHealing", Value = 0.05 },
++		Passive = { Kind = "PotionHealing", Value = 0.02 },
+ 		Active = {
+ 			Id = "origin_second_wind",
+ 			Name = "Second Wind",
+ 			Kind = "Heal",
+-			HealPercent = 0.12, -- of max health
++			HealPercent = 0.04, -- of max health
+ 			Over = 3, -- seconds (heal over time; New: Skills "Heal" is instant today)
+ 			New = true,
+-			Cooldown = 60,
++			Cooldown = 90,
+ 		},
+ 	},
+ 	stonekin = {
+@@ -83,9 +85,9 @@
+ 		Active = {
+ 			Id = "origin_gust_step",
+ 			Name = "Gust Step",
+-			Kind = "Dodge", -- New: one extra dodge with the normal dodge's distance and i-frames
++			Kind = "Dodge", -- New: one extra dodge with the normal dodge's distance and i-frames, no stamina
+ 			New = true,
+-			Cooldown = 25,
++			Cooldown = 60,
+ 		},
+ 	},
+ 	rootborn = {
+@@ -104,7 +106,7 @@
+ 			Range = 30,
+ 			Root = 1.5, -- New status: the monster can't move for 1.5 s; Bosses get Slow instead
+ 			BossSlow = 0.3,
+-			Multiplier = 0, -- no damage
++			Multiplier = 0.5, -- half a normal hit
+ 			New = true,
+ 			Cooldown = 30,
+ 		},
+@@ -122,10 +124,10 @@
+ 			Id = "origin_moonveil",
+ 			Name = "Moonveil",
+ 			Kind = "Buff",
+-			Duration = 3,
++			Duration = 2,
+ 			DropAggro = 20, -- radius (Skills "Buff" already supports DropAggro)
+ 			Fade = true, -- client: the character fades; New for the visuals only
+-			Cooldown = 60,
++			Cooldown = 90,
+ 		},
+ 	},
+ 	emberblood = {
+@@ -137,16 +139,16 @@
+ 		Trait = {
+ 			Stages = { [1] = "ember_cracks_1", [6] = "ember_cracks_2", [12] = "ember_pulse", [18] = "ember_shimmer" },
+ 		},
+-		Passive = { Kind = "BurnOnHit", Chance = 0.05, Percent = 0.01, Duration = 3 },
++		Passive = { Kind = "BurnOnHit", Chance = 0.10, Percent = 0.04, Duration = 3 },
+ 		Active = {
+ 			Id = "origin_kindle",
+ 			Name = "Kindle",
+ 			Kind = "Buff",
+ 			NextHits = 3, -- New: the next 3 hits add a fire burst
+-			BonusMultiplier = 0.10,
++			BonusMultiplier = 0.25,
+ 			Duration = 8, -- the buff ends after 8 s if unused
+ 			New = true,
+-			Cooldown = 50,
++			Cooldown = 40,
+ 		},
+ 	},
+ 	starwoven = {
+@@ -165,7 +167,7 @@
+ 			Distance = 14,
+ 			Duration = 0.05, -- effectively a teleport; server validates the landing spot like a dodge
+ 			Multiplier = 0,
+-			Cooldown = 35,
++			Cooldown = 60, -- no i-frames, unlike Gust Step
+ 		},
+ 	},
+ }
+@@ -182,7 +184,7 @@
+ 	-- Pity (coordinator 2026-12-23): the Nth draw without that rarity or better is forced to it. When forced, the
+ 	-- origin is picked by Weight among the origins of that rank or higher.
+ 	Pity = { Rare = 5, Epic = 12, Legendary = 25 },
+-	-- Fate Token sources. Key = the profile Origin.Granted key, so each is paid once.
++	-- Awakening token sources. Key = the profile Origin.Granted key, so each is paid once.
+ 	Tokens = {
+ 		Levels = { 5, 10, 15, 20 }, -- key "level<N>"
+ 		Quests = { "main_thornback_hunt", "main_the_grey_blight" }, -- key "quest:<id>" (main 6 and main 12)

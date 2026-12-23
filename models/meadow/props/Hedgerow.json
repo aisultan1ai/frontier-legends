@@ -1,0 +1,42 @@
+{
+ "model": "Hedgerow",
+ "file": "Hedgerow.glb",
+ "pivot": "ground level, centre; LookVector (-Z) = front (the mill's sails, the bridge's south side)",
+ "bbox_min": [
+  -9.072,
+  -0.817,
+  -2.37
+ ],
+ "bbox_max": [
+  8.865,
+  5.534,
+  2.462
+ ],
+ "tris": 320,
+ "collision": [
+  {
+   "name": "Hedge",
+   "pos": [
+    0.0,
+    2.25,
+    -0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    16.0,
+    5.5,
+    3.6
+   ]
+  }
+ ],
+ "spots": {}
+}

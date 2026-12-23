@@ -1,0 +1,42 @@
+{
+ "model": "RuneStone",
+ "file": "RuneStone.glb",
+ "pivot": "ground level, centre; LookVector (-Z) = front (the mill's sails, the bridge's south side)",
+ "bbox_min": [
+  -1.593,
+  -0.8,
+  -1.261
+ ],
+ "bbox_max": [
+  1.867,
+  7.3,
+  0.911
+ ],
+ "tris": 196,
+ "collision": [
+  {
+   "name": "Stone",
+   "pos": [
+    0.05,
+    3.5,
+    -0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    2.9,
+    7.0,
+    1.5
+   ]
+  }
+ ],
+ "spots": {}
+}

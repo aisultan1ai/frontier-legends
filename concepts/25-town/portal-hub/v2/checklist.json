@@ -1,0 +1,393 @@
+{
+ "meadow": {
+  "points": [
+   {
+    "p": [
+     -107,
+     82
+    ],
+    "beacon": true,
+    "places": [
+     "Slime bowl (lowland)",
+     "Fork + signpost",
+     "Slime King hollow"
+    ],
+    "n": 6
+   },
+   {
+    "p": [
+     81,
+     154
+    ],
+    "beacon": true,
+    "places": [
+     "Fork + signpost",
+     "Farm, barn + haystacks",
+     "Slime bowl (lowland)"
+    ],
+    "n": 8
+   },
+   {
+    "p": [
+     -139,
+     -119
+    ],
+    "beacon": true,
+    "places": [
+     "Oak crest lookout",
+     "Hero oak",
+     "Slime King hollow"
+    ],
+    "n": 7
+   },
+   {
+    "p": [
+     -156,
+     -121
+    ],
+    "beacon": true,
+    "places": [
+     "Hero oak",
+     "Oak crest lookout",
+     "Waterfall terrace"
+    ],
+    "n": 6
+   },
+   {
+    "p": [
+     103,
+     -163
+    ],
+    "beacon": true,
+    "places": [
+     "Mill lookout",
+     "Hero oak",
+     "Farm, barn + haystacks"
+    ],
+    "n": 3
+   }
+  ],
+  "p1_ok": true,
+  "routes": 3,
+  "p2_ok": true,
+  "portal_boss_studs": 389,
+  "portal_boss_s": 29,
+  "cross_s": 41,
+  "p3_ok": true,
+  "spawn_road_min": [
+   [
+    49,
+    "Spawn_Slime_North"
+   ],
+   [
+    55,
+    "Spawn_Slime_West"
+   ],
+   [
+    60,
+    "Spawn_Slime_East"
+   ]
+  ],
+  "p4_ok": true,
+  "views": [
+   {
+    "view": "Mill lookout",
+    "seen": [
+     "Fork + signpost",
+     "Stream + stone bridge",
+     "Slime bowl (lowland)",
+     "Farm, barn + haystacks",
+     "Wheat sea",
+     "Windmill hill (beacon)",
+     "Hero oak",
+     "Waterfall terrace",
+     "Oak crest lookout",
+     "Slime King hollow"
+    ],
+    "backdrop": "dark forest edge (E) + snow peaks (W horizon)"
+   },
+   {
+    "view": "Oak crest lookout",
+    "seen": [
+     "Fork + signpost",
+     "Stream + stone bridge",
+     "Slime bowl (lowland)",
+     "Farm, barn + haystacks",
+     "Wheat sea",
+     "Windmill hill (beacon)",
+     "Mill lookout",
+     "Hero oak",
+     "Waterfall terrace",
+     "Slime King hollow"
+    ],
+    "backdrop": "back over the bowl to Greenhaven's 4 light pillars"
+   }
+  ],
+  "p5_ok": true
+ },
+ "forest": {
+  "points": [
+   {
+    "p": [
+     -131,
+     101
+    ],
+    "beacon": true,
+    "places": [
+     "Light glades (wolves)",
+     "Root bridge (tier 2)",
+     "ward_south"
+    ],
+    "n": 7
+   },
+   {
+    "p": [
+     100,
+     190
+    ],
+    "beacon": true,
+    "places": [
+     "Boar lowland",
+     "Glow-mushroom grove",
+     "ward_south"
+    ],
+    "n": 10
+   },
+   {
+    "p": [
+     -171,
+     -147
+    ],
+    "beacon": true,
+    "places": [
+     "Ravine stream (low)",
+     "Golem Hollow",
+     "root wall \u00b7 W gap"
+    ],
+    "n": 11
+   },
+   {
+    "p": [
+     -192,
+     -150
+    ],
+    "beacon": true,
+    "places": [
+     "Golem Hollow",
+     "Ravine stream (low)",
+     "root wall \u00b7 W gap"
+    ],
+    "n": 9
+   },
+   {
+    "p": [
+     127,
+     -201
+    ],
+    "beacon": true,
+    "places": [
+     "ward_north",
+     "root wall \u00b7 E gap",
+     "Cliff lookout over canopy"
+    ],
+    "n": 7
+   }
+  ],
+  "p1_ok": true,
+  "routes": 3,
+  "p2_ok": true,
+  "portal_boss_studs": 637,
+  "portal_boss_s": 48,
+  "cross_s": 50,
+  "p3_ok": true,
+  "spawn_road_min": [
+   [
+    42,
+    "Spawn_Wolf_Clearing"
+   ],
+   [
+    53,
+    "Spawn_Wolf_South"
+   ],
+   [
+    71,
+    "Spawn_Wolf_Edge"
+   ]
+  ],
+  "p4_ok": true,
+  "views": [
+   {
+    "view": "Root bridge (tier 2)",
+    "seen": [
+     "Kael's camp",
+     "Light glades (wolves)",
+     "Boar lowland",
+     "Glow-mushroom grove",
+     "Blight grove (thornlings)",
+     "Heartwood (beacon)",
+     "Moss dell",
+     "Ravine stream (low)",
+     "Golem Hollow",
+     "Cliff lookout over canopy",
+     "Guardian Glade",
+     "root wall \u00b7 S gap",
+     "root wall \u00b7 E gap",
+     "root wall \u00b7 W gap",
+     "ward_south",
+     "ward_east",
+     "ward_north"
+    ],
+    "backdrop": "down the ravine + Heartwood glow"
+   },
+   {
+    "view": "Cliff lookout over canopy",
+    "seen": [
+     "Kael's camp",
+     "Light glades (wolves)",
+     "Boar lowland",
+     "Glow-mushroom grove",
+     "Blight grove (thornlings)",
+     "Heartwood (beacon)",
+     "Moss dell",
+     "Root bridge (tier 2)",
+     "Ravine stream (low)",
+     "Golem Hollow",
+     "Guardian Glade",
+     "root wall \u00b7 S gap",
+     "root wall \u00b7 E gap",
+     "root wall \u00b7 W gap",
+     "ward_south",
+     "ward_north"
+    ],
+    "backdrop": "whole canopy, Heartwood, snow peaks W, hub pillars SW"
+   }
+  ],
+  "p5_ok": true
+ },
+ "ironhills": {
+  "points": [
+   {
+    "p": [
+     -71,
+     -10
+    ],
+    "beacon": true,
+    "places": [
+     "Rope bridge over the gorge",
+     "Cave \u00b7 middle exit",
+     "Gorge floor (under the bridge)"
+    ],
+    "n": 9
+   },
+   {
+    "p": [
+     -42,
+     -27
+    ],
+    "beacon": true,
+    "places": [
+     "Rope bridge over the gorge",
+     "Gorge floor (under the bridge)",
+     "Cave \u00b7 middle exit"
+    ],
+    "n": 8
+   },
+   {
+    "p": [
+     -46,
+     80
+    ],
+    "beacon": true,
+    "places": [
+     "Gorge floor (under the bridge)",
+     "Cave \u00b7 lower entrance",
+     "Rope bridge over the gorge"
+    ],
+    "n": 9
+   },
+   {
+    "p": [
+     -123,
+     69
+    ],
+    "beacon": true,
+    "places": [
+     "Frozen waterfall",
+     "Gorge floor (under the bridge)",
+     "Cave \u00b7 lower entrance"
+    ],
+    "n": 8
+   },
+   {
+    "p": [
+     -250,
+     -101
+    ],
+    "beacon": true,
+    "places": [
+     "Ancient Spider nest",
+     "Cave \u00b7 middle exit",
+     "Ice-step climb"
+    ],
+    "n": 3
+   }
+  ],
+  "p1_ok": true,
+  "routes": 3,
+  "p2_ok": true,
+  "portal_boss_studs": 641,
+  "portal_boss_s": 48,
+  "cross_s": 47,
+  "p3_ok": true,
+  "spawn_road_min": [
+   [
+    53,
+    "Spawn_IceWolf (new)"
+   ],
+   [
+    75,
+    "Spawn_Spider_Alcove"
+   ],
+   [
+    78,
+    "Spawn_Goat (new)"
+   ]
+  ],
+  "p4_ok": true,
+  "views": [
+   {
+    "view": "Old watchtower",
+    "seen": [
+     "Greta's camp + lift",
+     "Mountain river, pines",
+     "Cave \u00b7 lower entrance",
+     "Frozen waterfall",
+     "Ore ledges (serpentine)",
+     "Cave \u00b7 middle exit",
+     "Iron Spire (beacon)",
+     "Snowy pass lookout",
+     "Ice-step climb"
+    ],
+    "backdrop": "valley, camp, Greenhaven pillars far E"
+   },
+   {
+    "view": "Snowy pass lookout",
+    "seen": [
+     "Greta's camp + lift",
+     "Mountain river, pines",
+     "Cave \u00b7 lower entrance",
+     "Frozen waterfall",
+     "Ore ledges (serpentine)",
+     "Rope bridge over the gorge",
+     "Old watchtower",
+     "Cave \u00b7 middle exit",
+     "Iron Spire (beacon)",
+     "Gorge floor (under the bridge)",
+     "Ice-step climb"
+    ],
+    "backdrop": "best view in the game: valley, town + 4 pillars, forest"
+   }
+  ],
+  "p5_ok": true
+ }
+}

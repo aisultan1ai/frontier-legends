@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000"><rect width="100%" height="100%" fill="#F3EAD7"/><text x="40.0" y="50.0" font-family="Georgia, serif" font-size="30" fill="#9A7417" text-anchor="start" font-weight="bold">N · MEADOW  (Place 1, levels 1–5)</text>
+<text x="40.0" y="78.0" font-family="Georgia, serif" font-size="15" fill="#3B3226" text-anchor="start" font-weight="normal" font-style="italic">Golden fields north of Greenhaven — first hunting ground</text>
+<rect x="40.0" y="110.0" width="900.0" height="692.3" rx="10" fill="#F2E3B3" stroke="#3B3226" stroke-width="2" opacity="1"/>
+<circle cx="490.0" cy="759.0" r="16" fill="#FFFFFF" stroke="#9A7417" stroke-width="4" opacity="1"/>
+<text x="490.0" y="764.0" font-family="Georgia, serif" font-size="16" fill="#9A7417" text-anchor="middle" font-weight="bold">⟲</text>
+<text x="490.0" y="793.0" font-family="Georgia, serif" font-size="12" fill="#9A7417" text-anchor="middle" font-weight="bold">Return → Greenhaven N gate</text>
+<polygon points="541.9,703.8 550.9,715.8 541.9,727.8 532.9,715.8" fill="#4FC3C7" stroke="#3B3226" stroke-width="1.5" opacity="1"/>
+<text x="554.9" y="719.8" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="bold">ws_meadow (new)</text>
+<line x1="490.0" y1="759.0" x2="455.4" y2="603.3" stroke="#A88A5C" stroke-width="6" stroke-linecap="round" stroke-dasharray="1,0"/>
+<line x1="455.4" y1="603.3" x2="405.2" y2="525.4" stroke="#A88A5C" stroke-width="6" stroke-linecap="round" stroke-dasharray="1,0"/>
+<line x1="405.2" y1="525.4" x2="472.7" y2="386.9" stroke="#A88A5C" stroke-width="6" stroke-linecap="round" stroke-dasharray="1,0"/>
+<line x1="472.7" y1="386.9" x2="507.3" y2="196.5" stroke="#A88A5C" stroke-width="6" stroke-linecap="round" stroke-dasharray="1,0"/>
+<circle cx="476.2" cy="438.8" r="95.1923076923077" fill="#9A7417" stroke="#9A7417" stroke-width="2" opacity="0.18"/>
+<text x="476.2" y="442.8" font-family="Georgia, serif" font-size="13" fill="#3B3226" text-anchor="middle" font-weight="bold">area_meadow</text>
+<rect x="397.2" y="517.4" width="16.0" height="16.0" rx="3" fill="#C9B79C" stroke="#3B3226" stroke-width="1.2" opacity="1"/>
+<text x="417.2" y="529.4" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Crossroads signpost</text>
+<rect x="473.3" y="456.8" width="16.0" height="16.0" rx="3" fill="#C9B79C" stroke="#3B3226" stroke-width="1.2" opacity="1"/>
+<text x="493.3" y="468.8" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Herb patches</text>
+<circle cx="382.7" cy="482.1" r="7" fill="#B23A3A" stroke="#3B3226" stroke-width="1" opacity="1"/>
+<text x="392.7" y="486.1" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Slime W</text>
+<circle cx="538.5" cy="499.4" r="7" fill="#B23A3A" stroke="#3B3226" stroke-width="1" opacity="1"/>
+<text x="548.5" y="503.4" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Slime E</text>
+<circle cx="507.3" cy="352.3" r="7" fill="#B23A3A" stroke="#3B3226" stroke-width="1" opacity="1"/>
+<text x="517.3" y="356.3" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Slime N</text>
+<circle cx="429.4" cy="404.2" r="7" fill="#B23A3A" stroke="#3B3226" stroke-width="1" opacity="1"/>
+<text x="439.4" y="408.2" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Rabbit S</text>
+<circle cx="567.9" cy="551.3" r="7" fill="#B23A3A" stroke="#3B3226" stroke-width="1" opacity="1"/>
+<text x="577.9" y="555.3" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Rabbit N</text>
+<rect x="741.6" y="292.4" width="16.0" height="16.0" rx="3" fill="#C9B79C" stroke="#3B3226" stroke-width="1.2" opacity="1"/>
+<text x="761.6" y="304.4" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Windmill hill (landmark)</text>
+<rect x="222.4" y="378.9" width="16.0" height="16.0" rx="3" fill="#C9B79C" stroke="#3B3226" stroke-width="1.2" opacity="1"/>
+<text x="242.4" y="390.9" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Old stone bridge + stream</text>
+<rect x="724.3" y="621.2" width="16.0" height="16.0" rx="3" fill="#C9B79C" stroke="#3B3226" stroke-width="1.2" opacity="1"/>
+<text x="744.3" y="633.2" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Haystack farm</text>
+<circle cx="697.7" cy="421.5" r="121.15384615384616" fill="#9A7417" stroke="#9A7417" stroke-width="2" opacity="0.18"/>
+<text x="697.7" y="425.5" font-family="Georgia, serif" font-size="13" fill="#3B3226" text-anchor="middle" font-weight="bold">Wheat sea</text>
+<circle cx="307.4" cy="361.0" r="2.2" fill="#8A7A62" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="313.4" cy="357.0" r="2.2" fill="#8A7A62" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="292.3" cy="343.7" r="2.2" fill="#8A7A62" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="298.3" cy="339.7" r="2.2" fill="#8A7A62" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="277.1" cy="326.3" r="2.2" fill="#8A7A62" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="283.1" cy="322.3" r="2.2" fill="#8A7A62" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="246.9" cy="293.9" r="2.2" fill="#8A7A62" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="252.9" cy="289.9" r="2.2" fill="#8A7A62" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="231.7" cy="278.8" r="2.2" fill="#8A7A62" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="237.7" cy="274.8" r="2.2" fill="#8A7A62" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="216.6" cy="263.6" r="2.2" fill="#8A7A62" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="222.6" cy="259.6" r="2.2" fill="#8A7A62" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="188.4" cy="235.5" r="2.2" fill="#8A7A62" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="194.4" cy="231.5" r="2.2" fill="#8A7A62" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="175.5" cy="222.5" r="2.2" fill="#8A7A62" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="181.5" cy="218.5" r="2.2" fill="#8A7A62" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="162.5" cy="209.5" r="2.2" fill="#8A7A62" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="168.5" cy="205.5" r="2.2" fill="#8A7A62" stroke="none" stroke-width="1" opacity="1"/>
+<text x="325.6" y="396.3" font-family="Georgia, serif" font-size="10" fill="#6B5D48" text-anchor="middle" font-weight="normal" font-style="italic">rabbit tracks (faint)</text>
+<rect x="274.3" y="275.1" width="16.0" height="16.0" rx="3" fill="#C9B79C" stroke="#3B3226" stroke-width="1.2" opacity="1"/>
+<text x="294.3" y="287.1" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Carrot patch</text>
+<rect x="179.1" y="162.6" width="16.0" height="16.0" rx="3" fill="#C9B79C" stroke="#3B3226" stroke-width="1.2" opacity="1"/>
+<text x="199.1" y="174.6" font-family="Georgia, serif" font-size="11" fill="#3B3226" text-anchor="start" font-weight="normal">Carrot patch</text>
+<circle cx="135.2" cy="196.5" r="13" fill="#7A1F1F" stroke="#FFD27A" stroke-width="3" opacity="1"/>
+<text x="152.2" y="201.5" font-family="Georgia, serif" font-size="13" fill="#7A1F1F" text-anchor="start" font-weight="bold">Hero Oak — hollow (white rabbit, night)</text>
+<circle cx="117.9" cy="326.3" r="65.76923076923077" fill="#FFFFFF" stroke="#7A5C9E" stroke-width="2" opacity="0.55"/>
+<text x="117.9" y="322.3" font-family="Georgia, serif" font-size="12" fill="#5B3F80" text-anchor="middle" font-weight="bold">RABBIT KINGDOM</text>
+<text x="117.9" y="338.3" font-family="Georgia, serif" font-size="10" fill="#5B3F80" text-anchor="middle" font-weight="normal" font-style="italic">hidden sub-area · any level</text>
+<rect x="980.0" y="110.0" width="480.0" height="860.0" rx="8" fill="#FFFFFF" stroke="#9A7417" stroke-width="2" opacity="0.92"/>
+<text x="1000.0" y="145.0" font-family="Georgia, serif" font-size="17" fill="#9A7417" text-anchor="start" font-weight="bold">Place size: ≈ 520 × 520 studs</text>
+<text x="1000.0" y="180.0" font-family="Georgia, serif" font-size="15" fill="#3B3226" text-anchor="start" font-weight="bold">Arrival:</text>
+<text x="1000.0" y="206.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">Return portal at the south edge, facing</text>
+<text x="1000.0" y="229.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">Greenhaven&#x27;s skyline in the backdrop.</text>
+<text x="1000.0" y="252.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal"></text>
+<text x="1000.0" y="275.0" font-family="Georgia, serif" font-size="15" fill="#3B3226" text-anchor="start" font-weight="bold">Content moved from hub (as is):</text>
+<text x="1000.0" y="301.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">5 spawns: forest_slime ×3, meadow_rabbit ×2</text>
+<text x="1000.0" y="324.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">Herbs, Crossroads signpost, area_meadow</text>
+<text x="1000.0" y="347.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">Sign_Meadow → at the portal</text>
+<text x="1000.0" y="370.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal"></text>
+<text x="1000.0" y="393.0" font-family="Georgia, serif" font-size="15" fill="#3B3226" text-anchor="start" font-weight="bold">New landmarks:</text>
+<text x="1000.0" y="419.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">Windmill hill — visible from portal</text>
+<text x="1000.0" y="442.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">Stone bridge over a lazy stream</text>
+<text x="1000.0" y="465.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">Haystack farm, wheat sea (golden)</text>
+<text x="1000.0" y="488.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal"></text>
+<text x="1000.0" y="511.0" font-family="Georgia, serif" font-size="15" fill="#3B3226" text-anchor="start" font-weight="bold">Edges:</text>
+<text x="1000.0" y="537.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">Rolling hills + fences, forest line to E</text>
+<text x="1000.0" y="560.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">Distant snow peaks on W horizon</text>
+<text x="1000.0" y="583.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal"></text>
+<text x="1000.0" y="606.0" font-family="Georgia, serif" font-size="15" fill="#3B3226" text-anchor="start" font-weight="bold">Secret — Rabbit Kingdom (GDD):</text>
+<text x="1000.0" y="632.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">Hero oak in the NW corner, off every path,</text>
+<text x="1000.0" y="655.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">screened by a hill + hedges. At night a white</text>
+<text x="1000.0" y="678.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">rabbit hops from the meadow to the oak;</text>
+<text x="1000.0" y="701.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">follow it → hollow → small hidden sub-area.</text>
+<text x="1000.0" y="724.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">Hints only: faint tracks, carrot patches,</text>
+<text x="1000.0" y="747.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">the oak&#x27;s silhouette on the skyline.</text>
+<text x="1000.0" y="770.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal"></text>
+<text x="1000.0" y="793.0" font-family="Georgia, serif" font-size="14" fill="#3B3226" text-anchor="start" font-weight="normal">Place id 139481899045341</text>
+<text x="40.0" y="984.0" font-family="Georgia, serif" font-size="12" fill="#3B3226" text-anchor="start" font-weight="normal" font-style="italic">Legend: ◆ Waystone · ● red = monster spawn · ● gold-ring = boss · ⟲ = return portal to Greenhaven · shaded circle = quest area. Positions re-based from the current hub map.</text></svg>

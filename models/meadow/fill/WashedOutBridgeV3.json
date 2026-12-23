@@ -1,0 +1,111 @@
+{
+ "model": "WashedOutBridgeV3",
+ "file": "WashedOutBridgeV3.glb",
+ "pivot": "ground level, centre; LookVector (-Z) = front (the mill's sails, the bridge's south side)",
+ "bbox_min": [
+  -5.35,
+  -7.0,
+  -10.0
+ ],
+ "bbox_max": [
+  5.35,
+  1.58,
+  13.0
+ ],
+ "tris": 3160,
+ "collision": [
+  {
+   "name": "SouthAbut",
+   "pos": [
+    0.0,
+    -2.85,
+    9.75
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    10.8,
+    6.3,
+    6.5
+   ]
+  },
+  {
+   "name": "SouthDeck",
+   "pos": [
+    0.0,
+    0.7,
+    9.6
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    6.8,
+    0.8,
+    6.0
+   ]
+  },
+  {
+   "name": "NorthAbut",
+   "pos": [
+    0.0,
+    -2.71,
+    -7.4
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    10.8,
+    8.58,
+    5.2
+   ]
+  },
+  {
+   "name": "Span",
+   "pos": [
+    0.0,
+    -1.836,
+    2.311
+   ],
+   "right": [
+    0.0,
+    -0.496,
+    -0.868
+   ],
+   "up": [
+    -0.0,
+    0.868,
+    -0.496
+   ],
+   "size": [
+    10.39,
+    0.9,
+    6.8
+   ]
+  }
+ ],
+ "spots": {}
+}

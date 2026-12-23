@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Main quests 7-12 flow</title>
+<style>
+:root{--panel:#121418;--raised:#1e2127;--deep:#0a0b0e;--gold:#c9a85c;--golddim:#7a663a;--em:#2ecc8c;--emdim:#166848;--text:#ece8de;--dim:#a09e96;--mana:#3e74cc;--danger:#e84848;--stam:#d4963c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1600px;background:var(--deep);color:var(--text);font-family:"Segoe UI",Helvetica,Arial,sans-serif;padding:36px 44px 40px}
+h1{font-size:30px;color:var(--gold);letter-spacing:.5px}
+.sub{color:var(--dim);font-size:15px;margin:6px 0 26px}
+.row{display:flex;align-items:stretch;gap:0}
+.arrow{width:34px;display:flex;align-items:center;justify-content:center;color:var(--golddim);font-size:26px}
+.q{flex:1;background:var(--panel);border:1px solid var(--golddim);border-radius:10px;padding:14px 14px 12px;position:relative;min-height:292px}
+.q.hl{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.num{position:absolute;top:-14px;left:12px;background:var(--gold);color:var(--deep);font-weight:700;font-size:14px;border-radius:14px;padding:3px 10px}
+.lv{position:absolute;top:-14px;right:12px;background:var(--raised);border:1px solid var(--golddim);color:var(--gold);font-size:13px;border-radius:14px;padding:2px 9px}
+.name{font-size:17px;font-weight:700;margin-top:8px;color:var(--text)}
+.who{font-size:12.5px;color:var(--dim);margin:4px 0 10px}
+.obj{font-size:13px;line-height:1.45;margin-bottom:10px}
+.obj li{list-style:none;padding-left:14px;position:relative}
+.obj li:before{content:"";position:absolute;left:2px;top:7px;width:6px;height:6px;transform:rotate(45deg);background:var(--golddim)}
+.tag{display:inline-block;font-size:11px;border-radius:4px;padding:1px 6px;margin:1px 3px 1px 0}
+.new{background:#3a1d1d;color:#ff9b8f;border:1px solid #6b2e2e}
+.reuse{background:#10291f;color:var(--em);border:1px solid var(--emdim)}
+.rew{border-top:1px solid #2a2d33;padding-top:8px;font-size:12.5px;color:var(--gold)}
+.teach{font-size:12px;color:var(--mana);margin-top:6px}
+.bands{display:flex;gap:10px;margin:28px 0 8px}
+.band{flex:1;background:var(--panel);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--dim);border-left:4px solid var(--golddim)}
+.band b{color:var(--text)}
+.side{display:flex;gap:16px;margin-top:18px}
+.box{flex:1;background:var(--panel);border:1px dashed var(--golddim);border-radius:10px;padding:12px 16px;font-size:13px;line-height:1.5}
+.box h3{font-size:14px;color:var(--gold);margin-bottom:6px}
+.em{color:var(--em)} .red{color:#ff9b8f}
+.legend{margin-top:16px;font-size:12px;color:var(--dim)}
+</style></head><body>
+<h1>Main quests 7-12: "Echoes of the Ancients"</h1>
+<div class="sub">Proposal for the owner (session E, 2026-12-16). Continues from quest 6 ("the old ruins beyond the hills are stirring"). About 28 000 XP in total, levels 9 to 17. No code yet.</div>
+
+<div class="row">
+ <div class="q"><span class="num">7</span><span class="lv">Lv 9</span>
+  <div class="name">The Brood Mother</div><div class="who">Maren -> Greta &middot; Iron Cave nest</div>
+  <ul class="obj"><li>Reach the spider nest</li><li>Kill Ancient Spider <span class="tag new">new elite</span><span class="tag reuse">veteran spider model</span></li><li>Kill Cave Spider x8</li></ul>
+  <div class="rew">2 200 XP &middot; 100 g &middot; Silk x4 &middot; Mana x2</div><div class="teach">Teaches: elite fights</div></div>
+ <div class="arrow">&#10148;</div>
+ <div class="q"><span class="num">8</span><span class="lv">Lv 11</span>
+  <div class="name">Stones That Walk</div><div class="who">Greta -> Rhea &middot; deep forest</div>
+  <ul class="obj"><li>Kill Moss Golem <span class="tag new">new mini-boss</span><span class="tag reuse">golem model shared</span></li><li>Kill Thornback x4</li></ul>
+  <div class="rew">3 000 XP &middot; 120 g &middot; Stone x2 &middot; Potions x3</div><div class="teach">Teaches: mini-bosses</div></div>
+ <div class="arrow">&#10148;</div>
+ <div class="q"><span class="num">9</span><span class="lv">Lv 12</span>
+  <div class="name">Gate of the Ancients</div><div class="who">Rhea -> Orrin &middot; ruins approach</div>
+  <ul class="obj"><li>Reach the ruins approach</li><li>Kill Ruin Skeleton x8 <span class="tag new">hub spawns</span><span class="tag reuse">skeleton model</span></li><li>Talk to Magister Orrin</li></ul>
+  <div class="rew">3 800 XP &middot; 150 g &middot; XP Potion</div><div class="teach">Teaches: ruins, ws_ruins, lore</div></div>
+ <div class="arrow">&#10148;</div>
+ <div class="q hl"><span class="num">10</span><span class="lv">Lv 13</span>
+  <div class="name">Into the Ancient Ruins</div><div class="who">Orrin -> Orrin &middot; the dungeon</div>
+  <ul class="obj"><li>Clear the Ancient Ruins x1 <span class="tag new">new kind: DungeonClear</span></li><li>Solo OK; party suggested</li></ul>
+  <div class="rew">5 000 XP &middot; 200 g &middot; Stone x3</div><div class="teach">Teaches: party and dungeon (the guide quest)</div></div>
+ <div class="arrow">&#10148;</div>
+ <div class="q"><span class="num">11</span><span class="lv">Lv 15</span>
+  <div class="name">An Edge for Old Stone</div><div class="who">Orrin -> Borin &middot; the forge</div>
+  <ul class="obj"><li>Enhance any weapon to +3</li><li>Kill Ruin Skeleton x15</li></ul>
+  <div class="rew">6 000 XP &middot; 250 g &middot; <b>Elemental blueprint</b></div><div class="teach">Teaches: enhancing, the Elemental tier</div></div>
+ <div class="arrow">&#10148;</div>
+ <div class="q hl"><span class="num">12</span><span class="lv">Lv 17</span>
+  <div class="name">The Grey Blight</div><div class="who">Borin -> Maren, via Kael</div>
+  <ul class="obj"><li>Kill Blight Thornling x12 <span class="tag reuse">exists</span></li><li>Talk to Kael: the old oak rumour</li></ul>
+  <div class="rew">8 000 XP &middot; 300 g &middot; Gems 15 &middot; Stone x3</div><div class="teach">Teaches: late forest, the hidden-chain hint</div></div>
+</div>
+
+<div class="bands">
+ <div class="band"><b>Act I, the waking (7-8):</b> tremors wake the Ancients' old constructs: the spider brood mother and the moss golems.</div>
+ <div class="band"><b>Act II, the Ruins (9-10):</b> Orrin reads a warden's oath in the runes; the player stills the Ruin Warden.</div>
+ <div class="band"><b>Act III, the fallout (11-12):</b> a grey blight spreads in the forest. A rumour about the old oak; the moon roads north stay closed (Moonwood teaser).</div>
+</div>
+
+<div class="side">
+ <div class="box"><h3>After quest 12 (optional, hidden)</h3>Kael's rumour points to the <span class="em">Withered Heartwood</span>. The "Сердце леса" chain (levels 15-19, needs one Ruins clear) unlocks the <span class="em">Forest Guardian</span> world boss (level 20). The main chain never requires it.</div>
+ <div class="box"><h3>New content</h3><span class="red">New:</span> Ancient Spider (elite), Moss Golem (mini-boss), hub skeleton spawns, 2 QuestAreas, the DungeonClear objective kind, Blender props (nest, rune tablet).<br><span class="em">Rodin credits: 0 new</span>; the spider reuses the veteran model, and the golem shares the Slice 7 mesh.</div>
+ <div class="box"><h3>Owner questions (11)</h3>Arc and no villain yet &middot; quest 12 doesn't need the Guardian &middot; dungeon gate stays level-only &middot; DungeonClear &middot; blueprint reward &middot; spider and golem reuse &middot; hub skeletons &middot; XP budget &middot; Moonwood as text only &middot; Ancient Core stays out &middot; social side quest later.</div>
+</div>
+<div class="legend">Red tag: content that doesn't exist yet. Green tag: reuses existing content. Gold outline: key story beats. Details in frontier-legends/docs/dev-notes/sessions/E-quests.md, "Main quests 7-12 design".</div>
+</body></html>

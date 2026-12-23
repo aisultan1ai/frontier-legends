@@ -1,0 +1,42 @@
+{
+ "model": "Haystack",
+ "file": "Haystack.glb",
+ "pivot": "ground level, centre; LookVector (-Z) = front (the mill's sails, the bridge's south side)",
+ "bbox_min": [
+  -4.484,
+  -0.4,
+  -4.381
+ ],
+ "bbox_max": [
+  4.484,
+  7.3,
+  4.381
+ ],
+ "tris": 126,
+ "collision": [
+  {
+   "name": "Stack",
+   "pos": [
+    0.0,
+    3.0,
+    -0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "size": [
+    7.6,
+    6.0,
+    7.6
+   ]
+  }
+ ],
+ "spots": {}
+}
