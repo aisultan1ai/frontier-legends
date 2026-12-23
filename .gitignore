@@ -11,3 +11,12 @@ __pycache__/
 *.pyc
 # Office lock files
 ~$*
+# Blender automatic backups
+*.blend[0-9]*
+# Screen recordings (GitHub refuses files over 100 MB)
+ScreenRecording*
+# Secrets, local settings and logs
+.env
+.env.*
+.claude/settings.local.json
+*.log

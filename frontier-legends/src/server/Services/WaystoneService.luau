@@ -3,6 +3,9 @@
 -- Map: parts (or models) tagged Waystone with the string attribute WaystoneId = a key of Data/Waystones.
 -- An optional Attachment named "Arrival" under the part marks where travellers land; otherwise they land in front
 -- of the stone. Profile key `Waystones = { Active = { [id] = true }, Last = id }`.
+-- Places (Slice 9, I-zones-spec 3): each stone belongs to one Place (Data/Waystones[id].Place, nil = Greenhaven).
+-- Only this Place's stones are set up, attuned and used for respawn; travel to a stone in another Place is a hop
+-- through TravelService:TeleportToPlace, and TravelService calls OnHopArrival on the other side.
 
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
@@ -10,6 +13,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Balance = require(Shared:WaitForChild("Data"):WaitForChild("Balance"))
+local Places = require(Shared:WaitForChild("Data"):WaitForChild("Places"))
 local Waystones = require(Shared:WaitForChild("Data"):WaitForChild("Waystones"))
 local Net = require(Shared:WaitForChild("Net"))
 local GameEvents = require(script.Parent.Parent:WaitForChild("Systems"):WaitForChild("GameEvents"))
@@ -39,6 +43,11 @@ local WaystoneService = {}
 
 local PlayerDataService: any
 local CombatService: any
+local CharacterService: any -- MarkTeleport after a PivotTo (speed check)
+local TravelService: any -- optional (Slice 9): session spawn, entrance and cross-Place hops
+
+local DEFAULT_PLACE = "Greenhaven" -- the Place of a stone without a Place field
+local here = DEFAULT_PLACE -- this server's Places key, set in Start
 
 local WaystoneDefs: { [string]: any } = Waystones :: any
 local parts: { [string]: BasePart } = {} -- waystoneId -> its part on the map
@@ -52,6 +61,30 @@ end
 
 local function isWaystoneId(id: any): boolean
 	return type(id) == "string" and type(WaystoneDefs[id]) == "table"
+end
+
+-- The Places key a Waystone belongs to.
+local function placeOf(id: string): string
+	local place = WaystoneDefs[id].Place
+	return if type(place) == "string" and place ~= "" then place else DEFAULT_PLACE
+end
+
+-- This server's Places key: Places.CurrentKey() once the Slice 9 Places module has it, else Greenhaven.
+local function currentPlaceKey(): string
+	local placesAny: any = Places
+	if type(placesAny.CurrentKey) == "function" then
+		local ok, key = pcall(placesAny.CurrentKey)
+		if ok and type(key) == "string" then
+			return key
+		end
+		warn(("[Waystone] Places.CurrentKey failed: %s"):format(tostring(key)))
+	end
+	return DEFAULT_PLACE
+end
+
+-- TravelService:<method> if this Place runs a TravelService that has it.
+local function travelHas(method: string): boolean
+	return TravelService ~= nil and type(TravelService[method]) == "function"
 end
 
 local function getRoot(player: Player): BasePart?
@@ -225,6 +258,15 @@ local function setupWaystone(instance: Instance)
 		return
 	end
 	local waystoneId = id :: string
+	if placeOf(waystoneId) ~= here then
+		warn(("[Waystone] %s is %s, which belongs to %s, not this Place (%s); ignored"):format(
+			instance:GetFullName(),
+			waystoneId,
+			placeOf(waystoneId),
+			here
+		))
+		return
+	end
 	local part = waystonePart(instance)
 	if not part then
 		warn(("[Waystone] %s is tagged Waystone but has no BasePart"):format(instance:GetFullName()))
@@ -278,7 +320,8 @@ end
 -- Travel --------------------------------------------------------------------------------
 
 -- Travel(id): to an attuned Waystone, from next to any Waystone, alive and out of combat. Takes
--- Balance.Waystone.TravelCastTime standing still; damage, moving away or death cancels it.
+-- Balance.Waystone.TravelCastTime standing still; damage, moving away or death cancels it. Travel is free: no gold
+-- or item cost, within this Place or across Places.
 local function onTravel(player: Player, id: string)
 	if traveling[player] then
 		return
@@ -292,7 +335,14 @@ local function onTravel(player: Player, id: string)
 		notify(player, MSG_NOT_ACTIVE)
 		return
 	end
-	if not parts[id] or not parts[id].Parent then
+	-- A stone in another Place is a hop: TravelService teleports the player once the cast is done.
+	local hopTo: string? = if placeOf(id) ~= here then placeOf(id) else nil
+	if hopTo then
+		if not travelHas("TeleportToPlace") then
+			notify(player, MSG_UNAVAILABLE)
+			return
+		end
+	elseif not parts[id] or not parts[id].Parent then
 		notify(player, MSG_UNAVAILABLE)
 		return
 	end
@@ -339,14 +389,34 @@ local function onTravel(player: Player, id: string)
 		end
 	end
 	healthConnection:Disconnect()
-	traveling[player] = nil
 	if not player.Parent then
+		traveling[player] = nil
 		return
 	end
 	if cancelled or inCombat(player) then
+		traveling[player] = nil
 		notify(player, MSG_CANCELLED)
 		return
 	end
+
+	if hopTo then
+		-- Saves, then teleports; yields. A refusal comes back as (false, reason) for us to show; a failure after the
+		-- teleport went out is messaged by TravelService itself. The destination sets Last through OnHopArrival.
+		-- `traveling` stays set meanwhile so a second Travel is ignored.
+		local ok, sent, reason = pcall(TravelService.TeleportToPlace, TravelService, player, hopTo, {
+			Kind = "Waystone",
+			Waystone = id,
+		})
+		traveling[player] = nil
+		if not ok then
+			warn(("[Waystone] TeleportToPlace failed for %s: %s"):format(player.Name, tostring(sent)))
+		end
+		if player.Parent and (not ok or sent == false) then
+			notify(player, if ok and type(reason) == "string" and reason ~= "" then reason else MSG_UNAVAILABLE)
+		end
+		return
+	end
+	traveling[player] = nil
 
 	local spot = arrivalCFrame(id)
 	if not spot then
@@ -354,6 +424,9 @@ local function onTravel(player: Player, id: string)
 		return
 	end
 	character:PivotTo(spot)
+	if CharacterService and type(CharacterService.MarkTeleport) == "function" then
+		CharacterService:MarkTeleport(player)
+	end
 	nearby[player] = id -- arriving inside the radius is not a new approach
 	state.Last = id
 	PlayerDataService:Replicate(player, "Waystones")
@@ -362,14 +435,62 @@ end
 
 -- Public API ------------------------------------------------------------------------------
 
--- Where the player respawns: at their Last Waystone. nil if it is not on the map (CharacterService then keeps the
--- SpawnLocation).
+-- Where the player (re)spawns. The first spawn of a session is TravelService's arrival spot (a hop's stone or the
+-- entrance used). After that: the Last Waystone if it is in this Place and on the map, else the entrance this
+-- session came through, else ws_town if it is on this map. nil keeps CharacterService's SpawnLocation.
 function WaystoneService:GetRespawnCFrame(player: Player): CFrame?
+	if travelHas("TakeSessionSpawn") then
+		local first = TravelService:TakeSessionSpawn(player)
+		if typeof(first) == "CFrame" then
+			return first
+		end
+	end
 	local data = PlayerDataService:Get(player)
 	if not data then
 		return nil
 	end
-	return arrivalCFrame(getState(data).Last)
+	local last = getState(data).Last
+	local spot = if placeOf(last) == here then arrivalCFrame(last) else nil
+	if spot then
+		return spot
+	end
+	if travelHas("GetEntranceCFrame") then
+		local entrance = TravelService:GetEntranceCFrame(player)
+		if typeof(entrance) == "CFrame" then
+			return entrance
+		end
+	end
+	return arrivalCFrame(Waystones.Default)
+end
+
+-- Where a traveller lands at Waystone `id`; nil if the stone is unknown, in another Place or not on this map.
+function WaystoneService:GetArrivalCFrame(id: string): CFrame?
+	if not isWaystoneId(id) or placeOf(id) ~= here then
+		return nil
+	end
+	return arrivalCFrame(id)
+end
+
+-- Called by TravelService once the profile has loaded after a Waystone hop to stone `id` in this Place: it becomes
+-- the player's Last (only if attuned), the stone counts as already approached, and quests get the Travel event.
+function WaystoneService:OnHopArrival(player: Player, id: string)
+	if not isWaystoneId(id) or placeOf(id) ~= here then
+		return
+	end
+	local data = PlayerDataService:Get(player)
+	if not data then
+		return
+	end
+	local state = getState(data)
+	if not state.Active[id] then
+		return
+	end
+	nearby[player] = id
+	if state.Last ~= id then
+		state.Last = id
+		PlayerDataService:Replicate(player, "Waystones")
+	end
+	GameEvents.Fire(player, "Travel", id)
 end
 
 -- Service lifecycle -------------------------------------------------------------------------
@@ -377,9 +498,12 @@ end
 function WaystoneService:Init(registry)
 	PlayerDataService = registry.PlayerDataService
 	CombatService = registry.CombatService
+	TravelService = registry.TravelService
+	CharacterService = registry.CharacterService
 end
 
 function WaystoneService:Start()
+	here = currentPlaceKey()
 	Players.PlayerRemoving:Connect(function(player)
 		nearby[player] = nil
 		traveling[player] = nil

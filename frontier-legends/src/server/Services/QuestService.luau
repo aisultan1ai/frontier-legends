@@ -2,6 +2,7 @@
 -- Quests (GDD 10.1). Content lives in Shared/Data/Quests; this service runs it.
 -- Map: parts (or Models) tagged NPC with attribute NpcId get a "Talk" prompt; parts tagged QuestBoard get a
 -- "Daily Quests" prompt; invisible parts tagged QuestArea with attribute AreaId drive "Reach" objectives.
+-- None of them is required: the dungeon place has none, and there only kills and state objectives advance.
 -- Profile key `Quests` (schema v3): Active[questId] = { Progress = { [objectiveIndex] = number } },
 -- Completed[questId] = true, Daily = { Day, Offered = { questId }, Done = { [questId] = true } }.
 -- Progress per objective: counts for Kill/Gather/Collect/Craft/Skin/UseItem; the mastery level reached for Mastery;
@@ -9,18 +10,36 @@
 -- the inventory and is checked again (and taken) at turn-in.
 -- Remotes: AcceptQuest, TurnInQuest, AbandonQuest, TalkTo. Every check runs on the server; accept and turn-in are one
 -- synchronous transaction each (check -> take -> give -> SaveNow), no yields in between (GDD 17.3).
+-- Hidden quests (Slice 7): a Hidden quest without Requires starts only on TalkTo at its Giver when the server-only
+-- rules in ServerStorage.Data.HiddenQuests hold (otherwise the rule's hint goes out); AcceptQuest refuses it.
+-- Every turn-in fires GameEvents "QuestComplete" (questId) after Completed is set and SaveNow is called
+-- (WorldBossService: Data/WorldBosses.UnlockQuest).
+-- Studio dev hook (execute_luau): QuestService:DevSetQuest(player, questId, "Active" | "Ready" | "Completed" | "Clear").
+-- Plan 1.0 opening (Quests.Switches.NewOpening, off by default; E-quests.md "Hero origin and the first 10 minutes"):
+--   AutoAccept = true on a Main quest starts it without a giver as soon as its Level and Requires hold (on load,
+--   after each turn-in and every tick). Objective { Kind = "Origin" }: done once the profile has an origin
+--   (Origin.Id, A's OriginService; GameEvents "Origin"). { Kind = "Equip", School = "Any" }: any school weapon.
+--   TurnIn = "school_trainer": any NPC with a School. Rewards.SchoolWeapon = { [school] = { itemId, fallback... } }:
+--   one Bound weapon of the equipped school (Sword if none), the first id that exists in Data/Weapons.
+--   Active entries carry Sig (one string per objective); when a quest's objective list changed since the entry was
+--   saved, progress is remapped by matching objectives. Entries saved before Sig existed are read against
+--   Quests.Legacy (the objective lists a switch replaced) or the current list.
 
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local ServerStorage = game:GetService("ServerStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local DataFolder = Shared:WaitForChild("Data")
 local Balance = require(DataFolder:WaitForChild("Balance"))
 local Items = require(DataFolder:WaitForChild("Items"))
+local Lines = require(DataFolder:WaitForChild("Lines"))
 local Monsters = require(DataFolder:WaitForChild("Monsters"))
 local Npcs = require(DataFolder:WaitForChild("Npcs"))
+local Places = require(DataFolder:WaitForChild("Places"))
+local Dungeons = require(DataFolder:WaitForChild("Dungeons"))
 local Quests = require(DataFolder:WaitForChild("Quests"))
 local Waystones = require(DataFolder:WaitForChild("Waystones"))
 local Weapons = require(DataFolder:WaitForChild("Weapons"))
@@ -33,6 +52,8 @@ local AREA_TAG = "QuestArea"
 local NPC_PROMPT = "NpcPrompt"
 local BOARD_PROMPT = "QuestBoardPrompt"
 local BOARD = "board" -- Giver / TurnIn of Daily quests: any part tagged QuestBoard
+local SCHOOL_TRAINER = "school_trainer" -- TurnIn: any NPC with a School (Data/Npcs)
+local ANY_SCHOOL = "Any" -- Equip objective: a weapon of any school
 -- Extra studs beyond Balance.Interact.Distance, measured from the part's surface (same margin as Shop and Forge, so
 -- the server never rejects while the client still shows the dialog).
 local INTERACT_GRACE = 4
@@ -55,7 +76,7 @@ local MSG_MAIN = "Main quests can't be abandoned."
 local MSG_ABANDONED = "Quest abandoned: %s"
 local MSG_UNAVAILABLE = "That quest isn't available."
 
-local QUEST_TYPES = { Main = true, Side = true, Daily = true, School = true, Profession = true }
+local QUEST_TYPES = { Main = true, Side = true, Daily = true, School = true, Profession = true, Hidden = true }
 -- Objective kinds that advance from GameEvents, and the objective field their event id must match.
 local EVENT_FIELD: { [string]: string } = {
 	Kill = "Target",
@@ -67,9 +88,12 @@ local EVENT_FIELD: { [string]: string } = {
 	Reach = "Area",
 	Travel = "Waystone",
 	Enhance = "", -- any weapon
+	DungeonClear = "Dungeon", -- DungeonService, when the player opens the run's chest (Slice 6)
+	Origin = "", -- OriginService, when an origin is confirmed (Plan 1.0); also checked as state (profile Origin.Id)
 }
 -- Objective kinds whose goal is Count; Mastery uses Level; every other kind is a 0/1 flag.
-local COUNTED = { Kill = true, Gather = true, Collect = true, Craft = true, Skin = true, UseItem = true }
+local COUNTED =
+	{ Kill = true, Gather = true, Collect = true, Craft = true, Skin = true, UseItem = true, DungeonClear = true }
 local KNOWN_KINDS = {
 	Kill = true,
 	Gather = true,
@@ -83,6 +107,8 @@ local KNOWN_KINDS = {
 	Travel = true,
 	Mastery = true,
 	Equip = true,
+	DungeonClear = true,
+	Origin = true,
 }
 
 local QuestDefs: { [string]: any } = Quests :: any
@@ -91,9 +117,35 @@ local WeaponItems: { [string]: any } = Weapons.Items :: any
 local SchoolDefs: { [string]: any } = Weapons.Schools :: any
 local MonsterDefs: { [string]: any } = Monsters :: any
 local NpcDefs: { [string]: any } = Npcs :: any
-local WaystoneDefs: { [string]: any } = Waystones :: any
+local PlaceDefs: any = Places
 
-type ProgressNotice = { Last: number, Pending: boolean, Index: number }
+-- This server's Data/Places key (Slice 9). Before Places.CurrentKey exists: "AncientRuins" in the dungeon, else
+-- "Greenhaven".
+local function currentPlaceKey(): string
+	if type(PlaceDefs.CurrentKey) == "function" then
+		return PlaceDefs.CurrentKey()
+	end
+	return if Places.Current() == "Dungeon" then "AncientRuins" else "Greenhaven"
+end
+
+-- The Place whose map holds a quest NPC (Data/Npcs Place) or a Reach area (Quests.Areas); nil means Greenhaven.
+local function npcPlace(npcId: any): string
+	local def = if type(npcId) == "string" then NpcDefs[npcId] else nil
+	return if type(def) == "table" and type(def.Place) == "string" then def.Place else "Greenhaven"
+end
+
+local function areaPlace(areaId: any): string
+	local areas = QuestDefs.Areas
+	local place = if type(areas) == "table" and type(areaId) == "string" then areas[areaId] else nil
+	return if type(place) == "string" then place else "Greenhaven"
+end
+local WaystoneDefs: { [string]: any } = Waystones :: any
+local DungeonDefs: { [string]: any } = Dungeons :: any
+local LegacyDefs: { [string]: any } = if type(Quests.Legacy) == "table" then Quests.Legacy :: any else {}
+local NEW_OPENING = type(Quests.Switches) == "table" and Quests.Switches.NewOpening == true
+local autoAcceptIds: { string } = {} -- Main quests with AutoAccept, filled by validateData
+
+type ProgressNotice = { Last: number, Pending: thread?, Index: number }
 type PlayerState = {
 	Ready: { [string]: boolean }, -- quests whose "Ready" was already sent this session
 	Notices: { [string]: ProgressNotice },
@@ -111,6 +163,8 @@ local CharacterService: any
 local MasteryService: any
 
 local states: { [Player]: PlayerState } = {}
+-- Reveal rules of hidden chains (ServerStorage.Data.HiddenQuests), loaded in Start.
+local Reveals: { [string]: any } = {}
 local broken: { [string]: boolean } = {} -- quests whose data failed validation; never offered or advanced
 local warnedStudioNpc: { [string]: boolean } = {}
 
@@ -148,6 +202,8 @@ end
 local function npcName(npcId: string): string
 	if npcId == BOARD then
 		return "the Quest Board"
+	elseif npcId == SCHOOL_TRAINER then
+		return "a school trainer"
 	end
 	local def = NpcDefs[npcId]
 	return if def then tostring(def.Name) else npcId
@@ -155,6 +211,68 @@ end
 
 local function turnInOf(def: any): string
 	return if type(def.TurnIn) == "string" then def.TurnIn else def.Giver
+end
+
+-- Objective signature: what an objective counts, whatever its position in the list.
+local function objectiveSig(objective: any): string
+	if type(objective) ~= "table" then
+		return ""
+	end
+	local key = objective.Target
+		or objective.Item
+		or objective.Npc
+		or objective.Area
+		or objective.Waystone
+		or objective.Dungeon
+		or objective.School
+		or objective.Level
+	return tostring(objective.Kind) .. ":" .. tostring(key)
+end
+
+local function sigsOf(objectives: any): { string }
+	local list = {}
+	if type(objectives) == "table" then
+		for index, objective in ipairs(objectives) do
+			list[index] = objectiveSig(objective)
+		end
+	end
+	return list
+end
+
+-- Remaps a saved entry's progress when the quest's objective list changed since it was saved (by matching
+-- signatures; unmatched new objectives start at 0), then stamps the current signatures on it.
+local function reconcile(questId: string, entry: any, def: any)
+	local current = sigsOf(def.Objectives)
+	local saved: any = entry.Sig
+	if type(saved) ~= "table" then
+		local legacy = LegacyDefs[questId]
+		saved = if type(legacy) == "table" then sigsOf(legacy) else current
+	end
+	local same = #saved == #current
+	if same then
+		for index, sig in current do
+			if saved[index] ~= sig then
+				same = false
+				break
+			end
+		end
+	end
+	if not same then
+		local old = if type(entry.Progress) == "table" then entry.Progress else {}
+		local used: { [number]: boolean } = {}
+		local progress = table.create(#current, 0)
+		for index, sig in current do
+			for oldIndex, oldSig in saved do
+				if not used[oldIndex] and oldSig == sig then
+					used[oldIndex] = true
+					progress[index] = if type(old[oldIndex]) == "number" then old[oldIndex] else 0
+					break
+				end
+			end
+		end
+		entry.Progress = progress
+	end
+	entry.Sig = current
 end
 
 -- The profile's Quests table, repaired if any part is missing (profile v3 normally has it). nil if not loaded.
@@ -168,9 +286,11 @@ local function getQuests(player: Player): any
 		local state = stateOf(player)
 		if not state.WarnedMissing then
 			state.WarnedMissing = true
-			warn(("[Quest] %s has no Quests table in the profile (schema v3 expected); creating an empty one"):format(
-				player.Name
-			))
+			warn(
+				("[Quest] %s has no Quests table in the profile (schema v3 expected); creating an empty one"):format(
+					player.Name
+				)
+			)
 		end
 		quests = {}
 		data.Quests = quests
@@ -313,12 +433,21 @@ local function objectiveLine(objective: any, current: number): string
 		text = "Reach " .. areaName(objective.Area)
 	elseif kind == "Travel" then
 		local waystone = if type(objective.Waystone) == "string" then WaystoneDefs[objective.Waystone] else nil
-		text = "Travel to " .. (if type(waystone) == "table" then tostring(waystone.Name) else tostring(objective.Waystone))
+		text = "Travel to "
+			.. (if type(waystone) == "table" then tostring(waystone.Name) else tostring(objective.Waystone))
 	elseif kind == "Mastery" then
 		local goal = goalOf(objective)
 		return ("%s Mastery %d/%d"):format(schoolName(objective.School), math.min(current, goal), goal)
 	elseif kind == "Equip" then
-		text = "Equip " .. schoolName(objective.School)
+		text = if objective.School == ANY_SCHOOL
+			then "Take up a weapon in a school hall"
+			else "Equip " .. schoolName(objective.School)
+	elseif kind == "Origin" then
+		text = "Awaken at the obelisk"
+	elseif kind == "DungeonClear" then
+		local dungeon = if type(objective.Dungeon) == "string" then DungeonDefs[objective.Dungeon] else nil
+		text = "Clear the "
+			.. (if type(dungeon) == "table" then tostring(dungeon.Name) else tostring(objective.Dungeon))
 	else
 		text = tostring(kind)
 	end
@@ -329,46 +458,77 @@ local function objectiveLine(objective: any, current: number): string
 	return text .. " (done)"
 end
 
+-- Sends the notice's "Progress" line now (skipped if the quest is no longer active).
+local function sendProgress(player: Player, questId: string, notice: ProgressNotice)
+	local quests = getQuests(player)
+	local def = getDef(questId)
+	local entry = if quests then quests.Active[questId] else nil
+	if not def or type(entry) ~= "table" or type(entry.Progress) ~= "table" then
+		return
+	end
+	local objective = def.Objectives[notice.Index]
+	if objective then
+		notice.Last = os.clock()
+		notifyQuest(player, "Progress", questId, objectiveLine(objective, progressAt(entry, notice.Index)))
+	end
+end
+
+-- Cancels the delayed send of a quest's notice, if one is waiting. Returns true if one was.
+local function cancelPending(notice: ProgressNotice?): boolean
+	local thread = if notice then notice.Pending else nil
+	if notice and thread then
+		notice.Pending = nil
+		task.cancel(thread)
+		return true
+	end
+	return false
+end
+
 -- Sends "Progress" for the objective that moved last, at most once per PROGRESS_INTERVAL per quest. A change inside
--- the interval is sent when it ends, so the last count always reaches the player.
+-- the interval is sent when it ends, so the last count always reaches the player. Anything that must follow the
+-- last count (the "Ready" notice) calls flushProgress first.
 local function queueProgress(player: Player, questId: string, index: number)
 	local state = stateOf(player)
 	local notice = state.Notices[questId]
 	if not notice then
-		notice = { Last = -math.huge, Pending = false, Index = index }
+		notice = { Last = -math.huge, Pending = nil, Index = index }
 		state.Notices[questId] = notice
 	end
 	notice.Index = index
-	local function send()
-		local quests = getQuests(player)
-		local def = getDef(questId)
-		local entry = if quests then quests.Active[questId] else nil
-		if not def or type(entry) ~= "table" or type(entry.Progress) ~= "table" then
-			return
-		end
-		local objective = def.Objectives[notice.Index]
-		if objective then
-			notice.Last = os.clock()
-			notifyQuest(player, "Progress", questId, objectiveLine(objective, progressAt(entry, notice.Index)))
-		end
-	end
 	local now = os.clock()
 	if now - notice.Last >= PROGRESS_INTERVAL then
-		send()
+		sendProgress(player, questId, notice)
 	elseif not notice.Pending then
-		notice.Pending = true
-		task.delay(PROGRESS_INTERVAL - (now - notice.Last), function()
-			notice.Pending = false
-			if player.Parent and states[player] == state then
-				send()
+		local pending = notice
+		pending.Pending = task.delay(PROGRESS_INTERVAL - (now - pending.Last), function()
+			pending.Pending = nil
+			if player.Parent and states[player] == state and state.Notices[questId] == pending then
+				sendProgress(player, questId, pending)
 			end
 		end)
 	end
 end
 
+-- Sends a quest's throttled "Progress" now if one is waiting, so the next notice can't overtake it.
+local function flushProgress(player: Player, questId: string)
+	local state = states[player]
+	local notice = if state then state.Notices[questId] else nil
+	if notice and cancelPending(notice) then
+		sendProgress(player, questId, notice)
+	end
+end
+
 -- Sets objective `index` to `value` (clamped to 0..goal). Returns true if it changed. A rise sends "Progress"
 -- unless `silent`.
-local function setProgress(player: Player, questId: string, def: any, entry: any, index: number, value: number, silent: boolean): boolean
+local function setProgress(
+	player: Player,
+	questId: string,
+	def: any,
+	entry: any,
+	index: number,
+	value: number,
+	silent: boolean
+): boolean
 	local goal = goalOf(def.Objectives[index])
 	local new = math.clamp(math.floor(value), 0, goal)
 	local old = progressAt(entry, index)
@@ -390,6 +550,8 @@ local function checkReady(player: Player, questId: string, def: any, entry: any,
 		if not ready[questId] then
 			ready[questId] = true
 			if not silent then
+				-- The last count first: a throttled "Progress" (e.g. "Wolves 5/5") is still waiting on its timer.
+				flushProgress(player, questId)
 				notifyQuest(
 					player,
 					"Ready",
@@ -407,6 +569,7 @@ local function forgetQuest(player: Player, questId: string)
 	local state = states[player]
 	if state then
 		state.Ready[questId] = nil
+		cancelPending(state.Notices[questId])
 		state.Notices[questId] = nil
 	end
 end
@@ -450,7 +613,13 @@ local function refreshState(player: Player, questId: string, def: any, entry: an
 				school = equippedSchool(player)
 				schoolKnown = true
 			end
-			value = math.max(current, if school == objective.School then 1 else 0)
+			local matches = school ~= nil and (objective.School == ANY_SCHOOL or school == objective.School)
+			value = math.max(current, if matches then 1 else 0)
+		elseif kind == "Origin" then
+			local data = PlayerDataService:Get(player)
+			local origin = if data then (data :: any).Origin else nil
+			local awakened = type(origin) == "table" and type(origin.Id) == "string" and origin.Id ~= ""
+			value = math.max(current, if awakened then 1 else 0)
 		elseif kind == "Enhance" then
 			value = math.max(current, if bestEnhance(player) >= enhanceTarget(objective) then 1 else 0)
 		elseif kind == "Collect" then
@@ -469,6 +638,9 @@ local function refreshAll(player: Player, quests: any, silent: boolean)
 	for questId, entry in quests.Active do
 		local def = getDef(questId)
 		if def and type(entry) == "table" then
+			if type(entry.Sig) ~= "table" or #entry.Sig ~= #def.Objectives then
+				reconcile(questId, entry, def)
+			end
 			ensureProgress(entry, def)
 			refreshState(player, questId, def, entry, silent)
 		end
@@ -496,7 +668,13 @@ local function ensureDaily(player: Player, quests: any)
 	local pool = if type(Quests.DailyPool) == "table" then Quests.DailyPool else {}
 	for _, questId in ipairs(pool) do
 		local def = getDef(questId)
-		if def and def.Type == "Daily" and level >= (tonumber(def.Level) or 1) and not table.find(fresh, questId) and not table.find(busy, questId) then
+		if
+			def
+			and def.Type == "Daily"
+			and level >= (tonumber(def.Level) or 1)
+			and not table.find(fresh, questId)
+			and not table.find(busy, questId)
+		then
 			table.insert(if quests.Active[questId] then busy else fresh, questId)
 		end
 	end
@@ -554,6 +732,14 @@ end
 -- True if the player stands near the NPC `npcId` (or any QuestBoard for "board"). If the map has no such NPC at all,
 -- this is true in Studio only (with a warning), so quests stay testable before the NPC is placed.
 local function isNear(player: Player, npcId: string): boolean
+	if npcId == SCHOOL_TRAINER then
+		for trainerId, trainer in NpcDefs do
+			if type(trainer) == "table" and type(trainer.School) == "string" and isNear(player, trainerId) then
+				return true
+			end
+		end
+		return false
+	end
 	local position = rootPosition(player)
 	if not position then
 		return false
@@ -572,7 +758,12 @@ local function isNear(player: Player, npcId: string): boolean
 			end
 		end
 	end
-	if not found and RunService:IsStudio() then
+	-- Studio leniency for maps still being built, for NPCs (and boards) that belong to this Place only. Not in the
+	-- dungeon: it has no NPCs or boards by design, and nothing may be accepted or turned in there (CONTRACTS
+	-- "Slice 6"), in Studio as in a live server. Boards are hub only (Slice 9: dailies stay in Greenhaven).
+	local here = currentPlaceKey()
+	local belongsHere = if npcId == BOARD then here == "Greenhaven" else npcPlace(npcId) == here
+	if not found and RunService:IsStudio() and Places.Current() ~= "Dungeon" and belongsHere then
 		if not warnedStudioNpc[npcId] then
 			warnedStudioNpc[npcId] = true
 			warn(("[Quest] no %s part for %s in the map; proximity check skipped (Studio only)"):format(tag, npcId))
@@ -590,7 +781,12 @@ local function checkAreas(player: Player)
 	if position then
 		for _, instance in CollectionService:GetTagged(AREA_TAG) do
 			local areaId = instance:GetAttribute("AreaId")
-			if type(areaId) == "string" and not inside[areaId] and instance:IsA("BasePart") and instance:IsDescendantOf(workspace) then
+			if
+				type(areaId) == "string"
+				and not inside[areaId]
+				and instance:IsA("BasePart")
+				and instance:IsDescendantOf(workspace)
+			then
 				if distanceToPart(instance :: BasePart, position) == 0 then
 					inside[areaId] = true
 				end
@@ -612,12 +808,22 @@ local function setupPrompt(instance: Instance, isBoard: boolean)
 	local npcId = instance:GetAttribute("NpcId")
 	local npcDef = if not isBoard and type(npcId) == "string" then NpcDefs[npcId] else nil
 	if not isBoard and not npcDef then
-		warn(("[Quest] %s is tagged NPC but its NpcId %s is not in Data/Npcs"):format(instance:GetFullName(), tostring(npcId)))
+		warn(
+			("[Quest] %s is tagged NPC but its NpcId %s is not in Data/Npcs"):format(
+				instance:GetFullName(),
+				tostring(npcId)
+			)
+		)
 		return
 	end
 	local part = rootPart(instance)
 	if not part then
-		warn(("[Quest] %s is tagged %s but has no BasePart"):format(instance:GetFullName(), if isBoard then BOARD_TAG else NPC_TAG))
+		warn(
+			("[Quest] %s is tagged %s but has no BasePart"):format(
+				instance:GetFullName(),
+				if isBoard then BOARD_TAG else NPC_TAG
+			)
+		)
 		return
 	end
 	local promptName = if isBoard then BOARD_PROMPT else NPC_PROMPT
@@ -707,6 +913,15 @@ end
 
 -- Remote handlers (arguments already checked by Net / Definitions.Validate) -------------------
 
+local function hasRequires(def: any): boolean
+	return type(def.Requires) == "table" and #def.Requires > 0
+end
+
+-- The first step of a hidden chain: Hidden with no Requires. Only a reveal (TalkTo) can start it.
+local function revealOnly(def: any): boolean
+	return def.Type == "Hidden" and not hasRequires(def)
+end
+
 local function activeNonMain(quests: any): number
 	local count = 0
 	for questId in quests.Active do
@@ -716,6 +931,71 @@ local function activeNonMain(quests: any): number
 		end
 	end
 	return count
+end
+
+-- Puts the quest in the log (every check already passed) and announces it.
+local function startQuest(player: Player, questId: string, def: any, quests: any)
+	local entry = { Progress = table.create(#def.Objectives, 0), Sig = sigsOf(def.Objectives) }
+	quests.Active[questId] = entry
+	forgetQuest(player, questId)
+	refreshState(player, questId, def, entry, true) -- state objectives that are already true count at once
+	stateOf(player).Ready[questId] = nil -- so a quest that is ready on accept still announces it below
+	replicateNow(player)
+	notifyQuest(player, "Accepted", questId, tostring(def.Name))
+	checkReady(player, questId, def, entry, false)
+end
+
+-- Starts every AutoAccept Main quest whose Level and Requires hold (no giver, no proximity check).
+local function autoAccept(player: Player, quests: any)
+	if #autoAcceptIds == 0 then
+		return
+	end
+	local data = PlayerDataService:Get(player)
+	if not data then
+		return
+	end
+	local level = tonumber(data.Level) or 1
+	for _, questId in autoAcceptIds do
+		local def = getDef(questId)
+		if
+			def
+			and quests.Active[questId] == nil
+			and not quests.Completed[questId]
+			and level >= (tonumber(def.Level) or 1)
+		then
+			local ready = true
+			if type(def.Requires) == "table" then
+				for _, required in def.Requires do
+					if not quests.Completed[required] then
+						ready = false
+						break
+					end
+				end
+			end
+			if ready then
+				startQuest(player, questId, def, quests)
+			end
+		end
+	end
+end
+
+-- New opening only: a player already past the old opening (any other quest of the main chain completed or active)
+-- counts main_on_the_road as done, so the reordered chain can't lock them out.
+local OPENING_FIRST = "main_on_the_road"
+local function grandfatherOpening(quests: any)
+	if not NEW_OPENING or quests.Completed[OPENING_FIRST] or quests.Active[OPENING_FIRST] ~= nil then
+		return
+	end
+	local order = QuestDefs.MainOrder
+	if type(order) ~= "table" then
+		return
+	end
+	for _, questId in order do
+		if questId ~= OPENING_FIRST and (quests.Completed[questId] or quests.Active[questId] ~= nil) then
+			quests.Completed[OPENING_FIRST] = true
+			return
+		end
+	end
 end
 
 local function onAccept(player: Player, questId: string)
@@ -730,6 +1010,10 @@ local function onAccept(player: Player, questId: string)
 	end
 	if quests.Active[questId] ~= nil then
 		notifyMessage(player, MSG_ACTIVE)
+		return
+	end
+	if revealOnly(def) then
+		notifyMessage(player, MSG_UNAVAILABLE)
 		return
 	end
 	if def.Type == "Daily" then
@@ -768,17 +1052,32 @@ local function onAccept(player: Player, questId: string)
 		return
 	end
 
-	local entry = { Progress = table.create(#def.Objectives, 0) }
-	quests.Active[questId] = entry
-	forgetQuest(player, questId)
-	refreshState(player, questId, def, entry, true) -- state objectives that are already true count at once
-	stateOf(player).Ready[questId] = nil -- so a quest that is ready on accept still announces it below
-	replicateNow(player)
-	notifyQuest(player, "Accepted", questId, tostring(def.Name))
-	checkReady(player, questId, def, entry, false)
+	startQuest(player, questId, def, quests)
 end
 
 -- Inventory slots the rewards need, and slots that taking the Collect items frees.
+-- The weapon id a Rewards.SchoolWeapon table gives this player: the equipped school (Sword if none), first id in its
+-- list that exists in Data/Weapons. nil if the rewards have none.
+local function schoolWeaponId(player: Player, rewards: any): string?
+	local bySchool = if type(rewards) == "table" then rewards.SchoolWeapon else nil
+	if type(bySchool) ~= "table" then
+		return nil
+	end
+	local choices = bySchool[equippedSchool(player) or "Sword"]
+	if type(choices) == "string" then
+		choices = { choices }
+	end
+	if type(choices) ~= "table" then
+		return nil
+	end
+	for _, id in choices do
+		if type(id) == "string" and WeaponItems[id] then
+			return id
+		end
+	end
+	return nil
+end
+
 local function rewardSlots(player: Player, rewardItems: any, inputs: { [string]: number }): (number, number)
 	local needed = 0
 	if type(rewardItems) == "table" then
@@ -820,7 +1119,14 @@ local function grantRewards(player: Player, questId: string, rewards: any)
 			if count > 0 then
 				if StackDefs[id] then
 					if not InventoryService:AddStack(player, id, count) then
-						warn(("[Quest] %s: could not add %d × %s for %s"):format(player.Name, count, tostring(id), questId))
+						warn(
+							("[Quest] %s: could not add %d × %s for %s"):format(
+								player.Name,
+								count,
+								tostring(id),
+								questId
+							)
+						)
 					end
 				elseif WeaponItems[id] then
 					for _ = 1, count do
@@ -830,6 +1136,13 @@ local function grantRewards(player: Player, questId: string, rewards: any)
 					end
 				end
 			end
+		end
+	end
+	if rewards.SchoolWeapon ~= nil then
+		local weaponId = schoolWeaponId(player, rewards)
+		-- Bound like the starters (B): an alt can't hand the first Rare weapon to a fresh character.
+		if not weaponId or not InventoryService:CreateItem(player, weaponId, { Bound = true }) then
+			warn(("[Quest] %s: could not give the school weapon for %s"):format(player.Name, questId))
 		end
 	end
 	local gems = math.floor(tonumber(rewards.Gems) or 0)
@@ -887,6 +1200,9 @@ local function onTurnIn(player: Player, questId: string)
 	end
 	local rewards = def.Rewards
 	local needed, freed = rewardSlots(player, if type(rewards) == "table" then rewards.Items else nil, inputs)
+	if schoolWeaponId(player, rewards) then
+		needed += 1
+	end
 	if needed > 0 and InventoryService:FreeSlots(player) + freed < needed then
 		notifyMessage(player, MSG_BAG_FULL)
 		return
@@ -907,6 +1223,8 @@ local function onTurnIn(player: Player, questId: string)
 	notifyQuest(player, "Completed", questId, tostring(def.Name))
 	grantRewards(player, questId, rewards)
 	PlayerDataService:SaveNow(player)
+	GameEvents.Fire(player, "QuestComplete", questId)
+	autoAccept(player, quests)
 end
 
 local function onAbandon(player: Player, questId: string)
@@ -929,6 +1247,53 @@ local function onAbandon(player: Player, questId: string)
 	notifyMessage(player, MSG_ABANDONED:format(if def then tostring(def.Name) else questId))
 end
 
+-- The first rule of a reveal that the player fails, as a hint line; nil when every rule holds.
+local function failedHint(rule: any, def: any, data: any): string?
+	local hints: any = if type(rule.Hints) == "table" then rule.Hints else {}
+	local needLevel = math.max(tonumber(rule.Level) or 1, tonumber(def.Level) or 1)
+	if (tonumber(data.Level) or 1) < needLevel then
+		return if type(hints.Level) == "string" then hints.Level else MSG_LEVEL:format(needLevel)
+	end
+	if type(rule.DungeonClears) == "table" then
+		local dungeons: any = if type(data.Dungeon) == "table" then data.Dungeon else {}
+		for dungeonId, need in rule.DungeonClears do
+			local record = dungeons[dungeonId]
+			local clears = if type(record) == "table" then tonumber(record.Clears) or 0 else 0
+			if clears < (tonumber(need) or 1) then
+				return if type(hints.DungeonClears) == "string" then hints.DungeonClears else MSG_LOCKED
+			end
+		end
+	end
+	return nil
+end
+
+-- Starts every hidden chain revealed at this NPC whose rules hold, or sends the hint of the first failed rule.
+-- Quests already active or completed are skipped silently.
+local function revealAt(player: Player, npcId: string)
+	local quests = getQuests(player)
+	local data = PlayerDataService:Get(player)
+	if not quests or type(data) ~= "table" then
+		return
+	end
+	for questId, rule in Reveals do
+		if rule.At ~= npcId then
+			continue
+		end
+		local def = getDef(questId)
+		if not def or quests.Active[questId] ~= nil or quests.Completed[questId] then
+			continue
+		end
+		local hint = failedHint(rule, def, data)
+		if hint then
+			notifyMessage(player, hint)
+		elseif activeNonMain(quests) >= Balance.Quests.MaxActive then
+			notifyMessage(player, MSG_LOG_FULL:format(Balance.Quests.MaxActive))
+		else
+			startQuest(player, questId, def, quests)
+		end
+	end
+end
+
 -- TalkTo(npcId): sent when an NPC dialog opens. Counts Talk objectives through GameEvents if the NPC is near.
 local function onTalkTo(player: Player, npcId: string)
 	if NpcDefs[npcId] == nil or not PlayerDataService:Get(player) then
@@ -938,6 +1303,7 @@ local function onTalkTo(player: Player, npcId: string)
 		return
 	end
 	GameEvents.Fire(player, "Talk", npcId)
+	revealAt(player, npcId)
 end
 
 -- Data validation --------------------------------------------------------------------------
@@ -950,8 +1316,8 @@ local function validateData()
 		warn(("[Quest] %s disabled: %s"):format(questId, problem))
 	end
 	for questId, def in QuestDefs do
-		if questId == "MainOrder" or questId == "DailyPool" then
-			continue
+		if type(questId) == "string" and string.match(questId, "^%u") then
+			continue -- MainOrder, DailyPool, Areas, Switches, NewOpening, Legacy (quest ids are lowercase)
 		end
 		if type(def) ~= "table" or type(def.Objectives) ~= "table" or #def.Objectives == 0 then
 			bad(questId, "no Objectives")
@@ -963,11 +1329,18 @@ local function validateData()
 		if not QUEST_TYPES[def.Type] then
 			bad(questId, "unknown Type " .. tostring(def.Type))
 		end
-		local giverOk = if def.Type == "Daily" then (def.Giver == BOARD or NpcDefs[def.Giver] ~= nil) else NpcDefs[def.Giver] ~= nil
+		local giverOk = if def.Type == "Daily"
+			then (def.Giver == BOARD or NpcDefs[def.Giver] ~= nil)
+			else NpcDefs[def.Giver] ~= nil
 		if not giverOk then
 			bad(questId, "unknown Giver " .. tostring(def.Giver))
 		end
-		if def.TurnIn ~= nil and def.TurnIn ~= BOARD and NpcDefs[def.TurnIn] == nil then
+		if
+			def.TurnIn ~= nil
+			and def.TurnIn ~= BOARD
+			and def.TurnIn ~= SCHOOL_TRAINER
+			and NpcDefs[def.TurnIn] == nil
+		then
 			bad(questId, "unknown TurnIn " .. tostring(def.TurnIn))
 		end
 		if def.School ~= nil then
@@ -993,11 +1366,19 @@ local function validateData()
 			local problem: string? = nil
 			if not KNOWN_KINDS[kind] then
 				problem = "unknown Kind " .. tostring(kind)
-			elseif (kind == "Kill" or kind == "Skin") and MonsterDefs[objective.Target] == nil then
-				problem = "unknown Target " .. tostring(objective.Target)
-			elseif kind == "Kill" and objective.School ~= nil and SchoolDefs[objective.School] == nil then
+			elseif (kind == "Kill" or kind == "Skin") and type(objective.Target) ~= "string" then
+				problem = "Target must be a monster id"
+			elseif
+				(
+					(kind == "Kill" and objective.School ~= nil)
+					or kind == "Mastery"
+					or (kind == "Equip" and objective.School ~= ANY_SCHOOL)
+				) and SchoolDefs[objective.School] == nil
+			then
 				problem = "unknown School " .. tostring(objective.School)
-			elseif (kind == "Gather" or kind == "Collect" or kind == "UseItem") and StackDefs[objective.Item] == nil then
+			elseif
+				(kind == "Gather" or kind == "Collect" or kind == "UseItem") and StackDefs[objective.Item] == nil
+			then
 				problem = "unknown stack Item " .. tostring(objective.Item)
 			elseif kind == "Craft" and StackDefs[objective.Item] == nil and WeaponItems[objective.Item] == nil then
 				problem = "unknown Item " .. tostring(objective.Item)
@@ -1007,11 +1388,21 @@ local function validateData()
 				problem = "Area must be a string"
 			elseif kind == "Travel" and WaystoneDefs[objective.Waystone] == nil then
 				problem = "unknown Waystone " .. tostring(objective.Waystone)
-			elseif (kind == "Mastery" or kind == "Equip") and SchoolDefs[objective.School] == nil then
-				problem = "unknown School " .. tostring(objective.School)
+			elseif kind == "DungeonClear" and DungeonDefs[objective.Dungeon] == nil then
+				problem = "unknown Dungeon " .. tostring(objective.Dungeon)
 			end
 			if problem then
 				bad(questId, ("objective %d: %s"):format(index, problem))
+			elseif (kind == "Kill" or kind == "Skin") and MonsterDefs[objective.Target] == nil then
+				-- Soft: the quest stays enabled (a monster may land in Data/Monsters later), but this objective can't
+				-- progress until it does.
+				warn(
+					("[Quest] %s objective %d: monster %s is not in Data/Monsters yet; it can't progress"):format(
+						questId,
+						index,
+						tostring(objective.Target)
+					)
+				)
 			end
 		end
 		local rewards = def.Rewards
@@ -1028,12 +1419,77 @@ local function validateData()
 			end
 		end
 	end
+	for questId, rule in Reveals do
+		local def = QuestDefs[questId]
+		local problem: string? = nil
+		if type(rule) ~= "table" or type(rule.At) ~= "string" or NpcDefs[rule.At] == nil then
+			problem = "reveal rule needs At = a known npcId"
+		elseif type(def) ~= "table" then
+			problem = "reveal rule for a quest that doesn't exist"
+		elseif def.Type ~= "Hidden" or hasRequires(def) then
+			problem = "reveal rules are only for Hidden quests without Requires"
+		elseif def.Giver ~= rule.At then
+			problem = "reveal At must be the quest's Giver"
+		elseif rule.DungeonClears ~= nil and type(rule.DungeonClears) ~= "table" then
+			problem = "DungeonClears must be { [dungeonId] = n }"
+		end
+		if problem then
+			broken[questId] = true
+			warn(("[Quest] %s disabled: %s"):format(questId, problem))
+		end
+	end
+	for questId, def in QuestDefs do
+		if type(def) == "table" and def.Type == "Hidden" and not hasRequires(def) and Reveals[questId] == nil then
+			warn(
+				("[Quest] %s is Hidden with no Requires and no HiddenQuests rule: nobody can start it"):format(questId)
+			)
+		end
+	end
+	-- Slice 9: every Reach area should say which Place holds it, and every Place named must exist. Warn only.
+	local areas = QuestDefs.Areas
+	local placesKnown = type(PlaceDefs.Get) == "function" -- Data/Places has the zone entries (Slice 9 landed)
+	local function checkPlace(what: string, place: any)
+		if placesKnown and type(PlaceDefs[place]) ~= "table" then
+			warn(("[Quest] %s names Place %s, which is not in Data/Places"):format(what, tostring(place)))
+		end
+	end
+	if type(areas) == "table" then
+		for areaId, place in areas do
+			checkPlace("Quests.Areas." .. tostring(areaId), place)
+		end
+	end
+	for npcId, def in NpcDefs do
+		if type(def) == "table" and def.Place ~= nil then
+			checkPlace("Data/Npcs." .. tostring(npcId), def.Place)
+		end
+	end
+	for questId, def in QuestDefs do
+		if type(def) == "table" and type(def.Objectives) == "table" then
+			for _, objective in ipairs(def.Objectives) do
+				if
+					type(objective) == "table"
+					and objective.Kind == "Reach"
+					and type(objective.Area) == "string"
+					and (type(areas) ~= "table" or areas[objective.Area] == nil)
+				then
+					warn(
+						("[Quest] %s: area %s is not in Quests.Areas (assumed Greenhaven)"):format(
+							questId,
+							objective.Area
+						)
+					)
+				end
+			end
+		end
+	end
 	for _, listName in { "MainOrder", "DailyPool" } do
 		local list = QuestDefs[listName]
 		if type(list) == "table" then
 			for _, questId in list do
 				if getDef(questId) == nil then
-					warn(("[Quest] Quests.%s lists %s, which is missing or disabled"):format(listName, tostring(questId)))
+					warn(
+						("[Quest] Quests.%s lists %s, which is missing or disabled"):format(listName, tostring(questId))
+					)
 				end
 			end
 		end
@@ -1047,9 +1503,18 @@ local function onProfileLoaded(player: Player, _data: any)
 	if not quests then
 		return
 	end
+	grandfatherOpening(quests)
+	-- Quest definitions can't change during a session, so saved progress is matched to them once, here.
+	for questId, entry in quests.Active do
+		local def = getDef(questId)
+		if def and type(entry) == "table" then
+			reconcile(questId, entry, def)
+		end
+	end
 	ensureDaily(player, quests)
 	-- Silent: quests that were already ready before the player left don't toast again on join.
 	refreshAll(player, quests, true)
+	autoAccept(player, quests)
 end
 
 -- Every ReachCheckInterval: day change, QuestArea positions, and the state objectives of every active quest.
@@ -1063,11 +1528,84 @@ local function tick()
 			ensureDaily(player, quests)
 			checkAreas(player)
 			refreshAll(player, quests, false)
+			autoAccept(player, quests)
 		end)
 		if not ok then
 			warn(("[Quest] tick failed for %s: %s"):format(player.Name, tostring(err)))
 		end
 	end
+end
+
+-- Studio dev hook (execute_luau) -------------------------------------------------------------------------------
+
+-- Sets one quest's state for a playtest. "Active": fresh in the log. "Ready": in the log with every objective done
+-- (missing Collect items are added to the bag). "Completed": done, without rewards, and fires GameEvents
+-- "QuestComplete" as a turn-in would (so WorldBossService reacts). "Clear": neither active nor completed.
+-- Active, Ready and Completed also mark the whole Requires chain completed (no rewards, no events).
+-- Example: QuestService:DevSetQuest(game.Players.Player1, "heart_planting", "Ready").
+function QuestService:DevSetQuest(player: Player, questId: string, state: string): boolean
+	if not RunService:IsStudio() then
+		warn("[Quest] dev hooks work only in Studio")
+		return false
+	end
+	local def = getDef(questId)
+	local quests = getQuests(player)
+	if not def or not quests then
+		warn(("[Quest] DevSetQuest: unknown or disabled quest %s, or no profile"):format(tostring(questId)))
+		return false
+	end
+	if state ~= "Active" and state ~= "Ready" and state ~= "Completed" and state ~= "Clear" then
+		warn("[Quest] DevSetQuest: state must be Active, Ready, Completed or Clear")
+		return false
+	end
+	local function completeChain(id: string, depth: number)
+		local other = getDef(id)
+		if not other or depth > 20 or type(other.Requires) ~= "table" then
+			return
+		end
+		for _, required in other.Requires do
+			quests.Active[required] = nil
+			quests.Completed[required] = true
+			forgetQuest(player, required)
+			completeChain(required, depth + 1)
+		end
+	end
+	quests.Active[questId] = nil
+	quests.Completed[questId] = nil
+	quests.Daily.Done[questId] = nil
+	forgetQuest(player, questId)
+	if state ~= "Clear" then
+		completeChain(questId, 0)
+	end
+	if state == "Completed" then
+		if def.Type == "Daily" then
+			quests.Daily.Done[questId] = true
+		else
+			quests.Completed[questId] = true
+		end
+		replicateNow(player)
+		GameEvents.Fire(player, "QuestComplete", questId)
+	elseif state == "Active" or state == "Ready" then
+		startQuest(player, questId, def, quests)
+		if state == "Ready" then
+			local entry = quests.Active[questId]
+			for index, objective in ipairs(def.Objectives) do
+				if objective.Kind == "Collect" then
+					local missing = goalOf(objective) - InventoryService:CountStack(player, objective.Item)
+					if missing > 0 then
+						InventoryService:AddStack(player, objective.Item, missing)
+					end
+				end
+				setProgress(player, questId, def, entry, index, goalOf(objective), true)
+			end
+			checkReady(player, questId, def, entry, false)
+			replicateNow(player)
+		end
+	else
+		replicateNow(player)
+	end
+	print(("[Quest] DevSetQuest %s %s -> %s"):format(player.Name, questId, state))
+	return true
 end
 
 function QuestService:Init(registry)
@@ -1078,8 +1616,174 @@ function QuestService:Init(registry)
 	MasteryService = registry.MasteryService
 end
 
+local function loadReveals()
+	local folder = ServerStorage:WaitForChild("Data")
+	local module = folder:FindFirstChild("HiddenQuests")
+	if module and module:IsA("ModuleScript") then
+		local ok, result = pcall(require, module)
+		if ok and type(result) == "table" then
+			Reveals = result :: any
+			return
+		end
+		warn("[Quest] ServerStorage.Data.HiddenQuests failed to load: " .. tostring(result))
+	else
+		warn("[Quest] ServerStorage.Data.HiddenQuests is missing; hidden chains can't start")
+	end
+end
+
+-- Hub and zones: warns once for this Place's Reach areas (Quests.Areas) and quest NPCs (Data/Npcs Place) that have
+-- no tagged part in the map yet (H places them). Never disables anything: the quest just waits for the marker.
+local function checkMapMarkers()
+	if Places.Current() == "Dungeon" then
+		return
+	end
+	local here = currentPlaceKey()
+	local areas: { [string]: boolean } = {}
+	for _, instance in CollectionService:GetTagged(AREA_TAG) do
+		local areaId = instance:GetAttribute("AreaId")
+		if type(areaId) == "string" then
+			areas[areaId] = true
+		end
+	end
+	local npcs: { [string]: boolean } = {}
+	for _, instance in CollectionService:GetTagged(NPC_TAG) do
+		local npcId = instance:GetAttribute("NpcId")
+		if type(npcId) == "string" then
+			npcs[npcId] = true
+		end
+	end
+	local missingAreas: { [string]: boolean } = {}
+	local missingNpcs: { [string]: boolean } = {}
+	for questId, def in QuestDefs do
+		if type(def) ~= "table" or type(def.Objectives) ~= "table" or broken[questId] then
+			continue
+		end
+		for _, objective in ipairs(def.Objectives) do
+			if
+				type(objective) == "table"
+				and objective.Kind == "Reach"
+				and type(objective.Area) == "string"
+				and areaPlace(objective.Area) == here
+				and not areas[objective.Area]
+			then
+				missingAreas[objective.Area] = true
+			end
+		end
+		for _, npcId in { def.Giver, def.TurnIn } do
+			if
+				type(npcId) == "string"
+				and npcId ~= BOARD
+				and npcId ~= SCHOOL_TRAINER
+				and npcPlace(npcId) == here
+				and not npcs[npcId]
+			then
+				missingNpcs[npcId] = true
+			end
+		end
+	end
+	for areaId in missingAreas do
+		warn(("[Quest] no QuestArea part with AreaId %s in the map yet; Reach objectives for it wait"):format(areaId))
+	end
+	for npcId in missingNpcs do
+		warn(("[Quest] no NPC-tagged part for %s in the map yet"):format(npcId))
+	end
+end
+
+-- AutoAccept Main quests in MainOrder order (Side quests can't auto-accept: they would fill the log unasked), plus a
+-- warning for SchoolWeapon rewards whose school has no existing weapon id.
+local function collectAutoAccept()
+	table.clear(autoAcceptIds)
+	local order = if type(QuestDefs.MainOrder) == "table" then QuestDefs.MainOrder else {}
+	local seen: { [string]: boolean } = {}
+	local function consider(questId: any)
+		local def = getDef(questId)
+		if not def or seen[questId] then
+			return
+		end
+		seen[questId] = true
+		if def.AutoAccept == true then
+			if def.Type == "Main" then
+				table.insert(autoAcceptIds, questId)
+			else
+				warn(("[Quest] %s: AutoAccept is for Main quests only; ignored"):format(questId))
+			end
+		end
+	end
+	for _, questId in order do
+		consider(questId)
+	end
+	for questId in QuestDefs do
+		consider(questId)
+	end
+	for questId, def in QuestDefs do
+		local rewards = if type(def) == "table" then def.Rewards else nil
+		local bySchool = if type(rewards) == "table" then rewards.SchoolWeapon else nil
+		if type(bySchool) == "table" then
+			for school in SchoolDefs do
+				local choices = bySchool[school]
+				local found = false
+				if type(choices) == "table" then
+					for _, id in choices do
+						found = found or WeaponItems[id] ~= nil
+					end
+				end
+				if not found then
+					warn(("[Quest] %s: SchoolWeapon has no existing weapon for %s"):format(questId, school))
+				end
+			end
+		end
+	end
+end
+
+-- Data/Lines (E's world lines): warns on unknown speakers, quest ids and stages, so a typo shows up in the output
+-- instead of a line that silently never appears.
+local function checkLines()
+	local lines: any = Lines
+	local function check(where: string, row: any)
+		if type(row) ~= "table" then
+			return
+		end
+		local who = row.Who
+		if who ~= nil and who ~= lines.PATRON and NpcDefs[who] == nil then
+			warn(("[Quest] Lines.%s: unknown Who %s"):format(where, tostring(who)))
+		end
+		for _, key in { "After", "Before", "Active" } do
+			local questId = row[key]
+			if questId ~= nil and getDef(questId) == nil then
+				warn(("[Quest] Lines.%s: unknown %s quest %s"):format(where, key, tostring(questId)))
+			end
+		end
+		if row.Stage ~= nil and (type(lines.Stages) ~= "table" or lines.Stages[row.Stage] == nil) then
+			warn(("[Quest] Lines.%s: unknown Stage %s"):format(where, tostring(row.Stage)))
+		end
+	end
+	if type(lines.Stages) == "table" then
+		for name, stage in lines.Stages do
+			check("Stages." .. tostring(name), stage)
+		end
+	end
+	for _, list in { "Rumors", "Moments" } do
+		if type(lines[list]) == "table" then
+			for index, row in lines[list] do
+				check(list .. "[" .. tostring(index) .. "]", row)
+			end
+		end
+	end
+	if type(lines.Scenes) == "table" then
+		for id, scene in lines.Scenes do
+			if type(scene) == "table" and scene.Dungeon ~= nil and DungeonDefs[scene.Dungeon] == nil then
+				warn(("[Quest] Lines.Scenes.%s: unknown Dungeon %s"):format(tostring(id), tostring(scene.Dungeon)))
+			end
+		end
+	end
+end
+
 function QuestService:Start()
+	loadReveals()
 	validateData()
+	collectAutoAccept()
+	checkLines()
+	task.defer(checkMapMarkers)
 
 	for _, instance in CollectionService:GetTagged(NPC_TAG) do
 		setupPrompt(instance, false)

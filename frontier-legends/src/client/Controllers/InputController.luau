@@ -1,10 +1,14 @@
 -- Turns PC, gamepad and touch input into named actions (docs/CONTRACTS.md, InputController).
+-- The Origin action (the hero's bloodline, the 5th button): R or 5, gamepad R3 held (a tap still locks a target).
 -- PC: LMB tap = Attack, hold = Heavy, Shift = Dodge, Q hold = Block, 1-4 = skills, C = stats panel,
 --     I = inventory, K = specialization, J = quest log, X = swap weapon, H = potion, Tab / middle mouse = target lock.
 -- Gamepad: RT attack (hold = Heavy), B dodge, LT block, X/Y/LB/RB skills, R3 target lock,
 --     D-pad up = stats panel (hold = specialization), left = inventory (hold = quest log), right = swap weapon,
---     down = potion.
+--     down = potion (hold = mount).
 -- Touch: the on-screen buttons call :Press(name) / :Release(name).
+-- Sprint (SprintController, started here): keep holding Shift after its dodge (roll-into-run), double-tap W, or hold
+-- Left Ctrl; gamepad L3 toggles; touch "SprintToggle".
+-- Roblox's shift-lock lives on Right Ctrl (Shift is Dodge, Left Ctrl is Sprint).
 --
 -- Heavy: the hold time comes from the equipped school (CombatController:GetHeavyHoldTime).
 -- Melee schools fire the Heavy as soon as the hold time is reached. Charge schools (Bow, Staff) charge instead:
@@ -17,13 +21,20 @@ local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Signal = require(Shared:WaitForChild("Util"):WaitForChild("Signal"))
+local SprintController = require(script.Parent:WaitForChild("SprintController"))
 
 local DEFAULT_HEAVY_HOLD = 0.6 -- seconds, used until CombatController answers
 local MENU_HOLD = 0.5 -- seconds a D-pad menu key must be held for its second panel
 -- D-pad keys with a tap action and a hold action.
+local ORIGIN_HOLD = 0.3 -- shorter than the menus: it is used in a fight
 local MENU_KEYS = {
 	[Enum.KeyCode.DPadUp] = { Tap = "ToggleStats", Hold = "ToggleSpecialization" },
 	[Enum.KeyCode.DPadLeft] = { Tap = "ToggleInventory", Hold = "ToggleQuestLog" },
+	-- Slice 6: tap still swaps weapons (now on release), hold opens the Party panel.
+	[Enum.KeyCode.DPadRight] = { Tap = "SwapWeapon", Hold = "ToggleParty" },
+	-- Mounts (I): the potion now fires on release. The V key is bound by MountController itself.
+	[Enum.KeyCode.DPadDown] = { Tap = "UsePotion", Hold = "ToggleMount" },
+	[Enum.KeyCode.ButtonR3] = { Tap = "TargetLock", Hold = "Origin", Time = ORIGIN_HOLD },
 }
 
 local InputController = {}
@@ -40,10 +51,14 @@ local PRESS_ACTIONS = {
 	[Enum.KeyCode.Two] = "Skill2",
 	[Enum.KeyCode.Three] = "Skill3",
 	[Enum.KeyCode.Four] = "Skill4",
+	[Enum.KeyCode.Five] = "Origin",
+	[Enum.KeyCode.R] = "Origin",
 	[Enum.KeyCode.C] = "ToggleStats",
 	[Enum.KeyCode.I] = "ToggleInventory",
 	[Enum.KeyCode.K] = "ToggleSpecialization",
 	[Enum.KeyCode.J] = "ToggleQuestLog",
+	[Enum.KeyCode.P] = "ToggleParty",
+	[Enum.KeyCode.G] = "ToggleGuild", -- Slice 8 (gamepad: the menu button only)
 	[Enum.KeyCode.X] = "SwapWeapon",
 	[Enum.KeyCode.H] = "UsePotion",
 	[Enum.KeyCode.Tab] = "TargetLock",
@@ -53,9 +68,6 @@ local PRESS_ACTIONS = {
 	[Enum.KeyCode.ButtonY] = "Skill2",
 	[Enum.KeyCode.ButtonL1] = "Skill3",
 	[Enum.KeyCode.ButtonR1] = "Skill4",
-	[Enum.KeyCode.ButtonR3] = "TargetLock",
-	[Enum.KeyCode.DPadRight] = "SwapWeapon",
-	[Enum.KeyCode.DPadDown] = "UsePotion",
 }
 
 local registry = nil
@@ -163,7 +175,7 @@ local function menuDown(keyCode: Enum.KeyCode)
 	menuConsumed = false
 	menuToken += 1
 	local token = menuToken
-	task.delay(MENU_HOLD, function()
+	task.delay(MENU_KEYS[keyCode].Time or MENU_HOLD, function()
 		if menuHeld == keyCode and token == menuToken then
 			menuConsumed = true
 			fire(MENU_KEYS[keyCode].Hold)
@@ -204,7 +216,8 @@ local function isBlockInput(input: InputObject): boolean
 	return input.KeyCode == Enum.KeyCode.Q or input.KeyCode == Enum.KeyCode.ButtonL2
 end
 
--- Shift is Dodge, so move Roblox's shift-lock toggle to Ctrl (the default PlayerModule reads this value).
+-- Shift is Dodge and Left Ctrl is Sprint, so move Roblox's shift-lock toggle to Right Ctrl (the default PlayerModule
+-- reads this value).
 local function moveShiftLockToCtrl()
 	local player = Players.LocalPlayer
 	local playerScripts = player:WaitForChild("PlayerScripts", 15)
@@ -213,7 +226,7 @@ local function moveShiftLockToCtrl()
 	local mouseLock = cameraModule and cameraModule:WaitForChild("MouseLockController", 15)
 	local boundKeys = mouseLock and mouseLock:WaitForChild("BoundKeys", 15)
 	if boundKeys and boundKeys:IsA("StringValue") then
-		boundKeys.Value = "LeftControl,RightControl"
+		boundKeys.Value = "RightControl"
 	end
 end
 
@@ -263,19 +276,25 @@ function InputController:Start()
 	if UserInputService.KeyboardEnabled then
 		task.spawn(moveShiftLockToCtrl)
 	end
+	SprintController.Start(InputController)
 end
 
--- Touch buttons: Attack (hold = Heavy / charge), Block (held), Dodge, Skill1-4, ToggleStats, ToggleInventory,
--- ToggleSpecialization, ToggleQuestLog, SwapWeapon, UsePotion, TargetLock.
+-- Touch buttons: Attack (hold = Heavy / charge), Block (held), Dodge, Skill1-4, Origin, ToggleStats, ToggleInventory,
+-- ToggleSpecialization, ToggleQuestLog, ToggleParty, ToggleGuild, SwapWeapon, UsePotion, TargetLock.
 function InputController:Press(name: string)
 	if name == "Attack" then
 		attackDown()
 	elseif name == "Block" or name == "BlockStart" then
 		blockDown()
+	elseif name == "SprintToggle" then
+		SprintController.Toggle()
 	else
 		fire(name)
 	end
 end
+
+-- For on-screen buttons that show the sprint state.
+InputController.Sprint = SprintController
 
 function InputController:Release(name: string)
 	if name == "Attack" then

@@ -57,6 +57,33 @@ function Formulas.DamageTaken(defense: number): number
 	return 100 / (100 + defense)
 end
 
+-- Armour bonuses (GDD 3.1, 7.3), for the server (CharacterService:GetStats) and the client (tooltips, stat sheet).
+-- pieces = { { Def = Armor.Items[id], Quality = item.Quality, Enhance = item.Enhance } }. Each stat of each piece is
+-- def.Stats[stat] x QualityMultiplier x (1 + EnhancePerLevel x Enhance), summed, then rounded. The result is the
+-- `gear` table of Formulas.DerivedStats (Defense, Health, Stamina, Strength, Agility, Intelligence).
+function Formulas.ArmorStats(pieces: { { Def: any, Quality: string?, Enhance: number? } }): { [string]: number }
+	local total: { [string]: number } = {}
+	for _, piece in pieces do
+		local stats = if type(piece.Def) == "table" then piece.Def.Stats else nil
+		if type(stats) == "table" then
+			local quality = Balance.QualityMultiplier[piece.Quality or "Standard"] or 1
+			local level = math.clamp(math.floor(tonumber(piece.Enhance) or 0), 0, Balance.Forge.EnhanceMax)
+			local scale = quality * (1 + Balance.EnhancePerLevel * level)
+			for stat, base in stats do
+				if type(base) == "number" then
+					total[stat] = (total[stat] or 0) + base * scale
+				end
+			end
+		end
+	end
+	for stat, value in total do
+		-- Health and Stamina are whole points; the rest keep one decimal, so every Enhance level gives something.
+		local step = if stat == "Health" or stat == "Stamina" then 1 else 0.1
+		total[stat] = math.floor(value / step + 0.5) * step
+	end
+	return total
+end
+
 -- Forge (GDD 7.2, 7.3). The client calls these to preview costs and chances; the server uses the same numbers.
 
 -- Crafted quality: (guaranteed quality, chance of one step higher).

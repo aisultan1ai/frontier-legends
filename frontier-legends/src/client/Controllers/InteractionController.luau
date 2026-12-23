@@ -1,6 +1,10 @@
 -- Proximity interactions (docs/CONTRACTS.md, Slice 2 > InteractionController).
--- Forge, Shop, Npc (quest dialog; also sends TalkTo), QuestBoard (daily quests) and Waystone (travel) prompts open a
--- UI through Opened(kind, info); walking away or dying fires Closed(). Skin prompts stay server-only.
+-- Forge, Shop, Npc (quest dialog; also sends TalkTo), QuestBoard (daily quests), Waystone (travel), DungeonEntrance
+-- (Slice 6 Ruins gate) and GuildRegistrar (Slice 8 Guild Registry desk: GuildCreate) prompts open a UI through Opened(kind, info); walking away or dying fires Closed().
+-- Skin prompts stay server-only.
+-- Two prompts are made here, on this client only (the server checks the distance itself): "Touch the stone" at the
+-- obelisk (the QuestArea part area_obelisk; kind "Awakening") and "Change your look" at a part tagged LookMirror (kind
+-- "Mirror").
 -- Gathering stays server-side: here we only hide prompts of nodes that are empty for this player
 -- (NodeState) and shorten the hold time of mining prompts by the local Miner level.
 
@@ -21,10 +25,16 @@ local player = Players.LocalPlayer
 local NODE_TAG = "ResourceNode"
 local CLOSE_MARGIN = 4 -- studs beyond Balance.Interact.Distance before an open Forge/Shop closes
 local CHECK_INTERVAL = 0.25
+local AREA_TAG = "QuestArea"
+local OBELISK_AREA = "area_obelisk"
+local MIRROR_TAG = "LookMirror"
+local OBELISK_RANGE = 16 -- studs; the server accepts 12 from the area's edge
+local MIRROR_RANGE = 10
 
 local InteractionController = {}
 
--- (kind: "Forge" | "Shop" | "Npc" | "QuestBoard" | "Waystone", info: { ShopId?, NpcId?, WaystoneId? })
+-- (kind: "Forge" | "Shop" | "Npc" | "QuestBoard" | "Waystone" | "DungeonEntrance" | "GuildRegistrar",
+--  | "Awakening" | "Mirror", info: { ShopId?, NpcId?, WaystoneId?, DungeonId?, Range? })
 InteractionController.Opened = Signal.new()
 InteractionController.Closed = Signal.new() -- ()
 
@@ -136,7 +146,85 @@ function InteractionController:_onPromptTriggered(prompt: ProximityPrompt, who: 
 	elseif kind == "Waystone" then
 		local waystoneId = promptAttribute(prompt, "WaystoneId")
 		self:_open("Waystone", { WaystoneId = if typeof(waystoneId) == "string" then waystoneId else nil }, prompt.Parent)
+	elseif kind == "DungeonEntrance" then
+		-- Slice 6: the Ruins gate (TravelService's prompt) opens the Party panel on its Enter tab.
+		local dungeonId = promptAttribute(prompt, "DungeonId")
+		self:_open("DungeonEntrance", { DungeonId = if typeof(dungeonId) == "string" then dungeonId else nil }, prompt.Parent)
+	elseif kind == "GuildRegistrar" then
+		-- Slice 8: the Guild Registry desk (GuildService's prompt) opens GuildCreate.
+		self:_open("GuildRegistrar", {}, prompt.Parent)
+	elseif kind == "Awakening" then
+		self:_open("Awakening", { Range = OBELISK_RANGE }, prompt.Parent)
+	elseif kind == "Mirror" then
+		self:_open("Mirror", { Range = MIRROR_RANGE }, prompt.Parent)
 	end
+end
+
+-- Local prompts (obelisk, mirror) ---------------------------------------------------
+
+function InteractionController:_addLocalPrompt(inst: Instance, kind: string, range: number)
+	local part = if inst:IsA("BasePart")
+		then inst
+		elseif inst:IsA("Model") then inst.PrimaryPart or inst:FindFirstChildWhichIsA("BasePart", true)
+		else nil
+	if not part or self._localPrompts[inst] then
+		return
+	end
+	local holder = Instance.new("Attachment")
+	holder.Name = kind .. "Prompt"
+	-- Three studs over the foot of the part, so a tall area still has its prompt at chest height.
+	holder.Parent = part -- first: WorldPosition means nothing without a parent
+	holder.WorldPosition = part.Position - Vector3.new(0, math.max(part.Size.Y / 2 - 3, 0), 0)
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.Name = kind
+	prompt.ActionText = if kind == "Mirror" then "Change your look" else "Touch the stone"
+	prompt.MaxActivationDistance = range
+	prompt.RequiresLineOfSight = false
+	prompt.HoldDuration = 0
+	prompt:SetAttribute("Interaction", kind)
+	prompt.Parent = holder
+	self._localPrompts[inst] = prompt
+	self:_refreshObelisk()
+end
+
+-- "Touch the stone" before the Awakening, "Awaken again" with a token or an unanswered draw, nothing otherwise.
+function InteractionController:_refreshObelisk()
+	local origin = self._state:Get("Origin")
+	local awake = typeof(origin) == "table" and origin.Id ~= nil and origin.Id ~= ""
+	local pending = typeof(origin) == "table" and typeof(origin.Pending) == "table" and #origin.Pending > 0
+	local tokens = if typeof(origin) == "table" then tonumber(origin.Tokens) or 0 else 0
+	for _, prompt in self._localPrompts do
+		if prompt.Name == "Awakening" then
+			prompt.ActionText = if awake then "Awaken again" else "Touch the stone"
+			prompt.Enabled = typeof(origin) == "table" and (not awake or pending or tokens > 0)
+		end
+	end
+end
+
+function InteractionController:_watchLocalPrompts()
+	local function watch(tag: string, add: (Instance) -> ())
+		CollectionService:GetInstanceAddedSignal(tag):Connect(add)
+		CollectionService:GetInstanceRemovedSignal(tag):Connect(function(inst)
+			local prompt = self._localPrompts[inst]
+			if prompt then
+				self._localPrompts[inst] = nil
+				if prompt.Parent then
+					prompt.Parent:Destroy()
+				end
+			end
+		end)
+		for _, inst in CollectionService:GetTagged(tag) do
+			add(inst)
+		end
+	end
+	watch(AREA_TAG, function(inst)
+		if inst:GetAttribute("AreaId") == OBELISK_AREA then
+			self:_addLocalPrompt(inst, "Awakening", OBELISK_RANGE)
+		end
+	end)
+	watch(MIRROR_TAG, function(inst)
+		self:_addLocalPrompt(inst, "Mirror", MIRROR_RANGE)
+	end)
 end
 
 function InteractionController:_checkDistance()
@@ -149,7 +237,8 @@ function InteractionController:_checkDistance()
 		self:Close()
 		return
 	end
-	if (root.Position - position).Magnitude > Balance.Interact.Distance + CLOSE_MARGIN then
+	local range = if openInfo and openInfo.Range then openInfo.Range else Balance.Interact.Distance
+	if (root.Position - position).Magnitude > range + CLOSE_MARGIN then
 		self:Close()
 	end
 end
@@ -249,6 +338,7 @@ end
 function InteractionController:Init(registry)
 	self._state = registry.StateController
 	self._nodeConnections = {}
+	self._localPrompts = {} :: { [Instance]: ProximityPrompt }
 end
 
 function InteractionController:Start()
@@ -275,7 +365,11 @@ function InteractionController:Start()
 		if key == "*" or key == "Professions" then
 			self:_applyAllNodes()
 		end
+		if key == "*" or key == "Origin" then
+			self:_refreshObelisk()
+		end
 	end)
+	self:_watchLocalPrompts()
 
 	-- Close on death, respawn and distance.
 	local function bindCharacter(character: Model)

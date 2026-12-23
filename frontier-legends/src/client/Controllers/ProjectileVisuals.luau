@@ -24,7 +24,11 @@ export type Style = {
 	Ball: boolean?,
 	Size: Vector3,
 	Color: Color3,
+	Wedge: boolean?, -- a wedge with its sharp edge forward
+	Solid: boolean?, -- plain material instead of Neon (dark bodies)
 	Trail: number?, -- trail width (studs)
+	TrailTime: number?, -- seconds the trail lasts (default 0.18)
+	Glow: Color3?, -- colour of the trail, the light and the impact flash (default Color)
 	Fire: boolean?, -- ember particles
 	Light: number?, -- PointLight range
 	Flicker: boolean?,
@@ -42,6 +46,29 @@ local STYLES: { [string]: Style } = {
 	Lightning = { Ball = true, Size = Vector3.one * 0.9, Color = Color3.fromRGB(196, 222, 255), Trail = 0.4, Light = 10, Flicker = true },
 	-- Monster projectiles
 	Web = { Ball = true, Size = Vector3.one * 1.1, Color = Color3.fromRGB(214, 214, 205), Trail = 0.5 },
+	-- Thorn Spit (blight thornling): a dark, sharp thorn; the short sickly-green trail and faint light keep it readable
+	-- in the dark forest.
+	Thorn = {
+		Wedge = true,
+		Solid = true,
+		Size = Vector3.new(0.34, 0.5, 2.4),
+		Color = Color3.fromRGB(44, 34, 32),
+		Glow = Color3.fromRGB(158, 200, 62),
+		Trail = 0.34,
+		TrailTime = 0.09,
+		Light = 6,
+	},
+	-- Bramble Snare (Rootborn): a thick green thorn with a leafy trail; the roots at the target are OriginFx.
+	Bramble = {
+		Wedge = true,
+		Solid = true,
+		Size = Vector3.new(0.42, 0.6, 2.6),
+		Color = Color3.fromRGB(58, 74, 44),
+		Glow = Color3.fromRGB(104, 190, 116),
+		Trail = 0.45,
+		TrailTime = 0.2,
+		Light = 7,
+	},
 }
 local DEFAULT_STYLE: Style = STYLES.Arrow
 
@@ -114,17 +141,18 @@ end
 
 local function makeBody(kind: string): BasePart
 	local style = ProjectileVisuals.style(kind)
-	local part = Instance.new("Part")
+	local glow = style.Glow or style.Color
+	local part: BasePart = if style.Wedge then Instance.new("WedgePart") else Instance.new("Part")
 	part.Name = "Projectile_" .. kind
 	part.Anchored = true
 	part.CanCollide = false
 	part.CanQuery = false
 	part.CanTouch = false
 	part.CastShadow = false
-	part.Material = Enum.Material.Neon
+	part.Material = if style.Solid then Enum.Material.SmoothPlastic else Enum.Material.Neon
 	part.Color = style.Color
 	part.Size = style.Size
-	if style.Ball then
+	if style.Ball and part:IsA("Part") then
 		part.Shape = Enum.PartType.Ball
 	end
 	if style.Trail then
@@ -138,10 +166,10 @@ local function makeBody(kind: string): BasePart
 		local trail = Instance.new("Trail")
 		trail.Attachment0 = a0
 		trail.Attachment1 = a1
-		trail.Lifetime = 0.18
+		trail.Lifetime = style.TrailTime or 0.18
 		trail.LightEmission = 0.6
 		trail.FaceCamera = true
-		trail.Color = ColorSequence.new(style.Color)
+		trail.Color = ColorSequence.new(glow)
 		trail.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.2), NumberSequenceKeypoint.new(1, 1) })
 		trail.WidthScale = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(1, 0.2) })
 		trail.Parent = part
@@ -160,7 +188,7 @@ local function makeBody(kind: string): BasePart
 	end
 	if style.Light then
 		local light = Instance.new("PointLight")
-		light.Color = style.Color
+		light.Color = glow
 		light.Range = style.Light
 		light.Brightness = 1.2
 		light.Parent = part
@@ -225,9 +253,7 @@ local function stop(record: Record, position: Vector3?)
 	end
 	part.Transparency = 1
 	for _, child in part:GetDescendants() do
-		if child:IsA("ParticleEmitter") then
-			child.Enabled = false
-		elseif child:IsA("PointLight") then
+		if child:IsA("ParticleEmitter") or child:IsA("PointLight") then
 			child.Enabled = false
 		end
 	end
@@ -298,7 +324,7 @@ function ProjectileVisuals.impact(kind: string?, position: Vector3)
 	flash.CastShadow = false
 	flash.Material = Enum.Material.Neon
 	flash.Shape = Enum.PartType.Ball
-	flash.Color = style.Color
+	flash.Color = style.Glow or style.Color
 	flash.Size = Vector3.one * 0.6
 	flash.Transparency = 0.2
 	flash.CFrame = CFrame.new(position)

@@ -1,6 +1,9 @@
 -- Specialization panel (GDD 3.3, 4.1-4.4, 4.6): the four weapon schools with their mastery level and XP bar,
 -- the selected school's four skills (unlock level and a short description built from Data/Skills) and its passive,
--- plus the synergy note. Opened with K, D-pad up held, or the HUD button; one menu at a time (UIController).
+-- plus a fifth entry, Synergies (GDD 4.6): the six school pairs with both schools' mastery, what they do, and the one
+-- active choice. Tapping an unlocked one sends SetSynergy, tapping the active one turns it off; the server answers with
+-- Notify "Synergy" (UIController -> :SynergyResult) and a refusal shows its reason in the line on top.
+-- Opened with K, D-pad up held, or the HUD button; one menu at a time (UIController).
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -9,15 +12,28 @@ local Data = Shared:WaitForChild("Data")
 local Balance = require(Data:WaitForChild("Balance"))
 local Skills = require(Data:WaitForChild("Skills"))
 local Weapons = require(Data:WaitForChild("Weapons"))
+local Net = require(Shared:WaitForChild("Net"))
 local Theme = require(script.Parent:WaitForChild("Theme"))
 local Widgets = require(script.Parent:WaitForChild("Widgets"))
+local SynergyBadge = require(script.Parent:WaitForChild("SynergyBadge"))
 
 local SCHOOL_W = 200
-local SCHOOL_H = 56
+local SCHOOL_H = 48 -- four schools and Synergies: 5 x 48 + 4 x 2 = 248, the body's height
+local SCHOOL_GAP = 2
 local DETAIL_X = SCHOOL_W + 12
 local DETAIL_W = 676 - DETAIL_X
 local INFO_H = 26
-local SYNERGY_TEXT = "Synergies unlock at Mastery 10 in two schools (coming soon)."
+local SYNERGIES = "Synergies" -- self.Selected for the synergy page (not a school key)
+local SYNERGY_ROW_H = 68
+local SYNERGY_INFO = "One active, works with any weapon. Tap again to turn off."
+local ANSWER_TIMEOUT = 3 -- seconds a choice waits for the server before the row works again
+local REASON_TIME = 4
+local REASONS = {
+	InCombat = "Not during combat. Step away for a moment first.",
+	Locked = "Both schools need Mastery 10 first.",
+	NoProfile = "Still loading your progress. Try again shortly.",
+	Unknown = "This synergy isn't available yet.",
+}
 
 local SpecializationPanel = {}
 SpecializationPanel.__index = SpecializationPanel
@@ -137,7 +153,8 @@ function SpecializationPanel.new(gui: ScreenGui, registry)
 	self:_buildBody()
 
 	self.State.Changed:Connect(function(key)
-		if self.IsOpen and (key == "*" or key == "Mastery" or key == "Loadout" or key == "Inventory") then
+		local shown = key == "*" or key == "Mastery" or key == "Loadout" or key == "Inventory" or key == "Synergy"
+		if self.IsOpen and shown then
 			self:Refresh()
 		end
 	end)
@@ -164,7 +181,7 @@ function SpecializationPanel:_buildBody()
 		Parent = body,
 	})
 	Theme.create("UIListLayout", {
-		Padding = UDim.new(0, 4),
+		Padding = UDim.new(0, SCHOOL_GAP),
 		SortOrder = Enum.SortOrder.LayoutOrder,
 		Parent = column,
 	})
@@ -194,7 +211,7 @@ function SpecializationPanel:_buildBody()
 		})
 		Theme.label({
 			Name = "Name",
-			Position = UDim2.fromOffset(10, 6),
+			Position = UDim2.fromOffset(10, 5),
 			Size = UDim2.new(1, -70, 0, 24),
 			Font = Theme.Font.Bold,
 			TextSize = Theme.TextSize.Body,
@@ -206,7 +223,7 @@ function SpecializationPanel:_buildBody()
 		local level = Theme.label({
 			Name = "Level",
 			AnchorPoint = Vector2.new(1, 0),
-			Position = UDim2.new(1, -10, 0, 4),
+			Position = UDim2.new(1, -10, 0, 3),
 			Size = UDim2.fromOffset(56, 28),
 			Font = Theme.Font.Bold,
 			TextSize = Theme.TextSize.Number,
@@ -216,7 +233,7 @@ function SpecializationPanel:_buildBody()
 		})
 		local track = Theme.create("Frame", {
 			Name = "XP",
-			Position = UDim2.fromOffset(10, 40),
+			Position = UDim2.fromOffset(10, 35),
 			Size = UDim2.new(1, -20, 0, 5),
 			BackgroundColor3 = Theme.Color.Track,
 			BackgroundTransparency = 0.1,
@@ -236,6 +253,8 @@ function SpecializationPanel:_buildBody()
 		end)
 		self.SchoolButtons[school] = { Button = button, Stroke = stroke, Equipped = equipped, Level = level, Fill = fill }
 	end
+
+	self:_buildSynergyButton(column, #Weapons.SchoolOrder + 1)
 
 	local details = Theme.create("Frame", {
 		Name = "Details",
@@ -257,6 +276,188 @@ function SpecializationPanel:_buildBody()
 		Position = UDim2.fromOffset(0, INFO_H + 4),
 		Size = UDim2.fromOffset(DETAIL_W, 248 - INFO_H - 4),
 	})
+	self:_buildSynergyList(details)
+end
+
+-- Synergies ----------------------------------------------------------------------------
+
+-- The fifth entry of the left column: "Synergies" and the active one's name.
+function SpecializationPanel:_buildSynergyButton(column: Instance, order: number)
+	local button = Theme.create("TextButton", {
+		Name = SYNERGIES,
+		Size = UDim2.fromOffset(SCHOOL_W, SCHOOL_H),
+		BackgroundColor3 = Theme.Color.PanelRaised,
+		BackgroundTransparency = 0.55,
+		BorderSizePixel = 0,
+		AutoButtonColor = false,
+		Text = "",
+		LayoutOrder = order,
+		Parent = column,
+	})
+	local stroke = Theme.stroke(button, Theme.Color.Emerald, 1, 1)
+	Theme.label({
+		Name = "Name",
+		Position = UDim2.fromOffset(10, 4),
+		Size = UDim2.new(1, -20, 0, 22),
+		Font = Theme.Font.Bold,
+		TextSize = Theme.TextSize.Body,
+		TextColor3 = Theme.Color.Gold,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		Text = SYNERGIES,
+		Parent = button,
+	})
+	local active = Theme.label({
+		Name = "Active",
+		Position = UDim2.fromOffset(10, 26),
+		Size = UDim2.new(1, -20, 0, 17),
+		TextSize = Theme.TextSize.Small,
+		TextColor3 = Theme.Color.TextDim,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		TextTruncate = Enum.TextTruncate.AtEnd,
+		Parent = button,
+	})
+	button.Activated:Connect(function()
+		self.Selected = SYNERGIES
+		self:Refresh()
+	end)
+	self.SynergyButton = { Button = button, Stroke = stroke, Active = active }
+end
+
+-- Six fixed rows, updated in place (so a choice never resets the scroll position):
+--   Duelist                                  Select
+--   Sword & Shield 10/10  +  Dual Daggers 7/10
+--   A parry or perfect dodge makes your next hit critical.
+function SpecializationPanel:_buildSynergyList(details: Instance)
+	self.SynergyRows = {}
+	self.SynergyList = Widgets.list({
+		Parent = details,
+		Name = "SynergyList",
+		Position = UDim2.fromOffset(0, INFO_H + 4),
+		Size = UDim2.fromOffset(DETAIL_W, 248 - INFO_H - 4),
+	})
+	self.SynergyList.Visible = false
+	for order, id in (Skills :: any).SynergyOrder or {} do
+		local def = (Skills :: any).Synergies[id]
+		local button = Theme.create("TextButton", {
+			Name = id,
+			Size = UDim2.new(1, 0, 0, SYNERGY_ROW_H),
+			BackgroundColor3 = Theme.Color.PanelRaised,
+			BackgroundTransparency = 0.55,
+			BorderSizePixel = 0,
+			AutoButtonColor = false,
+			Text = "",
+			LayoutOrder = order,
+			Parent = self.SynergyList,
+		})
+		local stroke = Theme.stroke(button, Theme.Color.Emerald, 1, 1)
+		local title = Theme.label({
+			Name = "Title",
+			Position = UDim2.fromOffset(10, 4),
+			Size = UDim2.new(1, -110, 0, 22),
+			Font = Theme.Font.Bold,
+			TextSize = Theme.TextSize.Body,
+			TextXAlignment = Enum.TextXAlignment.Left,
+			TextTruncate = Enum.TextTruncate.AtEnd,
+			Text = def.Name,
+			Parent = button,
+		})
+		local right = Theme.label({
+			Name = "State",
+			AnchorPoint = Vector2.new(1, 0),
+			Position = UDim2.new(1, -10, 0, 4),
+			Size = UDim2.fromOffset(90, 22),
+			Font = Theme.Font.Bold,
+			TextSize = Theme.TextSize.Caption,
+			TextXAlignment = Enum.TextXAlignment.Right,
+			Parent = button,
+		})
+		local schools = Theme.label({
+			Name = "Schools",
+			Position = UDim2.fromOffset(10, 26),
+			Size = UDim2.new(1, -20, 0, 18),
+			TextSize = Theme.TextSize.Small,
+			TextXAlignment = Enum.TextXAlignment.Left,
+			TextTruncate = Enum.TextTruncate.AtEnd,
+			RichText = true,
+			Parent = button,
+		})
+		Theme.label({
+			Name = "Text",
+			Position = UDim2.fromOffset(10, 45),
+			Size = UDim2.new(1, -20, 0, 18),
+			TextSize = Theme.TextSize.Small,
+			TextColor3 = Theme.Color.Text,
+			TextXAlignment = Enum.TextXAlignment.Left,
+			TextTruncate = Enum.TextTruncate.AtEnd,
+			Text = def.Text or "",
+			Parent = button,
+		})
+		button.Activated:Connect(function()
+			self:_chooseSynergy(id)
+		end)
+		self.SynergyRows[id] = { Button = button, Stroke = stroke, Title = title, Right = right, Schools = schools }
+	end
+end
+
+-- The line above the list: a refusal for REASON_TIME seconds, else the standing explanation.
+function SpecializationPanel:_showReason(text: string)
+	self._reason = text
+	self._reasonToken = (self._reasonToken or 0) + 1
+	local token = self._reasonToken
+	self:Refresh()
+	task.delay(REASON_TIME, function()
+		if self._reasonToken == token then
+			self._reason = nil
+			if self.IsOpen then
+				self:Refresh()
+			end
+		end
+	end)
+end
+
+function SpecializationPanel:_chooseSynergy(id: string)
+	if self._pending then
+		return -- one question at a time; the remote is rate limited
+	end
+	local def = (Skills :: any).Synergies[id]
+	if not SynergyBadge.isUnlocked(self.State, def) then
+		self:_showReason(string.format("%s needs Mastery %d in both schools.", def.Name, def.Mastery or 10))
+		return
+	end
+	local active = SynergyBadge.active(self.State)
+	-- pcall: Net asserts on a remote it does not know (an older server).
+	if not pcall(Net.send, "SetSynergy", if active == id then "" else id) then
+		self:_showReason(REASONS.Unknown)
+		return
+	end
+	self._pending = id
+	self._reason = nil
+	self._pendingToken = (self._pendingToken or 0) + 1
+	local token = self._pendingToken
+	task.delay(ANSWER_TIMEOUT, function()
+		if self._pending and self._pendingToken == token then
+			self._pending = nil
+			if self.IsOpen then
+				self:_showReason("No answer from the server. Try again.")
+			end
+		end
+	end)
+	self:Refresh()
+end
+
+-- Notify("Synergy", { Id, Ok, Reason }). Returns a refusal text the caller should show when this panel is closed.
+function SpecializationPanel:SynergyResult(payload: { [string]: any }): string?
+	self._pending = nil
+	local text = if payload.Ok == true then nil else (REASONS[payload.Reason] or REASONS.Unknown)
+	if not self.IsOpen then
+		return text
+	end
+	if text then
+		self:_showReason(text)
+	else
+		self:Refresh()
+	end
+	return nil
 end
 
 -- Refresh ------------------------------------------------------------------------------
@@ -273,10 +474,60 @@ local function escape(text: string): string
 	return escaped
 end
 
+function SpecializationPanel:_refreshSynergies(shown: boolean)
+	local activeId, activeDef = SynergyBadge.active(self.State)
+	local entry = self.SynergyButton
+	entry.Active.Text = if activeDef then "Active: " .. activeDef.Name else "None active"
+	entry.Active.TextColor3 = if activeDef then Theme.Color.Emerald else Theme.Color.TextDim
+	entry.Stroke.Transparency = if shown then 0 else 1
+	entry.Button.BackgroundTransparency = if shown then 0.2 else 0.55
+	self.SynergyList.Visible = shown
+	self.List.Visible = not shown
+	if not shown then
+		return
+	end
+	self.InfoLabel.Text = if self._reason
+		then string.format('<font size="15" color="%s">%s</font>', hex(Theme.Color.Gold), escape(self._reason))
+		else string.format('<font size="15" color="%s">%s</font>', hex(Theme.Color.TextDim), SYNERGY_INFO)
+	for id, row in self.SynergyRows do
+		local def = (Skills :: any).Synergies[id]
+		local need = def.Mastery or 10
+		local unlocked = SynergyBadge.isUnlocked(self.State, def)
+		local active = id == activeId
+		local parts = {}
+		for _, school in def.Schools do
+			local level = self:_mastery(school)
+			local color = if level >= need then Theme.Color.Emerald else Theme.Color.TextDim
+			local name = Weapons.Schools[school] and Weapons.Schools[school].Name or school
+			table.insert(
+				parts,
+				string.format('<font color="%s">%s %d/%d</font>', hex(color), escape(name), math.min(level, need), need)
+			)
+		end
+		row.Schools.Text = table.concat(parts, "  +  ")
+		row.Title.TextColor3 = if active
+			then Theme.Color.Gold
+			elseif unlocked then Theme.Color.Text
+			else Theme.Color.TextDim
+		row.Right.Text = if self._pending == id
+			then "..."
+			elseif active then "Active"
+			elseif unlocked then "Select"
+			else "Locked"
+		row.Right.TextColor3 = if active
+			then Theme.Color.Emerald
+			elseif unlocked then Theme.Color.Gold
+			else Theme.Color.GoldDim
+		row.Stroke.Transparency = if active then 0 else 1
+		row.Button.BackgroundTransparency = if active then 0.2 else 0.55
+	end
+end
+
 function SpecializationPanel:Refresh()
 	local equippedSchool = self.Combat:GetSchool()
 	local selected = self.Selected or equippedSchool
-	if not Weapons.Schools[selected] then
+	local synergies = selected == SYNERGIES
+	if not synergies and not Weapons.Schools[selected] then
 		selected = Weapons.SchoolOrder[1]
 	end
 	self.Selected = selected
@@ -291,6 +542,10 @@ function SpecializationPanel:Refresh()
 		local active = school == selected
 		entry.Stroke.Transparency = if active then 0 else 1
 		entry.Button.BackgroundTransparency = if active then 0.2 else 0.55
+	end
+	self:_refreshSynergies(synergies)
+	if synergies then
+		return self.SynergyButton.Button
 	end
 
 	local level, xp = self:_mastery(selected)
@@ -338,18 +593,6 @@ function SpecializationPanel:Refresh()
 			RightColor = if unlocked then Theme.Color.Emerald else Theme.Color.GoldDim,
 		})
 	end
-	order += 1
-	local synergy = Theme.label({
-		Name = "Synergy",
-		Size = UDim2.new(1, 0, 0, 48),
-		TextColor3 = Theme.Color.TextDim,
-		TextXAlignment = Enum.TextXAlignment.Left,
-		TextWrapped = true,
-		Text = SYNERGY_TEXT,
-		LayoutOrder = order,
-		Parent = self.List,
-	})
-	Theme.padding(synergy, 10, 10, 0, 0)
 	return self.SchoolButtons[selected].Button or first
 end
 

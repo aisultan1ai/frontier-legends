@@ -36,6 +36,7 @@ local GatheringService = {}
 
 local Inventory: any = nil
 local Profession: any = nil
+local Origin: any = nil
 
 local rng = Random.new()
 local nodes: { [string]: Node } = {}
@@ -45,6 +46,19 @@ local playerNodes: { [Player]: { [string]: NodeState } } = {}
 local lastHit: { [Player]: number } = {}
 
 -- Helpers ---------------------------------------------------------------------
+
+-- The hero origin's passive (Data/Origins Passive) when it is of `kind`, else nil (OriginService may be absent).
+local function originPassive(player: Player, kind: string): any
+	if Origin == nil or type(Origin.GetOrigin) ~= "function" then
+		return nil
+	end
+	local ok, _, def = pcall(Origin.GetOrigin, Origin, player)
+	local passive = if ok and type(def) == "table" then def.Passive else nil
+	if type(passive) == "table" and passive.Kind == kind then
+		return passive
+	end
+	return nil
+end
 
 local function message(player: Player, text: string)
 	Net.fire("Notify", player, "Message", { Text = text })
@@ -144,7 +158,11 @@ local function onGather(player: Player, nodeId: string)
 		return -- the prompt cannot fire from this far; ignore quietly
 	end
 	local now = os.clock()
-	if now - (lastHit[player] or -math.huge) < Balance.Gathering.HitInterval then
+	-- Rootborn (origin GatherSpeed): gathering is Value faster. The client shortens its prompt hold the same way.
+	local fast = originPassive(player, "GatherSpeed")
+	local cut = if fast then math.clamp(tonumber(fast.Value) or 0, 0, 0.5) else 0
+	local interval = Balance.Gathering.HitInterval * (1 - cut)
+	if now - (lastHit[player] or -math.huge) < interval then
 		return
 	end
 
@@ -169,6 +187,12 @@ local function onGather(player: Player, nodeId: string)
 	local count = 1
 	if profession == "Miner" and rng:NextNumber() < Balance.Gathering.MinerDoublePerLevel * level then
 		count = 2
+	end
+	-- Starwoven (origin BonusCommonDrop): a chance of the yield again, Common resources only.
+	local bonus = originPassive(player, "BonusCommonDrop")
+	local def = Items[node.ResourceId]
+	if bonus and def and def.Rarity == "Common" and rng:NextNumber() < (tonumber(bonus.Value) or 0) then
+		count *= 2
 	end
 	lastHit[player] = now
 	if not Inventory:AddStack(player, node.ResourceId, count) then
@@ -274,6 +298,7 @@ end
 function GatheringService:Init(registry: { [string]: any })
 	Inventory = registry.InventoryService
 	Profession = registry.ProfessionService
+	Origin = registry.OriginService
 end
 
 function GatheringService:Start()

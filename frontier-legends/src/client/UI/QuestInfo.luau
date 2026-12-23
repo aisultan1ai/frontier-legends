@@ -3,6 +3,10 @@
 -- Availability mirrors QuestService's checks so the UI only offers what the server should accept:
 -- level, Requires, not active, not completed (unless Repeatable), the MaxActive limit for non-Main quests,
 -- and for Daily quests: in today's Offered list and not done today.
+-- Hidden quests (E's rule, Slice 7): a Hidden quest with no Requires (or an empty list) starts a hidden chain and is
+-- never offered: no "!" over its Giver and no Accept. The server starts it on Talk when the reveal rules are met; the
+-- UI shows it only while active (log, tracker, dialog progress, "?" when ready) or once completed. A Hidden quest with
+-- Requires is offered like any other once they are done.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -14,14 +18,18 @@ local Weapons = require(Data:WaitForChild("Weapons"))
 local Monsters = require(Data:WaitForChild("Monsters"))
 local Npcs = require(Data:WaitForChild("Npcs"))
 local Waystones = require(Data:WaitForChild("Waystones"))
+local Dungeons = require(Data:WaitForChild("Dungeons"))
 local Signal = require(Shared:WaitForChild("Util"):WaitForChild("Signal"))
+local Places = require(Data:WaitForChild("Places"))
+local ZoneInfo = require(script.Parent:WaitForChild("ZoneInfo"))
 
 local QuestInfo = {}
 
 QuestInfo.Loaded = Signal.new() -- fired when Data/Quests is (re)loaded
 QuestInfo.BOARD = "board" -- Giver of Daily quests
 
-local TYPE_ORDER = { Main = 1, School = 2, Profession = 3, Side = 4, Daily = 5 }
+local TYPE_ORDER = { Main = 1, School = 2, Profession = 3, Side = 4, Hidden = 4, Daily = 5 }
+QuestInfo.HIDDEN_COLOR = Color3.fromRGB(130, 220, 120) -- Hidden quests in the log and tracker (leaf green)
 
 local quests: { [string]: any } = {}
 local loaded = false
@@ -208,6 +216,13 @@ local function activeNonMainCount(data: any): number
 	return count
 end
 
+-- The first step of a hidden chain: Type "Hidden" with no Requires. Never offered (see the header).
+function QuestInfo.isHiddenStart(def: any): boolean
+	return typeof(def) == "table"
+		and def.Type == "Hidden"
+		and (typeof(def.Requires) ~= "table" or next(def.Requires) == nil)
+end
+
 -- Whether the player can accept a quest now, and why not.
 function QuestInfo.canAccept(data: any, id: string): (boolean, string?)
 	local def = QuestInfo.get(id)
@@ -216,6 +231,9 @@ function QuestInfo.canAccept(data: any, id: string): (boolean, string?)
 	end
 	if QuestInfo.isActive(data, id) then
 		return false, "Already active"
+	end
+	if QuestInfo.isHiddenStart(def) then
+		return false, "Hidden"
 	end
 	if def.Type == "Daily" then
 		local offered, done = QuestInfo.dailyOffered(data)
@@ -277,6 +295,11 @@ local function areaName(id: any): string
 	return text
 end
 
+local function dungeonName(id: any): string
+	local def = if typeof(id) == "string" then (Dungeons :: any)[id] else nil
+	return if typeof(def) == "table" and def.Name then def.Name else tostring(id)
+end
+
 local function waystoneName(id: any): string
 	local def = if typeof(id) == "string" then (Waystones :: any)[id] else nil
 	return if typeof(def) == "table" and def.Name then def.Name else tostring(id)
@@ -309,6 +332,10 @@ function QuestInfo.objectiveText(objective: any): string
 		return "Reach " .. areaName(objective.Area)
 	elseif kind == "Travel" then
 		return "Travel to " .. waystoneName(objective.Waystone)
+	elseif kind == "DungeonClear" then
+		-- Counted like Kill (Progress from the server, counted in the dungeon place when the chest opens); with
+		-- Count 1 objectiveLine shows no "0/1", only the done tick.
+		return "Clear the " .. dungeonName(objective.Dungeon)
 	elseif kind == "Mastery" then
 		local school = Weapons.Schools[objective.School]
 		return string.format("Reach %s Mastery %d", if school then school.Name else tostring(objective.School), objective.Level or 1)
@@ -485,6 +512,87 @@ function QuestInfo.npcStatus(data: any, npcId: string): string?
 		return "Progress"
 	end
 	return nil
+end
+
+-- Places (Slice 9, zones behind portals) -------------------------------------------------------------------------
+-- Npcs[id].Place and Waystones[id].Place (missing = Greenhaven), Quests.Areas[areaId], the dungeon's Place for
+-- DungeonClear, and Monsters[id].Place when the data gains it. Unknown = nil (no hint).
+
+function QuestInfo.npcPlace(npcId: any): string
+	if npcId == QuestInfo.BOARD then
+		return ZoneInfo.HUB
+	end
+	return ZoneInfo.placeOf(if typeof(npcId) == "string" then (Npcs :: any)[npcId] else nil)
+end
+
+function QuestInfo.objectivePlace(objective: any): string?
+	if typeof(objective) ~= "table" then
+		return nil
+	end
+	local kind = objective.Kind
+	if kind == "Talk" then
+		return QuestInfo.npcPlace(objective.Npc)
+	elseif kind == "Reach" then
+		local areas = quests.Areas
+		local place = if typeof(areas) == "table" then areas[objective.Area] else nil
+		return if typeof(place) == "string" then place else nil
+	elseif kind == "Travel" then
+		local def = if typeof(objective.Waystone) == "string" then (Waystones :: any)[objective.Waystone] else nil
+		return if typeof(def) == "table" then ZoneInfo.placeOf(def) else nil
+	elseif kind == "DungeonClear" then
+		return if typeof(objective.Dungeon) == "string" then Places.ForDungeon(objective.Dungeon) else nil
+	elseif kind == "Kill" or kind == "Skin" then
+		local def = if typeof(objective.Target) == "string" then (Monsters :: any)[objective.Target] else nil
+		return if typeof(def) == "table" and typeof(def.Place) == "string" then def.Place else nil
+	end
+	return nil
+end
+
+-- Where the quest's next step happens: the turn-in NPC's Place when it is ready, else the Place of the first
+-- unfinished objective (nil when that one has no known Place).
+function QuestInfo.nextPlace(data: any, id: string): string?
+	local def = QuestInfo.get(id)
+	if not def then
+		return nil
+	end
+	if QuestInfo.isReady(data, id) then
+		return QuestInfo.npcPlace(QuestInfo.turnInNpc(def))
+	end
+	for index, objective in def.Objectives do
+		local current, needed = QuestInfo.progress(data, id, index)
+		if current < needed then
+			return QuestInfo.objectivePlace(objective)
+		end
+	end
+	return nil
+end
+
+-- "Whispering Forest - East gate" when the quest's next step is in another Place, else nil.
+function QuestInfo.routeHint(data: any, id: string): string?
+	return ZoneInfo.route(QuestInfo.nextPlace(data, id))
+end
+
+local STATUS_RANK = { Ready = 3, Available = 2, Progress = 1 }
+
+-- The strongest marker status of quest work per Place ({ [placeKey] = "Ready" | "Available" | "Progress" }): NPC
+-- statuses by their Place, plus "Progress" where an active quest's next step is. For the portal markers.
+function QuestInfo.placeStatus(data: any): { [string]: string }
+	local result: { [string]: string } = {}
+	local function merge(place: string?, status: string?)
+		if place and status and (STATUS_RANK[status] or 0) > (STATUS_RANK[result[place]] or 0) then
+			result[place] = status
+		end
+	end
+	for npcId, def in Npcs :: any do
+		if typeof(npcId) == "string" and typeof(def) == "table" then
+			merge(QuestInfo.npcPlace(npcId), QuestInfo.npcStatus(data, npcId))
+		end
+	end
+	merge(ZoneInfo.HUB, QuestInfo.npcStatus(data, QuestInfo.BOARD))
+	for _, id in QuestInfo.activeIds(data) do
+		merge(QuestInfo.nextPlace(data, id), "Progress")
+	end
+	return result
 end
 
 return QuestInfo

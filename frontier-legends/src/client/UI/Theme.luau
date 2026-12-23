@@ -37,11 +37,54 @@ Theme.Font = {
 	Bold = Enum.Font.GothamBold,
 }
 
--- The UI is designed on this canvas; UIController scales it with a UIScale (about 0.8-1.5).
--- On a landscape phone the scale is ~0.9-1.0, so Caption stays >= 14 pt and Number >= 18 pt.
+-- The UI is laid out in design units and scaled by one UIScale (UIController, Theme.computeScale).
+-- DesignSize is the smallest canvas: every menu panel (700 x 316) fits it, so the scale never makes the canvas
+-- smaller than this. On phones the scale is exactly that fit (~0.9-1.1 on a landscape phone), so the phone canvas is
+-- always about 720 x 330 and every touch size below is a fixed share of the screen. Touch sizes assume the lowest
+-- phone scale ~0.92: 48 units -> 44 pt.
+-- DesktopSize is the mouse/gamepad reference: a window of this size shows the UI at scale 1, smaller windows
+-- shrink it, bigger ones grow it up to MaxScale (950 x 500 -> ~0.9, 1280 x 720 -> ~1.2, 1920 x 1080 -> 1.4).
 Theme.DesignSize = Vector2.new(720, 330)
+Theme.DesktopSize = Vector2.new(1060, 540)
+Theme.MinScale = 0.6
+Theme.MaxScale = 1.4
+
+-- HUD layout shared by the HUD, the toasts, the quest tracker and the panel placement (design units).
+-- Mouse/gamepad values; Theme.useTouchLayout() (UIController, before anything is built) swaps in the phone card.
+Theme.Layout = {
+	Margin = 8,
+	CardW = 232, -- player card, top-left
+	CardH = 84,
+	MenuButton = 40, -- C/I/K/J buttons, mouse/gamepad (one column under the card)
+	MenuButtonTouch = 48, -- touch: one row of four under the card (>= 44 pt at a phone's lowest scale)
+	MenuGap = 6,
+	SkillSlot = 46, -- mouse/gamepad skill bar and potion slot
+}
+
+-- Phone card: 184 x 60 of the 720 x 330 canvas (about 25% x 18% of the screen).
+Theme.TouchLayout = {
+	CardW = 184,
+	CardH = 60,
+}
+
+function Theme.useTouchLayout()
+	for key, value in Theme.TouchLayout do
+		Theme.Layout[key] = value
+	end
+end
+
+-- Card right / bottom edges, plus the gap the other HUD pieces keep from it.
+function Theme.cardRight(): number
+	return Theme.Layout.Margin + Theme.Layout.CardW
+end
+
+function Theme.cardBottom(): number
+	return Theme.Layout.Margin + Theme.Layout.CardH
+end
 
 Theme.TextSize = {
+	Tiny = 11,
+	Small = 13,
 	Caption = 16,
 	Body = 17,
 	Number = 20,
@@ -49,6 +92,49 @@ Theme.TextSize = {
 	Title = 28,
 	Huge = 38,
 }
+
+-- One scale for the whole UI. viewport: the camera's viewport in pixels; area: the ScreenGui's safe area in pixels
+-- (viewport minus the top bar and notches).
+function Theme.computeScale(viewport: Vector2, area: Vector2, touch: boolean): number
+	-- The panels' canvas must fit the safe area.
+	local fit = math.min(area.X / Theme.DesignSize.X, area.Y / Theme.DesignSize.Y)
+	local target = fit
+	if not touch then
+		target = math.min(fit, viewport.X / Theme.DesktopSize.X, viewport.Y / Theme.DesktopSize.Y)
+	end
+	return math.clamp(target, Theme.MinScale, Theme.MaxScale)
+end
+
+-- Canvas size in design units (the ScreenGui's size divided by its UIScale).
+function Theme.canvasSize(gui: Instance): Vector2
+	local uiScale = gui:FindFirstChildOfClass("UIScale")
+	local scale = if uiScale then math.max(uiScale.Scale, 0.01) else 1
+	return (gui :: any).AbsoluteSize / scale
+end
+
+-- Where a centred menu panel of `size` (design units) goes so it does not cover the player card: centred if it
+-- clears the card, else nudged down, else nudged right. Returns the position (AnchorPoint 0.5, 0.5) and whether
+-- the card is still covered (small canvases such as phones; the HUD then hides the card while the panel is open).
+function Theme.placeWindow(gui: Instance, size: Vector2): (UDim2, boolean)
+	local canvas = Theme.canvasSize(gui)
+	local gap = Theme.Layout.Margin
+	local clearX = Theme.cardRight() + gap
+	local clearY = Theme.cardBottom() + gap
+	local left = (canvas.X - size.X) / 2
+	local top = (canvas.Y - size.Y) / 2
+	if left >= clearX or top >= clearY then
+		return UDim2.fromScale(0.5, 0.5), false
+	end
+	local dy = math.ceil(clearY - top)
+	if top + dy + size.Y <= canvas.Y - gap then
+		return UDim2.new(0.5, 0, 0.5, dy), false
+	end
+	local dx = math.ceil(clearX - left)
+	if left + dx + size.X <= canvas.X - gap then
+		return UDim2.new(0.5, dx, 0.5, 0), false
+	end
+	return UDim2.fromScale(0.5, 0.5), true
+end
 
 Theme.Corner = UDim.new(0, 2)
 
@@ -215,6 +301,20 @@ function Theme.bindFeedback(button: GuiButton, stroke: UIStroke, baseColor: Colo
 end
 
 -- Text button with a charcoal fill and a gold border. Returns the button and its border stroke.
+-- UI click (juice pack): SoundController is required on the first click, so Theme stays free of load order.
+local soundController: any = nil
+local function playClick()
+	if not soundController then
+		local controllers = script.Parent.Parent:FindFirstChild("Controllers")
+		local module = controllers and controllers:FindFirstChild("SoundController")
+		if not module then
+			return
+		end
+		soundController = require(module) :: any
+	end
+	soundController:Play("Click")
+end
+
 function Theme.button(props: { [string]: any }?): (TextButton, UIStroke)
 	local button = Theme.create("TextButton", merge({
 		BackgroundColor3 = Theme.Color.PanelRaised,
@@ -229,6 +329,11 @@ function Theme.button(props: { [string]: any }?): (TextButton, UIStroke)
 	Theme.corner(button)
 	local stroke = Theme.stroke(button)
 	Theme.bindFeedback(button, stroke)
+	button.Activated:Connect(function()
+		if button.Active then
+			playClick()
+		end
+	end)
 	return button, stroke
 end
 
@@ -250,7 +355,8 @@ function Theme.formatNumber(n: number): string
 end
 
 -- Resource bar: track, optional damage trail, fill and a "current / max" number.
--- opts: Parent, Name, Size, Position, AnchorPoint, LayoutOrder, Color, Trail, ShowText, TextSize
+-- opts: Parent, Name, Size, Position, AnchorPoint, LayoutOrder, Color, Trail, ShowText, TextSize (size the number
+-- to the bar: about the bar's height minus 2)
 function Theme.bar(opts: { [string]: any })
 	local frame = Theme.create("Frame", {
 		Name = opts.Name or "Bar",
@@ -295,8 +401,8 @@ function Theme.bar(opts: { [string]: any })
 	if opts.ShowText ~= false then
 		label = Theme.label({
 			Name = "Value",
-			Size = UDim2.new(1, -12, 1, 0),
-			Position = UDim2.fromOffset(6, 0),
+			Size = UDim2.new(1, -10, 1, 0),
+			Position = UDim2.fromOffset(5, 0),
 			Font = Theme.Font.Bold,
 			TextSize = opts.TextSize or Theme.TextSize.Number,
 			TextXAlignment = Enum.TextXAlignment.Right,

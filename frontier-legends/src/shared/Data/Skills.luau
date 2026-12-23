@@ -15,12 +15,14 @@
 --                Mark/Burn/Slow = status on hit, Chain = { Count, Radius, Multiplier } jumps after the first hit.
 --   "Heal"       heals self and players within Radius: HealPercent of max health + PerIntelligence * Intelligence.
 -- Multiplier = K in the damage formula (2.5 = 250 %). Projectile/VFX names are display keys for the client.
+-- Icon = image asset for the skill button (G, frameless; the slot draws its own frame). Passives have none yet.
 
 local Skills = {}
 
 Skills.Sword = {
 	{
 		Id = "sword_heavy_slash",
+		Icon = "rbxassetid://87094908485867",
 		Name = "Heavy Slash",
 		Kind = "Melee",
 		Mastery = 1,
@@ -36,6 +38,7 @@ Skills.Sword = {
 	},
 	{
 		Id = "sword_shield_charge",
+		Icon = "rbxassetid://116706955166473",
 		Name = "Shield Charge",
 		Kind = "Dash",
 		Mastery = 5,
@@ -52,6 +55,7 @@ Skills.Sword = {
 	},
 	{
 		Id = "sword_counter_strike",
+		Icon = "rbxassetid://119152731230279",
 		Name = "Counter Strike",
 		Kind = "Counter",
 		Mastery = 10,
@@ -66,6 +70,7 @@ Skills.Sword = {
 	},
 	{
 		Id = "sword_defensive_stance",
+		Icon = "rbxassetid://78908217151046",
 		Name = "Defensive Stance",
 		Kind = "Buff",
 		Mastery = 15,
@@ -83,6 +88,7 @@ Skills.Sword = {
 Skills.Daggers = {
 	{
 		Id = "daggers_quick_strike",
+		Icon = "rbxassetid://101963900495689",
 		Name = "Quick Strike",
 		Kind = "Melee",
 		Mastery = 1,
@@ -99,6 +105,7 @@ Skills.Daggers = {
 	},
 	{
 		Id = "daggers_shadow_dash",
+		Icon = "rbxassetid://108409635052888",
 		Name = "Shadow Dash",
 		Kind = "Dash",
 		Mastery = 5,
@@ -115,6 +122,7 @@ Skills.Daggers = {
 	},
 	{
 		Id = "daggers_backstab",
+		Icon = "rbxassetid://83525009313241",
 		Name = "Backstab",
 		Kind = "Melee",
 		Mastery = 10,
@@ -129,6 +137,7 @@ Skills.Daggers = {
 	},
 	{
 		Id = "daggers_smoke_escape",
+		Icon = "rbxassetid://112551728243407",
 		Name = "Smoke Escape",
 		Kind = "Buff",
 		Mastery = 15,
@@ -146,6 +155,7 @@ Skills.Daggers = {
 Skills.Bow = {
 	{
 		Id = "bow_piercing_shot",
+		Icon = "rbxassetid://137955393604227",
 		Name = "Piercing Shot",
 		Kind = "Projectile",
 		Mastery = 1,
@@ -161,6 +171,7 @@ Skills.Bow = {
 	},
 	{
 		Id = "bow_hunters_mark",
+		Icon = "rbxassetid://120940501958522",
 		Name = "Hunter's Mark",
 		Kind = "Projectile",
 		Mastery = 5,
@@ -176,6 +187,7 @@ Skills.Bow = {
 	},
 	{
 		Id = "bow_multi_shot",
+		Icon = "rbxassetid://82602477004728",
 		Name = "Multi Shot",
 		Kind = "Projectile",
 		Mastery = 10,
@@ -192,6 +204,7 @@ Skills.Bow = {
 	},
 	{
 		Id = "bow_explosive_arrow",
+		Icon = "rbxassetid://108259584060259",
 		Name = "Explosive Arrow",
 		Kind = "Projectile",
 		Mastery = 15,
@@ -211,6 +224,7 @@ Skills.Bow = {
 Skills.Staff = {
 	{
 		Id = "staff_fireball",
+		Icon = "rbxassetid://74350738135043",
 		Name = "Fireball",
 		Kind = "Projectile",
 		Mastery = 1,
@@ -226,6 +240,7 @@ Skills.Staff = {
 	},
 	{
 		Id = "staff_ice_spear",
+		Icon = "rbxassetid://95761570131841",
 		Name = "Ice Spear",
 		Kind = "Projectile",
 		Mastery = 5,
@@ -241,6 +256,7 @@ Skills.Staff = {
 	},
 	{
 		Id = "staff_mending_light",
+		Icon = "rbxassetid://110545309002258",
 		Name = "Mending Light",
 		Kind = "Heal",
 		Mastery = 10,
@@ -256,6 +272,7 @@ Skills.Staff = {
 	},
 	{
 		Id = "staff_lightning_burst",
+		Icon = "rbxassetid://102613845190910",
 		Name = "Lightning Burst",
 		Kind = "Projectile",
 		Mastery = 15,
@@ -278,5 +295,22 @@ Skills.Passives = {
 	Bow = { Id = "bow_eagle_eye", Name = "Eagle Eye", Mastery = 20, FarCritBonus = 0.2, FarDistance = 30 }, -- +20 % crit damage beyond 30 studs
 	Staff = { Id = "staff_arcane_flow", Name = "Arcane Flow", Mastery = 20, EveryNth = 3, Mana = 5 }, -- every 3rd basic bolt restores Mana
 }
+
+-- School synergies (GDD 4.6): unlocked at Mastery in both Schools, one active (profile Synergy), any weapon.
+Skills.Synergies = {
+	Duelist = { Name = "Duelist", Schools = { "Sword", "Daggers" }, Mastery = 10, Window = 5,
+		Text = "A parry or perfect dodge makes your next hit critical." },
+	Vanguard = { Name = "Vanguard", Schools = { "Sword", "Bow" }, Mastery = 10, DefenseBonus = 0.08,
+		RangedReduction = 0.1, Text = "+8% Defense, -10% damage from ranged attacks." },
+	Spellblade = { Name = "Spellblade", Schools = { "Sword", "Staff" }, Mastery = 10, ManaPerHit = 0.02,
+		Text = "Basic attacks restore 2% Mana." },
+	Ranger = { Name = "Ranger", Schools = { "Daggers", "Bow" }, Mastery = 10, DodgeCooldownCut = 1,
+		Text = "Dodging cuts skill cooldowns by 1 s." },
+	Shadowcaster = { Name = "Shadowcaster", Schools = { "Daggers", "Staff" }, Mastery = 10, Window = 1.5,
+		CritChance = 0.15, Text = "A skill right after a dodge: +15% crit chance." },
+	ArcaneArcher = { Name = "Arcane Archer", Schools = { "Bow", "Staff" }, Mastery = 10, MarkDuration = 5,
+		ElementBonus = 0.05, Text = "Your hits mark the target: +5% elemental damage to it." },
+}
+Skills.SynergyOrder = { "Duelist", "Vanguard", "Spellblade", "Ranger", "Shadowcaster", "ArcaneArcher" }
 
 return Skills

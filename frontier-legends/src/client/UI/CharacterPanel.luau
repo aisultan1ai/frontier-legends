@@ -1,5 +1,7 @@
 -- Character panel (C key, D-pad up or the HUD menu button): level, unspent points, the 4 primary stats
 -- with "+" buttons (AllocateStat), derived stats from Formulas.DerivedStats, and "Reset points" (RespecStats).
+-- Right edge: the four armour slots. A worn piece opens the inventory on it, an empty slot shows what fits there
+-- (OnArmorSlot, set by UIController). The stats include what the armour adds.
 -- The client only displays and asks; the server checks points, safe zone and everything else.
 
 local GuiService = game:GetService("GuiService")
@@ -11,8 +13,11 @@ local Balance = require(Shared:WaitForChild("Data"):WaitForChild("Balance"))
 local Formulas = require(Shared:WaitForChild("Formulas"))
 local Net = require(Shared:WaitForChild("Net"))
 local Theme = require(script.Parent:WaitForChild("Theme"))
+local ItemInfo = require(script.Parent:WaitForChild("ItemInfo"))
 
-local PANEL_WIDTH = 600
+local PANEL_WIDTH = 684 -- 600 of stats plus the armour column
+local ARMOR_X = 602
+local SLOT_W, SLOT_H, SLOT_GAP = 66, 52, 4
 local PANEL_HEIGHT = 300
 local CLICK_COOLDOWN = 0.12 -- seconds between "+" presses (server rate limit is 10/s)
 
@@ -63,13 +68,30 @@ function CharacterPanel.new(gui: ScreenGui, registry)
 		Parent = gui,
 	})
 	self.Panel = panel
+	self.Gui = gui
+	local function relayout()
+		if self.IsOpen then
+			panel.Position = (Theme.placeWindow(gui, Vector2.new(PANEL_WIDTH, PANEL_HEIGHT)))
+		end
+	end
+	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(relayout)
+	local uiScale = gui:FindFirstChildOfClass("UIScale")
+	if uiScale then
+		uiScale:GetPropertyChangedSignal("Scale"):Connect(relayout)
+	end
 
 	self:_buildHeader(panel)
 	self:_buildStats(panel)
 	self:_buildDerived(panel)
+	self:_buildArmor(panel)
 
 	self.State.Changed:Connect(function(key)
-		if self.IsOpen and (key == "*" or key == "Level" or key == "UnspentPoints" or key == "Allocated") then
+		local shown = key == "Level"
+			or key == "UnspentPoints"
+			or key == "Allocated"
+			or key == "Armor"
+			or key == "Inventory"
+		if self.IsOpen and (key == "*" or shown) then
 			self:Refresh()
 		end
 	end)
@@ -83,7 +105,7 @@ function CharacterPanel:_buildHeader(panel: Frame)
 	Theme.title({
 		Name = "Title",
 		Position = UDim2.fromOffset(20, 8),
-		Size = UDim2.fromOffset(240, 40),
+		Size = UDim2.fromOffset(130, 40),
 		Text = "Character",
 		TextXAlignment = Enum.TextXAlignment.Left,
 		ZIndex = 22,
@@ -102,6 +124,22 @@ function CharacterPanel:_buildHeader(panel: Frame)
 		ZIndex = 22,
 		Parent = panel,
 	})
+
+	-- Settings (volumes, camera shake, hit-stop): UIController sets OnSettings to open the Settings window.
+	local settings = Theme.button({
+		Name = "Settings",
+		Position = UDim2.fromOffset(156, 10),
+		Size = UDim2.fromOffset(108, 36),
+		Text = "Settings",
+		TextSize = Theme.TextSize.Caption,
+		ZIndex = 22,
+		Parent = panel,
+	})
+	settings.Activated:Connect(function()
+		if self.OnSettings then
+			self.OnSettings()
+		end
+	end)
 
 	-- Close button: an X drawn with two thin gold lines.
 	local close = Theme.button({
@@ -196,11 +234,12 @@ function CharacterPanel:_buildStats(panel: Frame)
 			Name = "Value",
 			AnchorPoint = Vector2.new(1, 0),
 			Position = UDim2.new(1, -60, 0, 0),
-			Size = UDim2.new(0, 70, 1, 0),
+			Size = UDim2.new(0, 84, 1, 0),
 			Font = Theme.Font.Bold,
 			TextSize = Theme.TextSize.Number,
 			TextColor3 = Theme.Color.Text,
 			TextXAlignment = Enum.TextXAlignment.Right,
+			RichText = true,
 			Text = "-",
 			ZIndex = 23,
 			Parent = row,
@@ -308,6 +347,90 @@ function CharacterPanel:_buildDerived(panel: Frame)
 	})
 end
 
+-- Four slots, top to bottom like on a body: Helmet, Chest, Boots, Accessory.
+function CharacterPanel:_buildArmor(panel: Frame)
+	Theme.line({
+		Position = UDim2.fromOffset(ARMOR_X - 11, 68),
+		Size = UDim2.fromOffset(1, 216),
+		ZIndex = 22,
+		Parent = panel,
+	})
+	self._armorSlots = {}
+	for index, slot in ItemInfo.ArmorSlots do
+		local button = Theme.create("TextButton", {
+			Name = slot,
+			Position = UDim2.fromOffset(ARMOR_X, 64 + (index - 1) * (SLOT_H + SLOT_GAP)),
+			Size = UDim2.fromOffset(SLOT_W, SLOT_H),
+			BackgroundColor3 = Theme.Color.PanelDeep,
+			BackgroundTransparency = 0.1,
+			BorderSizePixel = 0,
+			AutoButtonColor = false,
+			Text = "",
+			ZIndex = 22,
+			Parent = panel,
+		})
+		local stroke = Theme.stroke(button, Theme.Color.GoldDim, 0.4, 1)
+		local initials = Theme.label({
+			Name = "Initials",
+			Position = UDim2.fromOffset(0, 2),
+			Size = UDim2.new(1, 0, 0, 32),
+			Font = Theme.Font.Bold,
+			TextSize = Theme.TextSize.Number,
+			ZIndex = 23,
+			Parent = button,
+		})
+		local enhance = Theme.label({
+			Name = "Enhance",
+			AnchorPoint = Vector2.new(1, 0),
+			Position = UDim2.new(1, -4, 0, 2),
+			Size = UDim2.fromOffset(28, 14),
+			TextSize = Theme.TextSize.Tiny,
+			TextColor3 = Theme.Color.Gold,
+			TextXAlignment = Enum.TextXAlignment.Right,
+			ZIndex = 23,
+			Parent = button,
+		})
+		Theme.label({
+			Name = "Slot",
+			AnchorPoint = Vector2.new(0, 1),
+			Position = UDim2.new(0, 0, 1, -3),
+			Size = UDim2.new(1, 0, 0, 14),
+			TextSize = Theme.TextSize.Tiny,
+			TextColor3 = Theme.Color.TextDim,
+			Text = slot,
+			ZIndex = 23,
+			Parent = button,
+		})
+		button.Activated:Connect(function()
+			if self.OnArmorSlot then
+				local piece = ItemInfo.armorPiece(self.State.Data, slot)
+				self.OnArmorSlot(slot, if piece then piece.Key else nil)
+			end
+		end)
+		self._armorSlots[slot] = { Stroke = stroke, Initials = initials, Enhance = enhance }
+	end
+end
+
+function CharacterPanel:_refreshArmor(data: any)
+	for slot, view in self._armorSlots do
+		local piece = ItemInfo.armorPiece(data, slot)
+		local instance = piece and piece.Instance
+		if piece then
+			view.Initials.Text = ItemInfo.initials(piece.Name)
+			view.Initials.TextColor3 = ItemInfo.rarityColor(piece.Rarity)
+			view.Stroke.Color = ItemInfo.qualityColor(instance and instance.Quality)
+			view.Stroke.Transparency = 0
+		else
+			view.Initials.Text = "+"
+			view.Initials.TextColor3 = Theme.Color.GoldDim
+			view.Stroke.Color = Theme.Color.GoldDim
+			view.Stroke.Transparency = 0.4
+		end
+		local level = instance and instance.Enhance
+		view.Enhance.Text = if typeof(level) == "number" and level > 0 then "+" .. level else ""
+	end
+end
+
 -- Behaviour --------------------------------------------------------------------
 
 function CharacterPanel:_allocate(stat: string)
@@ -343,8 +466,9 @@ function CharacterPanel:Refresh()
 	local level = if typeof(data.Level) == "number" then data.Level else 1
 	local allocated = if typeof(data.Allocated) == "table" then data.Allocated else {}
 	local points = if typeof(data.UnspentPoints) == "number" then data.UnspentPoints else 0
-	-- Gear bonuses are not known on the client yet, so these are the base values.
-	local derived = Formulas.DerivedStats(level, allocated, nil)
+	local gear = ItemInfo.gearStats(data)
+	local derived = Formulas.DerivedStats(level, allocated, gear)
+	self:_refreshArmor(data)
 
 	self.LevelLabel.Text = "Level " .. level
 	self.PointsLabel.Text = tostring(points)
@@ -353,7 +477,17 @@ function CharacterPanel:Refresh()
 	local spent = 0
 	for _, stat in Balance.PrimaryStats do
 		local value = (derived :: any)[stat]
-		self._statValues[stat].Text = if typeof(value) == "number" then tostring(value) else "-"
+		-- The total, with the part that comes from armour behind it.
+		local bonus = gear[stat] or 0
+		self._statValues[stat].Text = if typeof(value) ~= "number"
+			then "-"
+			elseif bonus > 0
+			then string.format(
+				'%s <font size="13" color="#2ECC8C">+%s</font>',
+				ItemInfo.statNumber(value),
+				ItemInfo.statNumber(bonus)
+			)
+			else ItemInfo.statNumber(value)
 		setActive(self._plusButtons[stat], points > 0)
 		local n = allocated[stat]
 		if typeof(n) == "number" then
@@ -379,8 +513,10 @@ function CharacterPanel:Open()
 	self.Backdrop.Visible = true
 	self.Panel.Visible = true
 	-- Short slide-in.
-	self.Panel.Position = UDim2.new(0.5, 0, 0.5, 14)
-	Theme.tween(self.Panel, 0.16, { Position = UDim2.fromScale(0.5, 0.5) })
+	-- Centred, but clear of the player card when the canvas has room (Theme.placeWindow).
+	local goal = Theme.placeWindow(self.Gui, Vector2.new(PANEL_WIDTH, PANEL_HEIGHT))
+	self.Panel.Position = goal + UDim2.fromOffset(0, 14)
+	Theme.tween(self.Panel, 0.16, { Position = goal })
 	-- Gamepad: put the selection on the first "+" so the panel can be used without a cursor.
 	local last = UserInputService:GetLastInputType()
 	if string.sub(last.Name, 1, 7) == "Gamepad" then

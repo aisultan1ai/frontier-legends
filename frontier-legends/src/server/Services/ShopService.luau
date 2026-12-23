@@ -117,9 +117,7 @@ local function canTrade(player: Player, shopId: string?): boolean
 end
 
 local function isEquipped(player: Player, guid: string): boolean
-	local data = PlayerDataService:Get(player)
-	local loadout = if data then data.Loadout else nil
-	return type(loadout) == "table" and (loadout.Primary == guid or loadout.Secondary == guid)
+	return InventoryService:IsEquipped(player, guid)
 end
 
 -- Prompts ---------------------------------------------------------------------------

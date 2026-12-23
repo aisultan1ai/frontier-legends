@@ -7,6 +7,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local Lighting = game:GetService("Lighting")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local DataFolder = Shared:WaitForChild("Data")
@@ -27,6 +28,7 @@ local HITBOX_WIDTH = 6 -- studs across the melee box
 local HITBOX_HEIGHT = 8 -- studs tall, centered on the root part
 local REGEN_INTERVAL = 0.1 -- seconds between Stamina/Mana regen steps (~10 Hz)
 local BLOCK_COST_PER_DAMAGE = 0.5 -- GDD 5.3: the block resource pays half of the blocked damage
+local SHADOW_HIT_GRACE = 1.5 -- Shadowcaster: s past a skill's own length its late hits still get the crit bonus
 local PARRY_REARM = 0.6 -- seconds between BlockStarts that may open a new parry window (stops parry spam)
 local FRONT_DOT = 0 -- block and parry work when the source is in the front half
 local BEHIND_DOT = -0.3 -- contract: monster look . direction to attacker below this = attacker is behind
@@ -52,6 +54,9 @@ type Ctx = {
 	CritChance: number,
 	Intelligence: number,
 	Passive: boolean, -- the equipped school's passive is unlocked
+	Synergy: string?, -- the active school synergy id (works with any weapon), or nil
+	SynergyDef: any, -- its Skills.Synergies entry
+	Origin: any, -- the hero origin's Data/Origins entry (OriginService), or nil before the Awakening
 }
 
 type HitOpts = {
@@ -59,6 +64,10 @@ type HitOpts = {
 	Stun: number?,
 	BreaksBlock: boolean?,
 	ForceCrit: boolean?,
+	-- Juice pack: what the client dresses the hit with (Effect "Hit").
+	Kind: string?, -- "Basic" | "Heavy" | "Skill" | "Counter" | "Chain"
+	SkillId: string?,
+	Element: string?, -- "Fire" | "Frost" | nil
 }
 
 -- One projectile volley: basic shot, charged heavy or skill.
@@ -75,6 +84,12 @@ type Shot = {
 	Chain: any?,
 	Stagger: boolean?,
 	Basic: boolean?, -- a basic attack (counts for Arcane Flow)
+	HitKind: string?, -- HitOpts.Kind for its hits ("Basic" when Basic, else "Heavy" or "Skill")
+	SkillId: string?,
+	Element: string?,
+	Range: number?, -- overrides the school's Range (the Origin Bramble Snare)
+	Root: number?, -- seconds of Root on hit (MonsterService "Root"; elites and bosses get BossSlow instead)
+	BossSlow: number?,
 }
 
 type State = {
@@ -104,6 +119,17 @@ type State = {
 	LastStaminaSpend: number,
 	LastCombat: number,
 	MasteryRemainder: { [string]: number },
+	-- School synergies (GDD 4.6)
+	DuelistUntil: number, -- os.clock(); Duelist: the next hit before this is a crit
+	ShadowSkill: string?, -- Shadowcaster: the skill cast right after a dodge
+	ShadowUntil: number,
+	ArcaneMarks: { [Model]: number }, -- Arcane Archer: monster -> os.clock() its mark ends
+	-- Hero origin (Data/Origins): the Origin action's cooldown is its own, so Ranger and Bloodrush never cut it.
+	OriginReadyAt: number,
+	NoStaggerUntil: number, -- Stand Firm: no knockback and no guard-break stun
+	KindleHits: number, -- Kindle: hits left with the bonus
+	KindleUntil: number,
+	KindleBonus: number,
 }
 
 local CombatService = {}
@@ -112,6 +138,7 @@ local PlayerData: any = nil
 local CharacterSvc: any = nil
 local MonsterSvc: any = nil
 local MasterySvc: any = nil
+local OriginSvc: any = nil
 
 local states: { [Player]: State } = {}
 local monstersFolder: Instance? = nil
@@ -122,6 +149,28 @@ overlapParams.FilterType = Enum.RaycastFilterType.Include
 
 local function serverNow(): number
 	return workspace:GetServerTimeNow()
+end
+
+-- Sprint stays off while an action plays (CharacterService:SuppressSprint, session A): seconds = how long,
+-- math.huge = hold (a block or the Bow's aimed charge), 0 = clear. Guarded until A's function exists.
+local warnedSprint = false
+local function suppressSprint(player: Player, seconds: number)
+	if not CharacterSvc or type(CharacterSvc.SuppressSprint) ~= "function" then
+		return
+	end
+	local ok, err = pcall(CharacterSvc.SuppressSprint, CharacterSvc, player, seconds)
+	if not ok and not warnedSprint then
+		warnedSprint = true
+		warn("[CombatService] SuppressSprint failed: " .. tostring(err))
+	end
+end
+
+-- A dash moves the character faster than walking: tell CharacterService's speed check to restart its samples
+-- (MarkTeleport, session A) so it is not flagged. Guarded like suppressSprint.
+local function markTeleport(player: Player)
+	if CharacterSvc and type(CharacterSvc.MarkTeleport) == "function" then
+		pcall(CharacterSvc.MarkTeleport, CharacterSvc, player)
+	end
 end
 
 local function getState(player: Player): State
@@ -154,6 +203,15 @@ local function getState(player: Player): State
 			LastStaminaSpend = 0,
 			LastCombat = -math.huge,
 			MasteryRemainder = {},
+			DuelistUntil = 0,
+			ShadowSkill = nil,
+			ShadowUntil = 0,
+			ArcaneMarks = {},
+			OriginReadyAt = 0,
+			NoStaggerUntil = 0,
+			KindleHits = 0,
+			KindleUntil = 0,
+			KindleBonus = 0,
 		}
 		states[player] = state
 	end
@@ -162,6 +220,7 @@ local function getState(player: Player): State
 	if state.Character ~= character then
 		state.Character = character
 		state.Token += 1
+		suppressSprint(player, 0) -- a new character starts with no held block or aim
 		state.BusyUntil = 0
 		state.StunUntil = 0
 		state.Combo = 0
@@ -243,6 +302,7 @@ end
 
 -- Sends an Effect to every player near `position`, optionally skipping one player
 -- (who already played it locally).
+local KNOCKBACK_LIFT = 0.35 -- PlayerHit Knockback: upward share of the push
 local function fireEffect(kind: string, payload: { [string]: any }, position: Vector3, except: Player?)
 	for _, other in Players:GetPlayers() do
 		if other ~= except then
@@ -338,6 +398,50 @@ local function monsterXP(def: any, level: number): number
 end
 
 -- Everything an attack needs about the attacker, read once when the action is accepted.
+-- School synergies (GDD 4.6; MasteryService owns the choice) ---------------------------------------------
+-- Duelist: a parry or perfect dodge makes the next hit a crit (player attribute DuelistUntil, server time).
+-- Vanguard: Defense up and ranged hits (opts.Ranged) softened. Spellblade: basic hits restore Mana.
+-- Ranger: a dodge cuts skill cooldowns. Shadowcaster: a skill right after a dodge gets extra crit chance.
+-- Arcane Archer: every hit marks the target for this player; elemental hits on a marked target deal more.
+local function getSynergy(player: Player): (string?, any)
+	if MasterySvc == nil or type(MasterySvc.GetSynergy) ~= "function" then
+		return nil, nil
+	end
+	local ok, id, def = pcall(MasterySvc.GetSynergy, MasterySvc, player)
+	if not ok or type(id) ~= "string" or type(def) ~= "table" then
+		return nil, nil
+	end
+	return id, def
+end
+
+-- The player's hero origin entry (Data/Origins), or nil before the Awakening or without OriginService.
+local function getOrigin(player: Player): any
+	if OriginSvc == nil or type(OriginSvc.GetOrigin) ~= "function" then
+		return nil
+	end
+	local ok, _, def = pcall(OriginSvc.GetOrigin, OriginSvc, player)
+	if ok and type(def) == "table" then
+		return def
+	end
+	return nil
+end
+
+local function isNight(): boolean
+	local clock = Lighting.ClockTime
+	return clock < 6 or clock >= 18
+end
+
+local function readyDuelist(player: Player, state: State, def: any)
+	local window = tonumber(def.Window) or 5
+	state.DuelistUntil = os.clock() + window
+	player:SetAttribute("DuelistUntil", workspace:GetServerTimeNow() + window)
+end
+
+local function clearDuelist(player: Player, state: State)
+	state.DuelistUntil = 0
+	player:SetAttribute("DuelistUntil", nil)
+end
+
 local function buildCtx(player: Player, character: Model): Ctx?
 	local weaponDef, item = CharacterSvc:GetWeapon(player)
 	if not weaponDef then
@@ -350,6 +454,7 @@ local function buildCtx(player: Player, character: Model): Ctx?
 	end
 	local stats = CharacterSvc:GetStats(player)
 	local stat = if stats then (stats :: any)[school.Stat] else nil
+	local synergyId, synergyDef = getSynergy(player)
 	return {
 		Player = player,
 		Character = character,
@@ -361,6 +466,9 @@ local function buildCtx(player: Player, character: Model): Ctx?
 		CritChance = if stats then stats.CritChance else Balance.Stats.BaseCritChance,
 		Intelligence = if stats then stats.Intelligence else Balance.Stats.BasePrimary,
 		Passive = hasPassive(player, schoolName),
+		Synergy = synergyId,
+		SynergyDef = synergyDef,
+		Origin = getOrigin(player),
 	}
 end
 
@@ -454,6 +562,53 @@ end
 
 -- Damage -----------------------------------------------------------------------
 
+-- The element a skill shows: its data Element, else Fire for a Burn and Frost for a Slow (Ice Spear).
+local function elementOf(skill: any): string?
+	if type(skill) ~= "table" then
+		return nil
+	end
+	if type(skill.Element) == "string" then
+		return skill.Element
+	end
+	if skill.Burn then
+		return "Fire"
+	end
+	if skill.Slow then
+		return "Frost"
+	end
+	return nil
+end
+
+-- The element of an Elemental-tier weapon (Weapons tier 3): its data Element, else its Frost / Inferno look.
+local function weaponElement(weapon: any): string?
+	if type(weapon) ~= "table" then
+		return nil
+	end
+	if type(weapon.Element) == "string" then
+		return weapon.Element
+	end
+	local look = if type(weapon.Asset) == "string" then weapon.Asset else (weapon.Name or "")
+	if string.find(look, "Frost", 1, true) then
+		return "Frost"
+	elseif string.find(look, "Inferno", 1, true) then
+		return "Fire"
+	end
+	return nil
+end
+
+-- Effect "Hit" Kind for the client (C): "Attack" | "Heavy" | "Skill". Counter and Chain hits count as skills.
+local HIT_KIND_SHOWN = { Basic = "Attack", Heavy = "Heavy", Skill = "Skill", Counter = "Skill", Chain = "Skill" }
+
+-- HitOpts for the hits of one projectile volley.
+local function shotOpts(shot: Shot): HitOpts
+	return {
+		Stagger = shot.Stagger,
+		Kind = shot.HitKind or (if shot.Basic then "Basic" else "Skill"),
+		SkillId = shot.SkillId,
+		Element = shot.Element,
+	}
+end
+
 -- Computes and applies one hit. Returns the damage dealt (nil if the monster was already dead), whether it died,
 -- and the damage before the target's Mark bonus (Burn is based on it; MonsterService adds the Mark per tick).
 local function dealDamage(ctx: Ctx, model: Model, multiplier: number, opts: HitOpts?): (number?, boolean, number)
@@ -473,6 +628,45 @@ local function dealDamage(ctx: Ctx, model: Model, multiplier: number, opts: HitO
 		end
 	end
 
+	-- Synergies that change the roll: Duelist forces the crit, Shadowcaster adds crit chance to its skill.
+	local now = os.clock()
+	local state = states[player]
+	local synergy = ctx.Synergy
+	local synergyDef = ctx.SynergyDef
+	local synergyUsed: string? = nil
+	local forceCrit = opts ~= nil and opts.ForceCrit == true
+	local critChance = ctx.CritChance or 0
+	-- Hero origin passives and Kindle (Data/Origins).
+	local origin = ctx.Origin
+	local passive = if origin then origin.Passive else nil
+	if passive and passive.Kind == "NightCrit" and isNight() then
+		critChance += tonumber(passive.Value) or 0
+	end
+	local kindled = false
+	if state and state.KindleHits > 0 then
+		if now < state.KindleUntil then
+			multiplier *= 1 + state.KindleBonus
+			state.KindleHits -= 1
+			kindled = true
+			player:SetAttribute("KindleHits", if state.KindleHits > 0 then state.KindleHits else nil)
+		else
+			state.KindleHits = 0
+			player:SetAttribute("KindleHits", nil)
+		end
+	end
+	if state and synergy == "Duelist" and now < state.DuelistUntil then
+		forceCrit = true
+		synergyUsed = synergy
+		clearDuelist(player, state)
+	end
+	local skillId = if opts then opts.SkillId else nil
+	local shadowSkill = state ~= nil and skillId ~= nil and skillId == state.ShadowSkill and now < state.ShadowUntil
+	if synergy == "Shadowcaster" and shadowSkill then
+		critChance += tonumber(synergyDef.CritChance) or 0
+		synergyUsed = synergy
+	end
+	local element = (if opts then opts.Element else nil) or weaponElement(ctx.Weapon)
+
 	local damage, crit = DamageCalculator.Compute({
 		WeaponDamage = ctx.Weapon.BaseDamage or 1,
 		Quality = if ctx.Item then ctx.Item.Quality else nil,
@@ -480,10 +674,24 @@ local function dealDamage(ctx: Ctx, model: Model, multiplier: number, opts: HitO
 		Stat = ctx.Stat,
 		Multiplier = multiplier,
 		Defense = MonsterSvc:GetDefense(model),
-		CritChance = ctx.CritChance or 0,
-		ForceCrit = opts ~= nil and opts.ForceCrit == true,
+		CritChance = critChance,
+		ForceCrit = forceCrit,
 		CritBonus = critBonus,
 	})
+	-- Arcane Archer: an elemental hit on a target this player marked deals ElementBonus more; every hit marks.
+	if state and synergy == "ArcaneArcher" then
+		local markedUntil = state.ArcaneMarks[model]
+		if element ~= nil and markedUntil and now < markedUntil then
+			damage = math.max(1, math.floor(damage * (1 + (tonumber(synergyDef.ElementBonus) or 0)) + 0.5))
+			synergyUsed = synergy
+		end
+		for marked, untilAt in state.ArcaneMarks do
+			if untilAt <= now or marked.Parent == nil then
+				state.ArcaneMarks[marked] = nil
+			end
+		end
+		state.ArcaneMarks[model] = now + (tonumber(synergyDef.MarkDuration) or 5)
+	end
 	local unmarked = damage
 	if type(MonsterSvc.GetDamageTakenMultiplier) == "function" then
 		local mark = MonsterSvc:GetDamageTakenMultiplier(model)
@@ -494,14 +702,73 @@ local function dealDamage(ctx: Ctx, model: Model, multiplier: number, opts: HitO
 
 	local monsterId = model:GetAttribute("MonsterId")
 	local level = model:GetAttribute("Level")
-	local died = MonsterSvc:ApplyDamage(model, damage, player, {
+	local attackerRoot = ctx.Character:FindFirstChild("HumanoidRootPart")
+	local kind = if opts and opts.Kind then opts.Kind else "Basic"
+	local heavy = kind == "Heavy" or (opts ~= nil and opts.Stagger == true)
+	local diedResult, dealt, react = MonsterSvc:ApplyDamage(model, damage, player, {
 		Stagger = opts ~= nil and opts.Stagger == true,
 		Stun = if opts then opts.Stun else nil,
 		BreaksBlock = opts ~= nil and opts.BreaksBlock == true,
-	}) == true
-	fireEffect("Hit", { Position = position, Amount = damage, Crit = crit, AttackerId = player.UserId }, position)
+		-- The Guard (slice 6) blocks hits from the front: it needs where the attacker stands.
+		From = if attackerRoot and attackerRoot:IsA("BasePart") then attackerRoot.Position else nil,
+		-- Juice pack: crits and heavy hits knock normal monsters back; MonsterDied reports the killing blow.
+		Crit = crit,
+		Heavy = heavy,
+		Kind = kind,
+		Element = element,
+	})
+	local died = diedResult == true
+	if typeof(dealt) == "number" and dealt ~= damage then
+		if dealt <= 0 then
+			return nil, false, 0 -- ignored (an untargetable boss): no number, no mastery, no statuses
+		end
+		unmarked = math.max(1, math.floor(unmarked * dealt / damage + 0.5)) -- a Guard block also weakens Burn
+		damage = dealt
+	end
+	local info = if type(react) == "table" then react else {}
+	fireEffect("Hit", {
+		Position = position,
+		Amount = damage,
+		Crit = crit,
+		AttackerId = player.UserId,
+		Target = model,
+		MonsterId = monsterId,
+		Boss = if model:GetAttribute("Boss") == true then true else nil,
+		Elite = if model:GetAttribute("Elite") == true then true else nil,
+		Kind = HIT_KIND_SHOWN[kind] or "Attack",
+		School = ctx.School,
+		SkillId = if opts then opts.SkillId else nil,
+		Element = element,
+		Heavy = heavy,
+		Killing = died,
+		Blocked = info.Guarded,
+		Stunned = info.Stunned,
+		Knockback = info.Knockback,
+		-- Posture (elites, bosses): the bar after this hit, a Break it caused, a hit on the weak point (behind).
+		Posture = info.Posture,
+		Break = info.Break,
+		WeakPoint = info.WeakPoint,
+		Synergy = synergyUsed, -- the synergy that changed this hit, for a small client flourish
+		Kindle = if kindled then true else nil, -- Origin Kindle: this hit carried the fire burst
+	}, position)
 
-	local state = states[player]
+	-- Emberblood: a hit may set the target burning for a share of the hit per second.
+	if passive and passive.Kind == "BurnOnHit" and not died and math.random() < (tonumber(passive.Chance) or 0) then
+		if type(MonsterSvc.ApplyStatus) == "function" and isAliveMonster(model) then
+			MonsterSvc:ApplyStatus(model, "Burn", {
+				Damage = math.max(1, math.floor(unmarked * (tonumber(passive.Percent) or 0) + 0.5)),
+				Duration = tonumber(passive.Duration) or 3,
+				Tick = 1,
+				Source = player,
+			})
+		end
+	end
+
+	-- Spellblade: basic hits restore a share of max Mana.
+	if synergy == "Spellblade" and kind == "Basic" then
+		local _, maxMana = getResource(player, "Mana")
+		addResource(player, "Mana", maxMana * (tonumber(synergyDef.ManaPerHit) or 0))
+	end
 	if state then
 		state.LastCombat = os.clock()
 		-- Bloodrush: a crit cuts every skill cooldown.
@@ -537,6 +804,9 @@ local function applyShotStatuses(ctx: Ctx, model: Model, damage: number, shot: S
 	end
 	if shot.Mark then
 		applyStatus(model, "Mark", { Bonus = shot.Mark.Bonus, Duration = shot.Mark.Duration })
+	end
+	if shot.Root then
+		applyStatus(model, "Root", { Duration = shot.Root, BossSlow = shot.BossSlow })
 	end
 end
 
@@ -640,7 +910,7 @@ local function chainFrom(ctx: Ctx, first: Model, position: Vector3, chain: any)
 		end
 		hit[best] = true
 		local at = modelPosition(best)
-		dealDamage(ctx, best, chain.Multiplier, nil)
+		dealDamage(ctx, best, chain.Multiplier, { Kind = "Chain" })
 		table.insert(points, at)
 		last = at
 	end
@@ -651,7 +921,7 @@ end
 
 local function explode(ctx: Ctx, position: Vector3, shot: Shot)
 	for _, model in monstersInRadius(position, shot.Explode or 0) do
-		local damage, _, unmarked = dealDamage(ctx, model, shot.Multiplier, { Stagger = shot.Stagger })
+		local damage, _, unmarked = dealDamage(ctx, model, shot.Multiplier, shotOpts(shot))
 		if damage then
 			applyShotStatuses(ctx, model, unmarked, shot)
 		end
@@ -678,7 +948,7 @@ local function fireShots(ctx: Ctx, token: number, aimDir: Vector3, shot: Shot)
 			if shot.Explode then
 				return -- the explosion in OnEnd hits everything, this monster included
 			end
-			local damage, _, unmarked = dealDamage(ctx, model, shot.Multiplier, { Stagger = shot.Stagger })
+			local damage, _, unmarked = dealDamage(ctx, model, shot.Multiplier, shotOpts(shot))
 			if damage then
 				applyShotStatuses(ctx, model, unmarked, shot)
 				if shot.Basic then
@@ -701,7 +971,7 @@ local function fireShots(ctx: Ctx, token: number, aimDir: Vector3, shot: Shot)
 			Origin = origin,
 			Direction = direction,
 			Speed = attack.Speed or DEFAULT_PROJECTILE_SPEED,
-			Range = school.Range,
+			Range = shot.Range or school.Range,
 			Radius = attack.Radius or DEFAULT_PROJECTILE_RADIUS,
 			Pierce = if shot.Explode then 0 else shot.Pierce,
 			Kind = shot.Kind,
@@ -718,6 +988,7 @@ local function startDash(ctx: Ctx, token: number, aimDir: Vector3, root: BasePar
 	local startPosition = root.Position
 	local look = flatDirection(aimDir, root.CFrame.LookVector)
 	fireEffect("Dash", { Character = ctx.Character, Kind = skill.Id }, startPosition, ctx.Player)
+	markTeleport(ctx.Player) -- the client starts the 10-12 stud dash now
 	task.delay(skill.Duration or 0.3, function()
 		local nowRoot = stillValid(ctx, token)
 		if not nowRoot then
@@ -754,13 +1025,23 @@ local function startDash(ctx: Ctx, token: number, aimDir: Vector3, root: BasePar
 			endPosition = startPosition + offset.Unit * maxDistance
 			ctx.Character:PivotTo(CFrame.new(endPosition) * nowRoot.CFrame.Rotation)
 		end
+		markTeleport(ctx.Player) -- after the dash (and any clamp), speed samples start over
 		-- Hit monsters in a capsule of Width along the path (a box with the width added to its length).
 		local path = Vector3.new(endPosition.X - startPosition.X, 0, endPosition.Z - startPosition.Z)
 		local direction = if path.Magnitude > 0.5 then path.Unit else look
 		local width = skill.Width or HITBOX_WIDTH
 		local center = startPosition:Lerp(endPosition, 0.5)
+		if skill.Multiplier == 0 then
+			return -- a pure movement dash (the Origin Blink)
+		end
 		for _, model in boxTargets(center, direction, width, path.Magnitude + width) do
-			dealDamage(ctx, model, skill.Multiplier or 1, { Stun = skill.Stun, BreaksBlock = skill.BreaksBlock == true })
+			dealDamage(ctx, model, skill.Multiplier or 1, {
+				Stun = skill.Stun,
+				BreaksBlock = skill.BreaksBlock == true,
+				Kind = "Skill",
+				SkillId = skill.Id,
+				Element = elementOf(skill),
+			})
 		end
 	end)
 end
@@ -776,7 +1057,13 @@ local function startHeal(ctx: Ctx, token: number, skill: any)
 			local _, humanoid, otherRoot = getAlive(other)
 			if humanoid and otherRoot and (otherRoot.Position - root.Position).Magnitude <= radius then
 				local amount = humanoid.MaxHealth * (skill.HealPercent or 0) + (skill.PerIntelligence or 0) * ctx.Intelligence
+				local before = humanoid.Health
 				humanoid.Health = math.min(humanoid.MaxHealth, humanoid.Health + math.floor(amount + 0.5))
+				-- Slice 7: healing an ally who fights a boss counts as support for the world boss reward.
+				local restored = humanoid.Health - before
+				if other ~= ctx.Player and restored > 0 and type(MonsterSvc.CreditAllySupport) == "function" then
+					MonsterSvc:CreditAllySupport(ctx.Player, other, restored)
+				end
 			end
 		end
 		fireEffect("Heal", { Position = root.Position, Radius = radius }, root.Position)
@@ -807,6 +1094,139 @@ local function startBuff(ctx: Ctx, state: State, root: BasePart, skill: any, now
 	end
 end
 
+-- Dodge i-frames and its side effects; the Dodge action and the Origin Gust Step (a free extra dodge) share it.
+local function applyDodge(player: Player, ctx: Ctx, state: State, now: number)
+	state.DodgeStart = now
+	if ctx.Synergy == "Ranger" then
+		-- Ranger: a dodge cuts every skill cooldown.
+		local cut = tonumber(ctx.SynergyDef.DodgeCooldownCut) or 0
+		for id, readyAt in state.Cooldowns do
+			state.Cooldowns[id] = readyAt - cut
+		end
+	end
+	state.IFrameUntil = now + Balance.Dodge.IFrames + Balance.LatencyGrace
+	state.PerfectUsed = false
+	if state.Blocking then
+		suppressSprint(player, 0) -- the dodge drops the block; the dodge itself is movement
+	end
+	state.Blocking = false
+	-- GDD 5.2: a dodge cancels attack recovery, but not the swing that is already coming.
+	state.BusyUntil = math.min(state.BusyUntil, now)
+end
+
+-- Origin Second Wind: HealPercent of max health spread over `Over` seconds, on the caster only. A stun does not
+-- stop it; death or a new character does.
+local HEAL_TICK = 0.5
+local function startHealOverTime(ctx: Ctx, skill: any)
+	local player = ctx.Player
+	local character = ctx.Character
+	local over = math.max(HEAL_TICK, tonumber(skill.Over) or HEAL_TICK)
+	local ticks = math.max(1, math.floor(over / HEAL_TICK + 0.5))
+	local _, humanoid, root = getAlive(player)
+	if not humanoid or not root then
+		return
+	end
+	fireEffect("Heal", { Position = root.Position, Radius = 0, Character = character, Duration = over }, root.Position)
+	task.spawn(function()
+		for _ = 1, ticks do
+			task.wait(HEAL_TICK)
+			if player.Parent == nil or player.Character ~= character then
+				return
+			end
+			local _, h = getAlive(player)
+			if not h then
+				return
+			end
+			local amount = h.MaxHealth * (tonumber(skill.HealPercent) or 0) / ticks
+			h.Health = math.min(h.MaxHealth, h.Health + amount)
+		end
+	end)
+end
+
+-- The hero origin's active (Data/Origins Active; Net Action "Origin", the 5th button). It is the same for every
+-- school and weapon swap and costs nothing; its cooldown is the player attribute OriginReadyAt (server time).
+-- Kinds: Heal (with Over: heal over time), Buff (DamageTakenMultiplier, NoStagger, DropAggro, NextHits), Dodge (a
+-- free extra dodge), Projectile (Root), Dash (Distance; Multiplier 0 = movement only).
+local ORIGIN_KINDS = { Heal = true, Buff = true, Dodge = true, Projectile = true, Dash = true }
+
+local function castOrigin(
+	player: Player,
+	ctx: Ctx,
+	state: State,
+	character: Model,
+	root: BasePart,
+	aimDir: Vector3,
+	now: number
+)
+	local active = if ctx.Origin then ctx.Origin.Active else nil
+	if type(active) ~= "table" or not ORIGIN_KINDS[active.Kind] then
+		reject(player, "Origin", "Locked")
+		return
+	end
+	if not ready(now, state.OriginReadyAt) then
+		reject(player, "Origin", "Cooldown")
+		return
+	end
+	local kind: string = active.Kind
+	local moves = kind == "Dodge" or kind == "Dash"
+	if moves then
+		local rootUntil = player:GetAttribute("RootUntil")
+		if typeof(rootUntil) == "number" and rootUntil > workspace:GetServerTimeNow() then
+			reject(player, "Origin", "Rooted")
+			return
+		end
+	end
+	if kind ~= "Dodge" and not ready(now, state.BusyUntil) then
+		reject(player, "Origin", "Busy") -- a dodge cancels recovery; everything else waits for it
+		return
+	end
+	local cooldown = tonumber(active.Cooldown) or 0
+	state.OriginReadyAt = now + cooldown
+	player:SetAttribute("OriginReadyAt", serverNow() + cooldown)
+	fireEffect("OriginCast", { Character = character, Id = active.Id, Kind = kind }, root.Position)
+
+	if kind == "Dodge" then
+		applyDodge(player, ctx, state, now)
+	elseif kind == "Heal" then
+		if active.Over then
+			startHealOverTime(ctx, active)
+		else
+			startHeal(ctx, state.Token, active)
+		end
+	elseif kind == "Buff" then
+		local duration = tonumber(active.Duration) or 0
+		if active.NoStagger then
+			state.NoStaggerUntil = now + duration
+			player:SetAttribute("NoStaggerUntil", serverNow() + duration)
+		end
+		if active.NextHits then
+			state.KindleHits = math.max(0, math.floor(tonumber(active.NextHits) or 0))
+			state.KindleUntil = now + duration
+			state.KindleBonus = tonumber(active.BonusMultiplier) or 0
+			player:SetAttribute("KindleHits", state.KindleHits)
+			fireEffect("Buff", { Character = character, Kind = "Kindle", Duration = duration }, root.Position)
+		end
+		startBuff(ctx, state, root, active, now) -- DamageTakenMultiplier (Stance), DropAggro (Smoke)
+	elseif kind == "Projectile" then
+		state.Blocking = false
+		suppressSprint(player, 0)
+		task.delay(active.HitDelay or 0, fireShots, ctx, state.Token, aimDir, {
+			Kind = active.Projectile or "Bramble",
+			Multiplier = tonumber(active.Multiplier) or 0,
+			Count = active.Count,
+			Range = active.Range,
+			Root = active.Root,
+			BossSlow = active.BossSlow,
+			HitKind = "Skill",
+			SkillId = active.Id,
+		} :: Shot)
+	elseif kind == "Dash" then
+		state.Blocking = false
+		suppressSprint(player, 0)
+		startDash(ctx, state.Token, aimDir, root, active)
+	end
+end
+
 local KNOWN_KINDS = { Melee = true, Dash = true, Counter = true, Buff = true, Projectile = true, Heal = true }
 
 -- Actions ----------------------------------------------------------------------
@@ -818,8 +1238,12 @@ function CombatService:_OnAction(player: Player, action: string, aimDir: Vector3
 	end
 	state.LastSeq = seq
 
-	if action == "BlockEnd" then
-		state.Blocking = false
+	if action == "BlockEnd" or action == "AimEnd" then
+		-- AimEnd: the client let go of the Bow's heavy charge without firing (Heavy clears it when it fires).
+		if action == "BlockEnd" then
+			state.Blocking = false
+		end
+		suppressSprint(player, 0)
 		return
 	end
 
@@ -846,6 +1270,14 @@ function CombatService:_OnAction(player: Player, action: string, aimDir: Vector3
 	end
 	local isProjectileSchool = school.Attack ~= nil and school.Attack.Kind == "Projectile"
 
+	if action == "AimStart" then
+		-- The Bow's heavy charge (AimSpeed): no sprinting while aiming. Needs "AimStart" / "AimEnd" in Net ACTIONS.
+		if school.Heavy and school.Heavy.AimSpeed then
+			suppressSprint(player, math.huge)
+		end
+		return
+	end
+
 	if action == "Attack" then
 		if not ready(now, state.BusyUntil) then
 			reject(player, action, "Busy")
@@ -866,7 +1298,14 @@ function CombatService:_OnAction(player: Player, action: string, aimDir: Vector3
 		state.NextAttackAt = nextReady(now, state.NextAttackAt, school.AttackInterval)
 		state.Blocking = false
 		local multiplier = combo[state.Combo] or 1
-		fireEffect("Swing", { Character = character, Kind = "Attack", Combo = state.Combo }, root.Position, player)
+		suppressSprint(player, 0) -- drops a held block
+		suppressSprint(player, school.AttackInterval or 0)
+		fireEffect("Swing", {
+			Character = character,
+			Kind = "Attack",
+			Combo = state.Combo,
+			School = ctx.School,
+		}, root.Position, player)
 		if isProjectileSchool then
 			task.delay(school.HitDelay or 0, fireShots, ctx, state.Token, aimDir, {
 				Kind = school.Attack.Projectile or "Arrow",
@@ -877,7 +1316,7 @@ function CombatService:_OnAction(player: Player, action: string, aimDir: Vector3
 			scheduleMelee(ctx, state.Token, aimDir, school.HitDelay or 0, 1, 0, {
 				Range = school.Range,
 				Multiplier = multiplier,
-				Opts = {},
+				Opts = { Kind = "Basic" },
 			})
 		end
 	elseif action == "Heavy" then
@@ -899,7 +1338,14 @@ function CombatService:_OnAction(player: Player, action: string, aimDir: Vector3
 		state.Combo = 0
 		state.ComboExpires = 0
 		state.Blocking = false
-		fireEffect("Swing", { Character = character, Kind = "Heavy", Combo = 1 }, root.Position, player)
+		suppressSprint(player, 0) -- ends a block or the Bow's aim hold
+		suppressSprint(player, math.max(heavy.Busy or 0, heavy.HitDelay or 0))
+		fireEffect("Swing", {
+			Character = character,
+			Kind = "Heavy",
+			Combo = 1,
+			School = ctx.School,
+		}, root.Position, player)
 		if isProjectileSchool then
 			task.delay(heavy.HitDelay or school.HitDelay or 0, fireShots, ctx, state.Token, aimDir, {
 				Kind = heavy.Projectile or school.Attack.Projectile or "Arrow",
@@ -907,6 +1353,8 @@ function CombatService:_OnAction(player: Player, action: string, aimDir: Vector3
 				Pierce = heavy.Pierce,
 				Explode = heavy.Explode,
 				Stagger = heavy.Stagger == true,
+				HitKind = "Heavy",
+				Element = elementOf(heavy),
 			} :: Shot)
 		else
 			scheduleMelee(
@@ -920,12 +1368,22 @@ function CombatService:_OnAction(player: Player, action: string, aimDir: Vector3
 					Range = heavy.Range or school.Range,
 					Multiplier = heavy.Multiplier or 1,
 					BackCrit = heavy.BackCrit == true,
-					Opts = { Stagger = heavy.Stagger == true, BreaksBlock = heavy.BreaksBlock == true },
+					Opts = {
+						Stagger = heavy.Stagger == true,
+						BreaksBlock = heavy.BreaksBlock == true,
+						Kind = "Heavy",
+						Element = elementOf(heavy),
+					},
 				}
 			)
 		end
 	elseif action == "Dodge" then
 		local dodge = Balance.Dodge
+		local rootUntil = player:GetAttribute("RootUntil")
+		if typeof(rootUntil) == "number" and rootUntil > workspace:GetServerTimeNow() then
+			reject(player, action, "Rooted") -- Forest Guardian Root Prison (CharacterService:ApplyRoot)
+			return
+		end
 		if not ready(now, state.DodgeReadyAt) then
 			reject(player, action, "Cooldown")
 			return
@@ -935,12 +1393,7 @@ function CombatService:_OnAction(player: Player, action: string, aimDir: Vector3
 			return
 		end
 		state.DodgeReadyAt = nextReady(now, state.DodgeReadyAt, dodge.Cooldown)
-		state.DodgeStart = now
-		state.IFrameUntil = now + dodge.IFrames + Balance.LatencyGrace
-		state.PerfectUsed = false
-		state.Blocking = false
-		-- GDD 5.2: a dodge cancels attack recovery, but not the swing that is already coming.
-		state.BusyUntil = math.min(state.BusyUntil, now)
+		applyDodge(player, ctx, state, now)
 	elseif action == "BlockStart" then
 		local block = school.Block
 		if not block then
@@ -952,6 +1405,7 @@ function CombatService:_OnAction(player: Player, action: string, aimDir: Vector3
 			return
 		end
 		state.Blocking = true
+		suppressSprint(player, math.huge) -- until BlockEnd or anything that drops the block
 		state.BlockResource = block.Resource or "Stamina"
 		if now - state.LastBlockStart >= PARRY_REARM then
 			state.ParryUntil = now + (block.ParryWindow or Balance.Block.ParryWindow) + Balance.LatencyGrace
@@ -959,6 +1413,8 @@ function CombatService:_OnAction(player: Player, action: string, aimDir: Vector3
 			state.ParryUntil = 0
 		end
 		state.LastBlockStart = now
+	elseif action == "Origin" then
+		castOrigin(player, ctx, state, character, root, aimDir, now)
 	else
 		-- Skill1..Skill4
 		local index = tonumber(string.sub(action, 6))
@@ -991,20 +1447,41 @@ function CombatService:_OnAction(player: Player, action: string, aimDir: Vector3
 			return
 		end
 		state.Cooldowns[skill.Id] = nextReady(now, readyAt, skill.Cooldown or 0)
+		if ctx.Synergy == "Shadowcaster" and now - state.DodgeStart <= (tonumber(ctx.SynergyDef.Window) or 0) then
+			-- Shadowcaster: this skill's hits get extra crit chance (for its own length plus a little).
+			state.ShadowSkill = skill.Id
+			state.ShadowUntil = now + math.max(skill.Busy or 0, skill.Duration or 0) + SHADOW_HIT_GRACE
+		end
 		state.BusyUntil = nextReady(now, state.BusyUntil, skill.Busy or 0)
 		state.Combo = 0
 		state.ComboExpires = 0
 		state.Blocking = false
 
 		local kind: string = skill.Kind or "Melee"
+		suppressSprint(player, 0) -- drops a held block
+		if kind ~= "Buff" and kind ~= "Counter" then -- stance skills leave sprint alone
+			suppressSprint(player, math.max(skill.Busy or 0, skill.HitDelay or school.HitDelay or 0))
+		end
 		local token = state.Token
 		if kind == "Melee" then
-			fireEffect("Swing", { Character = character, Kind = "Skill", Combo = 1 }, root.Position, player)
+			fireEffect("Swing", {
+				Character = character,
+				Kind = "Skill",
+				Combo = 1,
+				School = ctx.School,
+			}, root.Position, player)
 			scheduleMelee(ctx, token, aimDir, skill.HitDelay or school.HitDelay or 0, skill.Hits or 1, skill.HitInterval or DEFAULT_HIT_INTERVAL, {
 				Range = skill.Range or school.Range,
 				Multiplier = skill.Multiplier or 1,
 				Backstab = skill.Backstab,
-				Opts = { Stun = skill.Stun, BreaksBlock = skill.BreaksBlock == true, Stagger = skill.Stagger == true },
+				Opts = {
+					Stun = skill.Stun,
+					BreaksBlock = skill.BreaksBlock == true,
+					Stagger = skill.Stagger == true,
+					Kind = "Skill",
+					SkillId = skill.Id,
+					Element = elementOf(skill),
+				},
 			})
 		elseif kind == "Dash" then
 			startDash(ctx, token, aimDir, root, skill)
@@ -1016,7 +1493,12 @@ function CombatService:_OnAction(player: Player, action: string, aimDir: Vector3
 		elseif kind == "Buff" then
 			startBuff(ctx, state, root, skill, now)
 		elseif kind == "Projectile" then
-			fireEffect("Swing", { Character = character, Kind = "Skill", Combo = 1 }, root.Position, player)
+			fireEffect("Swing", {
+				Character = character,
+				Kind = "Skill",
+				Combo = 1,
+				School = ctx.School,
+			}, root.Position, player)
 			task.delay(skill.HitDelay or school.HitDelay or 0, fireShots, ctx, token, aimDir, {
 				Kind = skill.Projectile or (school.Attack and school.Attack.Projectile) or "Arrow",
 				Multiplier = skill.Multiplier or 1,
@@ -1029,9 +1511,17 @@ function CombatService:_OnAction(player: Player, action: string, aimDir: Vector3
 				Mark = skill.Mark,
 				Chain = skill.Chain,
 				Stagger = skill.Stagger == true,
+				HitKind = "Skill",
+				SkillId = skill.Id,
+				Element = elementOf(skill),
 			} :: Shot)
 		elseif kind == "Heal" then
-			fireEffect("Swing", { Character = character, Kind = "Skill", Combo = 1 }, root.Position, player)
+			fireEffect("Swing", {
+				Character = character,
+				Kind = "Skill",
+				Combo = 1,
+				School = ctx.School,
+			}, root.Position, player)
 			startHeal(ctx, token, skill)
 		end
 	end
@@ -1041,12 +1531,21 @@ end
 
 -- Deals monster (or other source) damage to a player. Applies dodge i-frames and the perfect dodge refund,
 -- Counter (opts.Source = attacking monster model), parry, block with its resource cost, guard break,
--- Defensive Stance and Defense.
+-- Defensive Stance and Defense. opts.Unavoidable skips the dodge; opts.Unblockable skips Counter, parry and block.
+-- Slice 7: damage a player prevents from a monster (Counter, parry, block) is support credit on that monster.
 function CombatService:DamagePlayer(
 	player: Player,
 	rawDamage: number,
 	sourcePosition: Vector3,
-	opts: { Unavoidable: boolean?, Source: Instance?, Slow: { Amount: number, Duration: number }? }?
+	opts: {
+		Unavoidable: boolean?,
+		Unblockable: boolean?,
+		Source: Instance?,
+		Slow: { Amount: number, Duration: number }?,
+		Heavy: boolean?, -- juice pack: a big telegraphed hit (boss slams, Wrath, the Moss Golem slam)
+		Knockback: number?, -- studs/s away from sourcePosition, applied by the player's own client
+		Ranged: boolean?, -- a projectile or other ranged attack (Vanguard softens these)
+	}?
 ): string
 	if typeof(player) ~= "Instance" or not player:IsA("Player") or player.Parent == nil then
 		return "Ignored"
@@ -1065,20 +1564,56 @@ function CombatService:DamagePlayer(
 	local state = getState(player)
 	local now = os.clock()
 	local unavoidable = opts ~= nil and opts.Unavoidable == true
+	local unblockable = opts ~= nil and opts.Unblockable == true
+	local sourceModel: Model? = nil
+	if opts and typeof(opts.Source) == "Instance" then
+		sourceModel = MonsterSvc:GetMonster(opts.Source)
+	end
+	local function credit(prevented: number)
+		if sourceModel and prevented > 0 and type(MonsterSvc.AddSupport) == "function" then
+			MonsterSvc:AddSupport(sourceModel, player, prevented)
+		end
+	end
+	-- Effect "PlayerHit" (juice pack): Source, Heavy, Unblockable, Killing and a Knockback velocity for the client.
+	local function playerHit(result: string, amount: number)
+		local knockback: Vector3? = nil
+		local strength = if opts then opts.Knockback else nil
+		local braced = now < state.NoStaggerUntil -- Stand Firm
+		if (result == "Hit" or result == "GuardBreak") and not braced and typeof(strength) == "number" and strength > 0 then
+			local away = Vector3.new(root.Position.X - sourcePosition.X, 0, root.Position.Z - sourcePosition.Z)
+			local direction = if away.Magnitude > 0.05 then away.Unit else -root.CFrame.LookVector
+			knockback = direction * strength + Vector3.new(0, strength * KNOCKBACK_LIFT, 0)
+		end
+		fireEffect("PlayerHit", {
+			Character = character,
+			Amount = amount,
+			Result = result,
+			Attacker = sourceModel,
+			MonsterId = if sourceModel then sourceModel:GetAttribute("MonsterId") else nil,
+			Heavy = if opts and opts.Heavy then true else nil,
+			Unblockable = if unblockable then true else nil,
+			Killing = if amount > 0 and humanoid.Health <= 0 then true else nil,
+			Knockback = knockback,
+		}, root.Position)
+	end
 	state.LastCombat = now
+	local synergy, synergyDef = getSynergy(player)
 
 	-- Dodge
 	if not unavoidable and now < state.IFrameUntil then
 		if not state.PerfectUsed and now - state.DodgeStart <= Balance.Dodge.PerfectWindow + Balance.LatencyGrace then
 			state.PerfectUsed = true
 			addResource(player, "Stamina", Balance.Dodge.PerfectRefund)
+			if synergy == "Duelist" then
+				readyDuelist(player, state, synergyDef) -- Duelist: a perfect dodge readies a crit
+			end
 		end
-		fireEffect("PlayerHit", { Character = character, Amount = 0, Result = "Dodged" }, root.Position)
+		playerHit("Dodged", 0)
 		return "Dodged"
 	end
 
 	-- Counter Strike: the next hit is fully blocked and answered.
-	if now < state.CounterUntil then
+	if not unblockable and now < state.CounterUntil then
 		local skill = state.CounterSkill
 		state.CounterUntil = 0
 		state.CounterSkill = nil
@@ -1089,11 +1624,12 @@ function CombatService:DamagePlayer(
 			if model and (modelPosition(model) - root.Position).Magnitude <= (skill.Range or 0) then
 				local ctx = buildCtx(player, character)
 				if ctx then
-					dealDamage(ctx, model, skill.CounterMultiplier or 1, nil)
+					dealDamage(ctx, model, skill.CounterMultiplier or 1, { Kind = "Counter", SkillId = skill.Id })
 				end
 			end
 		end
-		fireEffect("PlayerHit", { Character = character, Amount = 0, Result = "Blocked" }, root.Position)
+		credit(rawDamage)
+		playerHit("Blocked", 0)
 		return "Blocked"
 	end
 
@@ -1101,7 +1637,7 @@ function CombatService:DamagePlayer(
 	local damage = rawDamage
 
 	-- Block and parry (front only, GDD 5.3)
-	if state.Blocking and isInFront(root, sourcePosition) then
+	if not unblockable and state.Blocking and isInFront(root, sourcePosition) then
 		local weaponDef = CharacterSvc:GetWeapon(player)
 		local schoolName = if weaponDef then weaponDef.School else nil
 		local school = if schoolName then Weapons.Schools[schoolName] else nil
@@ -1110,7 +1646,11 @@ function CombatService:DamagePlayer(
 			if schoolName == "Sword" and hasPassive(player, "Sword") then
 				addResource(player, "Stamina", Skills.Passives.Sword.ParryStamina)
 			end
-			fireEffect("PlayerHit", { Character = character, Amount = 0, Result = "Parried" }, root.Position)
+			if synergy == "Duelist" then
+				readyDuelist(player, state, synergyDef) -- Duelist: a parry (perfect block) readies a crit
+			end
+			credit(rawDamage)
+			playerHit("Parried", 0)
 			return "Parried"
 		end
 		local block = if school then school.Block else nil
@@ -1127,12 +1667,16 @@ function CombatService:DamagePlayer(
 				player:SetAttribute(resource, available - cost)
 				damage = rawDamage - blocked
 				result = "Blocked"
+				credit(blocked)
 			else
 				-- Guard break: what is left of the resource absorbs what it can, the rest goes through.
 				local absorbed = available / BLOCK_COST_PER_DAMAGE
 				player:SetAttribute(resource, 0)
 				damage = math.max(0, rawDamage - absorbed)
-				stun(state, now + Balance.Block.GuardBreakStun)
+				if now >= state.NoStaggerUntil then
+					stun(state, now + Balance.Block.GuardBreakStun) -- Stand Firm keeps its feet
+				end
+				suppressSprint(player, 0) -- the broken block no longer holds sprint
 				result = "GuardBreak"
 			end
 		end
@@ -1143,10 +1687,18 @@ function CombatService:DamagePlayer(
 		local stats = CharacterSvc:GetStats(player)
 		local defense = if stats then stats.Defense else Balance.Stats.BasePrimary
 		local stance = if now < state.StanceUntil then state.StanceMultiplier else 1
-		final = math.max(1, math.floor(damage * Formulas.DamageTaken(defense) * stance + 0.5))
+		local vanguard = 1
+		if synergy == "Vanguard" then
+			-- Vanguard: more Defense, and ranged hits take less.
+			defense *= 1 + (tonumber(synergyDef.DefenseBonus) or 0)
+			if opts and opts.Ranged then
+				vanguard = 1 - (tonumber(synergyDef.RangedReduction) or 0)
+			end
+		end
+		final = math.max(1, math.floor(damage * Formulas.DamageTaken(defense) * stance * vanguard + 0.5))
 		humanoid.Health = math.max(0, humanoid.Health - final)
 	end
-	fireEffect("PlayerHit", { Character = character, Amount = final, Result = result }, root.Position)
+	playerHit(result, final)
 
 	-- opts.Slow = { Amount, Duration } (spider web): applies on a hit or an ordinary block, not on a guard break,
 	-- parry, dodge or Counter. CharacterService sets the attributes the client reads.
@@ -1187,6 +1739,9 @@ function CombatService:SetBusy(player: Player, seconds: number)
 	end
 	local state = getState(player)
 	state.BusyUntil = math.max(state.BusyUntil, os.clock() + seconds)
+	if state.Blocking then
+		suppressSprint(player, 0)
+	end
 	state.Blocking = false
 	state.Combo = 0
 	state.ComboExpires = 0
@@ -1205,11 +1760,26 @@ end
 
 -- Lifecycle ----------------------------------------------------------------------
 
+-- Studio dev hook (execute_luau, Server): clears the Origin cooldown and Kindle so each origin can be tried in turn.
+function CombatService:DevResetOrigin(player: Player)
+	if not RunService:IsStudio() then
+		return
+	end
+	local state = states[player]
+	if state then
+		state.OriginReadyAt = 0
+		state.KindleHits = 0
+	end
+	player:SetAttribute("OriginReadyAt", nil)
+	player:SetAttribute("KindleHits", nil)
+end
+
 function CombatService:Init(registry: { [string]: any })
 	PlayerData = registry.PlayerDataService
 	CharacterSvc = registry.CharacterService
 	MonsterSvc = registry.MonsterService
 	MasterySvc = registry.MasteryService
+	OriginSvc = registry.OriginService -- may be absent in a Place without it
 end
 
 local function regenStep(dt: number)

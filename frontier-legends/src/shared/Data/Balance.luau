@@ -55,6 +55,26 @@ Balance.Block = {
 	GuardBreakStun = 1.2,
 }
 
+-- Posture (GDD 5.3-5.4): elites and bosses. Fill amounts are bar points; the bar is EliteMax / BossMax, grown by
+-- PerExtraFighter per fighter past the first (up to MaxScale). Break = BreakTime s stunned + BreakBonus damage taken.
+Balance.Posture = {
+	EliteMax = 100,
+	BossMax = 300,
+	PerExtraFighter = 0.35,
+	MaxScale = 3,
+	Parry = 25,
+	Heavy = 10,
+	Stagger = 8,
+	WeakPoint = 4, -- per hit from behind
+	PerStunSecond = 12, -- a 1.5 s skill stun = 18
+	BehindDot = -0.5, -- the back third
+	DecayDelay = 3,
+	DecayPerSecond = 8,
+	BreakTime = 4,
+	BreakBonus = 0.5,
+	LockAfterBreak = 6,
+}
+
 Balance.LatencyGrace = 0.1 -- added to dodge and parry windows in the player's favour
 Balance.HitboxGrace = 1.5 -- extra studs on melee hitboxes for latency
 
@@ -69,6 +89,9 @@ Balance.Monster = {
 	SleepDistance = 80, -- AI sleeps when no player is this close
 	ThinkInterval = 0.15, -- AI decisions ~7 times per second
 	Leash = 45, -- studs from home before a monster gives up
+	-- Busy zone servers (Slice 9): with From+ players, each MonsterSpawn marker of Count >= 2 (not Boss, Elite or
+	-- MoveSpeed 0) gets +PerStep monsters, +PerStep more every Step players after that, at most MaxBonus.
+	Population = { From = 10, Step = 4, PerStep = 1, MaxBonus = 2 },
 }
 
 Balance.Inventory = {
@@ -105,6 +128,15 @@ Balance.Gathering = {
 	MinerDoublePerLevel = 0.01, -- chance of a double yield per Miner level
 	DefaultHits = 4, -- used when neither the node nor Items[id].Gather sets Hits
 	DefaultRespawn = 90,
+}
+
+-- Elemental Blueprint (GDD 6.2): drops only from veteran monsters, with bad-luck protection. Kills counts per player
+-- and is kept in the profile (LootService owns it): after PityKills veteran kills without one, the next veteran
+-- kill drops it for sure, and the counter resets on any drop.
+Balance.ElementalBlueprint = {
+	Item = "blueprint_elemental",
+	VeteranChance = 0.04,
+	PityKills = 40,
 }
 
 Balance.Forge = {
@@ -219,5 +251,113 @@ Balance.RespawnDelay = 5
 -- Monster size by level (models phase). Scale = 1 + MaxBonus * (level - min) / (max - min) within the type's Level range.
 -- A monster at the top of a range wider than one level uses the "<id>_veteran" model (glowing rune markings) if one exists.
 Balance.MonsterScale = { MaxBonus = 0.25, VeteranAtTopLevel = true }
+
+-- Party (Slice 6, PartyService on Greenhaven): same-server invites only.
+Balance.Party = { MaxSize = 4, InviteTimeout = 30, InviteCooldown = 10, MaxOpenInvites = 3, ReformWait = 30 }
+
+-- Dungeon runs (Slice 6, TravelService and DungeonService). Times in seconds.
+Balance.Dungeon = {
+	MinLevel = 12, -- entry gate (a guide quest joins later with main quests 7-12)
+	GatherRadius = 40, -- every member within this many studs of the DungeonEntrance
+	Countdown = 5,
+	SaveTimeout = 8, -- wait for each member's save before teleporting
+	TeleportRetries = 3, -- GDD 13.1
+	RetryDelay = 2,
+	RunRecordTTL = 7200, -- MemoryStore run record
+	ArrivalWait = 60, -- the run starts when every member has loaded, or after this
+	TimeLimit = 2400, -- 40 min; no chest on time-out
+	TimeWarnings = { 300, 60 },
+	ExitDelay = 120, -- after the clear or a failure, everyone returns to Greenhaven
+	HallLeash = 60,
+	BossResetDelay = 10, -- after a wipe
+	ChestHold = 1,
+}
+
+-- Profile session lock across teleports (A, PlayerDataService).
+Balance.Data = { TeleportLockPoll = 1, TeleportLockWait = 45 }
+
+-- Player-to-player trade (J, TradeService; Slice 8). Same server, inside the town SafeZone. Seconds and studs.
+Balance.Trade = {
+	MinLevel = 5,
+	StartRange = 15, -- both players within this to request or accept
+	CancelRange = 30, -- walking farther apart cancels the trade
+	RequestTimeout = 20,
+	RequestCooldown = 10, -- per requester and target
+	MaxSlots = 8, -- items or stacks per side, plus Gold
+	MaxGold = 1000000, -- sanity cap per trade
+	ConfirmDelay = 3, -- Confirm stays locked this long after any change
+	IdleTimeout = 180,
+	CompletedCooldown = 5,
+	SettleTimeout = 15, -- after a swap: no new trade or teleport until both saves finish
+	LogKeep = 20, -- receipts kept in the profile's TradeLog
+	LogLargeValue = 10000, -- trades worth more are flagged in the server log
+	CheckInterval = 0.5,
+}
+
+-- Guilds v1 (J, GuildService; Slice 8). No bank, levels, wars or emblems in v1.
+Balance.Guild = {
+	CreateLevel = 10,
+	CreateCost = 2500,
+	MaxMembers = 30,
+	MaxOfficers = 5,
+	MaxOpenInvites = 5,
+	InviteTTL = 300,
+	RejoinCooldown = 43200, -- 12 h after leaving or being kicked
+	MotdMax = 120,
+	LogKeep = 30,
+	DisbandMaxMembers = 1, -- the Leader disbands only when alone
+	NameMin = 3,
+	NameMax = 20,
+	TagMin = 2,
+	TagMax = 4,
+	PresenceTTL = 120,
+	PresenceRefresh = 60,
+	RecordRefresh = 300,
+	RosterCache = 10,
+	-- 12-colour palette (owner-approved sheet concepts/23-social/guild-create.png); order = the colour index.
+	Colors = {
+		Color3.fromRGB(196, 160, 82), -- 1 Gold
+		Color3.fromRGB(47, 200, 140), -- 2 Emerald
+		Color3.fromRGB(150, 40, 48), -- 3 Crimson
+		Color3.fromRGB(64, 96, 190), -- 4 Royal Blue
+		Color3.fromRGB(120, 72, 170), -- 5 Amethyst
+		Color3.fromRGB(214, 150, 60), -- 6 Amber
+		Color3.fromRGB(230, 220, 195), -- 7 Ivory
+		Color3.fromRGB(90, 100, 112), -- 8 Slate
+		Color3.fromRGB(36, 130, 140), -- 9 Teal
+		Color3.fromRGB(46, 96, 56), -- 10 Forest
+		Color3.fromRGB(160, 78, 40), -- 11 Rust
+		Color3.fromRGB(32, 36, 56), -- 12 Night
+	},
+	ColorNames = {
+		"Gold", "Emerald", "Crimson", "Royal Blue", "Amethyst", "Amber",
+		"Ivory", "Slate", "Teal", "Forest", "Rust", "Night",
+	},
+}
+
+-- Social overlays (J, PlayerMenu and SocialMarkers; Slice 8). Studs.
+Balance.Social = { MenuRange = 40, ArrowMinDistance = 40, MaxArrows = 3, TagRange = 60, MaxTags = 20 }
+
+-- Zone travel through the town gates (TravelService, PortalPanel; Slice 9, I-zones-spec.md §2). Seconds and studs.
+-- ChargeTime: the solo portal charge. Countdown: a party leader's countdown. PortalRange: the prompt distance.
+-- GatherRadius: party members this close to the gate go along. FollowWindow: how long the rest can Follow.
+-- ContinueWindow: how long the join-time "Continue in <zone>" card stays. LevelWarnBelow: levels under a zone's
+-- range that show amber; more show red.
+Balance.Zone = {
+	ChargeTime = 1.5,
+	Countdown = 5,
+	PortalRange = 14,
+	GatherRadius = 30,
+	FollowWindow = 300,
+	ContinueWindow = 120,
+	LevelWarnBelow = 2,
+}
+
+Balance.Sprint = {
+	Speed = 26, -- WalkSpeed while sprinting (base 16); usable in combat
+	CheckFactor = 1.3, -- speed check (log / flag only): allowed distance = peak speed x CheckFactor x window + CheckSlack
+	CheckSlack = 6, -- studs (dodge, knockback)
+	CheckWindow = 1, -- seconds
+}
 
 return Balance

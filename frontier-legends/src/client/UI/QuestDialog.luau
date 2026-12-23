@@ -11,6 +11,7 @@ local Net = require(Shared:WaitForChild("Net"))
 local Theme = require(script.Parent:WaitForChild("Theme"))
 local Widgets = require(script.Parent:WaitForChild("Widgets"))
 local QuestInfo = require(script.Parent:WaitForChild("QuestInfo"))
+local ZoneInfo = require(script.Parent:WaitForChild("ZoneInfo"))
 
 local LIST_W = 260
 local DETAIL_X = LIST_W + 12
@@ -279,6 +280,11 @@ function QuestDialog:_refreshDetails(data: any, entry: any)
 	local typeLine = string.format("%s quest  -  Level %d", def.Type or "", def.Level or 1)
 	if turnIn and turnIn ~= self.NpcId then
 		typeLine ..= "  -  Turn in: " .. QuestInfo.npcName(turnIn)
+		-- Slice 9: the turn-in NPC lives in another Place.
+		local turnInPlace = QuestInfo.npcPlace(turnIn)
+		if turnInPlace ~= ZoneInfo.currentKey() then
+			typeLine ..= " (" .. ZoneInfo.name(turnInPlace) .. ")"
+		end
 	end
 	self.TypeLabel.Text = typeLine
 
@@ -292,8 +298,14 @@ function QuestDialog:_refreshDetails(data: any, entry: any)
 
 	local lines = {}
 	local active = QuestInfo.isActive(data, id)
-	for index in def.Objectives do
+	for index, objective in def.Objectives do
 		local line, done = QuestInfo.objectiveLine(data, id, index)
+		-- Slice 9: an objective in another Place says how to get there ("Whispering Forest - East gate").
+		local place = QuestInfo.objectivePlace(objective)
+		local route = if done then nil else ZoneInfo.route(place)
+		if route then
+			line ..= string.format('  <font color="%s">(%s)</font>', hex(ZoneInfo.color(place)), route)
+		end
 		if active then
 			local color = if done then Theme.Color.Emerald else Theme.Color.Text
 			table.insert(lines, string.format('<font color="%s">%s %s</font>', hex(color), if done then "+" else "-", line))

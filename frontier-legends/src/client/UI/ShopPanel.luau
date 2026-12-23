@@ -343,10 +343,12 @@ function ShopPanel:_refreshDetails()
 		else
 			local quality = entry.Instance and entry.Instance.Quality or "Standard"
 			self.Lines[2].Text = string.format(
-				'<font color="%s">%s</font>  -  Damage <b>%.1f</b>',
+				'<font color="%s">%s</font>  -  %s',
 				hex(ItemInfo.qualityColor(quality)),
 				quality,
-				ItemInfo.weaponDamage(entry.Def, entry.Instance)
+				if ItemInfo.isArmor(entry.Def)
+					then ItemInfo.statText(ItemInfo.armorStats(entry.Def, entry.Instance))
+					else string.format("Damage <b>%.1f</b>", ItemInfo.weaponDamage(entry.Def, entry.Instance))
 			)
 			placeAction(self, false)
 		end
@@ -380,7 +382,7 @@ function ShopPanel:_onAction()
 		local guid = entry.Guid
 		Widgets.confirm(
 			self.Window,
-			"Sell weapon?",
+			if ItemInfo.isArmor(entry.Def) then "Sell armor?" else "Sell weapon?",
 			string.format("Sell %s for %s Gold? This cannot be undone.", ItemInfo.displayName(entry), Theme.formatNumber(price)),
 			"Sell",
 			function()

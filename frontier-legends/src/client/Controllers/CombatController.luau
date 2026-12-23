@@ -22,6 +22,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Data = Shared:WaitForChild("Data")
 local Balance = require(Data:WaitForChild("Balance"))
 local Items = require(Data:WaitForChild("Items"))
+local Origins = require(Data:WaitForChild("Origins"))
 local Skills = require(Data:WaitForChild("Skills"))
 local Weapons = require(Data:WaitForChild("Weapons"))
 local Net = require(Shared:WaitForChild("Net"))
@@ -71,6 +72,8 @@ local speedWritten: number? = nil
 local chargeSlow: number? = nil
 local smokeUntil = 0 -- os.clock()
 local smokeBonus = 0
+local veilUntil = 0 -- server time: a SmokeUntil up to here comes from Moonveil, which hides but gives no speed
+local originPredicted = 0 -- os.clock() the Origin action is ready, until the server's OriginReadyAt arrives
 local chargeVisual: any = nil
 
 -- Helpers --------------------------------------------------------------------
@@ -118,12 +121,32 @@ local function hasResource(resource: string, cost: number?): boolean
 	return value >= cost
 end
 
-local function send(action: string, aimDir: Vector3)
+-- Bow-type aim (a Heavy with AimSpeed): the server pauses sprint from AimStart until the Heavy fires or AimEnd
+-- (B, CombatService -> CharacterService:SuppressSprint), so aim-walking is never faster than walking.
+local aimHeld = false
+
+local function nextSeq(): number
 	seq += 1
 	if seq >= MAX_SEQ then
 		seq = 1
 	end
-	Net.send("Action", action, aimDir, seq)
+	return seq
+end
+
+local function sendAim(name: string, aimDir: Vector3)
+	Net.send("Action", name, aimDir, nextSeq())
+end
+
+local function send(action: string, aimDir: Vector3)
+	if aimHeld then
+		aimHeld = false
+		-- An early release fires a normal Attack: close the aim hold first so it cannot clear the Attack's own pause.
+		-- A Heavy clears the hold on the server by itself.
+		if action ~= "Heavy" then
+			sendAim("AimEnd", aimDir)
+		end
+	end
+	Net.send("Action", action, aimDir, nextSeq())
 	CombatController.Performed:Fire(action)
 end
 
@@ -412,6 +435,26 @@ function CombatController:GetCooldown(slot: number): (number, number)
 	return 0, if def and def.Cooldown then def.Cooldown else 0
 end
 
+-- The hero's bloodline and its active (Data/Origins), or nil before the Awakening.
+function CombatController:GetOrigin(): (string?, any)
+	local origin = self._state and self._state:Get("Origin")
+	local id = if typeof(origin) == "table" then origin.Id else nil
+	local def = if typeof(id) == "string" then (Origins :: any).List[id] else nil
+	if not def or not def.Active then
+		return nil, nil
+	end
+	return id, def.Active
+end
+
+-- Cooldown of the Origin action: (remaining seconds, total seconds). The server's OriginReadyAt is the truth.
+function CombatController:GetOriginCooldown(): (number, number)
+	local _, active = self:GetOrigin()
+	local total = if active then active.Cooldown or 0 else 0
+	local readyAt = player:GetAttribute("OriginReadyAt")
+	local remaining = if typeof(readyAt) == "number" then readyAt - workspace:GetServerTimeNow() else 0
+	return math.clamp(math.max(remaining, originPredicted - os.clock()), 0, math.max(total, 0)), total
+end
+
 function CombatController:IsBlocking(): boolean
 	return blocking
 end
@@ -449,7 +492,7 @@ local function speedMultiplier(): number
 	end
 	local serverSmoke = player:GetAttribute("SmokeUntil")
 	local smokeActive = os.clock() < smokeUntil
-		or (typeof(serverSmoke) == "number" and serverSmoke > workspace:GetServerTimeNow())
+		or (typeof(serverSmoke) == "number" and serverSmoke > math.max(workspace:GetServerTimeNow(), veilUntil))
 	if smokeActive and smokeBonus > 0 then
 		multiplier *= 1 + smokeBonus
 	end
@@ -510,6 +553,12 @@ function CombatController:_onCharge(state: string, holdTime: number?, isCharge: 
 		end
 		chargeVisual = Effects:ChargeRing(character, holdTime or self:GetHeavyHoldTime(), self:GetSchool())
 		updateSpeed()
+		if chargeSlow and not aimHeld then
+			aimHeld = true
+			local root = character:FindFirstChild("HumanoidRootPart")
+			local aim = if root and root:IsA("BasePart") then flat(root.CFrame.LookVector) or lastAim else lastAim
+			sendAim("AimStart", aim)
+		end
 	elseif state == "Full" then
 		if chargeVisual then
 			chargeVisual:Full()
@@ -523,20 +572,32 @@ function CombatController:_onCharge(state: string, holdTime: number?, isCharge: 
 			chargeSlow = nil
 			updateSpeed()
 		end
+		-- Released or interrupted without a shot sent (yet): close the hold. If the shot follows, send() skips it.
+		if aimHeld then
+			aimHeld = false
+			sendAim("AimEnd", lastAim)
+		end
 	end
 end
 
 -- Projectiles ----------------------------------------------------------------------
 
 -- Draws your own shot(s) at release time. Speed and range come from the school's basic attack.
-local function fireLocal(kind: string?, aim: Vector3, delay: number, count: number?, spread: number?)
+local function fireLocal(
+	kind: string?,
+	aim: Vector3,
+	delay: number,
+	count: number?,
+	spread: number?,
+	reach: number?
+)
 	if not kind then
 		return
 	end
 	local school = CombatController:GetSchoolDef()
 	local attack = school.Attack or {}
 	local speed = attack.Speed or 100
-	local range = school.Range or 60
+	local range = reach or school.Range or 60
 	local n = math.max(1, math.floor(count or 1))
 	local spreadRad = math.rad(spread or 0)
 	task.delay(delay, function()
@@ -654,6 +715,7 @@ function CombatController:_dodge()
 	busyUntil = math.min(busyUntil, now) -- a dodge cancels attack recovery (same rule as the server)
 	blocking = false
 	velocityDash(root, dir, Balance.Dodge.Distance, Balance.Dodge.Duration)
+	Effects:Dodge(character)
 	send("Dodge", dir)
 end
 
@@ -797,6 +859,66 @@ function CombatController:_skill(slot: number)
 	send(action, aim)
 end
 
+local ORIGIN_CONFIRM = 1.5 -- seconds a predicted Origin cooldown stands without the server's OriginReadyAt
+
+-- The bloodline's active (the 5th button): no cost, its own cooldown, the same for every school. Movement is played
+-- here at once (Gust Step = a normal dodge, Blink = a very short slide); everything else is the server's.
+function CombatController:_origin()
+	local character, humanoid, root = getAlive()
+	local _, active = self:GetOrigin()
+	if not character or not humanoid or not root or not active then
+		return
+	end
+	if (self:GetOriginCooldown()) > 0 then
+		reject("Origin", "Cooldown")
+		return
+	end
+	local kind = active.Kind
+	local now = os.clock()
+	if kind == "Dodge" or kind == "Dash" then
+		local rootUntil = player:GetAttribute("RootUntil")
+		if typeof(rootUntil) == "number" and rootUntil > workspace:GetServerTimeNow() then
+			reject("Origin", "Rooted")
+			return
+		end
+	end
+	if kind ~= "Dodge" and now < busyUntil then
+		return
+	end
+
+	local aim = flat(root.CFrame.LookVector) or lastAim
+	if kind == "Dodge" then
+		aim = flat(humanoid.MoveDirection) or -aim
+		busyUntil = math.min(busyUntil, now)
+		blocking = false
+		velocityDash(root, aim, Balance.Dodge.Distance, Balance.Dodge.Duration)
+		Effects:Dodge(character)
+	elseif kind == "Dash" then
+		blocking = false
+		aim = flat(meleeAim(humanoid, root)) or aim
+		local start = root.Position
+		Effects:DashTrail(character, active.Id, active.Duration)
+		phaseDash(root, clearPath(start, start + aim * (active.Distance or 10)), active.Duration or 0.05, nil)
+	elseif kind == "Projectile" then
+		blocking = false
+		autoLock(root)
+		aim = rangedAim(humanoid, root, active.Range or 30)
+		face(root, aim)
+		fireLocal(active.Projectile or "Bramble", aim, active.HitDelay or 0, active.Count, nil, active.Range)
+	elseif kind == "Buff" and active.DropAggro and not active.SpeedBonus then
+		-- The server marks the veil with SmokeUntil, like the Daggers' Smoke, but without its speed.
+		veilUntil = workspace:GetServerTimeNow() + (active.Duration or 0) + 0.5
+	end
+	local predicted = now + (active.Cooldown or 0) + NET_SLACK
+	originPredicted = predicted
+	task.delay(ORIGIN_CONFIRM, function()
+		if originPredicted == predicted then
+			originPredicted = 0
+		end
+	end)
+	send("Origin", aim)
+end
+
 function CombatController:_targetLock()
 	local _, _, root = getAlive()
 	if root then
@@ -902,6 +1024,8 @@ function CombatController:_onAction(name: string)
 		self:_blockStart()
 	elseif name == "BlockEnd" then
 		self:_blockEnd()
+	elseif name == "Origin" then
+		self:_origin()
 	else
 		local slot = tonumber(string.match(name, "^Skill(%d)$") or "")
 		if slot and slot >= 1 and slot <= SKILL_COUNT then
@@ -926,6 +1050,8 @@ function CombatController:_onCorrection(action: any, reason: any)
 		nextAttackAt = 0
 	elseif action == "BlockStart" then
 		blocking = false
+	elseif action == "Origin" then
+		originPredicted = 0 -- OriginReadyAt still holds if it really is on cooldown
 	end
 	reject(action, if typeof(reason) == "string" then reason else "Rejected")
 end

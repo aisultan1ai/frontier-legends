@@ -119,7 +119,7 @@ Replication to the client: `Snapshot(data)` once, then `Delta(key, value)` per c
 
 ### LootService (session B)
 - `:Roll(player, monsterId, level)` — table from `ServerStorage.Data.LootTables`; gold via EconomyService,
-  items via InventoryService; sends `Notify("Loot", { Gold = n, Items = { { Id, Count } } })`.
+  items via InventoryService; sends `Notify("Loot", { Gold = n, Items = { { Id, Count } }, Position? })` (Position: where the monster died, kills only; 2026-12-23).
 
 ## Effects (`Effect(kind, payload)`, unreliable, sent to nearby players)
 
@@ -136,7 +136,7 @@ Replication to the client: `Snapshot(data)` once, then `Delta(key, value)` per c
 
 ## Map tags (set in Studio with the Tag Editor)
 
-- `MonsterSpawn` — BasePart, attributes `MonsterId` (string), `Count`, `Radius`, `RespawnTime`.
+- `MonsterSpawn` — BasePart, attributes `MonsterId` (string), `Count`, `Radius`, `RespawnTime`. Optional `LevelMin` / `LevelMax` (numbers, clamped to the monster's Level range) override the level range for this spawn. In a Zone server with `Balance.Monster.Population.From`+ players, markers with `Count` >= 2 (not Boss, Elite or MoveSpeed 0) get extra monsters (+`PerStep` per `Step` players, at most `MaxBonus`); extras retire at their next respawn when players leave. Studio: workspace attribute `DevPopulationPlayers` fakes the player count.
 - `SafeZone` — BasePart covering the town; stat respec works only inside.
 
 ## Client controllers (session C)
@@ -385,6 +385,12 @@ Not in this slice: synergies (GDD 4.6), Posture (5.4, comes with bosses), target
   - Send `Notify("Message")` in both cases: "Training Daggers added to your inventory." or "You already have Training Daggers."
   - The player is out of combat, and the item is never duplicated.
 - `GetStats` and the damage stat: `Weapons.Schools[school].Stat` picks Strength, Agility or Intelligence. Combat already reads it.
+- **Sprint** (A server, C client): the client sends `Sprint(on)`, its intent. The effective state is intent on, alive, not rooted and not suppressed.
+  - The server writes WalkSpeed = `Balance.Sprint.Speed`, or the base, and sets the player attribute `Sprinting`. The client applies slows, Bow charge and Smoke on top. Death and respawn clear the intent.
+  - `:SuppressSprint(player, seconds)`: a timed call keeps the later end; `math.huge` holds; `<= 0` releases the hold and any timer. B calls it for accepted attacks, casts, block (hold) and Bow aim (`AimStart`/`AimEnd`).
+  - `:IsSprinting(player)`.
+  - `:MarkTeleport(player)`: call after any server PivotTo of a player character, so the speed check skips that window.
+  - Speed check: log and flag only (player attribute `SpeedFlags`); no snap-back.
 
 ## MonsterService API additions (session A owns MonsterService this slice)
 - `:ApplyStatus(model, kind, params)`. Monster attributes for the client hold the server time the effect ends (`workspace:GetServerTimeNow()`). Kinds:
@@ -675,8 +681,9 @@ Every asset is a `Model` holding one `MeshPart` named `Mesh`, with a `SurfaceApp
   - The pivot is the **grip point**.
   - Pivot +Y points along the blade or shaft toward the tip.
   - Pivot +Z is the wide axis of a blade or guard. For a bow it is the side with the string and limb tips, which faces the archer.
-  - So it matches the placeholder convention exactly: `base = hand.CFrame * CFrame.new(gripPosition) * CFrame.Angles(-math.pi/2, 0, 0)`, then `model:PivotTo(base)`.
-  - For Bow, use the old bow base: upright in the left hand, with limbs toward the archer.
+  - So it matches the placeholder convention: the starting frame is `base = hand.CFrame * CFrame.new(gripPosition) * CFrame.Angles(-math.pi/2, 0, 0)`, then `model:PivotTo(base)`.
+  - For Bow, use the old bow base: in the left hand, with limbs toward the archer.
+  - Carry poses (slice 5b, CharacterService constants): blades are raised (`SWORD.Raise` 40°, `DAGGER.Raise` 30°), turned 30° outward and laid flat across the fist (`BLADE_POSE`); the bow is tilted 50° top-forward (`BOW.CarryTilt`); the staff head is turned 90° to face the camera behind (`STAFF.Turn`).
 - **`Shield_<n>`** (n = clamp(Tier of the Sword, 0, 2)):
   - The pivot is the **centre of the back face**.
   - Pivot LookVector (-Z) is the outward front face, and +Y is the shield's up.
@@ -724,3 +731,379 @@ Every asset is a `Model` holding one `MeshPart` named `Mesh`, with a `SurfaceApp
   - Stats do not change: veteran is purely visual and is the top level anyway.
 - Carcasses: if a visual exists, the carcass may reuse a clone of it lying on its side (rotated 90° around Z, darkened via the mesh Color or a Highlight) instead of a block part. This is optional; if it is risky, keep the block.
 - The wolf/boar/spider attack wind-ups and charge keep working on the root. Do not move the visual separately.
+
+---
+
+# Slice 5b: owner playtest fixes (2026-12-15)
+
+- **Client bootstrap order:** StateController, InputController, EffectsController, **MonsterAnimator**, CombatController, InteractionController, UIController, **FirstPersonController**.
+- **MonsterAnimator** (new, client): procedural gait for the static monster meshes. Within 150 studs of the camera it overrides the `Visual` pivot each RenderStepped from the root's CFrame plus a gait offset. The server still moves the whole model with `PivotTo`.
+- **FirstPersonController** (new, client): in first person it keeps the weapons and arms visible and moves the 3D weapon models locally to the bottom of the screen. CharacterService tags each weapon clone with `WeaponKind`, `WeaponHand`, `WeaponAnchor` and `WeaponPivot` for it.
+- **Carcass:** the block part carries the attribute `CarcassModel` (true when the model corpse `Corpse` is used).
+- **UI scale:** `Theme.computeScale` (PC: viewport against `Theme.DesktopSize` 1060x540; phones: fit `Theme.DesignSize`), clamped 0.6-1.4; `Theme.Layout` holds the HUD sizes; `Theme.placeWindow` keeps panels clear of the card.
+
+## Slice 5c: Elemental weapon tier (2026-12-15)
+Step 4 of the GDD 6.2 weapon ladder. The owner's ladder (Starter, Iron, Royal, Elemental...) takes the 7.1 "Guardian T2+" slot numbers. Data lives in `src/shared` (coordinator):
+- `Weapons.Items`: 8 tier-3 weapons, `wpn_<school>_frost` / `wpn_<school>_inferno`. Each has BaseDamage 42, Value 2500, Rarity Epic, and the same stats as its pair.
+  - New optional field `Asset` names the 3D model (e.g. "Sword_3_Frost"). Sword weapons also get `ShieldAsset` (e.g. "Shield_3_Frost").
+- `Items.blueprint_elemental` (Materials, Epic, Value 200). One blueprint is spent per Elemental craft as a normal recipe input.
+- `Recipes.Craft.craft_<school>_<frost|inferno>`: Blacksmith 15, XP 250. Frost and Inferno of one school cost the same; the player picks the look by picking the recipe. Added to `CraftOrder`.
+- `Balance.ElementalBlueprint = { Item, VeteranChance = 0.04, PityKills = 40 }`.
+
+Owners:
+- **A (CharacterService).** Use `def.Asset` / `def.ShieldAsset` as the asset name when the template exists. Otherwise fall back to `School_<min(Tier, 2)>` / `Shield_<min(Tier, 2)>`, then to the placeholder parts.
+- **B (LootService, MonsterService).** A veteran kill rolls the blueprint at `VeteranChance`, with bad-luck protection:
+  - the counter is per player, kept in the profile at `Counters.ElementalPity`, and created lazily;
+  - after `PityKills` veteran kills without a blueprint, the next veteran kill drops it;
+  - any blueprint drop resets the counter;
+  - non-veterans never drop it.
+  - API: `LootService:Roll(player, monsterId, level, opts?)`. `opts.Veteran = true` turns the roll on; MonsterService passes it from the model's `Veteran` attribute.
+- **G (assets, later).** 8 weapon models plus 2 shields: `Sword_3_Frost`, `Sword_3_Inferno`, `Daggers_3_*`, `Bow_3_*`, `Staff_3_*`, `Shield_3_Frost`, `Shield_3_Inferno`. Same conventions as tiers 0-2.
+
+# Slice 6: Ancient Ruins dungeon and party (approved by the owner 2026-12-15)
+
+The full design is `docs/dev-notes/sessions/I-dungeon.md` (sections 1 to 8). It is the contract for this slice; the
+owner's answers below override it where they differ.
+
+**Owner's answers (section 9 of the design):**
+1. Entry gate: level 12 only (`Balance.Dungeon.MinLevel`). The guide quest joins later, with main quests 7 to 12.
+2. Party: same-server invites only. Cross-server invites are deferred.
+3. Boss room: open. Dead players can run back in.
+4. Time limit: 40 minutes (`Balance.Dungeon.TimeLimit`), and no chest on time-out.
+5. Chest:
+   - XP potion 25 %;
+   - Elemental blueprint 15 %, guaranteed on the 7th full chest;
+   - `artifact_ancient_core` does not drop yet: remove that row.
+6. Assets in the dungeon place: copy `ServerStorage.Assets` by hand once. Packages come later.
+7. Rejoining a run after a disconnect: not in the MVP.
+
+**Shared data (coordinator, landed):**
+- `Data/Places` (new): `Places.Current()` returns "Hub" or "Dungeon"; `Places.ForDungeon(id)`. In Studio only, the workspace attribute `DevPlaceMode` overrides it.
+- `Data/Dungeons` (new): `ancient_ruins` with the halls, boss and chest.
+- `Data/Monsters`: `ruin_skeleton` and `ruin_warden`, and the header doc for the new fields `Guard`, `Boss`, `Brain` and `FixedHealth`.
+- `Data/Waystones`: `ws_ruins` (Order 4).
+- `Balance.Party`, `Balance.Dungeon` and `Balance.Data` (the lock wait across teleports).
+- `Net/Definitions`:
+  - ToServer: `PartyInvite`, `PartyRespond`, `PartyLeave`, `PartyKick`, `PartyPromote`, `DungeonStart`, `DungeonCancel`, `DungeonLeave`;
+  - ToClient: `PartyState`, `PartyInvited`, `DungeonState`.
+  - The payloads (`PartyView`, `DungeonView`) are as in I-dungeon.md section 1.2.
+- `PlaceConfig` picks the service list by mode:
+  - Hub adds `PartyService` and `TravelService`;
+  - Dungeon runs the core services plus `QuestService`, `TravelService` and `DungeonService`.
+  - These three are skipped with a warning until their modules exist.
+- `ClientBootstrap` loads `PartyController` once it exists, placed after `InteractionController`.
+
+**Owners:**
+
+| Who | Work |
+|---|---|
+| I | **Server:** `PartyService`, `TravelService`, `DungeonService`.<br>**Client:** `PartyController`, `PartyPanel`, `DungeonHud`, `PartyFrames`.<br>Also the server loot tables for the dungeon: `ruin_skeleton`, `chest_ruins_full` and `chest_ruins_reduced` in `server-data/LootTables` (B reviews them). |
+| A | **PlayerDataService:**<br>- `SaveAsync(player) -> boolean` (waits for the save to finish);<br>- a teleport-aware lock wait (`Balance.Data`);<br>- profile v4: `Dungeon.ancient_ruins = { LastFullDay, Clears, BestTime }`, with `Counters.RuinsBlueprintPity` created lazily.<br>**CharacterService:** the respawn provider is `DungeonService or WaystoneService`. |
+| B | **MonsterService:**<br>- `Died` signal;<br>- `:Spawn(id, cframe, opts)`, `:Despawn`, `:Reset`;<br>- the `Guard`, `Boss`, `FixedHealth` and `Brain` fields;<br>- the `GuardBlock` effect.<br>**Brain:** `Systems/Brains/RuinWarden`, with helpers reusable by the Forest Guardian.<br>**LootService:** `RollTable(player, tableId)`.<br>**Loot table:** remove the wolf's placeholder `stone_enhance_1` row. |
+| C | **Menu wiring:**<br>- the `Party` menu (key P plus a menu button);<br>- `INTERACTION_MENUS.DungeonEntrance = "Party"`;<br>- a mount hook for DungeonHud and PartyFrames. |
+| E | Confirm that QuestService runs without the map in the dungeon place. (`DungeonClear(dungeonId)` is already added to the GameEvents kinds by the coordinator.) |
+| H | After the Training Ground and Meadow pass:<br>- **Greenhaven:** the Ruins entrance with `ws_ruins` and the `DungeonEntrance` part;<br>- **Dungeon place (82154494921947):** 3 halls, the antechamber and the arena, with the tags in section 4.1. Blockout first. |
+| G | Monster models `ruin_skeleton` and `ruin_warden`, and the chest, after H's environment models. |
+
+## Slice 7: Forest Guardian and "Сердце леса" (owner approved 2026-12-15)
+Designs: B-combat-monsters-loot.md "Forest Guardian design" and E-quests.md "Сердце леса design". The map is
+H-environment.md, "Final as-built layout" (coordinator, 2026-12-15). It replaces "Update after E's reply".
+- **Final coordinates:**
+  - Heartwood grove (315, -150);
+  - glade (200, 2, -346), floor r58, gate across its 28-wide north opening;
+  - golem hollow (80, -340);
+  - thornling spawns (305, -212) and (318, -243);
+  - wards N (200, -90), E (265, -175), S (122, -276).
+
+**Owner answers:**
+1. Everyone on the server may fight and loot. Loot is personal and follows the contribution rules.
+2. The first awakening comes 5 min after the first `heart_planting` turn-in on a server, then every 45 min.
+3. Health is 30 000 x participants at engage (min 2, max 10). **During phase 1 it is topped up** for joiners, keeping
+   the health fraction (`Health.TopUpInPhase1`). B proposed a fixed value; the owner picked the top-up.
+4. Guardian Bark has no use yet and stockpiles for the next tier. The Sprout pet waits until pets exist.
+5. Ancient Core does not drop until it has a use.
+6. Full loot once per UTC day, reduced after.
+7. No Waystone at the glade.
+8. One shared root gate (`GuardianGate`) for everyone.
+- From the chain review: the trigger is level 15 or higher **and** the Ruins cleared once. Quest text stays in shared
+  data; only the reveal rules are in server-data `HiddenQuests`. `heartbound_golem` exists alongside the L12 Moss
+  Golem. Main quest 12 gets a rumour line.
+
+**Shared data (landed by the coordinator):**
+- `Data/WorldBosses.forest_guardian`.
+- `Data/Monsters`: `forest_guardian`, `guardian_sprout`, `guardian_root`, `blight_thornling`, `heartbound_golem`,
+  and the optional `Leash` field.
+- `Data/Items`: `part_blighted_sap`, `part_guardian_bark`, `quest_heart_seed` (new Category "Quest", also in
+  `ItemDisplay.Categories`).
+- `Data/Npcs.npc_heartwood`.
+- GameEvents kind `"QuestComplete" (questId)`.
+- `PlaceConfig` Hub adds `WorldBossService` (OPTIONAL until it exists).
+
+**Owners:**
+
+| Owner | Work |
+|---|---|
+| B | `WorldBossService`, `Brains/ForestGuardian`, the Body helpers (LineStrike, ConeStrike, RingWave, Heal, Tether, DamageArea), MonsterService (`Died` amounts, `AddSupport`, reading `def.Leash`), CombatService (`Unblockable`, support hooks), LootTables for the Guardian, the thornling and the golem, LootService `RollPity` |
+| A | `CharacterService:ApplyRoot/ClearRoot` (`RootUntil` attribute), the profile key `WorldBosses` (lazy) |
+| E | 5 Hidden quests, `server-data/HiddenQuests`, QuestService reveal on Talk, `QuestComplete` at every turn-in |
+| C | World boss bar, `Notify WorldBoss` banners, the effects `TelegraphCone`, `RingWave`, `SafeZone`, `Tether` and `Hit.Heal`, the Rooted state, hiding Hidden quests that aren't active, an inventory tab label for "Quest" |
+| H | The forest pass, the glade, the gorge and the tags (`WorldBossSpawn`, `WorldBossArena`, `GuardianSproutPoint`, `GuardianThornWall`, `GuardianGate`), the Heartwood, the wards, and the thornling and golem spawns |
+| G | The Forest Guardian model (refs first, for the owner), then the Elder tree, the fern and the Heartwood refs |
+
+# Slice 8: Social — trade and guilds (approved by the owner 2026-12-15)
+
+The design is `docs/dev-notes/sessions/J-social.md`. The owner approved all 18 answers as recommended, and the mock-up sheets in `concepts/23-social/`.
+
+**Rules:**
+- **Trade:** same server, inside the town SafeZone, from level 5, within 15 studs.
+  - 8 slots plus Gold per side, Ready then Confirm, a 3 s lock after any change, and a version check on Confirm.
+  - Bound, equipped and Quest items, and Gems, never trade.
+  - The swap runs in one synchronous block, then both profiles SaveNow, with a receipt in each profile's `TradeLog`.
+- **Guilds v1:**
+  - founding at the Guild Registry for 2 500 Gold from level 10, with TextService-filtered unique names and tags;
+  - ranks Leader, Officer and Member, at most 30 members;
+  - one DataStore record per guild, changed only through UpdateAsync;
+  - online status in MemoryStore, and invites and kicks across servers through MessagingService;
+  - a guild chat channel on each server, with system lines from other servers;
+  - `[TAG]` above heads, and 2 colours out of 12, with no emblems;
+  - a 12 h rejoin cooldown, and a Leader disbands only when alone;
+  - Studio uses separate `_studio` DataStores.
+- **Party polish:** a party chat tab, diamonds above members, edge arrows, and the player menu (click a player).
+
+**Shared data (coordinator, landed):**
+- **`Net/Definitions`:**
+  - ToServer: `TradeRequest`, `TradeRespond`, `TradeAddItem`, `TradeAddStack`, `TradeRemove`, `TradeSetGold`, `TradeReady`, `TradeConfirm`, `TradeCancel`, `GuildCreate`, `GuildInvite`, `GuildInviteName`, `GuildRespond`, `GuildLeave`, `GuildKick`, `GuildSetRank`, `GuildTransfer`, `GuildDisband`, `GuildSetMotd`, `GuildRoster`, `GuildJoinServer`, `SetSocialSetting`, `Inspect`, `SetClientSettings` (music, sfx 0..1, shake "Full"/"Reduced"/"Off", hitStop boolean; stored in profile `Settings.Client`, SchemaVersion 6);
+  - ToClient: `TradeState`, `TradeRequested`, `GuildState`, `GuildInvited`, `GuildRosterList`, `GuildFeed`, `InspectResult`;
+  - the payloads are as in J-social.md 4.1;
+  - Notify kinds: `Trade` and `Guild` (with `Event` and `Text`).
+- **`Balance`:** `Balance.Trade`, `Balance.Guild` (with `Colors` and `ColorNames`), `Balance.Social`.
+- **`PlaceConfig`:** Hub adds `TradeService`, `GuildService` and `SocialChatService`. All three are OPTIONAL until they exist, and the Dungeon place doesn't run them.
+- **`ClientBootstrap`:** loads `SocialController` if it exists, after `PartyController`.
+
+| Session | Owns |
+|---|---|
+| J | `TradeService`, `GuildService`, `SocialChatService`; `SocialController`; `TradePanel`, `GuildPanel`, `GuildCreate`, `PlayerMenu`, `SocialMarkers`, `GuildBoard`. API: `TradeService:IsTrading/IsSettling/Busy(p)`, `PlayerMenu.actionsFor(userId)`. |
+| A | Profile v5 (`MIGRATIONS[4]`): `Guild = { Id = "", JoinedAt = 0, LeftAt = 0 }`, `TradeLog = {}`, `Settings.Social = { Trades, GuildInvites, PartyInvites }`. `InventoryService:TakeItem(player, guid)` and `:PutItem(player, fields)`, both synchronous, as in J-social.md 4.3. |
+| I | `PartyService` honours `Settings.Social.PartyInvites`. `TravelService` refuses `DungeonStart` while `TradeService:Busy(member)`, and adds `:JoinServer(player, jobId)`. `PartyPanel`'s "Players here" rows use `PlayerMenu`. |
+| C | `Menus.Guild` (key G, a 6th menu button), `Menus.Trade` (opens on `TradeState`, close = `TradeCancel`), the `GuildRegistrar` interaction and `INTERACTION_MENUS.GuildRegistrar = "GuildCreate"`, mount hooks for `PlayerMenu` (an overlay) and `SocialMarkers`, the 6-button HUD layout on PC and phones, Toasts for `Trade` and `Guild`, and no HUD collision with the chat tabs. |
+| H | The Guild Quarter forecourt (x −297…−275, z 200…262), as in `concepts/23-social/guild-quarter.png`: the `GuildRegistrar` desk in front of Rhea, the `GuildBoard`, 6 `GuildBanner` stands (attribute `Slot` 1–6), paving, benches and lamps. The banner frame is two posts and a top beam. Nothing may read as a cross. |
+
+# Slice 9: Zones behind portals (owner confirmed 2026-12-16)
+Design: `docs/dev-notes/sessions/I-zones-spec.md` (decisions §8, patches §9). The reviewer consult: `docs/reviews/2026-12-world-consult.md`.
+
+**What it is:**
+- Greenhaven is the hub with 4 gates. Behind them are separate Places:
+  - North → Meadow Fields (Lv 1–5, sealed until `main_first_steps`);
+  - East → Whispering Forest (Lv 4–10, the Forest Guardian);
+  - West → Iron Hills (Lv 7–13);
+  - South → the Ancient Ruins dungeon.
+- Forge, trade, login rewards and dailies stay in the hub. Each zone entrance has a camp vendor and a Waystone.
+- Nothing says "coming soon": a portal to a Place with no PlaceId has no prompt.
+
+**Shared data (session I, under the coordinator's review):**
+- **`Data/Places`:**
+  - Entries carry `Mode` ("Hub" | "Zone" | "Dungeon"), `Name`, `Gate`, `Levels = { min, max }`, `RequiresQuest?`, `Extra?` (extra services), and `Color`.
+  - PlaceIds: Meadow Fields 139481899045341, Whispering Forest 119046862395163, Iron Hills 122570930330717.
+  - API: `CurrentKey()`, `Current()`, `Get(key)`, `IsOpen(key)`, `KeyForPlaceId(id)`, `ForDungeon(id)`.
+  - Studio: `workspace.DevPlaceMode = "Zone"` together with `DevZone = "<key>"`.
+- **`PlaceConfig`:**
+  - New mode `Zone`: CORE plus Gathering, Shop, Waystone, Quest, Party, Travel, Guild and SocialChat, with `DevSpawnsIfEmpty = false`.
+  - The entry's `Extra` is appended (WhisperingForest runs `WorldBossService`).
+  - The Hub keeps `WorldBossService` as a relay.
+  - `config.PlaceKey` is set; in a zone `config.PlaceName` is the entry's Name.
+- **`Data/Waystones`:**
+  - Every entry gets `Place` (nil = Greenhaven).
+  - New stones: `ws_meadow`, `ws_forest_deep`, `ws_hills_pass`.
+  - `ws_ruins` moves to the hub's South gate.
+- **`Data/Npcs`:** `Place` (E).
+- **`Balance.Zone`:** `ChargeTime 1.5`, `Countdown 5`, `PortalRange 14`, `GatherRadius 30`, `FollowWindow 300`, `ContinueWindow 120`, `LevelWarnBelow 2`.
+- **`Net/Definitions`:**
+  - ToServer `ZoneTravel(placeKey, confirmed?)`, `ZoneCancel()`, `ZoneFollow(travelId)`, `ZoneContinue(accept)`, `WorldBossGo(bossId)`.
+  - Notify kind `Zone` with `Event` = Confirm | Countdown | CountdownEnded | Teleporting | Failed | PartyLeft | Continue. The payloads are in I-zones-spec §9.4. Toasts ignore it; PortalPanel shows it.
+- **Map tags:**
+  - `ZonePortal` (attribute `Place` = a Places key; optional `TextLabel` `PortalLevels` on the gate sign). The server adds a "Travel" prompt and sets the attribute `Open`; the client sets `Sealed` locally.
+  - `ZoneArrival` (attribute `From` = the source Places key, `*`, or `Tutorial`) marks where arriving players stand, facing the part's front.
+- **Profile v7 (A):** `Travel = { LastZone = "" }`, written by TravelService (the zone the last session ended in, used for "Continue").
+- **TeleportData v2:** `{ V = 2, Kind, From, To, TravelId?, Waystone?, Party?, Leader?, Build? }`. It holds ids only, the client can tamper with it, and `SourcePlaceId` wins over `From`.
+- **MemoryStore:** `ZoneTravel` maps travelId → `{ PlaceId, JobId }` (10 min) for Follow.
+- **`PartyPositions`** (ToClient, unreliable): sent every 1 s to each member of a party of 2+, with the other members' `{ UserId, Place, Position? }`.
+  - Position is nil while dead; Place is always this server's key, since parties are same-server.
+  - Owner: I (PartyService). Reader: C (compass), which hides party dots after 3 s without a feed.
+- **MemoryStore:** sorted map `ZonePop_<placeKey>`, JobId → `{ N, Max, At }` with sortKey N, written by each zone server (TTL 90 s).
+  - A solo trip into a zone joins the fullest server that still has room, keeping 2 seats spare.
+  - Parties, Follow and Join are unchanged.
+  - Analytics: Transfer_Started gets kind `<Kind>+Fill` when a server was matched.
+- **Analytics:** `Transfer_Started`, `Transfer_Failed`, `Transfer_Arrived`, `Transfer_LeftDuringLoad`, `Transfer_BuildMismatch` (field 1 "From>To", field 2 the kind).
+
+**APIs:**
+- **`TravelService` (I):**
+  - `:TeleportToPlace(player, placeKey, info?) -> (ok, reason?)`
+  - `:JoinPlaceServer(player, placeKey, jobId, info?) -> (ok, reason?)` (`info.Fallback = "Public"` retries on a public server)
+  - `:JoinServer(player, jobId)` (Greenhaven)
+  - `:GetArrival(player)`, `:TakeSessionSpawn(player)` (first spawn only), `:GetEntranceCFrame(player)`, `:IsTeleporting(p)`, `:IsStarting(p)`
+  - Every false return carries a player-facing `reason`. On a failure after the call went through, TravelService messages the player itself.
+- **`WaystoneService` (A):**
+  - `:GetArrivalCFrame(id)`, `:OnHopArrival(player, id)`.
+  - `GetRespawnCFrame` order: TakeSessionSpawn → Last (if in this Place) → GetEntranceCFrame → ws_town → nil.
+  - Waystone travel is free (no gold, item or cooldown). A trip within the same Place costs only the `TravelCastTime` cast; a cross-Place hop is the same cast, then `TeleportToPlace`, which shows its `reason` when it refuses.
+- **`PartyService` (I):** `:Leave(player)`; `PartyView.StartKind` ("Dungeon" | "Zone") while Starting or Teleporting.
+
+| Session | Owns |
+|---|---|
+| I | `TravelService` (portals, charge, party countdown and gather, Follow, Continue, arrivals and spawn, analytics), `PartyService` (v2 re-form, `Leave`), `PartyController` (`ZoneEvent`, Zone intents), `PortalPanel` (confirm, travel bar, Follow and Continue cards, teleport screen, gate-sign colours, local sealing), and these shared patches. |
+| A | Profile v7 `Travel`; WaystoneService across Places (hops, respawn order, `GetArrivalCFrame`, `OnHopArrival`). |
+| B | WorldBossService Host (WhisperingForest) and Relay (hub): MessagingService `WorldBoss` and `WorldBossGo` → `JoinPlaceServer(..., { Kind = "Join", Fallback = "Public" })`. Zone monsters (review 2026-12 hub-zones §5): `slime_king` (Meadow elite, lv 5), `ridge_goat` (Iron Hills lv 9-11, drops `part_goat_horn`), `frost_wolf` (Iron Hills lv 11-13); `ravine_stalker` (Forest Mossy Ravine lv 10-12), `blight_brute` (Forest Guardian's Reach lv 18-20); `AssetTint`, `Attack.Knockback`, and population scaling (`Balance.Monster.Population`). |
+| E | Quests across Places: `Quests.Areas`, `Npcs.Place`, the Ruins quest rewritten as dungeon kills, gate wording. |
+| J | Guild presence carries `P` (place key); "Join their server" goes through `JoinPlaceServer`; Trade is off in zones. |
+| C | `Menus.Portal` mount; TravelPanel grouped by Place; cross-Place hints in the tracker and markers; the ReplicatedFirst arrival screen (`ZoneArt`); the HUD zone name and first-entry title; Toasts skip `Zone`. |
+| H/G | The hub's 4 gates (`ZonePortal`, `PortalLevels` sign, `ZoneArrival From=<zone>` in front of each), and in each zone a `ZoneArrival From="*"`, a `ZonePortal Place="Greenhaven"` back, a camp, a vendor and 2 Waystones. |
+
+## Plan 1.0: Posture and school synergies (2026-12-23; untested in Studio)
+
+- Profile `Synergy` (string id, "" = none), schema v8.
+- Remote `SetSynergy(id)`, answered with Notify "Synergy" `{ Id, Ok, Reason }`.
+- Notify "MasteryUp" adds `Synergies`.
+- Effect "PostureBreak" `{ Target, MonsterId, Boss, Position, Duration, Bonus }`.
+- Effect "Hit" adds `Posture`, `Break`, `WeakPoint` and `Synergy`.
+- Model attribute `Posture` (0..1); `ExposedUntil` is also set by a Posture Break.
+- Player attributes `Synergy` and `DuelistUntil`.
+- DamagePlayer opts `Ranged`; ApplyDamage opts `WeakPoint`.
+
+## Plan 1.0: boss feel (2026-12-23; untested in Studio)
+
+- Effects:
+  - "BossIntro" `{ Target, MonsterId, Title, Subtitle, Duration }`; "BossDefeated" `{ Model (still copy), MonsterId, Name, Position, Duration }`; "BossEnrage" `{ Text }`.
+  - "BossStance" `{ Target, MonsterId, Attack, Sound, Duration }`; "TelegraphRing" `{ Position, InnerRadius, OuterRadius, Duration, Source, Attack }`.
+- Telegraph payloads from boss moves add `Source`, `Attack`, `Sound` (a SoundLibrary key) and `Weak`. Monster Specials add `Source`, `AttackKind` and `Special`.
+- "GuardBlock" adds `Shield = true`.
+- Model attributes `ShieldUntil`, `Enraged`; player attribute `RootStruggle` (0..1 while rooted).
+- Notify "BossParticipation" `{ BossId, Qualified = true }`, once per fight.
+- Remote `RootStruggle("Tap" | "Hold" | "Release")`.
+- `MonsterService:GetContribution(model, player)`; Spawn opt `NoSpecial`.
+
+## Plan 1.0: origin combat (session B, 2026-12-23; untested in Studio)
+
+- **Action:** Net `Action("Origin", aimDir, seq)` is the 5th button. CombatService runs `Data/Origins[id].Active`.
+  The origin comes from `OriginService:GetOrigin(player)`.
+  - Its cooldown is separate from the skill cooldowns: Ranger and Bloodrush never cut it, and a weapon swap or death
+    doesn't reset it.
+  - Correction reasons: `Locked` (no origin), `Cooldown`, `Busy`, `Rooted`.
+- **Active kinds:**
+  - `Heal`; with `Over`, it heals over time, on the caster only.
+  - `Buff`: `DamageTakenMultiplier` uses the Stance; `NoStagger` means no knockback and no guard-break stun;
+    `DropAggro` uses the Smoke; `NextHits` + `BonusMultiplier` + `Duration` is Kindle.
+  - `Dodge`: a free extra dodge with no stamina cost and no dodge cooldown. The client plays its normal dodge motion.
+  - `Projectile`: `Range`, `Root`, `BossSlow`; projectile Kind `"Bramble"`.
+  - `Dash`: `Distance`; `Multiplier = 0` means movement only. Effect "Dash" has Kind = the active's Id.
+- **Effects:**
+  - "OriginCast" `{ Character, Id, Kind }` on every cast.
+  - "Hit" adds `Kindle = true`.
+  - "Heal" adds `Character` and `Duration` for a heal over time.
+  - "Buff" adds Kind `"Kindle"` `{ Character, Duration }`.
+- **Player attributes:** `OriginReadyAt` (server time), `NoStaggerUntil`, `KindleHits` (nil when spent).
+- **MonsterService:** `ApplyStatus(model, "Root", { Duration, BossSlow })`.
+  - A normal monster is stunned for Duration and gets the model attribute `RootUntil`.
+  - Elites and bosses get a Slow of BossSlow instead; this deliberately bypasses the boss Slow immunity.
+- **Passives:**
+  - CombatService: `NightCrit` (Lighting ClockTime < 6 or >= 18) and `BurnOnHit`.
+  - GatheringService:
+    - `GatherSpeed` shortens the server hit interval. The client should shorten its prompt hold by the same factor,
+      reading the replicated `Origin` key and Data/Origins.
+    - `BonusCommonDrop` gives a chance of the yield again, Common resources only.
+  - LootService: `BonusCommonDrop` gives a chance of a Common monster drop twice.
+  - Not built by B: `MaxHealth` and `OutOfCombatSpeed` (CharacterService) and `PotionHealing` (potion use).
+
+## Plan 1.0: armour, standard body and looks (session A, 2026-12-23; untested in Studio)
+
+- **Data:**
+  - `Data/Armor`: `Items`, `Slots`, `Sets`, `Order`.
+  - Armour items are merged into `Weapons.Items`, with `Category = "Armor"`, a `Slot` and no `School`.
+  - **Any code that means "a weapon" must check `def.School ~= nil`.**
+- **Profile** (armour = schema v9; Look, Outfits and Origin = v10):
+  - `Armor = { Helmet?, Chest?, Boots?, Accessory? }` (guids);
+  - `Settings.Appearance = { HideArmor }`;
+  - `Look = { Hair, HairColor, Face, EyeColor, Skin, Outfit, Chosen }`, `Outfits = { [outfitId] = true }`,
+    `Origin = { Id, Variant, Book, Tokens, Draws, Pity = { Rare, Epic, Legendary }, Pending, Granted }` (E's design;
+    OriginService owns the Origin rules);
+  - replicated keys `Armor`, `Settings`, `Look`, `Outfits` (and `Origin` from OriginService).
+- **Remotes:**
+  - `EquipArmor(guid)`: the item's own slot, out of combat;
+  - `UnequipArmor(slot)`: out of combat;
+  - `SetAppearance(hideArmor)`;
+  - `SetLook(look)`: all six ids known, the outfit owned, out of combat; sets `Look.Chosen = true`.
+- **Standard body:** every character is loaded by CharacterService with `LoadCharacterWithHumanoidDescriptionAsync`
+  from `Data/Looks.Body` plus the player's Look. The player's Roblox avatar (clothing, accessories, body parts,
+  scales, animation packs) is never used. Nobody else may call `LoadCharacter`.
+- **Outfits:** `CharacterService:GrantOutfit(player, outfitId) -> boolean`. The school weapon racks grant
+  `Looks.SchoolOutfit[school]` on the first visit.
+- **Stats:** `Formulas.ArmorStats(pieces)` is the `gear` of `DerivedStats`, with quality and +5 %/Enhance level per
+  stat.
+- **Equipped check:** `InventoryService:IsEquipped(player, guid)` covers the Loadout and Armor. Use it before
+  removing an item.
+- **Character model:**
+  - each piece is a Model under the character with attribute `ArmorPiece = slot` and `ArmorId`;
+  - its parts carry `ArmorBodyPart` (the R15 part they are welded to) and are Massless, CanCollide, CanQuery and
+    CanTouch off;
+  - the Look pieces are Models with attribute `LookPiece = "Hair" | "Outfit"` (same part rules); the face decals
+    `LookFace` / `LookEyes` sit on the Head;
+  - an outfit part is left out while armour covers its slot; a helmet with `Hides = { "Hair" }` hides the hair.
+  - Don't destroy or reparent these from other services.
+- **Armour models:** `ServerStorage.Assets.Armor["Armor_<Set>_<Slot>_<Tier>"]`. Each is a Model with one child Model
+  per covered body part (named exactly like the R15 part). Its WorldPivot is that part's CFrame on the standard body,
+  and its Vector3 attribute `RefSize` is that part's size there. Everyone has the standard body, so the runtime scale
+  is 1; RefSize only absorbs a later retune of `Looks.Body`. A missing model falls back to the code-built stand-in.
+  Hair models (`ServerStorage.Assets.Hair`) use the same format.
+
+## Plan 1.0: origins (session A, 2026-12-23; untested in Studio)
+
+- **Profile v10:** `Origin = { Id, Variant, Book, Tokens, Draws, Pity = { Rare, Epic, Legendary }, Pending, Granted }`,
+  replicated as `Origin`. OriginService is the only writer.
+- **Remotes:** `OriginDraw()`, `OriginChoose(index)`, `OriginSetVariant(variant)`.
+- **Draw rules:**
+  - draws happen at the obelisk, inside or within 12 studs of the `QuestArea` part with `AreaId = "area_obelisk"`;
+  - the Awakening gives 3 free draws and you keep one;
+  - each later draw costs 1 Fate Token. The same origin is kept automatically; a different one waits for Take new or
+    Keep mine;
+  - `Pending` survives a rejoin, and a new draw waits until it is answered;
+  - pity forces the draw that would reach `Draw.Pity[rank]` to that rank or better;
+  - colour variants unlock at `Draw.VariantAt` draws of your own origin.
+- **Tokens:**
+  - `OriginService:GrantToken(player, key) -> boolean` pays once per key: `level<N>`, `quest:<id>`, `login7`,
+    `week:<n>` (UTC `os.time() // 604800`) or `code:<id>`;
+  - at the 5-token cap the key stays unpaid. Levels, quests and login are paid later; a weekly source pays on the next
+    qualifying event in the same week;
+  - level, quest and login sources are checked on load, on QuestComplete and every 15 s;
+  - weekly sources are `GameEvents` `"DungeonClear"`, `"WorldBossKill"`, and for now the killer's `"Kill"` of a
+    world-boss monster;
+  - tokens are never sold, traded or bought, directly or through a currency (GDD 21.1).
+- **For combat (B):** `OriginService:GetOrigin(player) -> (id?, def?, variant)`. The passives and the Origin skill
+  live in CombatService.
+- **Event:** `GameEvents.Fire(player, "Origin", originId)` on every confirmed origin, at the Awakening pick and on
+  Take new.
+- **Dev hooks (Server):** `DevGiveTokens(player, n)`, `DevReset(player)`, and `DevSimulate(n) -> counts` (odds with
+  pity).
+
+## Plan 1.0: small games and events (Activities; session I, 2026-12-23; untested in Studio)
+Design: docs/dev-notes/sessions/I-activities.md.
+- **Data:** `ZoneEvents.ActivitySettings` (incl. `ChestDailyCap`, `ChestToken`) and `ZoneEvents.Activities` (per id: `Place`, `Kind` = Sequence | Offering | Launcher | Slide | Defend | Beacon | Escort | Chest, `Name`, Kind fields, `Daily`, `Reward = { Table?, XP?, Gold? }`, texts `HintText`, `DoneText`, ...). Loot tables `act_*` and `chest_*`.
+- **Map:** `workspace.Map.Games.<GameId>`: a part `Root` tagged `MiniGame` with `GameId` and `Radius`, plus named marker parts outside any Model (Stone_n / Frog_n / Note_n, Chest(_n), Water, Spring_n with Size and optional Power, Top, Path_n, Bottom, Door, WolfFrom_n, Fire, Horn, Start_n, Goal). The server writes `Role` and `Index` on the points. A game with missing points is off and has no prompt.
+- **Net:** no new remotes. The server handles ProximityPrompts (attributes `Interaction = "Activity"`, `ActivityId`) and checks the distance. Notify kind `Activity` carries `{ Event = Note | Wrong | Solved | Song | Blessed | Slide | Beacon | Defend | Escort | Opened, Id, ... }`; Toasts ignore it.
+- **Attributes (replicated):** player `ActivityDay`, `ActivityDone` ("id,id"), `ActivityBless` (id or ""), `ActivityChests` ("m3,f12"). Root `ActivityOn`; Defend `State`, `EndsAt`, `Integrity`, `IntegrityMax`; Beacon `LitUntil`; Escort `State`, `LambUser`. Points get `Role`, `Index`, chests `ChestKey`; pads get `Offset`.
+- **Profile:** four `Counters` keys holding one UTC day only (no schema change): `ActDay`, `ActDone`, `ActBless` (one XP blessing a day across every Offering), `ActChests`.
+- **GameEvents:** `"Activity"` (activityId) on every game reward; `"Chest"` (activityId) on every chest opened.
+- **Hooks:** `CharacterService:AddXPBoost(player, seconds, source) -> boolean` (A). `CharacterService:MarkTeleport` (during a slide). `MonsterService:Spawn`, `Despawn`, `Died` and `GetMonstersInRadius` (B, existing).
+- **Owners:** I owns `ActivityService` and `ActivityController`. H and K own the map markers. C owns the SoundLibrary entries `NoteStone`, `NoteFrog`, `Splash`, `FireLight` and `Horn`.
+
+## Plan 1.0: the first mount (session I, 2026-12-23; untested in Studio)
+Design: docs/dev-notes/sessions/I-mount.md. The Woolhorn (approved).
+- **Data:** `Data/Mounts` (tuning, `Kinds`, `Default`, `UnlockQuest = "q_first_mount"`, `Places`, `NoMountTag`, `NoMountFolder`).
+- **Net:** `MountToggle(on: boolean)` ToServer. Notify kind `Mount` carries `{ Event = "Calling", Time }` and `{ Event = "Granted", Kind }`; Toasts ignore it.
+- **Server:** `MountService` (Hub and Zone, optional; never in the Dungeon). `IsMounted(player)`, `Dismount(player, text?)`, `DevGrant(player)`. Ownership is in profile `Counters.Mount = kindId` (lazy). It is granted on GameEvents `QuestComplete` for `UnlockQuest`, or on load if that quest is already done.
+- **Attributes:** player `MountOwned` (kind id), `MountReady` (the button may show), `Mounted` (kind id); character `Mounted` (kind id). The mount model is the character's child `Mount` (attributes `Rig = "mount"`, `MountKind`), welded to the HumanoidRootPart.
+- **Map:** parts tagged `NoMount`, or blocks in `workspace.Map.NoMount`, stop riding inside them. Water deeper than `MaxWade` and falls with more than `FallDismount` studs of open air dismount softly.
+- **Hooks:**
+  - `CharacterService:SetMountSpeed(player, speed?)` (A): the server WalkSpeed while riding, so the speed check covers it.
+  - C: InputController Action `"ToggleMount"` (hold D-pad Down); MobileControls Mount button calling `MountController:Toggle()`; SprintController stands aside while Mounted; SoundLibrary `Hoof` and `MountCall`.
+  - B animation: the mount gait for `Rig = "mount"`, and the rider pose while the character attribute `Mounted` is set.
+- **Assets:** `ServerStorage.Assets.Mounts.<Model>`: PrimaryPart `Body`, an AnimationController with an Animator, and the attribute `SaddleHeight`. Without the model, the mount is off for players; Studio uses a block stand-in.
+- **Owners:** I owns `MountService`, `MountController` and `Data/Mounts`. E owns the quest; H owns the NoMount volumes.

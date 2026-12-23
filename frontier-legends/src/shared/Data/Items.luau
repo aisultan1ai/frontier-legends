@@ -50,12 +50,25 @@ local Items = {
 	part_wolf_fang = { Name = "Wolf Fang", Category = "Monster Parts", Rarity = "Common", Value = 4 },
 	part_wolf_pelt = { Name = "Wolf Pelt", Category = "Monster Parts", Rarity = "Uncommon", Value = 8 },
 	part_spider_silk = { Name = "Spider Silk", Category = "Monster Parts", Rarity = "Uncommon", Value = 8 }, -- Cave Spider (later)
+	part_blighted_sap = { Name = "Blighted Sap", Category = "Monster Parts", Rarity = "Uncommon", Value = 6 }, -- Blight Thornling
+	part_goat_horn = { Name = "Goat Horn", Category = "Monster Parts", Rarity = "Uncommon", Value = 10 }, -- Ridge Goat (crafting)
+	-- Forest Guardian (GDD 6.1). No use yet: it stockpiles for the next weapon tier's recipes (owner, 2026-12-15).
+	part_guardian_bark = { Name = "Guardian Bark", Category = "Monster Parts", Rarity = "Rare", Value = 60 },
+	-- Zone-event trophies (Data/ZoneEvents RareDrop, 3 %): cosmetic or display later, never power. Listed with the
+	-- parts until the inventory has a Trophy tab; low Value so they are not a gold farm.
+	trophy_mother_gel = { Name = "Mother Gel Core", Category = "Monster Parts", Rarity = "Epic", Value = 25 },
 
 	-- Materials (forge)
 	ingot_iron = { Name = "Iron Ingot", Category = "Materials", Rarity = "Common", Value = 10 },
 	ingot_silver = { Name = "Silver Ingot", Category = "Materials", Rarity = "Uncommon", Value = 28 },
 	mat_bowstring = { Name = "Bowstring", Category = "Materials", Rarity = "Common", Value = 18 },
 	stone_enhance_1 = { Name = "Enhancement Stone I", Category = "Materials", Rarity = "Uncommon", Value = 60 },
+	-- Elemental tier (GDD 6.2 weapon ladder, step 4): one blueprint is spent per Elemental craft (a recipe input).
+	-- Drops only from veteran monsters (attribute Veteran), see LootService; bosses and dungeons add sources later.
+	blueprint_elemental = { Name = "Elemental Blueprint", Category = "Materials", Rarity = "Epic", Value = 200 },
+
+	-- Quest items: cannot be sold (Value 0, Bound).
+	quest_heart_seed = { Name = "Heart Seed", Category = "Quest", Rarity = "Epic", Value = 0, Bound = true }, -- "Сердце леса" step 4 -> 5
 
 	-- Consumables
 	potion_xp = {

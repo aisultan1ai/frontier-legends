@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Data = Shared:WaitForChild("Data")
+local Armor = require(Data:WaitForChild("Armor")) :: any
 local Balance = require(Data:WaitForChild("Balance"))
 local ItemDisplay = require(Data:WaitForChild("ItemDisplay"))
 local Items = require(Data:WaitForChild("Items"))
@@ -25,7 +26,7 @@ export type Entry = {
 	Category: string,
 	Name: string,
 	Rarity: string,
-	Equipped: string?, -- "Primary" | "Secondary" | nil
+	Equipped: string?, -- "Primary" | "Secondary" | an armour slot ("Helmet", ...) | nil
 }
 
 local CATEGORY_ORDER = {}
@@ -69,6 +70,11 @@ function ItemInfo.equippedSlot(data: any, guid: string): string?
 	elseif loadout.Secondary == guid then
 		return "Secondary"
 	end
+	for slot, equipped in tableOr(data and data.Armor) do
+		if equipped == guid then
+			return slot
+		end
+	end
 	return nil
 end
 
@@ -89,6 +95,96 @@ function ItemInfo.weaponDamage(def: any, instance: any?): number
 	local enhance = if instance and typeof(instance.Enhance) == "number" then instance.Enhance else 0
 	local q = Balance.QualityMultiplier[quality] or 1
 	return def.BaseDamage * q * (1 + Balance.EnhancePerLevel * enhance)
+end
+
+-- Armour (Data/Armor) -------------------------------------------------------------------------------------
+-- Armour shares Weapons.Items with the weapons: an entry with a Slot and no School.
+
+ItemInfo.ArmorSlots = Armor.Slots
+-- Display order and short names: three fit on one line of the details column.
+local STATS = {
+	{ Key = "Defense", Short = "DEF" },
+	{ Key = "Health", Short = "HP" },
+	{ Key = "Stamina", Short = "STA" },
+	{ Key = "Strength", Short = "STR" },
+	{ Key = "Agility", Short = "AGI" },
+	{ Key = "Intelligence", Short = "INT" },
+}
+
+function ItemInfo.isArmor(def: any): boolean
+	return typeof(def) == "table" and def.Slot ~= nil and def.School == nil
+end
+
+-- Stats of one piece with its quality and enhancement (the server's own formula). enhance: preview another level.
+function ItemInfo.armorStats(def: any, instance: any?, enhance: number?): { [string]: number }
+	return Formulas.ArmorStats({
+		{ Def = def, Quality = instance and instance.Quality, Enhance = enhance or (instance and instance.Enhance) },
+	})
+end
+
+-- The equipped piece of a slot, or nil.
+function ItemInfo.armorPiece(data: any, slot: string): Entry?
+	local guid = tableOr(data and data.Armor)[slot]
+	return if typeof(guid) == "string" then ItemInfo.findEntry(data, guid) else nil
+end
+
+-- Bonuses of everything worn: the `gear` of Formulas.DerivedStats.
+function ItemInfo.gearStats(data: any): { [string]: number }
+	local _, items = ItemInfo.inventory(data)
+	local pieces = {}
+	for _, guid in tableOr(data and data.Armor) do
+		local instance = items[guid]
+		local def = if typeof(instance) == "table" then (Weapons.Items :: any)[instance.Id] else nil
+		if ItemInfo.isArmor(def) then
+			table.insert(pieces, { Def = def, Quality = instance.Quality, Enhance = instance.Enhance })
+		end
+	end
+	return Formulas.ArmorStats(pieces)
+end
+
+-- A stat value with at most one decimal and no trailing ".0": 5, 5.3.
+function ItemInfo.statNumber(value: number): string
+	local tenths = math.floor(value * 10 + 0.5)
+	return if tenths % 10 == 0 then tostring(tenths // 10) else string.format("%.1f", tenths / 10)
+end
+
+-- RichText parts such as "DEF <b>5.3</b>" in display order. With `other` (the piece worn now) each also shows the
+-- difference in green or red, and stats only the other piece has are listed as a loss.
+function ItemInfo.statParts(stats: { [string]: number }, other: { [string]: number }?): { string }
+	local parts = {}
+	for _, stat in STATS do
+		local value = stats[stat.Key] or 0
+		local before = if other then other[stat.Key] or 0 else value
+		if value ~= 0 or before ~= 0 then
+			local text = string.format("%s <b>%s</b>", stat.Short, ItemInfo.statNumber(value))
+			local diff = value - before
+			if math.abs(diff) >= 0.05 then -- smaller is float noise: armour stats have one decimal
+				local color = if diff > 0 then "#2ECC8C" else "#E84848" -- Theme Emerald / Danger
+				local sign = if diff > 0 then "+" else "-"
+				text ..= string.format(' <font color="%s">%s%s</font>', color, sign, ItemInfo.statNumber(math.abs(diff)))
+			end
+			table.insert(parts, text)
+		end
+	end
+	return parts
+end
+
+function ItemInfo.statText(stats: { [string]: number }): string
+	return table.concat(ItemInfo.statParts(stats), "   ")
+end
+
+-- One number to sort pieces of a slot by (best first): the plain sum of the bonuses.
+local function armorPower(entry: Entry): number
+	local sum = 0
+	for _, value in ItemInfo.armorStats(entry.Def, entry.Instance) do
+		sum += value
+	end
+	return sum
+end
+
+local SLOT_ORDER = {}
+for index, slot in Armor.Slots do
+	SLOT_ORDER[slot] = index
 end
 
 function ItemInfo.stackName(id: string): string
@@ -124,7 +220,8 @@ function ItemInfo.initials(name: string): string
 	return table.concat(letters)
 end
 
--- Every stack and unique item, sorted: equipped weapons, other weapons (best first), then stacks by category.
+-- Every stack and unique item, sorted: equipped weapons, other weapons (best first), worn armour, other armour (by slot,
+-- best first), then stacks by category.
 function ItemInfo.entries(data: any): { Entry }
 	local stacks, items = ItemInfo.inventory(data)
 	local list: { Entry } = {}
@@ -167,10 +264,20 @@ function ItemInfo.entries(data: any): { Entry }
 			return ca < cb
 		end
 		if a.Kind == "Item" and b.Kind == "Item" then
-			local ea = if a.Equipped == "Primary" then 0 elseif a.Equipped == "Secondary" then 1 else 2
-			local eb = if b.Equipped == "Primary" then 0 elseif b.Equipped == "Secondary" then 1 else 2
+			local ea = if a.Equipped == "Secondary" then 1 elseif a.Equipped then 0 else 2
+			local eb = if b.Equipped == "Secondary" then 1 elseif b.Equipped then 0 else 2
 			if ea ~= eb then
 				return ea < eb
+			end
+			if ItemInfo.isArmor(a.Def) and ItemInfo.isArmor(b.Def) then
+				local sa, sb = SLOT_ORDER[a.Def.Slot] or 99, SLOT_ORDER[b.Def.Slot] or 99
+				if sa ~= sb then
+					return sa < sb
+				end
+				local pa, pb = armorPower(a), armorPower(b)
+				if pa ~= pb then
+					return pa > pb
+				end
 			end
 			local da, db = ItemInfo.weaponDamage(a.Def, a.Instance), ItemInfo.weaponDamage(b.Def, b.Instance)
 			if da ~= db then
@@ -221,7 +328,7 @@ function ItemInfo.sellInfo(entry: Entry): (number, string?)
 	return price, nil
 end
 
--- Craft recipe that produces a weapon id (used by Dismantle).
+-- Craft recipe that produces a weapon or armour id (used by Dismantle).
 function ItemInfo.craftRecipeFor(weaponId: string): any
 	for _, recipeId in Recipes.CraftOrder do
 		local recipe = Recipes.Craft[recipeId]

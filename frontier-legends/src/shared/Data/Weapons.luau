@@ -122,7 +122,7 @@ Weapons.Schools = {
 
 Weapons.SchoolOrder = { "Sword", "Daggers", "Bow", "Staff" }
 
--- Category is always "Weapons" (inventory filter). Value: base price in Gold (NPC buys at Value * Balance.Shop.SellRatio;
+-- Category is "Weapons" here; merged armour (bottom of file) has "Armor" (inventory filter). Value: base price in Gold (NPC buys at Value * Balance.Shop.SellRatio;
 -- the craft fee is Value * Balance.Forge.CraftFeeRatio). Rarity drives the frame color.
 Weapons.Items = {
 	-- Starter weapons: one per school, Bound, handed out by the Training Ground weapon racks (GDD 7.1).
@@ -133,13 +133,29 @@ Weapons.Items = {
 	-- Tier 1
 	wpn_sword_iron = { Name = "Iron Sword & Shield", School = "Sword", Tier = 1, BaseDamage = 18, Value = 300, Rarity = "Common", Category = "Weapons" },
 	wpn_daggers_iron = { Name = "Iron Daggers", School = "Daggers", Tier = 1, BaseDamage = 18, Value = 300, Rarity = "Common", Category = "Weapons" },
-	wpn_bow_oak = { Name = "Oak Bow", School = "Bow", Tier = 1, BaseDamage = 18, Value = 300, Rarity = "Common", Category = "Weapons" },
+	wpn_bow_oak = { Name = "Runed Iron Bow", School = "Bow", Tier = 1, BaseDamage = 18, Value = 300, Rarity = "Common", Category = "Weapons" },
 	wpn_staff_apprentice = { Name = "Apprentice Staff", School = "Staff", Tier = 1, BaseDamage = 18, Value = 300, Rarity = "Common", Category = "Weapons" },
+	-- Tier 1, Rare: the first-quest school weapons
+	wpn_sword_oathblade = { Name = "Greenhaven Oathblade", School = "Sword", Tier = 1, BaseDamage = 20, Value = 500, Rarity = "Rare", Category = "Weapons", Bound = true, Asset = "Sword_1_Oath", ShieldAsset = "Shield_1_Oath" },
+	wpn_daggers_twinfang = { Name = "Twinfang Daggers", School = "Daggers", Tier = 1, BaseDamage = 20, Value = 500, Rarity = "Rare", Category = "Weapons", Bound = true, Asset = "Daggers_1_Twinfang" },
+	wpn_bow_skyreach = { Name = "Skyreach Bow", School = "Bow", Tier = 1, BaseDamage = 20, Value = 500, Rarity = "Rare", Category = "Weapons", Bound = true, Asset = "Bow_1_Skyreach" },
+	wpn_staff_lantern = { Name = "Lantern Staff", School = "Staff", Tier = 1, BaseDamage = 20, Value = 500, Rarity = "Rare", Category = "Weapons", Bound = true, Asset = "Staff_1_Lantern" },
 	-- Tier 2
 	wpn_sword_silver = { Name = "Silver Blade & Shield", School = "Sword", Tier = 2, BaseDamage = 30, Value = 900, Rarity = "Uncommon", Category = "Weapons" },
 	wpn_daggers_silver = { Name = "Silver Fangs", School = "Daggers", Tier = 2, BaseDamage = 30, Value = 900, Rarity = "Uncommon", Category = "Weapons" },
-	wpn_bow_silkwood = { Name = "Silkwood Bow", School = "Bow", Tier = 2, BaseDamage = 30, Value = 900, Rarity = "Uncommon", Category = "Weapons" },
+	wpn_bow_silkwood = { Name = "Royal Silver Bow", School = "Bow", Tier = 2, BaseDamage = 30, Value = 900, Rarity = "Uncommon", Category = "Weapons" },
 	wpn_staff_crystal = { Name = "Crystal Staff", School = "Staff", Tier = 2, BaseDamage = 30, Value = 900, Rarity = "Uncommon", Category = "Weapons" },
+	-- Tier 3: Elemental (GDD 6.2 ladder step 4). Two looks per school, Frost or Inferno, chosen by the recipe the
+	-- player crafts; same stats. Asset / ShieldAsset name the 3D models (CONTRACTS slice 5c); until those exist the
+	-- character falls back to the tier-2 model.
+	wpn_sword_frost = { Name = "Frost Blade & Aegis", School = "Sword", Tier = 3, BaseDamage = 42, Value = 2500, Rarity = "Epic", Category = "Weapons", Asset = "Sword_3_Frost", ShieldAsset = "Shield_3_Frost" },
+	wpn_sword_inferno = { Name = "Inferno Blade & Aegis", School = "Sword", Tier = 3, BaseDamage = 42, Value = 2500, Rarity = "Epic", Category = "Weapons", Asset = "Sword_3_Inferno", ShieldAsset = "Shield_3_Inferno" },
+	wpn_daggers_frost = { Name = "Frost Fangs", School = "Daggers", Tier = 3, BaseDamage = 42, Value = 2500, Rarity = "Epic", Category = "Weapons", Asset = "Daggers_3_Frost" },
+	wpn_daggers_inferno = { Name = "Inferno Fangs", School = "Daggers", Tier = 3, BaseDamage = 42, Value = 2500, Rarity = "Epic", Category = "Weapons", Asset = "Daggers_3_Inferno" },
+	wpn_bow_frost = { Name = "Frost Bow", School = "Bow", Tier = 3, BaseDamage = 42, Value = 2500, Rarity = "Epic", Category = "Weapons", Asset = "Bow_3_Frost" },
+	wpn_bow_inferno = { Name = "Inferno Bow", School = "Bow", Tier = 3, BaseDamage = 42, Value = 2500, Rarity = "Epic", Category = "Weapons", Asset = "Bow_3_Inferno" },
+	wpn_staff_frost = { Name = "Frost Staff", School = "Staff", Tier = 3, BaseDamage = 42, Value = 2500, Rarity = "Epic", Category = "Weapons", Asset = "Staff_3_Frost" },
+	wpn_staff_inferno = { Name = "Inferno Staff", School = "Staff", Tier = 3, BaseDamage = 42, Value = 2500, Rarity = "Epic", Category = "Weapons", Asset = "Staff_3_Inferno" },
 }
 
 -- Starter weapon id per school (Training Ground racks).
@@ -149,5 +165,14 @@ Weapons.Starter = {
 	Bow = "wpn_bow_starter",
 	Staff = "wpn_staff_starter",
 }
+
+-- Armour (Data/Armor) joins the unique items, so inventory, forge, trade, shop, loot and quests handle it unchanged.
+-- Code that means "a weapon" checks def.School (armour has Slot instead).
+local Armor = require(script.Parent:WaitForChild("Armor"))
+local uniqueItems = Weapons.Items :: any
+for id, def in (Armor :: any).Items do
+	assert(uniqueItems[id] == nil, "armour id collides with a weapon id: " .. id)
+	uniqueItems[id] = def
+end
 
 return Weapons

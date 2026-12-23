@@ -100,7 +100,18 @@ end
 
 local function isEquipped(data: any, guid: string): boolean
 	local loadout = data.Loadout
-	return loadout ~= nil and (loadout.Primary == guid or loadout.Secondary == guid)
+	if loadout ~= nil and (loadout.Primary == guid or loadout.Secondary == guid) then
+		return true
+	end
+	local armor = data.Armor
+	if type(armor) == "table" then
+		for _, equipped in armor do
+			if equipped == guid then
+				return true
+			end
+		end
+	end
+	return false
 end
 
 -- First input the player lacks, as "Need 6 × Iron Ingot (have 2)", or nil if all are there.

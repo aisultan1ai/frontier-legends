@@ -150,7 +150,10 @@ function QuestLog:Refresh()
 			Parent = self.List,
 			LayoutOrder = order,
 			Title = def.Name or id,
-			TitleColor = if def.Type == "Main" then Theme.Color.Gold else Theme.Color.Text,
+			TitleColor = if def.Type == "Main"
+				then Theme.Color.Gold
+				elseif def.Type == "Hidden" then QuestInfo.HIDDEN_COLOR
+				else Theme.Color.Text,
 			Subtitle = (def.Type or "Quest") .. "  -  " .. (if ready then "Ready to turn in" else "In progress"),
 			Right = if ready then "?" else nil,
 			RightColor = Theme.Color.Gold,
@@ -189,6 +192,7 @@ function QuestLog:_refreshDetails(data: any)
 	end
 	local ready = QuestInfo.isReady(data, id)
 	self.NameLabel.Text = def.Name or id
+	self.TypeLabel.TextColor3 = if def.Type == "Hidden" then QuestInfo.HIDDEN_COLOR else Theme.Color.TextDim
 	self.TypeLabel.Text = string.format(
 		"%s quest  -  from %s  -  turn in: %s",
 		def.Type or "",

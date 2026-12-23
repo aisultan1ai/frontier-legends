@@ -4,7 +4,7 @@
 local ItemDisplay = {}
 
 -- Inventory filter tabs, in display order. Weapons are unique items (Weapons.Items), the rest are stacks (Items).
-ItemDisplay.Categories = { "Weapons", "Ore", "Crystal", "Wood", "Herbs", "Monster Parts", "Materials", "Consumables" }
+ItemDisplay.Categories = { "Weapons", "Armor", "Ore", "Crystal", "Wood", "Herbs", "Monster Parts", "Materials", "Consumables", "Quest" }
 
 -- Rarity colors. Rarity is also shown as a text label, not only by color (color-blind players).
 ItemDisplay.RarityColor = {

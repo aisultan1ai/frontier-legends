@@ -1,5 +1,6 @@
 -- Inventory (I key, D-pad left or the HUD bag button): a 60-slot grid with category tabs, item details,
--- Equip / Use, and Sell while a Shop interaction is open. Fits the 720 x 330 canvas; buttons are 56 px.
+-- Equip / Use, and Sell while a Shop interaction is open. Armour (its own tab) has one Equip / Unequip button, and its
+-- stats are compared with the piece worn in that slot. :ShowArmor(slot, key?) opens it filtered to one slot. Fits the 720 x 330 canvas; buttons are 56 px.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -21,7 +22,8 @@ local DETAIL_W = 676 - DETAIL_X
 -- Short labels so every tab fits a 64 x 56 square.
 local TAB_LABELS = {
 	All = "All",
-	Weapons = "Gear",
+	Weapons = "Arms",
+	Armor = "Armor",
 	Ore = "Ore",
 	Crystal = "Crystal",
 	Wood = "Wood",
@@ -29,6 +31,7 @@ local TAB_LABELS = {
 	["Monster Parts"] = "Parts",
 	Materials = "Mats",
 	Consumables = "Potions",
+	Quest = "Quest",
 }
 
 local InventoryPanel = {}
@@ -44,6 +47,7 @@ function InventoryPanel.new(gui: ScreenGui, registry)
 	self.Interaction = registry.InteractionController
 	self.Input = registry.InputController
 	self.Category = "All"
+	self.SlotFilter = nil :: string? -- an armour slot, set by :ShowArmor, cleared by any tab
 	self.SelectedKey = nil :: string?
 	self.SellCount = 1
 	self.IsOpen = false
@@ -63,7 +67,8 @@ function InventoryPanel.new(gui: ScreenGui, registry)
 	self:_buildDetails()
 
 	self.State.Changed:Connect(function(key)
-		if self.IsOpen and (key == "*" or key == "Inventory" or key == "Loadout" or key == "Gold") then
+		local shown = key == "Inventory" or key == "Loadout" or key == "Armor" or key == "Gold"
+		if self.IsOpen and (key == "*" or shown) then
 			self:Refresh()
 		end
 	end)
@@ -122,7 +127,7 @@ function InventoryPanel:_buildHeader()
 end
 
 function InventoryPanel:_buildTabs()
-	-- Scrolls when the categories need more than four rows (nine tabs since the Crystal category).
+	-- Scrolls when the categories need more than four rows (ten tabs since the Quest category).
 	local holder = Theme.create("ScrollingFrame", {
 		Name = "Categories",
 		Size = UDim2.fromOffset(2 * TAB_W + 6, 248),
@@ -159,6 +164,7 @@ function InventoryPanel:_buildTabs()
 		})
 		button.Activated:Connect(function()
 			self.Category = name
+			self.SlotFilter = nil
 			self:Refresh()
 		end)
 		self.TabButtons[name] = { Button = button, Stroke = stroke }
@@ -251,6 +257,16 @@ function InventoryPanel:_buildDetails()
 		Text = "Secondary",
 		OnClick = function()
 			self:_equipSecondary()
+		end,
+	})
+	self.ArmorButton = Widgets.action({
+		Name = "EquipArmor",
+		Parent = details,
+		Position = UDim2.fromOffset(0, 128),
+		Width = DETAIL_W,
+		Text = "Equip",
+		OnClick = function()
+			self:_equipArmor()
 		end,
 	})
 	self.UseButton = Widgets.action({
@@ -350,7 +366,7 @@ function InventoryPanel:_makeCell(entry: any, order: number)
 				Font = Theme.Font.Bold,
 				TextColor3 = Theme.Color.Emerald,
 				TextXAlignment = Enum.TextXAlignment.Left,
-				Text = if entry.Equipped == "Primary" then "P" else "S",
+				Text = if entry.Equipped == "Primary" then "P" elseif entry.Equipped == "Secondary" then "S" else "E",
 				ZIndex = 2,
 				Parent = cell,
 			})
@@ -369,7 +385,8 @@ function InventoryPanel:_rebuildGrid(entries: { any }, capacity: number)
 	local shown = 0
 	local firstCell = nil
 	for _, entry in entries do
-		if self.Category == "All" or entry.Category == self.Category then
+		local inTab = self.Category == "All" or entry.Category == self.Category
+		if inTab and (self.SlotFilter == nil or (entry.Def and entry.Def.Slot == self.SlotFilter)) then
 			shown += 1
 			local cell = self:_makeCell(entry, shown)
 			firstCell = firstCell or cell
@@ -389,6 +406,7 @@ function InventoryPanel:_rebuildGrid(entries: { any }, capacity: number)
 			Theme.stroke(empty, Theme.Color.GoldDim, 0.8, 1)
 		end
 	end
+	self._anyShown = shown > 0
 	return firstCell
 end
 
@@ -423,18 +441,56 @@ function InventoryPanel:_refreshSellText()
 	end
 end
 
+-- Lines 1-3 and the button of an armour piece: rarity, quality and slot, then its stats against the worn piece.
+function InventoryPanel:_armorDetails(data: any, entry: any, rarity: Color3)
+	local instance = entry.Instance or {}
+	local quality = instance.Quality or "Standard"
+	self.Line1.Text = string.format(
+		'<font color="%s">%s</font>  <font color="%s">%s</font>  %s',
+		hex(rarity),
+		entry.Rarity,
+		hex(ItemInfo.qualityColor(quality)),
+		quality,
+		entry.Def.Slot
+	)
+	local worn = ItemInfo.armorPiece(data, entry.Def.Slot)
+	local compared = worn ~= nil and worn.Key ~= entry.Key
+	local parts = ItemInfo.statParts(
+		ItemInfo.armorStats(entry.Def, instance),
+		if worn and compared then ItemInfo.armorStats(worn.Def, worn.Instance) else nil
+	)
+	-- Three to a line; a comparison across two sets can list up to six.
+	self.Line2.Text = table.concat(parts, "   ", 1, math.min(3, #parts))
+	if #parts > 3 then
+		self.Line3.Text = table.concat(parts, "   ", 4, #parts)
+	else
+		local note = if entry.Equipped
+			then "You are wearing this"
+			elseif not worn then "Nothing worn here"
+			else "Compared with yours"
+		self.Line3.Text = string.format('<font color="%s">%s</font>', hex(Theme.Color.TextDim), note)
+	end
+	self.ArmorButton:SetVisible(true)
+	self.ArmorButton:Set(true, if entry.Equipped then "Unequip" else "Equip")
+end
+
 function InventoryPanel:_refreshDetails()
 	local data = self.State.Data
 	local entry = self:_selectedEntry()
 	self.PrimaryButton:SetVisible(false)
 	self.SecondaryButton:SetVisible(false)
+	self.ArmorButton:SetVisible(false)
 	self.UseButton:SetVisible(false)
 	self.Stepper:SetVisible(false)
 	self.SellButton:SetVisible(false)
 
 	if not entry then
 		self.NameLabel.Text = ""
-		self.Line1.Text = if data then "Select an item" else "Loading..."
+		self.Line1.Text = if not data
+			then "Loading..."
+			elseif self.SlotFilter and not self._anyShown
+				then "No " .. string.lower(self.SlotFilter) .. " yet. Craft one at the Forge."
+			else "Select an item"
 		self.Line2.Text = ""
 		self.Line3.Text = ""
 		self.Line4.Text = ""
@@ -445,7 +501,9 @@ function InventoryPanel:_refreshDetails()
 	self.NameLabel.Text = ItemInfo.displayName(entry)
 	self.NameLabel.TextColor3 = rarity
 
-	if entry.Kind == "Item" then
+	if entry.Kind == "Item" and ItemInfo.isArmor(entry.Def) then
+		self:_armorDetails(data, entry, rarity)
+	elseif entry.Kind == "Item" then
 		local instance = entry.Instance or {}
 		local quality = instance.Quality or "Standard"
 		self.Line1.Text = string.format(
@@ -538,6 +596,19 @@ function InventoryPanel:_equip(slot: string)
 	end
 end
 
+-- The slot is the item's own. Refused in combat: the server answers with a message.
+function InventoryPanel:_equipArmor()
+	local entry = self:_selectedEntry()
+	if not entry or entry.Kind ~= "Item" or not entry.Guid or not ItemInfo.isArmor(entry.Def) then
+		return
+	end
+	if entry.Equipped then
+		Net.send("UnequipArmor", entry.Def.Slot)
+	else
+		Net.send("EquipArmor", entry.Guid)
+	end
+end
+
 function InventoryPanel:_equipSecondary()
 	local entry = self:_selectedEntry()
 	if not entry or entry.Kind ~= "Item" or not entry.Guid then
@@ -579,7 +650,7 @@ function InventoryPanel:_sell()
 		local guid = entry.Guid
 		Widgets.confirm(
 			self.Window,
-			"Sell weapon?",
+			if ItemInfo.isArmor(entry.Def) then "Sell armor?" else "Sell weapon?",
 			string.format("Sell %s for %s Gold? This cannot be undone.", ItemInfo.displayName(entry), Theme.formatNumber(price)),
 			"Sell",
 			function()
@@ -608,7 +679,7 @@ function InventoryPanel:Refresh()
 		tab.Stroke.Transparency = if active then 0 else Theme.Transparency.Line
 	end
 
-	local categoryName = if self.Category == "All" then "All items" else self.Category
+	local categoryName = if self.Category == "All" then "All items" else self.SlotFilter or self.Category
 	self.InfoLabel.Text = string.format("%s   %d / %d slots", categoryName, #entries, capacity)
 	self.GoldLabel.Text = Theme.formatNumber(ItemInfo.gold(data))
 
@@ -621,6 +692,13 @@ function InventoryPanel:Open()
 	self.IsOpen = true
 	local firstCell = self:Refresh()
 	self.Window:Open(firstCell)
+end
+
+-- Set up the Armor tab for one slot before opening (Character panel). key: the piece to select.
+function InventoryPanel:ShowArmor(slot: string, key: string?)
+	self.Category = "Armor"
+	self.SlotFilter = slot
+	self.SelectedKey = key
 end
 
 function InventoryPanel:Close()

@@ -3,6 +3,10 @@
 -- (Balance.Waystone.TravelCastTime). WaystoneService checks everything and cancels the cast if you take damage;
 -- the bar shows "Interrupted" when your health drops during the cast. Arriving elsewhere closes the panel
 -- (InteractionController's distance check).
+-- Slice 9 (zones behind portals): stones are grouped by Place (Data/Waystones Place, missing = Greenhaven) under a
+-- header per Place, this Place first, then Greenhaven, then the zones in gate order. A stone in another Place says
+-- "-> Whispering Forest"; travelling there loads that Place (WaystoneService hands the hop to TravelService), so the
+-- cast bar waits longer before giving up.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -15,6 +19,7 @@ local Waystones = require(Data:WaitForChild("Waystones"))
 local Net = require(Shared:WaitForChild("Net"))
 local Theme = require(script.Parent:WaitForChild("Theme"))
 local Widgets = require(script.Parent:WaitForChild("Widgets"))
+local ZoneInfo = require(script.Parent:WaitForChild("ZoneInfo"))
 
 local player = Players.LocalPlayer
 
@@ -23,11 +28,27 @@ local DETAIL_X = LIST_W + 12
 local DETAIL_W = 676 - DETAIL_X
 local ACTION_Y = 192
 local BAR_Y = 128
+local HEADER_H = 24
+local HOP_GRACE = 12 -- seconds a cross-Place cast may wait for the teleport before the bar gives up
+-- Group order after this Place and the hub.
+local PLACE_ORDER = { "Greenhaven", "MeadowFields", "WhisperingForest", "IronHills", "AncientRuins" }
 
 local TravelPanel = {}
 TravelPanel.__index = TravelPanel
 
--- Waystone ids sorted by Order (Waystones.Default is a string, not an entry).
+local function placeOf(id: string): string
+	return ZoneInfo.placeOf((Waystones :: any)[id])
+end
+
+-- Rank of a Place in the list: this Place first, then PLACE_ORDER, then anything unknown.
+local function placeRank(key: string): number
+	if key == ZoneInfo.currentKey() then
+		return 0
+	end
+	return table.find(PLACE_ORDER, key) or 99
+end
+
+-- Waystone ids grouped by Place (placeRank), then by Order (Waystones.Default is a string, not an entry).
 local function waystoneIds(): { string }
 	local ids = {}
 	local all: any = Waystones
@@ -37,7 +58,18 @@ local function waystoneIds(): { string }
 		end
 	end
 	table.sort(ids, function(a, b)
-		return ((Waystones :: any)[a].Order or 99) < ((Waystones :: any)[b].Order or 99)
+		local ra, rb = placeRank(placeOf(a)), placeRank(placeOf(b))
+		if ra ~= rb then
+			return ra < rb
+		end
+		if placeOf(a) ~= placeOf(b) then
+			return placeOf(a) < placeOf(b)
+		end
+		local oa, ob = (Waystones :: any)[a].Order or 99, (Waystones :: any)[b].Order or 99
+		if oa ~= ob then
+			return oa < ob
+		end
+		return a < b
 	end)
 	return ids
 end
@@ -172,8 +204,24 @@ function TravelPanel:Refresh()
 
 	Widgets.clear(self.List)
 	local first = nil
-	for order, id in ids do
+	local here = ZoneInfo.currentKey()
+	-- Headers only when the stones span more than one Place.
+	local places = {}
+	for _, id in ids do
+		places[placeOf(id)] = true
+	end
+	local grouped = next(places) ~= nil and next(places, next(places)) ~= nil
+	local lastPlace = nil
+	local order = 0
+	for _, id in ids do
 		local def = (Waystones :: any)[id]
+		local place = placeOf(id)
+		if grouped and place ~= lastPlace then
+			lastPlace = place
+			order += 1
+			self:_header(place, place == here, order)
+		end
+		order += 1
 		local status
 		if id == self.Here then
 			status = "You are here"
@@ -184,6 +232,9 @@ function TravelPanel:Refresh()
 		end
 		if id == last then
 			status ..= "  -  respawn point"
+		end
+		if place ~= here then
+			status = "-> " .. ZoneInfo.name(place) .. "  -  " .. status
 		end
 		local button, setSelected = Widgets.row({
 			Parent = self.List,
@@ -203,6 +254,47 @@ function TravelPanel:Refresh()
 	return first
 end
 
+-- A Place header in the list: a zone-colour diamond, the name, "you are here" for this Place, and the level range.
+function TravelPanel:_header(place: string, isHere: boolean, order: number)
+	local header = Theme.create("Frame", {
+		Name = "Header_" .. place,
+		Size = UDim2.new(1, 0, 0, HEADER_H),
+		BackgroundTransparency = 1,
+		LayoutOrder = order,
+		Parent = self.List,
+	})
+	Theme.create("Frame", {
+		Name = "Diamond",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.new(0, 10, 0.5, 0),
+		Size = UDim2.fromOffset(7, 7),
+		Rotation = 45,
+		BackgroundColor3 = ZoneInfo.color(place),
+		BorderSizePixel = 0,
+		Parent = header,
+	})
+	local parts = { ZoneInfo.name(place) }
+	local levels = ZoneInfo.levelText(place)
+	if levels then
+		table.insert(parts, levels)
+	end
+	if isHere then
+		table.insert(parts, "you are here")
+	end
+	Theme.label({
+		Name = "Text",
+		Position = UDim2.fromOffset(22, 0),
+		Size = UDim2.new(1, -26, 1, 0),
+		Font = Theme.Font.Bold,
+		TextSize = Theme.TextSize.Caption,
+		TextColor3 = ZoneInfo.color(place),
+		TextXAlignment = Enum.TextXAlignment.Left,
+		TextTruncate = Enum.TextTruncate.AtEnd,
+		Text = table.concat(parts, "  -  "),
+		Parent = header,
+	})
+end
+
 function TravelPanel:_refreshDetails(active: { [string]: boolean }, last: string?)
 	local id = self.Selected
 	local def = if id then (Waystones :: any)[id] else nil
@@ -216,6 +308,10 @@ function TravelPanel:_refreshDetails(active: { [string]: boolean }, last: string
 	local info = {}
 	if id == last then
 		table.insert(info, "You respawn here.")
+	end
+	local place = placeOf(id)
+	if place ~= ZoneInfo.currentKey() then
+		table.insert(info, "In " .. ZoneInfo.name(place) .. ": a short loading screen on the way.")
 	end
 	if active[id] then
 		table.insert(info, "Travel is free. Stand still; taking damage cancels it.")
@@ -285,7 +381,7 @@ function TravelPanel:_updateCast()
 	self.CastFill.Size = UDim2.fromScale(math.clamp(elapsed / castTime, 0, 1), 1)
 	if currentHealth() < cast.Health - 0.01 then
 		self:_endCast("Interrupted")
-	elseif elapsed > castTime + 1.5 then
+	elseif elapsed > castTime + (if placeOf(cast.Id) ~= ZoneInfo.currentKey() then HOP_GRACE else 1.5) then
 		-- No teleport arrived (refused by the server, which sends a message).
 		self:_endCast(nil)
 	end

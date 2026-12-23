@@ -1,18 +1,23 @@
--- Always-on HUD.
--- Status block: level badge, HP/Mana/Stamina with numbers, a thin emerald XP line, Gold and the weapon schools
--- (Primary / Secondary school names, hint X). Top-left on every device; the ScreenGui's CoreUISafeInsets keep it
--- below Roblox's top bar.
--- Menu buttons on the left edge under the status block: Character (unspent-points badge), Inventory, Specialization,
--- Quests. Mouse/gamepad: one column (key hints to the right). Touch: 2 x 2 (a column of four does not fit 330 px).
--- Status chips: XP boost timer (attribute XPBoostUntil) and "Slowed" (SlowUntil). Mouse/gamepad: right of the status
--- block. Touch: right of the menu buttons.
+-- Always-on HUD, compact (design units; Theme.Layout has the shared sizes).
+-- Player card 232 x 84 (phone: 184 x 60, see CARD_SPECS), top-left on every device (the ScreenGui's
+-- CoreUISafeInsets keep it below Roblox's top bar):
+-- level badge, HP/Mana/Stamina with numbers sized to the bars, a thin emerald XP line, then gold on the left and the
+-- weapon schools (Primary / Secondary, hint X) on the right.
+-- Menu buttons under the card: Character (unspent-points badge), Inventory, Specialization, Quests, and Party
+-- (Slice 6, key P) when the Party panel exists. The party frames slot sits next to them (PartySlot).
+-- Mouse/gamepad: one column of 40 (key hints to the right). Touch: one row of four 48s under the card.
+-- Status chips (72 x 34): XP boost timer (attribute XPBoostUntil) and "Slowed" (SlowUntil). Mouse/gamepad: right of
+-- the card. Touch: right of the menu buttons.
 -- The skill bar follows the equipped school (SkillSlot reads Skills[school] through CombatController).
--- Mouse/gamepad only: the skill bar and the potion quick slot (hint H), bottom-center.
+-- Mouse/gamepad only: the skill bar and the potion quick slot (46 each, hint H), bottom-center.
+-- The active-synergy badge (SynergyBadge) sits left of the skill bar; hidden while no synergy is active.
 -- Touch players get skills, potion and swap in MobileControls.
+-- While a panel covers the card (small canvases), UIController calls :SetCovered(true) and the left cluster hides.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local TextService = game:GetService("TextService")
 local UserInputService = game:GetService("UserInputService")
 
 local Data = ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Data")
@@ -20,15 +25,18 @@ local Balance = require(Data:WaitForChild("Balance"))
 local Weapons = require(Data:WaitForChild("Weapons"))
 local Theme = require(script.Parent:WaitForChild("Theme"))
 local SkillSlot = require(script.Parent:WaitForChild("SkillSlot"))
+local OriginSlot = require(script.Parent:WaitForChild("OriginSlot"))
 local ItemInfo = require(script.Parent:WaitForChild("ItemInfo"))
+local SynergyBadge = require(script.Parent:WaitForChild("SynergyBadge"))
+local RewardFlight = require(script.Parent.Parent:WaitForChild("Controllers"):WaitForChild("RewardFlight"))
 
 local player = Players.LocalPlayer
 
 local KEYBOARD_HINTS = { "1", "2", "3", "4" }
 local GAMEPAD_HINTS = { "X", "Y", "LB", "RB" }
-local SLOT = 64
-local STATUS_W = 292
-local STATUS_H = 150
+local ORIGIN_HINT, ORIGIN_HINT_GAMEPAD = "R", "R3" -- R3 held
+local SLOT = Theme.Layout.SkillSlot
+local SYNERGY_SIZE = 34
 
 local HUD = {}
 HUD.__index = HUD
@@ -37,9 +45,11 @@ local function hex(color: Color3): string
 	return "#" .. color:ToHex()
 end
 
--- opts: Touch (bool), OnMenu, OnInventory, OnSpecialization, OnQuests (functions)
+-- opts: Touch (bool), OnMenu, OnInventory, OnSpecialization, OnQuests, OnParty, OnGuild (functions; no Party or
+-- Guild button without its callback)
 function HUD.new(gui: ScreenGui, registry, opts: { [string]: any })
 	local self = setmetatable({}, HUD)
+	self.Registry = registry
 	self.State = registry.StateController
 	self.Combat = registry.CombatController
 	self.Input = registry.InputController
@@ -47,7 +57,7 @@ function HUD.new(gui: ScreenGui, registry, opts: { [string]: any })
 	self._humanoidConnections = {}
 
 	self:_buildStatus(gui)
-	self:_buildMenuButtons(gui, opts.OnMenu, opts.OnInventory, opts.OnSpecialization, opts.OnQuests)
+	self:_buildMenuButtons(gui, opts.OnMenu, opts.OnInventory, opts.OnSpecialization, opts.OnQuests, opts.OnParty, opts.OnGuild)
 	self:_buildChips(gui)
 	self.Slots = {}
 	if not self.Touch then
@@ -73,6 +83,14 @@ function HUD.new(gui: ScreenGui, registry, opts: { [string]: any })
 			for _, slot in self.Slots do
 				slot:Refresh()
 			end
+		end
+	end)
+	-- The numbers above are always the server's; a landing XP mote or coin only makes its bar or coin pulse.
+	RewardFlight.Landed:Connect(function(kind)
+		if kind == "XP" then
+			self:_pulseXP()
+		elseif kind == "Gold" then
+			self:_pulseGold()
 		end
 	end)
 	self:_updateLevel()
@@ -104,6 +122,9 @@ function HUD.new(gui: ScreenGui, registry, opts: { [string]: any })
 			for _, slot in self.Slots do
 				slot:Update()
 			end
+			if self.Origin then
+				self.Origin:Update()
+			end
 			self:_updatePotionCooldown()
 		end)
 	end
@@ -113,20 +134,70 @@ end
 
 -- Status block ------------------------------------------------------------------
 
+-- Player card specs (design units). Mouse/gamepad 232 x 84:
+--   LVL badge 34 x 45 | HP 15 tall (13 pt numbers), Mana and Stamina 12 tall (11 pt)
+--   XP line 3 tall across the card
+--   coin + gold on the left, Primary / Secondary weapon (and the X hint) on the right, one 18 tall row.
+-- Phone 184 x 60: badge 26 x 31 with just the number, HP 13 tall (11 pt), Mana and Stamina 7 tall without numbers,
+-- XP 2, then gold and the weapon on one 12 tall row (no wrapping; the weapon truncates).
+local CARD_SPECS = {
+	Desktop = {
+		Pad = 6,
+		BottomPad = 5,
+		BadgeW = 34,
+		BadgeCaption = true,
+		LevelText = 19,
+		HpH = 15,
+		HpText = 13,
+		ResH = 12,
+		ResText = 11,
+		BarGap = 3,
+		XpH = 3,
+		RowH = 18,
+		GoldText = 13,
+		WeaponText = 12,
+		Coin = 10,
+	},
+	Touch = {
+		Pad = 5,
+		BottomPad = 3,
+		BadgeW = 26,
+		BadgeCaption = false,
+		LevelText = 16,
+		HpH = 13,
+		HpText = 11,
+		ResH = 7,
+		ResText = nil,
+		BarGap = 2,
+		XpH = 2,
+		RowH = 12,
+		GoldText = 11,
+		WeaponText = 10,
+		Coin = 8,
+	},
+}
+
 function HUD:_buildStatus(gui: ScreenGui)
+	local layout = Theme.Layout
+	local spec = if self.Touch then CARD_SPECS.Touch else CARD_SPECS.Desktop
+	self._cardSpec = spec
+	local pad = spec.Pad
 	local panel = Theme.panel({
 		Name = "Status",
-		Position = UDim2.fromOffset(8, 8),
-		Size = UDim2.fromOffset(STATUS_W, STATUS_H),
+		Position = UDim2.fromOffset(layout.Margin, layout.Margin),
+		Size = UDim2.fromOffset(layout.CardW, layout.CardH),
 		Parent = gui,
 	})
 	self.StatusPanel = panel
 
-	-- Level badge: double gold frame with the level number.
+	local barsTop = pad
+	local barsHeight = spec.HpH + 2 * spec.ResH + 2 * spec.BarGap
+
+	-- Level badge: double gold frame with the level number ("LVL" caption on mouse/gamepad only).
 	local badge = Theme.create("Frame", {
 		Name = "LevelBadge",
-		Position = UDim2.fromOffset(8, 8),
-		Size = UDim2.fromOffset(56, 72),
+		Position = UDim2.fromOffset(pad, barsTop),
+		Size = UDim2.fromOffset(spec.BadgeW, barsHeight),
 		BackgroundColor3 = Theme.Color.PanelDeep,
 		BackgroundTransparency = 0.05,
 		BorderSizePixel = 0,
@@ -135,62 +206,70 @@ function HUD:_buildStatus(gui: ScreenGui)
 	Theme.stroke(badge, Theme.Color.Gold, 0.1, 1)
 	local inner = Theme.create("Frame", {
 		Name = "Inner",
-		Position = UDim2.fromOffset(3, 3),
-		Size = UDim2.new(1, -6, 1, -6),
+		Position = UDim2.fromOffset(2, 2),
+		Size = UDim2.new(1, -4, 1, -4),
 		BackgroundTransparency = 1,
 		Parent = badge,
 	})
-	Theme.stroke(inner, Theme.Color.GoldDim, 0.4, 1)
-	Theme.label({
-		Name = "Caption",
-		Position = UDim2.fromOffset(0, 6),
-		Size = UDim2.new(1, 0, 0, 18),
-		Text = "LVL",
-		TextSize = Theme.TextSize.Caption,
-		TextColor3 = Theme.Color.TextDim,
-		Parent = badge,
-	})
+	Theme.stroke(inner, Theme.Color.GoldDim, 0.45, 1)
+	if spec.BadgeCaption then
+		Theme.label({
+			Name = "Caption",
+			Position = UDim2.fromOffset(0, 4),
+			Size = UDim2.new(1, 0, 0, 11),
+			Text = "LVL",
+			TextSize = 10,
+			TextColor3 = Theme.Color.TextDim,
+			Parent = badge,
+		})
+	end
 	self.LevelLabel = Theme.label({
 		Name = "Level",
-		Position = UDim2.fromOffset(0, 26),
-		Size = UDim2.new(1, 0, 0, 36),
+		Position = if spec.BadgeCaption then UDim2.fromOffset(0, 16) else UDim2.new(),
+		Size = if spec.BadgeCaption then UDim2.new(1, 0, 0, 24) else UDim2.fromScale(1, 1),
 		Font = Theme.Font.Bold,
-		TextSize = Theme.TextSize.Large,
+		TextSize = spec.LevelText,
 		TextColor3 = Theme.Color.Gold,
 		Text = "1",
 		Parent = badge,
 	})
 
-	local x = 74
-	local width = STATUS_W - x - 8
+	local x = pad + spec.BadgeW + pad
+	local width = layout.CardW - x - pad
 	self.HealthBar = Theme.bar({
 		Parent = panel,
 		Name = "Health",
-		Position = UDim2.fromOffset(x, 8),
-		Size = UDim2.fromOffset(width, 24),
+		Position = UDim2.fromOffset(x, barsTop),
+		Size = UDim2.fromOffset(width, spec.HpH),
 		Color = Theme.Color.Health,
 		Trail = true,
+		TextSize = spec.HpText,
 	})
 	self.ManaBar = Theme.bar({
 		Parent = panel,
 		Name = "Mana",
-		Position = UDim2.fromOffset(x, 36),
-		Size = UDim2.fromOffset(width, 20),
+		Position = UDim2.fromOffset(x, barsTop + spec.HpH + spec.BarGap),
+		Size = UDim2.fromOffset(width, spec.ResH),
 		Color = Theme.Color.Mana,
+		ShowText = spec.ResText ~= nil,
+		TextSize = spec.ResText,
 	})
 	self.StaminaBar = Theme.bar({
 		Parent = panel,
 		Name = "Stamina",
-		Position = UDim2.fromOffset(x, 60),
-		Size = UDim2.fromOffset(width, 20),
+		Position = UDim2.fromOffset(x, barsTop + spec.HpH + spec.ResH + 2 * spec.BarGap),
+		Size = UDim2.fromOffset(width, spec.ResH),
 		Color = Theme.Color.Stamina,
+		ShowText = spec.ResText ~= nil,
+		TextSize = spec.ResText,
 	})
 
 	-- Thin emerald XP line under the bars.
+	local xpTop = barsTop + barsHeight + 4
 	local xpTrack = Theme.create("Frame", {
 		Name = "XP",
-		Position = UDim2.fromOffset(8, 86),
-		Size = UDim2.new(1, -16, 0, 4),
+		Position = UDim2.fromOffset(pad, xpTop),
+		Size = UDim2.new(1, -2 * pad, 0, spec.XpH),
 		BackgroundColor3 = Theme.Color.Track,
 		BackgroundTransparency = 0.1,
 		BorderSizePixel = 0,
@@ -203,72 +282,75 @@ function HUD:_buildStatus(gui: ScreenGui)
 		BorderSizePixel = 0,
 		Parent = xpTrack,
 	})
-	Theme.create("UIStroke", {
+	self.XPGlow = Theme.create("UIStroke", {
 		Color = Theme.Color.Emerald,
 		Transparency = 0.6,
 		Thickness = 1,
 		Parent = self.XPFill,
 	})
 
-	Theme.line({
-		Position = UDim2.fromOffset(8, 96),
-		Size = UDim2.new(1, -16, 0, 1),
-		BackgroundTransparency = 0.7,
-		Parent = panel,
-	})
-
-	-- Gold row (was top-right, where Roblox's top-bar buttons covered it).
+	-- Bottom row: gold on the left, weapons on the right (CardH = rowTop + RowH + BottomPad).
+	local rowTop = xpTop + spec.XpH + 3
+	local rowHeight = spec.RowH
 	local goldRow = Theme.create("Frame", {
 		Name = "Gold",
-		Position = UDim2.fromOffset(8, 100),
-		Size = UDim2.new(1, -16, 0, 24),
+		Position = UDim2.fromOffset(pad, rowTop),
+		Size = UDim2.fromOffset(0, rowHeight),
+		AutomaticSize = Enum.AutomaticSize.X,
 		BackgroundTransparency = 1,
 		Parent = panel,
 	})
 	Theme.create("UIListLayout", {
 		FillDirection = Enum.FillDirection.Horizontal,
 		VerticalAlignment = Enum.VerticalAlignment.Center,
-		Padding = UDim.new(0, 8),
+		Padding = UDim.new(0, 5),
 		SortOrder = Enum.SortOrder.LayoutOrder,
 		Parent = goldRow,
 	})
 	-- Coin placeholder: a small gold diamond (needs a real icon later).
 	local coin = Theme.create("Frame", {
 		Name = "Coin",
-		Size = UDim2.fromOffset(16, 16),
+		Size = UDim2.fromOffset(spec.Coin, spec.Coin),
 		BackgroundTransparency = 1,
 		LayoutOrder = 1,
 		Parent = goldRow,
 	})
-	Theme.create("Frame", {
+	local diamond = Theme.create("Frame", {
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, 0.5),
-		Size = UDim2.fromOffset(11, 11),
+		Size = UDim2.fromOffset(spec.Coin - 3, spec.Coin - 3),
 		Rotation = 45,
 		BackgroundColor3 = Theme.Color.Gold,
 		BorderSizePixel = 0,
 		Parent = coin,
 	})
+	self.CoinScale = Theme.create("UIScale", { Parent = diamond }) -- _pulseGold; inside the coin, so the row keeps still
 	self.GoldLabel = Theme.label({
 		Name = "Amount",
-		Size = UDim2.fromOffset(0, 24),
+		Size = UDim2.fromOffset(0, rowHeight),
 		AutomaticSize = Enum.AutomaticSize.X,
 		Font = Theme.Font.Bold,
-		TextSize = Theme.TextSize.Number,
+		TextSize = spec.GoldText,
 		TextColor3 = Theme.Color.Gold,
 		Text = "-",
 		LayoutOrder = 2,
 		Parent = goldRow,
 	})
 
-	-- Weapon slots row: Primary (bright) / Secondary (dim), with the swap key hint.
+	-- Weapons: Primary (bright) / Secondary (dim), right-aligned, with the swap key hint at the far right.
+	-- Its left edge follows the gold amount (_updateGold), so long names truncate instead of overlapping it.
 	local showHint = not self.Touch and UserInputService.KeyboardEnabled
+	self._weaponRight = pad + (if showHint then 14 else 0)
+	self._rowTop = rowTop
+	self._rowHeight = rowHeight
 	self.WeaponLabel = Theme.label({
 		Name = "Weapons",
-		Position = UDim2.fromOffset(8, 124),
-		Size = UDim2.new(1, if showHint then -44 else -16, 0, 22),
-		TextXAlignment = Enum.TextXAlignment.Left,
+		Position = UDim2.fromOffset(70, rowTop),
+		Size = UDim2.new(1, -(70 + self._weaponRight), 0, rowHeight),
+		TextSize = spec.WeaponText,
+		TextXAlignment = Enum.TextXAlignment.Right,
 		TextTruncate = Enum.TextTruncate.AtEnd,
+		TextWrapped = false,
 		RichText = true,
 		Parent = panel,
 	})
@@ -276,16 +358,27 @@ function HUD:_buildStatus(gui: ScreenGui)
 		Theme.label({
 			Name = "SwapHint",
 			AnchorPoint = Vector2.new(1, 0),
-			Position = UDim2.new(1, -8, 0, 124),
-			Size = UDim2.fromOffset(28, 22),
+			Position = UDim2.new(1, -pad, 0, rowTop),
+			Size = UDim2.fromOffset(14, rowHeight),
 			Text = "X",
 			Font = Theme.Font.Bold,
-			TextSize = Theme.TextSize.Caption,
+			TextSize = Theme.TextSize.Tiny,
 			TextColor3 = Theme.Color.TextDim,
 			TextXAlignment = Enum.TextXAlignment.Right,
 			Parent = panel,
 		})
 	end
+end
+
+-- Hides the card, the menu buttons and the chips while a panel covers them (small canvases; UIController).
+function HUD:SetCovered(covered: boolean)
+	self.StatusPanel.Visible = not covered
+	for _, button in self.MenuButtons do
+		button.Visible = not covered
+	end
+	self.PartySlot.Visible = not covered
+	self.ChipsCovered = covered
+	self:_updateChips()
 end
 
 function HUD:_updateLevel()
@@ -302,11 +395,34 @@ function HUD:_updateLevel()
 	Theme.tween(self.XPFill, 0.25, { Size = UDim2.fromScale(ratio, 1) })
 end
 
+-- An XP mote landed: the XP line lights up and settles.
+function HUD:_pulseXP()
+	self.XPFill.BackgroundColor3 = Theme.Color.Emerald:Lerp(Color3.new(1, 1, 1), 0.65)
+	self.XPGlow.Transparency = 0
+	self.XPGlow.Thickness = 2
+	Theme.tween(self.XPFill, 0.35, { BackgroundColor3 = Theme.Color.Emerald })
+	Theme.tween(self.XPGlow, 0.35, { Transparency = 0.6, Thickness = 1 })
+end
+
+-- A coin landed: the coin bumps and the amount flashes.
+function HUD:_pulseGold()
+	self.CoinScale.Scale = 1.5
+	self.GoldLabel.TextColor3 = Theme.Color.Gold:Lerp(Color3.new(1, 1, 1), 0.7)
+	Theme.tween(self.CoinScale, 0.3, { Scale = 1 })
+	Theme.tween(self.GoldLabel, 0.35, { TextColor3 = Theme.Color.Gold })
+end
+
 function HUD:_updateGold()
 	local gold = self.State:Get("Gold")
 	if typeof(gold) == "number" then
 		self.GoldLabel.Text = Theme.formatNumber(gold)
 	end
+	-- Weapon text starts right after the coin, the amount and a gap (design units).
+	local spec = self._cardSpec
+	local amount = TextService:GetTextSize(self.GoldLabel.Text, spec.GoldText, Theme.Font.Bold, Vector2.new(1000, 100))
+	local left = spec.Pad + spec.Coin + 5 + math.ceil(amount.X) + 8
+	self.WeaponLabel.Position = UDim2.fromOffset(left, self._rowTop)
+	self.WeaponLabel.Size = UDim2.new(1, -(left + self._weaponRight), 0, self._rowHeight)
 end
 
 -- Escapes text for a RichText label (weapon names contain "&").
@@ -336,7 +452,7 @@ function HUD:_updateWeapons()
 	local secondary = nameOf(loadout.Secondary)
 	if secondary then
 		self.WeaponLabel.Text = string.format(
-			'%s  <font color="%s">/  %s</font>',
+			'%s <font color="%s">/ %s</font>',
 			escape(primary),
 			hex(Theme.Color.TextDim),
 			escape(secondary)
@@ -381,31 +497,43 @@ end
 
 -- Menu buttons ------------------------------------------------------------------------
 
--- Square menu button with a key hint to its right (keyboard only).
-local function menuButton(gui: ScreenGui, name: string, position: UDim2, anchor: Vector2, hint: string?)
+-- Square menu button with a key hint to its right (keyboard only). The placeholder icon parts are drawn for a
+-- 56 px button inside `icon`, which a UIScale shrinks to the button's size.
+local ICON_DESIGN = 56
+
+local function menuButton(gui: ScreenGui, name: string, size: number, position: UDim2, anchor: Vector2, hint: string?)
 	local button = Theme.button({
 		Name = name,
 		AnchorPoint = anchor,
 		Position = position,
-		Size = UDim2.fromOffset(56, 56),
+		Size = UDim2.fromOffset(size, size),
 		BackgroundColor3 = Theme.Color.Panel,
 		BackgroundTransparency = Theme.Transparency.Panel,
 		Parent = gui,
 	})
+	local icon = Theme.create("Frame", {
+		Name = "Icon",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromOffset(ICON_DESIGN, ICON_DESIGN),
+		BackgroundTransparency = 1,
+		Parent = button,
+	})
+	Theme.create("UIScale", { Scale = size / ICON_DESIGN, Parent = icon })
 	if hint then
 		Theme.label({
 			Name = "KeyHint",
 			AnchorPoint = Vector2.new(0, 0.5),
-			Position = UDim2.new(1, 6, 0.5, 0),
-			Size = UDim2.fromOffset(18, 18),
+			Position = UDim2.new(1, 5, 0.5, 0),
+			Size = UDim2.fromOffset(14, 14),
 			TextXAlignment = Enum.TextXAlignment.Left,
 			Text = hint,
-			TextSize = Theme.TextSize.Caption,
+			TextSize = Theme.TextSize.Tiny + 1,
 			TextColor3 = Theme.Color.TextDim,
 			Parent = button,
 		})
 	end
-	return button
+	return button, icon
 end
 
 function HUD:_buildMenuButtons(
@@ -413,27 +541,35 @@ function HUD:_buildMenuButtons(
 	onMenu: (() -> ())?,
 	onInventory: (() -> ())?,
 	onSpecialization: (() -> ())?,
-	onQuests: (() -> ())?
+	onQuests: (() -> ())?,
+	onParty: (() -> ())?,
+	onGuild: (() -> ())?
 )
+	local layout = Theme.Layout
 	local keyboard = not self.Touch and UserInputService.KeyboardEnabled
-	local step = 64
-	local anchor, positionAt
-	anchor = Vector2.zero
-	local top = 8 + STATUS_H + 8
+	local size = if self.Touch then layout.MenuButtonTouch else layout.MenuButton
+	local step = size + layout.MenuGap
+	local anchor = Vector2.zero
+	local top = Theme.cardBottom() + layout.Margin
+	local positionAt
 	if self.Touch then
-		-- 2 x 2 under the status block: y 166..278 of the 330 canvas.
+		-- One row under the phone card: x 8..218 (x 8..272 with Party, x 8..326 with Party and Guild), y 76..124 of
+		-- the 720 x 330 canvas (48 units = 44+ pt on a phone). The phone canvas is ~720 wide at every phone size
+		-- (Theme.computeScale fits 720 x 330), so six buttons stay one row; no wrap is needed.
 		positionAt = function(index: number): UDim2
-			return UDim2.fromOffset(8 + ((index - 1) % 2) * step, top + ((index - 1) // 2) * step)
+			return UDim2.fromOffset(layout.Margin + (index - 1) * step, top)
 		end
 	else
-		-- One column on the left edge under the status block: y 166..414 (canvas 441 tall at 1280 x 720).
+		-- One column on the left edge under the card: y 100..278 (y 100..324 with Party, y 100..370 with Guild), key
+		-- hints to the right; it wraps into a second column on short windows (below).
 		positionAt = function(index: number): UDim2
-			return UDim2.fromOffset(8, top + (index - 1) * step)
+			return UDim2.fromOffset(layout.Margin, top + (index - 1) * step)
 		end
 	end
-	local characterPos, inventoryPos, specializationPos = positionAt(1), positionAt(2), positionAt(3)
+	self.MenuButtonSize = size
+	self.MenuButtonStep = step
 
-	local character = menuButton(gui, "CharacterButton", characterPos, anchor, if keyboard then "C" else nil)
+	local character, characterIcon = menuButton(gui, "CharacterButton", size, positionAt(1), anchor, if keyboard then "C" else nil)
 	-- Person silhouette placeholder (head + shoulders) until a real icon exists.
 	local head = Theme.create("Frame", {
 		AnchorPoint = Vector2.new(0.5, 0),
@@ -441,7 +577,7 @@ function HUD:_buildMenuButtons(
 		Size = UDim2.fromOffset(14, 14),
 		BackgroundColor3 = Theme.Color.Gold,
 		BorderSizePixel = 0,
-		Parent = character,
+		Parent = characterIcon,
 	})
 	Theme.round(head)
 	local body = Theme.create("Frame", {
@@ -450,16 +586,17 @@ function HUD:_buildMenuButtons(
 		Size = UDim2.fromOffset(28, 15),
 		BackgroundColor3 = Theme.Color.Gold,
 		BorderSizePixel = 0,
-		Parent = character,
+		Parent = characterIcon,
 	})
 	Theme.corner(body, UDim.new(0, 7))
 
 	-- Unspent points badge.
+	local badgeSize = if self.Touch then 20 else 18
 	local badge = Theme.create("Frame", {
 		Name = "PointsBadge",
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.new(1, -2, 0, 2),
-		Size = UDim2.fromOffset(26, 26),
+		Size = UDim2.fromOffset(badgeSize, badgeSize),
 		BackgroundColor3 = Theme.Color.Emerald,
 		BorderSizePixel = 0,
 		Visible = false,
@@ -472,7 +609,7 @@ function HUD:_buildMenuButtons(
 	self.PointsLabel = Theme.label({
 		Size = UDim2.fromScale(1, 1),
 		Font = Theme.Font.Bold,
-		TextSize = Theme.TextSize.Number,
+		TextSize = Theme.TextSize.Tiny + 1,
 		TextColor3 = Theme.Color.PanelDeep,
 		ZIndex = 4,
 		Parent = badge,
@@ -483,7 +620,7 @@ function HUD:_buildMenuButtons(
 		end
 	end)
 
-	local inventory = menuButton(gui, "InventoryButton", inventoryPos, anchor, if keyboard then "I" else nil)
+	local inventory, inventoryIcon = menuButton(gui, "InventoryButton", size, positionAt(2), anchor, if keyboard then "I" else nil)
 	-- Bag placeholder: body + handle, until a real icon exists.
 	local bag = Theme.create("Frame", {
 		AnchorPoint = Vector2.new(0.5, 0),
@@ -491,7 +628,7 @@ function HUD:_buildMenuButtons(
 		Size = UDim2.fromOffset(28, 22),
 		BackgroundColor3 = Theme.Color.Gold,
 		BorderSizePixel = 0,
-		Parent = inventory,
+		Parent = inventoryIcon,
 	})
 	Theme.corner(bag, UDim.new(0, 4))
 	local handle = Theme.create("Frame", {
@@ -499,7 +636,7 @@ function HUD:_buildMenuButtons(
 		Position = UDim2.new(0.5, 0, 0, 12),
 		Size = UDim2.fromOffset(14, 14),
 		BackgroundTransparency = 1,
-		Parent = inventory,
+		Parent = inventoryIcon,
 	})
 	Theme.round(handle)
 	Theme.stroke(handle, Theme.Color.Gold, 0, 2)
@@ -509,7 +646,8 @@ function HUD:_buildMenuButtons(
 		end
 	end)
 
-	local specialization = menuButton(gui, "SpecializationButton", specializationPos, anchor, if keyboard then "K" else nil)
+	local specialization, specializationIcon =
+		menuButton(gui, "SpecializationButton", size, positionAt(3), anchor, if keyboard then "K" else nil)
 	-- Crossed blades placeholder, until a real icon exists.
 	for _, rotation in { 45, -45 } do
 		Theme.create("Frame", {
@@ -519,7 +657,7 @@ function HUD:_buildMenuButtons(
 			Rotation = rotation,
 			BackgroundColor3 = Theme.Color.Gold,
 			BorderSizePixel = 0,
-			Parent = specialization,
+			Parent = specializationIcon,
 		})
 	end
 	Theme.create("Frame", {
@@ -529,7 +667,7 @@ function HUD:_buildMenuButtons(
 		Rotation = 45,
 		BackgroundColor3 = Theme.Color.Emerald,
 		BorderSizePixel = 0,
-		Parent = specialization,
+		Parent = specializationIcon,
 	})
 	specialization.Activated:Connect(function()
 		if onSpecialization then
@@ -537,14 +675,14 @@ function HUD:_buildMenuButtons(
 		end
 	end)
 
-	local quests = menuButton(gui, "QuestsButton", positionAt(4), anchor, if keyboard then "J" else nil)
+	local quests, questsIcon = menuButton(gui, "QuestsButton", size, positionAt(4), anchor, if keyboard then "J" else nil)
 	-- Scroll placeholder: a parchment block with three lines, until a real icon exists.
 	local scroll = Theme.create("Frame", {
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, 0.5),
 		Size = UDim2.fromOffset(26, 30),
 		BackgroundTransparency = 1,
-		Parent = quests,
+		Parent = questsIcon,
 	})
 	Theme.stroke(scroll, Theme.Color.Gold, 0, 2)
 	for i = 1, 3 do
@@ -562,23 +700,147 @@ function HUD:_buildMenuButtons(
 		end
 	end)
 
-	-- Mouse/gamepad: wrap the column into a second one when the canvas is too short for four (small windows).
+	self.MenuButtons = { character, inventory, specialization, quests }
+
+	-- Slice 6: Party (key P), only when the Party panel exists.
+	if onParty then
+		local party, partyIcon = menuButton(gui, "PartyButton", size, positionAt(5), anchor, if keyboard then "P" else nil)
+		-- Group placeholder: two dim companions behind a bright figure, until a real icon exists.
+		for _, side in { -1, 1 } do
+			local sideHead = Theme.create("Frame", {
+				AnchorPoint = Vector2.new(0.5, 0),
+				Position = UDim2.new(0.5, side * 13, 0, 15),
+				Size = UDim2.fromOffset(10, 10),
+				BackgroundColor3 = Theme.Color.GoldDim,
+				BorderSizePixel = 0,
+				Parent = partyIcon,
+			})
+			Theme.round(sideHead)
+			local sideBody = Theme.create("Frame", {
+				AnchorPoint = Vector2.new(0.5, 0),
+				Position = UDim2.new(0.5, side * 13, 0, 27),
+				Size = UDim2.fromOffset(16, 13),
+				BackgroundColor3 = Theme.Color.GoldDim,
+				BorderSizePixel = 0,
+				Parent = partyIcon,
+			})
+			Theme.corner(sideBody, UDim.new(0, 5))
+		end
+		local frontHead = Theme.create("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0),
+			Position = UDim2.new(0.5, 0, 0, 12),
+			Size = UDim2.fromOffset(13, 13),
+			BackgroundColor3 = Theme.Color.Gold,
+			BorderSizePixel = 0,
+			ZIndex = 2,
+			Parent = partyIcon,
+		})
+		Theme.round(frontHead)
+		Theme.stroke(frontHead, Theme.Color.Panel, 0, 1.5)
+		local frontBody = Theme.create("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0),
+			Position = UDim2.new(0.5, 0, 0, 28),
+			Size = UDim2.fromOffset(22, 15),
+			BackgroundColor3 = Theme.Color.Gold,
+			BorderSizePixel = 0,
+			ZIndex = 2,
+			Parent = partyIcon,
+		})
+		Theme.corner(frontBody, UDim.new(0, 6))
+		Theme.stroke(frontBody, Theme.Color.Panel, 0, 1.5)
+		party.Activated:Connect(onParty)
+		table.insert(self.MenuButtons, party)
+	end
+
+	-- Slice 8: Guild (key G), only when the Guild panel exists. Banner placeholder: a cloth hanging from a rod with
+	-- a swallowtail notch and a diamond mark. No pole through it, so nothing reads as a cross.
+	if onGuild then
+		local slot = #self.MenuButtons + 1
+		local guild, guildIcon = menuButton(gui, "GuildButton", size, positionAt(slot), anchor, if keyboard then "G" else nil)
+		local rod = Theme.create("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.new(0.5, 0, 0, 13),
+			Size = UDim2.fromOffset(34, 4),
+			BackgroundColor3 = Theme.Color.Gold,
+			BorderSizePixel = 0,
+			ZIndex = 2,
+			Parent = guildIcon,
+		})
+		Theme.corner(rod, UDim.new(0, 2))
+		for _, side in { -1, 1 } do
+			local knob = Theme.create("Frame", {
+				AnchorPoint = Vector2.new(0.5, 0.5),
+				Position = UDim2.new(0.5, side * 18, 0, 13),
+				Size = UDim2.fromOffset(6, 6),
+				BackgroundColor3 = Theme.Color.Gold,
+				BorderSizePixel = 0,
+				ZIndex = 2,
+				Parent = guildIcon,
+			})
+			Theme.round(knob)
+		end
+		local cloth = Theme.create("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0),
+			Position = UDim2.new(0.5, 0, 0, 14),
+			Size = UDim2.fromOffset(24, 30),
+			BackgroundColor3 = Theme.Color.GoldDim,
+			BorderSizePixel = 0,
+			ClipsDescendants = true,
+			Parent = guildIcon,
+		})
+		-- Swallowtail: a panel-coloured diamond cuts a V into the cloth's lower edge.
+		Theme.create("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.new(0.5, 0, 1, 1),
+			Size = UDim2.fromOffset(12, 12),
+			Rotation = 45,
+			BackgroundColor3 = Theme.Color.Panel,
+			BorderSizePixel = 0,
+			Parent = cloth,
+		})
+		Theme.create("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.new(0.5, 0, 0, 11),
+			Size = UDim2.fromOffset(8, 8),
+			Rotation = 45,
+			BackgroundColor3 = Theme.Color.Gold,
+			BorderSizePixel = 0,
+			Parent = cloth,
+		})
+		guild.Activated:Connect(onGuild)
+		table.insert(self.MenuButtons, guild)
+	end
+
+	-- Slot for the Slice 6 party frames (PartyFrames, built by UIController): under the card, right of the menu
+	-- column on mouse/gamepad (follows the column when it wraps); on phones the top strip right of the card.
+	self.PartySlot = Theme.create("Frame", {
+		Name = "PartyFramesSlot",
+		Position = if self.Touch
+			then UDim2.fromOffset(Theme.cardRight() + layout.Margin, layout.Margin)
+			else UDim2.fromOffset(layout.Margin + size + 24, top),
+		Size = if self.Touch then UDim2.fromOffset(176, layout.CardH) else UDim2.fromOffset(168, 0),
+		AutomaticSize = if self.Touch then Enum.AutomaticSize.None else Enum.AutomaticSize.Y,
+		BackgroundTransparency = 1,
+		Parent = gui,
+	})
+
+	-- Mouse/gamepad: wrap the column into a second one when the canvas is too short for all buttons (small windows).
 	if not self.Touch then
-		local buttons = { character, inventory, specialization, quests }
-		local columnStep = if keyboard then 56 + 30 else step
-		local uiScale = gui:FindFirstChildOfClass("UIScale")
+		local buttons = self.MenuButtons
+		local columnStep = if keyboard then size + 24 else step
 		local function layoutColumn()
-			local scale = if uiScale then uiScale.Scale else 1
-			local canvasHeight = gui.AbsoluteSize.Y / math.max(scale, 0.01)
+			local canvasHeight = Theme.canvasSize(gui).Y
 			local perColumn = math.clamp(math.floor((canvasHeight - top) / step), 1, #buttons)
 			self.MenuColumns = math.ceil(#buttons / perColumn)
 			self.MenuColumnStep = columnStep
 			for index, button in buttons do
 				local column = (index - 1) // perColumn
 				local row = (index - 1) % perColumn
-				button.Position = UDim2.fromOffset(8 + column * columnStep, top + row * step)
+				button.Position = UDim2.fromOffset(layout.Margin + column * columnStep, top + row * step)
 			end
+			self.PartySlot.Position = UDim2.fromOffset(layout.Margin + self.MenuColumns * columnStep, top)
 		end
+		local uiScale = gui:FindFirstChildOfClass("UIScale")
 		gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(layoutColumn)
 		if uiScale then
 			uiScale:GetPropertyChangedSignal("Scale"):Connect(layoutColumn)
@@ -589,8 +851,8 @@ end
 
 -- Status chips (XP boost, Slowed) ------------------------------------------------------
 
-local CHIP_W = 88
-local CHIP_H = 48
+local CHIP_W = 72
+local CHIP_H = 34
 
 local function chip(parent: Instance, name: string, order: number, captionColor: Color3)
 	local frame = Theme.panel({
@@ -603,18 +865,18 @@ local function chip(parent: Instance, name: string, order: number, captionColor:
 	Theme.stroke(frame, captionColor, 0.4, 1)
 	local caption = Theme.label({
 		Name = "Caption",
-		Position = UDim2.fromOffset(0, 3),
-		Size = UDim2.new(1, 0, 0, 18),
-		TextSize = 14,
+		Position = UDim2.fromOffset(0, 2),
+		Size = UDim2.new(1, 0, 0, 13),
+		TextSize = Theme.TextSize.Tiny,
 		TextColor3 = captionColor,
 		Parent = frame,
 	})
 	local value = Theme.label({
 		Name = "Value",
-		Position = UDim2.fromOffset(0, 21),
-		Size = UDim2.new(1, 0, 0, 24),
+		Position = UDim2.fromOffset(0, 15),
+		Size = UDim2.new(1, 0, 0, 17),
 		Font = Theme.Font.Bold,
-		TextSize = 18,
+		TextSize = Theme.TextSize.Small,
 		TextColor3 = Theme.Color.Text,
 		Parent = frame,
 	})
@@ -641,12 +903,17 @@ function HUD:_buildChips(gui: ScreenGui)
 		SortOrder = Enum.SortOrder.LayoutOrder,
 		Parent = row,
 	})
+	local layout = Theme.Layout
 	if self.Touch then
-		-- Right of the 2 x 2 menu buttons: x 136..318, y 166..214.
-		row.Position = UDim2.fromOffset(8 + 2 * 64, 8 + STATUS_H + 8)
+		-- Right of the menu row: x 226..376 with four buttons, x 280..430 with five (Party), x 334..484 with six
+		-- (Guild). ChipsRight tells UIController where the phone toast column may start.
+		local count = #self.MenuButtons
+		local rowRight = layout.Margin + count * self.MenuButtonSize + (count - 1) * layout.MenuGap
+		row.Position = UDim2.fromOffset(rowRight + layout.Margin, Theme.cardBottom() + layout.Margin)
+		self.ChipsRight = rowRight + layout.Margin + 2 * CHIP_W + 6
 	else
-		-- Right of the status block: x 308..490, y 8..56.
-		row.Position = UDim2.fromOffset(8 + STATUS_W + 8, 8)
+		-- Right of the card: x 248..398, y 8..42.
+		row.Position = UDim2.fromOffset(Theme.cardRight() + layout.Margin, layout.Margin)
 	end
 	row.Parent = gui
 	self.ChipRow = row
@@ -672,6 +939,10 @@ function HUD:_updateChips()
 	local now = workspace:GetServerTimeNow()
 	local boostUntil = player:GetAttribute("XPBoostUntil")
 	local boostLeft = if typeof(boostUntil) == "number" then boostUntil - now else 0
+	if self.ChipsCovered then
+		self.ChipRow.Visible = false
+		return
+	end
 	self.BoostChip.Visible = boostLeft > 0
 	if boostLeft > 0 then
 		self.BoostValue.Text = formatTime(boostLeft)
@@ -679,7 +950,7 @@ function HUD:_updateChips()
 	local slow, slowLeft = self.Combat:GetSlow()
 	self.SlowChip.Visible = slow > 0
 	if slow > 0 then
-		self.SlowValue.Text = string.format("-%d%%  %.1f", math.floor(slow * 100 + 0.5), slowLeft)
+		self.SlowValue.Text = string.format("-%d%% %.1f", math.floor(slow * 100 + 0.5), slowLeft)
 	end
 	self.ChipRow.Visible = self.BoostChip.Visible or self.SlowChip.Visible
 end
@@ -694,12 +965,13 @@ end
 -- Skill bar and potion slot (mouse and gamepad) ---------------------------------------
 
 function HUD:_buildSkillBar(gui: ScreenGui)
-	local potionGap = 16
+	local gap = 6
+	local potionGap = 12
 	local bar = Theme.create("Frame", {
 		Name = "SkillBar",
 		AnchorPoint = Vector2.new(0.5, 1),
-		Position = UDim2.new(0.5, 0, 1, -10),
-		Size = UDim2.fromOffset(5 * SLOT + 3 * 8 + potionGap, SLOT),
+		Position = UDim2.new(0.5, 0, 1, -Theme.Layout.Margin),
+		Size = UDim2.fromOffset(5 * SLOT + 3 * gap + potionGap, SLOT),
 		BackgroundTransparency = 1,
 		Parent = gui,
 	})
@@ -708,7 +980,7 @@ function HUD:_buildSkillBar(gui: ScreenGui)
 			Parent = bar,
 			Slot = slot,
 			Size = SLOT,
-			Position = UDim2.fromOffset((slot - 1) * (SLOT + 8), 0),
+			Position = UDim2.fromOffset((slot - 1) * (SLOT + gap), 0),
 			KeyHint = KEYBOARD_HINTS[slot],
 			Combat = self.Combat,
 			-- Clicking a slot also casts it (the click is processed by the UI, so it is not an Attack).
@@ -717,23 +989,47 @@ function HUD:_buildSkillBar(gui: ScreenGui)
 			end,
 		}))
 	end
-	self:_buildPotionSlot(bar, UDim2.fromOffset(4 * (SLOT + 8) - 8 + potionGap, 0))
+	self:_buildPotionSlot(bar, UDim2.fromOffset(4 * (SLOT + gap) - gap + potionGap, 0))
+	self.Synergy = SynergyBadge.new(self.Registry, {
+		Parent = bar,
+		Size = SYNERGY_SIZE,
+		AnchorPoint = Vector2.new(1, 1),
+		Position = UDim2.new(0, -potionGap, 1, 0),
+	})
 
 	-- Centered, but never over the left menu column (and its key hints) on narrow windows.
 	local uiScale = gui:FindFirstChildOfClass("UIScale")
 	local function layoutBar()
-		local scale = if uiScale then uiScale.Scale else 1
-		local canvasWidth = gui.AbsoluteSize.X / math.max(scale, 0.01)
+		local canvasWidth = Theme.canvasSize(gui).X
 		local half = bar.Size.X.Offset / 2
-		local columnsRight = 8 + (self.MenuColumns or 1) * (self.MenuColumnStep or 86)
-		local center = math.max(canvasWidth / 2, columnsRight + 12 + half)
-		bar.Position = UDim2.new(0, math.floor(center), 1, -10)
+		local columnsRight = Theme.Layout.Margin + (self.MenuColumns or 1) * (self.MenuColumnStep or 64)
+		-- 12 clear of the menu column, counting the synergy badge on the bar's left.
+		local center = math.max(canvasWidth / 2, columnsRight + 12 + SYNERGY_SIZE + potionGap + half)
+		bar.Position = UDim2.new(0, math.floor(center), 1, -Theme.Layout.Margin)
 	end
 	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(layoutBar)
 	if uiScale then
 		uiScale:GetPropertyChangedSignal("Scale"):Connect(layoutBar)
 	end
 	layoutBar()
+
+	-- The Origin button right of the potion; the bar is as wide as what it shows.
+	local width = bar.Size.X.Offset
+	self.Origin = OriginSlot.new({
+		Parent = bar,
+		Size = SLOT,
+		Position = UDim2.fromOffset(width + gap, 0),
+		KeyHint = ORIGIN_HINT,
+		Combat = self.Combat,
+		State = self.State,
+		OnPress = function()
+			self.Input:Press("Origin")
+		end,
+		OnVisible = function(visible: boolean)
+			bar.Size = UDim2.fromOffset(if visible then width + gap + SLOT else width, SLOT)
+			layoutBar()
+		end,
+	})
 
 	-- Swap key hints when the player switches between keyboard and gamepad.
 	local function refreshHints()
@@ -742,6 +1038,7 @@ function HUD:_buildSkillBar(gui: ScreenGui)
 		for slot, skillSlot in self.Slots do
 			skillSlot:SetKeyHint(if gamepad then GAMEPAD_HINTS[slot] else KEYBOARD_HINTS[slot])
 		end
+		self.Origin:SetKeyHint(if gamepad then ORIGIN_HINT_GAMEPAD else ORIGIN_HINT)
 	end
 	UserInputService.LastInputTypeChanged:Connect(refreshHints)
 	refreshHints()
@@ -762,11 +1059,12 @@ function HUD:_buildPotionSlot(parent: Instance, position: UDim2)
 	})
 	Theme.corner(button)
 	Theme.stroke(button, Theme.Color.Gold, 0.25, 1)
-	-- Flask placeholder: a red disc with a short neck.
+	-- Flask placeholder: a red disc with a short neck (sized to the slot).
+	local flaskSize = math.floor(SLOT * 0.38)
 	local flask = Theme.create("Frame", {
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, 0.56),
-		Size = UDim2.fromOffset(24, 24),
+		Size = UDim2.fromOffset(flaskSize, flaskSize),
 		BackgroundColor3 = Theme.Color.Health,
 		BorderSizePixel = 0,
 		Parent = button,
@@ -775,18 +1073,19 @@ function HUD:_buildPotionSlot(parent: Instance, position: UDim2)
 	Theme.stroke(flask, Theme.Color.Gold, 0.3, 1)
 	Theme.create("Frame", {
 		AnchorPoint = Vector2.new(0.5, 1),
-		Position = UDim2.new(0.5, 0, 0.56, -10),
-		Size = UDim2.fromOffset(8, 8),
+		Position = UDim2.new(0.5, 0, 0.56, -math.floor(flaskSize / 2) + 2),
+		Size = UDim2.fromOffset(6, 6),
 		BackgroundColor3 = Theme.Color.Gold,
 		BorderSizePixel = 0,
 		Parent = button,
 	})
+	local small = SkillSlot.smallText(SLOT)
 	Theme.label({
 		Name = "KeyHint",
-		Position = UDim2.fromOffset(4, 1),
-		Size = UDim2.fromOffset(30, 18),
+		Position = UDim2.fromOffset(3, 1),
+		Size = UDim2.fromOffset(20, small + 2),
 		Text = "H",
-		TextSize = Theme.TextSize.Caption,
+		TextSize = small,
 		TextColor3 = Theme.Color.TextDim,
 		TextXAlignment = Enum.TextXAlignment.Left,
 		ZIndex = 4,
@@ -795,10 +1094,10 @@ function HUD:_buildPotionSlot(parent: Instance, position: UDim2)
 	self.PotionCount = Theme.label({
 		Name = "Count",
 		AnchorPoint = Vector2.new(1, 1),
-		Position = UDim2.new(1, -4, 1, 0),
-		Size = UDim2.fromOffset(40, 22),
+		Position = UDim2.new(1, -3, 1, 0),
+		Size = UDim2.fromOffset(30, small + 4),
 		Font = Theme.Font.Bold,
-		TextSize = Theme.TextSize.Number,
+		TextSize = small + 1,
 		TextXAlignment = Enum.TextXAlignment.Right,
 		ZIndex = 4,
 		Parent = button,
@@ -819,7 +1118,7 @@ function HUD:_buildPotionSlot(parent: Instance, position: UDim2)
 		Name = "Seconds",
 		Size = UDim2.fromScale(1, 1),
 		Font = Theme.Font.Bold,
-		TextSize = Theme.TextSize.Number,
+		TextSize = SkillSlot.bigText(SLOT),
 		Visible = false,
 		ZIndex = 3,
 		Parent = button,

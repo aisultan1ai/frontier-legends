@@ -1,7 +1,9 @@
 -- Touch controls (only created when TouchEnabled): a big Attack button bottom-right (hold = Heavy),
 -- the 4 skills in an arc around it, Dodge, Block (held), Jump, a Potion button with its count and cooldown,
--- a weapon Swap button and a Target (lock) button. Every button is at least 56 px.
+-- a weapon Swap button and a Target (lock) button. Every button is at least 48 design units (>= 44 pt on a phone).
 -- Roblox's own jump button sits where Attack goes, so it is hidden and replaced by our Jump button.
+-- Mount: right of Sprint, only while the player attribute MountReady is true; lit while Mounted is set.
+-- Sprint: a toggle above the thumbstick (bottom-left); lit while sprint is wanted (the server decides the speed).
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -10,24 +12,40 @@ local UserInputService = game:GetService("UserInputService")
 local Theme = require(script.Parent:WaitForChild("Theme"))
 local Targeting = require(script.Parent.Parent:WaitForChild("Controllers"):WaitForChild("Targeting"))
 local SkillSlot = require(script.Parent:WaitForChild("SkillSlot"))
+local OriginSlot = require(script.Parent:WaitForChild("OriginSlot"))
+local SynergyBadge = require(script.Parent:WaitForChild("SynergyBadge"))
 
 local player = Players.LocalPlayer
 
--- Centers are offsets from the bottom-right corner of the safe area (design canvas units).
-local ATTACK_CENTER = Vector2.new(-104, -96)
-local ATTACK_SIZE = 108
-local SKILL_SIZE = 62
-local SKILL_RADIUS = 132
-local SKILL_ANGLES = { 186, 156, 126, 96 } -- degrees, counter-clockwise from +X (screen up = positive)
-local SMALL_SIZE = 60
-local DODGE_CENTER = Vector2.new(-306, -58)
-local BLOCK_CENTER = Vector2.new(-306, -138)
-local JUMP_CENTER = Vector2.new(-44, -196)
-local POTION_CENTER = Vector2.new(-306, -218)
-local SWAP_CENTER = Vector2.new(-248, -240)
-local SWAP_SIZE = 56
-local TARGET_CENTER = Vector2.new(-44, -264)
-local TARGET_SIZE = 56
+-- Centers are offsets from the bottom-right corner of the safe area (design canvas units). On a phone the canvas is
+-- always about 720 x 330 (Theme.computeScale fits it), so these are fixed shares of the screen; at the lowest phone
+-- scale (~0.92) 48 units are 44 pt.
+-- Layout (no overlaps; every gap >= 4 units):
+--   * Attack 80 in the corner, the 4 skills (52) in a tight arc around it (radius 72, 46 degrees apart);
+--   * a top row above the arc, right to left: Jump, Target, Potion (48 each);
+--   * a left column beside the arc, bottom to top: Dodge, Block, Swap (48 each);
+--   * the corner where the row and the column meet: the Origin button (48; hidden before the Awakening), and left of
+--     it the active-synergy badge (34, not a button; hidden without one).
+-- The buttons fit x -216..0, y -218..0: about 30% of the width and 66% of the height, an L around the corner.
+local ATTACK_CENTER = Vector2.new(-64, -58)
+local ATTACK_SIZE = 80
+local SKILL_SIZE = 52
+local SKILL_RADIUS = 72
+local SKILL_ANGLES = { 200, 154, 108, 62 } -- degrees, counter-clockwise from +X (screen up = positive)
+local SMALL_SIZE = 48
+local JUMP_CENTER = Vector2.new(-30, -183)
+local TARGET_CENTER = Vector2.new(-84, -183)
+local POTION_CENTER = Vector2.new(-138, -183)
+local DODGE_CENTER = Vector2.new(-188, -32)
+local BLOCK_CENTER = Vector2.new(-188, -86)
+local SWAP_CENTER = Vector2.new(-188, -140)
+local ORIGIN_CENTER = Vector2.new(-192, -194)
+local SYNERGY_CENTER = Vector2.new(-237, -194)
+local SWAP_SIZE = SMALL_SIZE
+local SPRINT_POSITION = UDim2.new(0, 150, 1, -150) -- from the bottom-left: above the thumbstick's resting spot
+local MOUNT_POSITION = SPRINT_POSITION + UDim2.fromOffset(SMALL_SIZE + 8, 0)
+local TARGET_SIZE = SMALL_SIZE
+local CAPTION_TEXT = 12 -- small round buttons ("Target", "Potion" fit inside 48)
 
 local MobileControls = {}
 MobileControls.__index = MobileControls
@@ -91,7 +109,7 @@ local function makeRound(parent: Instance, name: string, center: Vector2, size: 
 		BorderSizePixel = 0,
 		AutoButtonColor = false,
 		Font = Theme.Font.Bold,
-		TextSize = textSize or Theme.TextSize.Caption,
+		TextSize = textSize or CAPTION_TEXT,
 		TextColor3 = Theme.Color.Gold,
 		Text = caption,
 		Parent = parent,
@@ -142,7 +160,7 @@ function MobileControls.new(gui: ScreenGui, registry)
 	self.Root = root
 
 	-- Attack (hold for Heavy: the ring fills to emerald when the Heavy is ready).
-	local attack, attackStroke, attackScale = makeRound(root, "Attack", ATTACK_CENTER, ATTACK_SIZE, "ATTACK", Theme.TextSize.Body)
+	local attack, attackStroke, attackScale = makeRound(root, "Attack", ATTACK_CENTER, ATTACK_SIZE, "ATTACK", Theme.TextSize.Small + 2)
 	attackStroke.Thickness = 2
 	local chargeTween: Tween? = nil
 	bindHold(attack, function()
@@ -179,6 +197,26 @@ function MobileControls.new(gui: ScreenGui, registry)
 		}))
 	end
 
+	self.Origin = OriginSlot.new({
+		Parent = root,
+		Size = SMALL_SIZE,
+		Round = true,
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = centerPosition(ORIGIN_CENTER),
+		Combat = combat,
+		State = registry.StateController,
+		OnPress = function()
+			input:Press("Origin")
+		end,
+	})
+
+	self.Synergy = SynergyBadge.new(registry, {
+		Parent = root,
+		Size = 34,
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = centerPosition(SYNERGY_CENTER),
+	})
+
 	-- Dodge (tap).
 	local dodge, dodgeStroke, dodgeScale = makeRound(root, "Dodge", DODGE_CENTER, SMALL_SIZE, "Dodge")
 	bindHold(dodge, function()
@@ -209,17 +247,65 @@ function MobileControls.new(gui: ScreenGui, registry)
 		pressVisual(jumpStroke, jumpScale, false)
 	end)
 
+	-- Sprint (toggle).
+	local sprint, sprintStroke, sprintScale = makeRound(root, "Sprint", Vector2.zero, SMALL_SIZE, "Sprint")
+	sprint.Position = SPRINT_POSITION
+	local function showSprint(on: boolean)
+		sprintStroke.Color = if on then Theme.Color.Emerald else Theme.Color.Gold
+		sprintStroke.Transparency = if on then 0 else 0.15
+		sprintStroke.Thickness = if on then 3 else 1.5
+		sprint.TextColor3 = if on then Theme.Color.Emerald else Theme.Color.Gold
+	end
+	bindHold(sprint, function()
+		input:Press("SprintToggle")
+		Theme.tween(sprintScale, 0.08, { Scale = 0.93 })
+	end, function()
+		Theme.tween(sprintScale, 0.08, { Scale = 1 })
+	end)
+	local sprintState = input.Sprint
+	if sprintState then
+		sprintState.Changed:Connect(showSprint)
+		showSprint(sprintState.IsWanted())
+	end
+
+	-- Mount (tap): MountController (I) decides; missing until it is in the registry.
+	local mount, mountStroke, mountScale = makeRound(root, "Mount", Vector2.zero, SMALL_SIZE, "Mount")
+	mount.Position = MOUNT_POSITION
+	local function showMount()
+		local riding = player:GetAttribute("Mounted")
+		local on = typeof(riding) == "string" and riding ~= ""
+		mount.Visible = player:GetAttribute("MountReady") == true or on
+		mountStroke.Color = if on then Theme.Color.Emerald else Theme.Color.Gold
+		mountStroke.Transparency = if on then 0 else 0.15
+		mountStroke.Thickness = if on then 3 else 1.5
+		mount.TextColor3 = if on then Theme.Color.Emerald else Theme.Color.Gold
+	end
+	bindHold(mount, function()
+		local controller = registry.MountController
+		if controller and controller.Toggle then
+			controller:Toggle()
+		end
+		Theme.tween(mountScale, 0.08, { Scale = 0.93 })
+	end, function()
+		Theme.tween(mountScale, 0.08, { Scale = 1 })
+	end)
+	player:GetAttributeChangedSignal("MountReady"):Connect(showMount)
+	player:GetAttributeChangedSignal("Mounted"):Connect(showMount)
+	showMount()
+
 	-- Potion (tap): count bottom-right, dark disc + seconds while the shared healing cooldown runs.
 	local potion, potionStroke, potionScale = makeRound(root, "Potion", POTION_CENTER, SMALL_SIZE, "Potion")
 	potion.TextYAlignment = Enum.TextYAlignment.Top
-	Theme.padding(potion, 0, 0, 8, 0)
+	potion.TextSize = 10
+	local potionPad = 9
+	Theme.padding(potion, 0, 0, potionPad, 0)
 	local potionCount = Theme.label({
 		Name = "Count",
 		AnchorPoint = Vector2.new(0.5, 1),
-		Position = UDim2.new(0.5, 0, 1, -4),
-		Size = UDim2.fromOffset(40, 22),
+		Position = UDim2.new(0.5, 0, 1, -6),
+		Size = UDim2.fromOffset(28, 15),
 		Font = Theme.Font.Bold,
-		TextSize = Theme.TextSize.Number,
+		TextSize = 14,
 		ZIndex = 4,
 		Parent = potion,
 	})
@@ -227,7 +313,7 @@ function MobileControls.new(gui: ScreenGui, registry)
 	local potionShade = Theme.create("Frame", {
 		Name = "Cooldown",
 		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.new(0.5, 0, 0, -8),
+		Position = UDim2.new(0.5, 0, 0, -potionPad),
 		Size = UDim2.fromOffset(SMALL_SIZE, SMALL_SIZE),
 		BackgroundColor3 = Theme.Color.Black,
 		BackgroundTransparency = 0.3,
@@ -305,6 +391,7 @@ function MobileControls.new(gui: ScreenGui, registry)
 		for _, skillSlot in self.Slots do
 			skillSlot:Update()
 		end
+		self.Origin:Update()
 	end)
 
 	registry.StateController.Changed:Connect(function(key)

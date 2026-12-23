@@ -7,19 +7,26 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Balance = require(Shared:WaitForChild("Data"):WaitForChild("Balance"))
 local Items = require(Shared:WaitForChild("Data"):WaitForChild("Items"))
+local Skills = require(Shared:WaitForChild("Data"):WaitForChild("Skills")) :: any
+local OriginInfo = require(script.Parent:WaitForChild("OriginInfo"))
 local Theme = require(script.Parent:WaitForChild("Theme"))
 local QuestInfo = require(script.Parent:WaitForChild("QuestInfo"))
 local LoginRewardPopup = require(script.Parent:WaitForChild("LoginRewardPopup"))
+local Controllers = script.Parent.Parent:WaitForChild("Controllers")
+local SoundController = require(Controllers:WaitForChild("SoundController"))
+local RewardFlight = require(Controllers:WaitForChild("RewardFlight"))
 
 local TOAST_LIFETIME = 3
 local MAX_TOASTS = 4
 local HINT_LIFETIME = 1.4
 local BANNER_LIFETIME = 2.6
+local COLUMN_WIDTH = 260
+local RARE_STING = { Rare = true, Epic = true, Legendary = true } -- loot rarities that get the sting
 
 local Toasts = {}
 Toasts.__index = Toasts
 
--- opts: Touch (bool)
+-- opts: Touch (bool), Dungeon (bool: the dungeon place)
 function Toasts.new(gui: ScreenGui, opts: { [string]: any }?)
 	local self = setmetatable({}, Toasts)
 	self._order = 0
@@ -27,11 +34,24 @@ function Toasts.new(gui: ScreenGui, opts: { [string]: any }?)
 	self._loot = {} -- [itemId] = entry still on screen (amounts add up)
 	self._messages = {} -- [text] = entry still on screen (no duplicates)
 
-	-- Toast column, top-center but never over the status block (x 8..300). Mouse/gamepad: under the status chips
-	-- (y 64), left of the quest tracker (x 595+ at 1280 x 720). Touch: the top strip, above the touch buttons.
+	-- Toast column, top-center but never over the player card (x 8..240). Mouse/gamepad: under the status chips
+	-- (y 50), left of the top-right quest tracker. Touch: the top strip right of the menu row and the chips
+	-- (x >= 438 for the 5-button row, 492 for 6, set by SetMinLeft; the column narrows to fit the canvas), at most
+	-- 3 toasts so the stack (y 8..110) stays above the touch cluster (top row at y ~123). In the dungeon place (opts.Dungeon) the phone's top strip y 8..56 belongs to
+	-- the DungeonHud (strip + Leave, 48 tall), so touch toasts start at y 60, at most 2 (one-line toasts end at
+	-- y ~122, just above the cluster). Notify("Dungeon") is DungeonHud's banner, so it is not a toast (unknown kinds
+	-- are ignored below).
 	local touch = opts ~= nil and opts.Touch == true
-	local columnWidth = 280
-	local top = if touch then 8 else 64
+	local dungeon = opts ~= nil and opts.Dungeon == true
+	self._maxToasts = if touch then (if dungeon then 2 else 3) else MAX_TOASTS
+	self._baseMax = self._maxToasts
+	local columnWidth = COLUMN_WIDTH
+	local top = if touch then (if dungeon then 60 else Theme.Layout.Margin) else 50 -- PC: under the chips (y 8..42)
+	self._touch = touch
+	self._baseTop = top
+	self._top = top
+	self._minLeft = if touch then 438 else Theme.cardRight() + 12 -- touch: UIController moves it past the chips
+	self._columnWidth = columnWidth
 	self.Column = Theme.create("Frame", {
 		Name = "Toasts",
 		AnchorPoint = Vector2.new(0.5, 0),
@@ -43,11 +63,18 @@ function Toasts.new(gui: ScreenGui, opts: { [string]: any }?)
 	})
 	local uiScale = gui:FindFirstChildOfClass("UIScale")
 	local function layoutColumn()
-		local scale = if uiScale then uiScale.Scale else 1
-		local canvasWidth = gui.AbsoluteSize.X / math.max(scale, 0.01)
-		local center = math.max(canvasWidth / 2, 308 + columnWidth / 2)
-		self.Column.Position = UDim2.new(0, math.floor(center), 0, top)
+		local canvasWidth = Theme.canvasSize(gui).X
+		local minLeft = self._minLeft
+		-- Phones: narrow the column (down to 200) rather than run off the right edge when it starts far right.
+		local width = if touch
+			then math.clamp(canvasWidth - Theme.Layout.Margin - minLeft, 200, COLUMN_WIDTH)
+			else COLUMN_WIDTH
+		self._columnWidth = width
+		self.Column.Size = UDim2.fromOffset(width, 180)
+		local center = math.max(canvasWidth / 2, minLeft + width / 2)
+		self.Column.Position = UDim2.new(0, math.floor(center), 0, self._top)
 	end
+	self._layoutColumn = layoutColumn
 	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(layoutColumn)
 	if uiScale then
 		uiScale:GetPropertyChangedSignal("Scale"):Connect(layoutColumn)
@@ -62,23 +89,24 @@ function Toasts.new(gui: ScreenGui, opts: { [string]: any }?)
 	})
 
 	-- Hint line, lower middle of the screen (above the skill bar on PC, left of the touch cluster on phones).
-	self.Hint = Theme.label({
+	self.HintLabel = Theme.label({
 		Name = "Hint",
 		AnchorPoint = Vector2.new(0.5, 1),
-		Position = UDim2.new(0.5, 0, 1, -92),
-		Size = UDim2.fromOffset(0, 30),
+		-- Mouse/gamepad: just above the skill bar (46 tall at y -8). Touch: clear of the thumbstick and the cluster.
+		Position = UDim2.new(0.5, 0, 1, if touch then -92 else -(Theme.Layout.Margin + Theme.Layout.SkillSlot + 12)),
+		Size = UDim2.fromOffset(0, 26),
 		AutomaticSize = Enum.AutomaticSize.X,
 		BackgroundColor3 = Theme.Color.Panel,
 		BackgroundTransparency = 0.2,
-		TextSize = Theme.TextSize.Body,
+		TextSize = Theme.TextSize.Small + 2,
 		TextColor3 = Theme.Color.Text,
 		Visible = false,
 		ZIndex = 10,
 		Parent = gui,
 	})
-	Theme.padding(self.Hint, 14, 14, 0, 0)
-	Theme.corner(self.Hint)
-	Theme.stroke(self.Hint, Theme.Color.GoldDim, 0.3, 1)
+	Theme.padding(self.HintLabel, 14, 14, 0, 0)
+	Theme.corner(self.HintLabel)
+	Theme.stroke(self.HintLabel, Theme.Color.GoldDim, 0.3, 1)
 	self._hintToken = 0
 
 	-- Level-up banner, center-upper screen.
@@ -191,7 +219,7 @@ function Toasts:Push(text: string, color: Color3?, accent: Color3?)
 	self._order += 1
 	local frame = Theme.create("Frame", {
 		Name = "Toast",
-		Size = UDim2.fromOffset(0, 34),
+		Size = UDim2.fromOffset(0, 28),
 		AutomaticSize = Enum.AutomaticSize.XY,
 		BackgroundColor3 = Theme.Color.Panel,
 		BackgroundTransparency = Theme.Transparency.Panel,
@@ -212,9 +240,9 @@ function Toasts:Push(text: string, color: Color3?, accent: Color3?)
 	})
 	local label = Theme.label({
 		Name = "Text",
-		Size = UDim2.fromOffset(0, 34),
+		Size = UDim2.fromOffset(0, 28),
 		AutomaticSize = Enum.AutomaticSize.XY,
-		TextSize = Theme.TextSize.Body,
+		TextSize = Theme.TextSize.Small + 2,
 		TextColor3 = color or Theme.Color.Text,
 		TextWrapped = true,
 		Text = text,
@@ -222,13 +250,13 @@ function Toasts:Push(text: string, color: Color3?, accent: Color3?)
 	})
 	-- Long lines wrap inside the toast column instead of spilling over the status block or the tracker.
 	Theme.create("UISizeConstraint", {
-		MaxSize = Vector2.new(250, math.huge),
+		MaxSize = Vector2.new((self._columnWidth or COLUMN_WIDTH) - 30, math.huge),
 		Parent = label,
 	})
 
 	local entry = { Frame = frame, Label = label, Stroke = stroke, Accent = accentBar, Token = 0, Dead = false }
 	table.insert(self._entries, entry)
-	while #self._entries > MAX_TOASTS do
+	while #self._entries > (self._maxToasts or MAX_TOASTS) do
 		self:_fade(self._entries[1])
 	end
 	self:_schedule(entry)
@@ -248,7 +276,9 @@ end
 
 -- Loot line; repeated drops of the same thing while the line is visible add up.
 function Toasts:Loot(id: string, count: number)
-	local name = if id == "Gold" then "Gold" else (Items[id] and Items[id].Name or id)
+	local def = if id ~= "Gold" then Items[id] else nil
+	SoundController:Play(if def and RARE_STING[def.Rarity] then "RareLoot" else "Loot")
+	local name = if id == "Gold" then "Gold" else (def and def.Name or id)
 	local color = if id == "Gold" then Theme.Color.Gold else Theme.Color.Text
 	local existing = self._loot[id]
 	if existing and not existing.Dead then
@@ -286,6 +316,16 @@ function Toasts:MasteryUp(payload: { [string]: any })
 		text ..= " - " .. payload.Unlocked .. " unlocked"
 	end
 	self:Push(text, Theme.Color.Emerald, Theme.Color.Gold)
+	-- Synergy ids this level unlocked (GDD 4.6).
+	if typeof(payload.Synergies) == "table" then
+		for _, id in payload.Synergies do
+			local def = if typeof(id) == "string" and Skills.Synergies then Skills.Synergies[id] else nil
+			if def then
+				local note = "Synergy unlocked: " .. def.Name .. ". Choose it in Mastery"
+				self:Push(note, Theme.Color.Gold, Theme.Color.Emerald)
+			end
+		end
+	end
 end
 
 -- Quest events: "Quest accepted: First Steps", "Wolves 3/5", "Ready to turn in: ...", "Quest complete: ...".
@@ -306,6 +346,7 @@ function Toasts:Quest(payload: { [string]: any })
 			Theme.Color.Emerald
 		)
 	elseif event == "Completed" then
+		SoundController:Play("QuestComplete")
 		self:Push("Quest complete: " .. name, Theme.Color.Gold, Theme.Color.Emerald)
 	elseif text then
 		self:Message(text)
@@ -341,14 +382,60 @@ function Toasts:LevelUp(level: number?)
 	end)
 end
 
+-- Phones: the toast column starts at x >= `left` (right of the menu row's status chips; HUD.ChipsRight + 8).
+function Toasts:SetMinLeft(left: number)
+	self._minLeft = left
+	self._layoutColumn()
+end
+
+-- The world boss strip (WorldBossHud) takes the phone's top strip y 8..56 while it shows: the toasts move to y 60,
+-- at most 2, as in the dungeon. PC toasts already start under the strip (y 50), so nothing changes there.
+function Toasts:SetTopReserved(reserved: boolean)
+	-- Slice 9: the zone pill shares the top-center with the world boss strip (UIController sets this).
+	if self.OnTopReserved then
+		self.OnTopReserved(reserved)
+	end
+	if not self._touch then
+		return
+	end
+	self._top = if reserved then math.max(self._baseTop, 60) else self._baseTop
+	self._maxToasts = if reserved then math.min(self._baseMax, 2) else self._baseMax
+	while #self._entries > self._maxToasts do
+		self:_fade(self._entries[1])
+	end
+	self._layoutColumn()
+end
+
+-- Slice 8: Notify("Trade" | "Guild", { Event, Text }). Good news gets a gold accent (trade) or green (guild), the
+-- rest a dim one; "Kicked" and "Disbanded" are red. Invite popups with Accept/Decline are J's (PartyFrames style).
+local SOCIAL_BAD = { Declined = true, Cancelled = true, Left = true }
+local SOCIAL_DANGER = { Kicked = true, Disbanded = true }
+
+function Toasts:Social(kind: string, payload: { [string]: any })
+	local text = payload.Text
+	if typeof(text) ~= "string" or text == "" then
+		return
+	end
+	local event = payload.Event
+	local accent = if kind == "Trade" then Theme.Color.Gold else Theme.Color.Emerald
+	local color = Theme.Color.Text
+	if SOCIAL_DANGER[event] then
+		accent = Theme.Color.Danger
+	elseif SOCIAL_BAD[event] then
+		accent = Theme.Color.TextDim
+		color = Theme.Color.TextDim
+	end
+	self:Push(text, color, accent)
+end
+
 function Toasts:Hint(text: string)
 	self._hintToken += 1
 	local token = self._hintToken
-	self.Hint.Text = text
-	self.Hint.Visible = true
+	self.HintLabel.Text = text
+	self.HintLabel.Visible = true
 	task.delay(HINT_LIFETIME, function()
 		if self._hintToken == token then
-			self.Hint.Visible = false
+			self.HintLabel.Visible = false
 		end
 	end)
 end
@@ -361,8 +448,10 @@ function Toasts:HandleNotify(kind: any, payload: any)
 	if kind == "LevelUp" then
 		self:LevelUp(if typeof(payload.Level) == "number" then payload.Level else nil)
 	elseif kind == "Loot" then
+		-- After a kill (Position is set) the lines show as their coins and items land; otherwise at once.
+		local lines = {}
 		if typeof(payload.Gold) == "number" and payload.Gold > 0 then
-			self:Loot("Gold", payload.Gold)
+			table.insert(lines, { Id = "Gold", Count = payload.Gold })
 		end
 		if typeof(payload.Items) == "table" then
 			for _, item in payload.Items do
@@ -370,11 +459,14 @@ function Toasts:HandleNotify(kind: any, payload: any)
 					local id = item.Id or item[1]
 					local count = item.Count or item[2] or 1
 					if typeof(id) == "string" and typeof(count) == "number" and count > 0 then
-						self:Loot(id, count)
+						table.insert(lines, { Id = id, Count = count })
 					end
 				end
 			end
 		end
+		RewardFlight.Loot(lines, function(id, count)
+			self:Loot(id, count)
+		end, if typeof(payload.Position) == "Vector3" then payload.Position else nil)
 	elseif kind == "Message" then
 		if typeof(payload.Text) == "string" and payload.Text ~= "" then
 			self:Message(payload.Text)
@@ -387,7 +479,17 @@ function Toasts:HandleNotify(kind: any, payload: any)
 		self:Quest(payload)
 	elseif kind == "LoginReward" then
 		self:LoginReward(payload)
+	elseif kind == "FateToken" then
+		local tokens = tonumber(payload.Tokens) or 0
+		local most = OriginInfo.maxTokens()
+		self:Push(string.format("Awakening token earned (%d/%d)", tokens, most), Theme.Color.Gold, Theme.Color.Gold)
+		if tokens >= most then
+			self:Message(string.format("You hold %d tokens. Use one at the obelisk.", tokens))
+		end
+	elseif kind == "Trade" or kind == "Guild" then
+		self:Social(kind, payload)
 	end
+	-- "Zone" (Slice 9) is not a toast: PortalPanel shows confirms, charges and countdowns.
 end
 
 return Toasts

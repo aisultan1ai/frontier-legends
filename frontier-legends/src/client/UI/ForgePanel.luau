@@ -1,11 +1,13 @@
 -- Forge (opened by the Forge ProximityPrompt through InteractionController): Smelt, Craft and Enhance tabs,
--- Dismantle with a confirm dialog, the Blacksmith level and XP. Disabled buttons say why.
+-- Dismantle with a confirm dialog, the Blacksmith level and XP. Disabled buttons say why. The Craft list is grouped under
+-- headers: weapons, then one group per armour set. Enhance shows what the next level gives.
 -- The client only shows requirements from shared data; ForgeService checks everything again.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Data = Shared:WaitForChild("Data")
+local Armor = require(Data:WaitForChild("Armor")) :: any
 local Balance = require(Data:WaitForChild("Balance"))
 local Recipes = require(Data:WaitForChild("Recipes"))
 local Weapons = require(Data:WaitForChild("Weapons"))
@@ -56,10 +58,8 @@ function ForgePanel.new(gui: ScreenGui, registry)
 	self:_buildBody()
 
 	self.State.Changed:Connect(function(key)
-		if
-			self.IsOpen
-			and (key == "*" or key == "Inventory" or key == "Gold" or key == "Professions" or key == "Loadout")
-		then
+		local shown = key == "Inventory" or key == "Gold" or key == "Professions" or key == "Loadout" or key == "Armor"
+		if self.IsOpen and (key == "*" or shown) then
 			self:Refresh()
 		end
 	end)
@@ -337,8 +337,10 @@ function ForgePanel:_refreshCraftDetails()
 	self.NameLabel.TextColor3 = ItemInfo.rarityColor(def.Rarity)
 	local levelColor = if level >= recipe.Blacksmith then Theme.Color.Emerald else Theme.Color.Danger
 	self.Lines[1].Text = string.format(
-		'Damage <b>%d</b>  -  <font color="%s">Blacksmith %d</font> (you %d)',
-		def.BaseDamage or 0,
+		'%s  -  <font color="%s">Blacksmith %d</font> (you %d)',
+		if ItemInfo.isArmor(def)
+			then ItemInfo.statText(ItemInfo.armorStats(def, nil))
+			else string.format("Damage <b>%d</b>", def.BaseDamage or 0),
 		hex(levelColor),
 		recipe.Blacksmith,
 		level
@@ -389,10 +391,65 @@ function ForgePanel:_refreshCraftDetails()
 	end
 end
 
+-- Recipe ids of Recipes.CraftOrder by group: weapons first, then each armour set (both tiers together).
+local SET_ORDER = { "Heavy", "Light", "Arcane" }
+local function craftGroups(): { { Title: string, Ids: { string } } }
+	local weapons = { Title = "Weapons", Ids = {} }
+	local groups = { weapons }
+	local sets = {}
+	for _, set in SET_ORDER do
+		local info = Armor.Sets[set]
+		if info then
+			local school = Weapons.Schools[info.Suits]
+			local suits = if school then "  -  suits " .. school.Name else ""
+			sets[set] = { Title = info.Name .. " armor" .. suits, Ids = {} }
+			table.insert(groups, sets[set])
+		end
+	end
+	for _, recipeId in Recipes.CraftOrder do
+		local recipe = Recipes.Craft[recipeId]
+		local def = recipe and (Weapons.Items :: any)[recipe.Output]
+		if def then
+			local group = if ItemInfo.isArmor(def) then sets[def.Set] else nil
+			table.insert((group or weapons).Ids, recipeId)
+		end
+	end
+	return groups
+end
+
+-- Base stats of a craftable piece without the RichText tags (row subtitles are plain text).
+local function plainStats(def: any): string
+	return (string.gsub(ItemInfo.statText(ItemInfo.armorStats(def, nil)), "</?b>", ""))
+end
+
 function ForgePanel:_buildCraftList()
 	local level = self:_blacksmith()
 	local first = nil
-	for order, recipeId in Recipes.CraftOrder do
+	local ordered: { any } = {} -- recipe ids, and { Title } for a header
+	for _, group in craftGroups() do
+		if #group.Ids > 0 then
+			table.insert(ordered, { Title = group.Title })
+			for _, recipeId in group.Ids do
+				table.insert(ordered, recipeId)
+			end
+		end
+	end
+	for order, recipeId in ordered do
+		if typeof(recipeId) == "table" then
+			Theme.label({
+				Name = "Header",
+				LayoutOrder = order,
+				Size = UDim2.new(1, 0, 0, 26),
+				Font = Theme.Font.Bold,
+				TextSize = Theme.TextSize.Small,
+				TextColor3 = Theme.Color.Gold,
+				TextXAlignment = Enum.TextXAlignment.Left,
+				TextTruncate = Enum.TextTruncate.AtEnd,
+				Text = recipeId.Title,
+				Parent = self.List,
+			})
+			continue
+		end
 		local recipe = Recipes.Craft[recipeId]
 		local def = recipe and (Weapons.Items :: any)[recipe.Output]
 		if recipe and def then
@@ -404,6 +461,7 @@ function ForgePanel:_buildCraftList()
 				TitleColor = if locked then Theme.Color.TextDim else ItemInfo.rarityColor(def.Rarity),
 				Subtitle = if locked
 					then "Blacksmith " .. recipe.Blacksmith
+					elseif ItemInfo.isArmor(def) then plainStats(def)
 					else string.format("Damage %d", def.BaseDamage or 0),
 				OnSelect = function()
 					self.Selected.Craft = recipeId
@@ -429,7 +487,30 @@ function ForgePanel:_weapons(): { any }
 	return list
 end
 
--- Why a weapon cannot be dismantled (nil when it can).
+-- What enhancing to `target` changes: "Damage 10.0 > 10.5", or the armour stats that go up. Armour bonuses are whole
+-- numbers, so a level can leave them all where they are; the line says so instead of promising more.
+local function enhancePreview(entry: any, target: number): string
+	local def, instance = entry.Def, entry.Instance or {}
+	if not ItemInfo.isArmor(def) then
+		local nextInstance = { Quality = instance.Quality, Enhance = target }
+		return string.format(
+			'Damage %.1f > <font color="%s"><b>%.1f</b></font>',
+			ItemInfo.weaponDamage(def, instance),
+			hex(Theme.Color.Emerald),
+			ItemInfo.weaponDamage(def, nextInstance)
+		)
+	end
+	local now, after = ItemInfo.armorStats(def, instance), ItemInfo.armorStats(def, instance, target)
+	for stat, value in after do
+		if math.abs(value - (now[stat] or 0)) >= 0.05 then
+			return table.concat(ItemInfo.statParts(after, now), "   ")
+		end
+	end
+	local note = string.format('   <font color="%s">no change at this level</font>', hex(Theme.Color.TextDim))
+	return ItemInfo.statText(now) .. note
+end
+
+-- Why an item cannot be dismantled (nil when it can).
 local function dismantleBlock(entry: any): string?
 	if entry.Equipped then
 		return "Equipped"
@@ -447,7 +528,7 @@ function ForgePanel:_refreshEnhanceDetails()
 	self:_clearDetails()
 	local entry = ItemInfo.findEntry(self.State.Data, self.Selected.Enhance)
 	if not entry or entry.Kind ~= "Item" then
-		self.Lines[1].Text = if #self:_weapons() > 0 then "Select a weapon" else "No weapons"
+		self.Lines[1].Text = if #self:_weapons() > 0 then "Select an item" else "No weapons or armor"
 		self.MainAction:Set(false, "Enhance")
 		return
 	end
@@ -491,7 +572,8 @@ function ForgePanel:_refreshEnhanceDetails()
 			haveStones,
 			stones
 		)
-		self.Lines[4].Text = string.format('<font color="%s">A failed try never destroys or downgrades the item.</font>', hex(Theme.Color.TextDim))
+		self.Lines[4].Text = enhancePreview(entry, target)
+		self.Lines[5].Text = string.format('<font color="%s">A failed try never destroys or downgrades the item.</font>', hex(Theme.Color.TextDim))
 		if gold < goldCost then
 			mainText, mainEnabled = string.format("Need %s Gold", Theme.formatNumber(goldCost)), false
 		elseif haveStones < stones then
@@ -511,7 +593,7 @@ function ForgePanel:_refreshEnhanceDetails()
 				table.insert(returns, string.format("%d %s", back, ItemInfo.stackName(input.Id)))
 			end
 		end
-		self.Lines[5].Text = string.format(
+		self.Lines[6].Text = string.format(
 			'<font color="%s">Dismantle: %s</font>',
 			hex(Theme.Color.TextDim),
 			if #returns > 0 then table.concat(returns, ", ") else "nothing back"
@@ -580,7 +662,7 @@ function ForgePanel:_dismantle()
 	Widgets.confirm(
 		self.Window,
 		"Dismantle?",
-		string.format("Dismantle %s? The weapon is destroyed and only part of the materials come back.", ItemInfo.displayName(entry)),
+		string.format("Dismantle %s? The item is destroyed and only part of the materials come back.", ItemInfo.displayName(entry)),
 		"Dismantle",
 		function()
 			Net.send("Dismantle", guid)

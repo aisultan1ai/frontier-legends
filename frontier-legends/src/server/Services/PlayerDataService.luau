@@ -13,13 +13,23 @@ local Balance = require(Shared:WaitForChild("Data"):WaitForChild("Balance"))
 local Weapons = require(Shared:WaitForChild("Data"):WaitForChild("Weapons"))
 local Waystones = require(Shared:WaitForChild("Data"):WaitForChild("Waystones"))
 local Net = require(Shared:WaitForChild("Net"))
+local NetDefinitions = require(Shared:WaitForChild("Net"):WaitForChild("Definitions"))
 local Signal = require(Shared:WaitForChild("Util"):WaitForChild("Signal"))
 
--- Storage settings. TODO(coordinator): move the tunables below into Balance (e.g. Balance.Data).
+-- Storage settings. The teleport lock wait is in Balance.Data; the rest stay here (they define the storage format).
 -- STORE_NAME keeps "_v1": it names the DataStore, not the schema. Changing it would orphan every saved profile.
-local STORE_NAME = "PlayerData_v1"
+-- Studio play-tests use their own "_studio" store (same convention as GuildService and TradeService). That way new
+-- code tested in Studio never writes a newer SchemaVersion into a real profile, which would make the published
+-- (older) servers kick that player.
+-- Each Place has its own Studio store (the hub keeps the plain name): two Studio windows in Play use the same account,
+-- and one shared profile would kick the first window with "opened on another server".
+local HUB_PLACE_ID = 133593704297365
+local STORE_NAME = if not RunService:IsStudio()
+	then "PlayerData_v1"
+	elseif game.PlaceId == HUB_PLACE_ID then "PlayerData_v1_studio"
+	else "PlayerData_v1_studio_" .. game.PlaceId
 local KEY_PREFIX = "player_"
-local SCHEMA_VERSION = 3
+local SCHEMA_VERSION = 10
 local FIRST_SCHEMA_VERSION = 1 -- assumed for a saved profile that somehow lacks SchemaVersion
 local LOCK_EXPIRY = 30 * 60 -- seconds; a lock older than this belongs to a crashed server and may be taken
 local LOAD_ATTEMPTS = 6
@@ -27,6 +37,10 @@ local LOAD_RETRY_DELAY = 5 -- seconds between load attempts
 local RELEASE_ATTEMPTS = 3
 local RELEASE_RETRY_DELAY = 2 -- seconds between release attempts
 local MIN_WRITE_INTERVAL = 6 -- seconds between writes of one key (DataStore per-key write limit); SaveNow waits for it
+-- Teleport arrivals (slice 6): while the source server is still releasing the lock, poll faster and longer.
+local DataTuning: { [string]: any } = (Balance :: any).Data or {}
+local TELEPORT_LOCK_POLL = math.max(tonumber(DataTuning.TeleportLockPoll) or 1, 0.5) -- seconds
+local TELEPORT_LOCK_WAIT = tonumber(DataTuning.TeleportLockWait) or 45 -- seconds
 local IS_STUDIO = RunService:IsStudio()
 
 local KICK_LOAD_FAILED = "Your save data could not be loaded. It may still be open on another server. "
@@ -98,6 +112,42 @@ local function newProfile(): Data
 		Waystones = { Active = { [Waystones.Default] = true }, Last = Waystones.Default },
 		ActiveEffects = { XPBoost = 0 }, -- seconds left
 		Login = { LastDay = 0, Streak = 0 },
+		-- schema v4 (slice 6): dungeon progress. LastFullDay = UTC day (os.time() // 86400) of the last full chest,
+		-- BestTime = fastest clear in seconds (0 = none). Counters (ElementalPity, RuinsBlueprintPity) stay lazy.
+		Dungeon = { ancient_ruins = { LastFullDay = 0, Clears = 0, BestTime = 0 } },
+		-- schema v5 (slice 8): social. Guild.Id "" = no guild (nil can't sit in the template); JoinedAt / LeftAt are
+		-- os.time() (LeftAt drives the rejoin cooldown). TradeLog = newest Balance.Trade.LogKeep receipts (TradeService
+		-- trims it). Settings.Social = opt-outs for incoming requests.
+		Guild = { Id = "", JoinedAt = 0, LeftAt = 0 },
+		TradeLog = {},
+		-- schema v6: Settings.Client = the player's client options (C's ClientSettings): Music / Sfx volume 0..1, camera
+		-- Shake "Full" | "Reduced" | "Off", HitStop on/off. Saved through SetClientSettings; the client reads them from
+		-- the Snapshot.
+		Settings = {
+			Social = { Trades = true, GuildInvites = true, PartyInvites = true },
+			Client = { Music = 0.6, Sfx = 0.8, Shake = "Full", HitStop = true },
+			-- schema v9 (Plan 1.0 armour): HideArmor = no armour models on this player, for everyone (stats stay).
+			-- Saved through SetAppearance. (v9 also had HideClothing; v10 removed it: no Roblox clothing any more.)
+			Appearance = { HideArmor = false },
+		},
+		-- schema v7 (slice 9): Travel.LastZone = the Places key of the zone the last session ended in ("" = the hub or
+		-- none). TravelService writes it and offers "Continue in <zone>" on the next join.
+		Travel = { LastZone = "" },
+		-- schema v8 (Plan 1.0): Synergy = the active school synergy id (Skills.Synergies; GDD 4.6), "" = none.
+		-- MasteryService sets it through SetSynergy and checks the unlock again on every use.
+		Synergy = "",
+		-- schema v10 (Plan 1.0 hero, A + E): the game's own avatar. Look ids are keys of Data/Looks; Chosen = false
+		-- until the Look screen was confirmed once (first Awakening; the Inn mirror always can). Outfits = owned
+		-- outfit ids (school outfits come with the first visit to that school's weapon rack).
+		Look = { Hair = "hair_01", HairColor = "hc_brown", Face = "face_01", EyeColor = "eye_brown", Skin = "skin_06",
+			Outfit = "outfit_traveller", Chosen = false },
+		Outfits = { outfit_traveller = true },
+		-- Origin (Data/Origins; OriginService). Id "" = not awakened yet. Book[originId] = times drawn; Variant = the
+		-- colour variant in use (0 = base); Tokens = unspent Fate Tokens (cap Data/Origins.Draw.MaxTokens); Draws =
+		-- all draws ever; Pity = draws since the last Rare+ / Epic+ / Legendary; Pending = up to 3 creation draws not
+		-- picked yet (survives a disconnect); Granted[key] = token grants already paid ("level5", "quest:<id>", ...).
+		Origin = { Id = "", Variant = 0, Book = {}, Tokens = 0, Draws = 0, Pity = { Rare = 0, Epic = 0, Legendary = 0 },
+			Pending = {}, Granted = {} },
 		Meta = { CreatedAt = os.time(), LastSave = 0, PlayTime = 0 },
 	}
 end
@@ -193,7 +243,186 @@ local MIGRATIONS: { [number]: (Data) -> () } = {
 			data.Login.Streak = 0
 		end
 	end,
+	-- v3 -> v4 (slice 6): Ancient Ruins progress. Only missing or wrongly typed fields are set.
+	[3] = function(data: Data)
+		if type(data.Dungeon) ~= "table" then
+			data.Dungeon = {}
+		end
+		if type(data.Dungeon.ancient_ruins) ~= "table" then
+			data.Dungeon.ancient_ruins = {}
+		end
+		local ruins = data.Dungeon.ancient_ruins
+		for _, field in { "LastFullDay", "Clears", "BestTime" } do
+			if type(ruins[field]) ~= "number" then
+				ruins[field] = 0
+			end
+		end
+	end,
+	-- v4 -> v5 (slice 8): guild membership, trade receipts, social settings. Only missing or wrongly typed fields are
+	-- set; an existing Settings table keeps its other keys.
+	[4] = function(data: Data)
+		if type(data.Guild) ~= "table" then
+			data.Guild = {}
+		end
+		local guild = data.Guild
+		if type(guild.Id) ~= "string" then
+			guild.Id = ""
+		end
+		for _, field in { "JoinedAt", "LeftAt" } do
+			if type(guild[field]) ~= "number" then
+				guild[field] = 0
+			end
+		end
+
+		if type(data.TradeLog) ~= "table" then
+			data.TradeLog = {}
+		end
+
+		if type(data.Settings) ~= "table" then
+			data.Settings = {}
+		end
+		if type(data.Settings.Social) ~= "table" then
+			data.Settings.Social = {}
+		end
+		local social = data.Settings.Social
+		for _, field in { "Trades", "GuildInvites", "PartyInvites" } do
+			if type(social[field]) ~= "boolean" then
+				social[field] = true
+			end
+		end
+	end,
+	-- v5 -> v6: client options. Only missing or wrongly typed fields are set; Settings.Social is left alone.
+	[5] = function(data: Data)
+		if type(data.Settings) ~= "table" then
+			data.Settings = {}
+		end
+		if type(data.Settings.Client) ~= "table" then
+			data.Settings.Client = {}
+		end
+		local client = data.Settings.Client
+		if type(client.Music) ~= "number" then
+			client.Music = 0.6
+		end
+		if type(client.Sfx) ~= "number" then
+			client.Sfx = 0.8
+		end
+		if client.Shake ~= "Full" and client.Shake ~= "Reduced" and client.Shake ~= "Off" then
+			client.Shake = "Full"
+		end
+		if type(client.HitStop) ~= "boolean" then
+			client.HitStop = true
+		end
+	end,
+	-- v6 -> v7 (slice 9): travel between Places. A Travel table TravelService created lazily before v7 keeps its
+	-- other keys; only a missing or non-string LastZone is reset.
+	[6] = function(data: Data)
+		if type(data.Travel) ~= "table" then
+			data.Travel = {}
+		end
+		if type(data.Travel.LastZone) ~= "string" then
+			data.Travel.LastZone = ""
+		end
+	end,
+	-- v7 -> v8 (Plan 1.0): school synergies. Nobody had one before, so every profile starts with none.
+	[7] = function(data: Data)
+		if type(data.Synergy) ~= "string" then
+			data.Synergy = ""
+		end
+	end,
+	-- v8 -> v9 (Plan 1.0 armour). Armor (in the template since v1, never used) keeps only the four slots with
+	-- string guids; CharacterService drops guids that are not owned armour of that slot on load.
+	-- Settings.Appearance.HideArmor is added (v9 as shipped also added HideClothing; v10 removes it again).
+	[8] = function(data: Data)
+		local armor = if type(data.Armor) == "table" then data.Armor else {}
+		local clean = {}
+		for _, slot in { "Helmet", "Chest", "Boots", "Accessory" } do
+			if type(armor[slot]) == "string" then
+				clean[slot] = armor[slot]
+			end
+		end
+		data.Armor = clean
+
+		if type(data.Settings) ~= "table" then
+			data.Settings = {}
+		end
+		if type(data.Settings.Appearance) ~= "table" then
+			data.Settings.Appearance = {}
+		end
+		local appearance = data.Settings.Appearance
+		if type(appearance.HideArmor) ~= "boolean" then
+			appearance.HideArmor = false
+		end
+	end,
+
+	-- v9 -> v10 (Plan 1.0 hero, A + E): the game's own avatar and origins. HideClothing goes (nobody wears Roblox
+	-- clothing now). Look, Outfits and Origin get their shapes where missing; unknown Look ids are reset by
+	-- CharacterService on load, origin values are clamped by OriginService (E's repair rules).
+	[9] = function(data: Data)
+		if type(data.Settings) == "table" and type(data.Settings.Appearance) == "table" then
+			data.Settings.Appearance.HideClothing = nil
+		end
+
+		local defaults = {
+			Hair = "hair_01",
+			HairColor = "hc_brown",
+			Face = "face_01",
+			EyeColor = "eye_brown",
+			Skin = "skin_06",
+			Outfit = "outfit_traveller",
+		}
+		if type(data.Look) ~= "table" then
+			data.Look = {}
+		end
+		for field, value in defaults do
+			if type(data.Look[field]) ~= "string" then
+				data.Look[field] = value
+			end
+		end
+		if type(data.Look.Chosen) ~= "boolean" then
+			data.Look.Chosen = false
+		end
+		if type(data.Outfits) ~= "table" then
+			data.Outfits = {}
+		end
+		data.Outfits.outfit_traveller = true
+
+		if type(data.Origin) ~= "table" then
+			data.Origin = {}
+		end
+		local origin = data.Origin
+		if type(origin.Id) ~= "string" then
+			origin.Id = ""
+		end
+		for _, field in { "Variant", "Tokens", "Draws" } do
+			if type(origin[field]) ~= "number" then
+				origin[field] = 0
+			end
+		end
+		for _, field in { "Book", "Pending", "Granted" } do
+			if type(origin[field]) ~= "table" then
+				origin[field] = {}
+			end
+		end
+		if type(origin.Pity) ~= "table" then
+			origin.Pity = {}
+		end
+		for _, field in { "Rare", "Epic", "Legendary" } do
+			if type(origin.Pity[field]) ~= "number" then
+				origin.Pity[field] = 0
+			end
+		end
+	end,
 }
+
+local SHAKE_MODES = { Full = true, Reduced = true, Off = true }
+
+-- A volume from the client: a finite number, clamped to 0..1; nil if it is not a number.
+local function volume(value: any): number?
+	if type(value) ~= "number" or value ~= value or value == math.huge or value == -math.huge then
+		return nil
+	end
+	return math.clamp(value, 0, 1)
+end
 
 -- Returns false if the profile was written by a newer schema (this server must not touch it).
 local function migrate(data: Data): boolean
@@ -402,6 +631,15 @@ local function release(profile: Profile)
 	activeReleases[key] = if count > 0 then count else nil
 end
 
+-- True when the player arrived by teleport (from Greenhaven or the dungeon place): the source server may still be
+-- releasing the profile lock, so a "Locked" load is polled for instead of counted as a failure.
+local function isTeleportArrival(player: Player): boolean
+	local ok, joinData = pcall(function()
+		return player:GetJoinData()
+	end)
+	return ok and type(joinData) == "table" and joinData.SourcePlaceId ~= nil
+end
+
 local function loadPlayer(player: Player)
 	if loading[player] or profiles[player] or closing or isGone(player) then
 		return
@@ -423,7 +661,13 @@ local function loadPlayer(player: Player)
 
 	local data: Data? = nil
 	local offline = false
-	for attempt = 1, LOAD_ATTEMPTS do
+	-- Teleport arrivals poll a held lock every TELEPORT_LOCK_POLL s for up to TELEPORT_LOCK_WAIT s; those polls do
+	-- not count as load attempts. Errors (and every miss of a normal join) use LOAD_ATTEMPTS x LOAD_RETRY_DELAY.
+	local teleported = isTeleportArrival(player)
+	local lockDeadline = os.clock() + TELEPORT_LOCK_WAIT
+	local warnedLock = false
+	local attempt = 0
+	while attempt < LOAD_ATTEMPTS do
 		if isGone(player) or closing then
 			break
 		end
@@ -432,6 +676,19 @@ local function loadPlayer(player: Player)
 			data = loaded
 			break
 		end
+		if status == "Locked" and teleported then
+			if os.clock() + TELEPORT_LOCK_POLL > lockDeadline then
+				warn(("[PlayerData] %s still locked %s s after a teleport: %s"):format(key, tostring(TELEPORT_LOCK_WAIT), detail))
+				break
+			end
+			if not warnedLock then
+				warnedLock = true
+				print(("[PlayerData] %s arrived by teleport; waiting for the previous server to release it"):format(key))
+			end
+			task.wait(TELEPORT_LOCK_POLL)
+			continue
+		end
+		attempt += 1
 		if status == "Error" and IS_STUDIO then
 			if not warnedOffline then
 				warnedOffline = true
@@ -571,6 +828,85 @@ function PlayerDataService:SaveNow(player: Player)
 	end
 end
 
+-- Saves now and yields until the write finishes (slice 6: before a teleport). Waits for an in-flight save and for
+-- MIN_WRITE_INTERVAL since the last write (up to 6 s), then writes the profile and refreshes the lock.
+-- Returns true only if this write succeeded (always true for a Studio in-memory profile). False when the player has
+-- no loaded profile, the write failed, the lock was lost, or the profile was released (left / shutdown) meanwhile.
+-- The caller applies its own timeout (TravelService: Balance.Dungeon.SaveTimeout); a late result is still safe.
+function PlayerDataService:SaveAsync(player: Player): boolean
+	local profile = profiles[player]
+	if not profile then
+		return false
+	end
+	-- One writer at a time: wait for an autosave / SaveNow already writing, so this write carries the latest data.
+	while profile.Saving and not profile.Released and not profile.Lost do
+		task.wait()
+	end
+	if profile.Released or profile.Lost then
+		return false
+	end
+	profile.Saving = true -- set with no yield since the check above, so no other save can start in between
+	while os.clock() < profile.LastWrite + MIN_WRITE_INTERVAL and not profile.Released and not profile.Lost do
+		task.wait()
+	end
+	local result = "Released"
+	if not profile.Released and not profile.Lost then
+		profile.SaveQueued = false -- this write includes everything a queued SaveNow asked for
+		profile.LastWrite = os.clock()
+		result = write(profile, false)
+		if result == "Lost" then
+			onLockLost(profile)
+		end
+	end
+	profile.Saving = false
+	-- A SaveNow that arrived during the write is still owed a save.
+	if profile.SaveQueued and not profile.Released and not profile.Lost then
+		profile.SaveQueued = false
+		task.spawn(save, profile)
+	end
+	return result == "Ok"
+end
+
+-- The profile's Counters table (lazy pity counters such as ElementalPity and RuinsBlueprintPity), created if missing.
+-- A counter that was never set reads nil: treat it as 0. Nil when the profile is not loaded.
+function PlayerDataService:GetCounters(player: Player): { [string]: any }?
+	local profile = profiles[player]
+	if not profile then
+		return nil
+	end
+	local data = profile.Data
+	if type(data.Counters) ~= "table" then
+		data.Counters = {}
+	end
+	return data.Counters
+end
+
+-- The profile's record for world boss `bossId` (slice 7), created on first use:
+-- WorldBosses[bossId] = { LastFullDay (UTC day, os.time() // 86400, of the last full loot), Kills, BestTime (seconds,
+-- 0 = none) }. Lazy, like Counters: not in the profile template, so no schema bump; reconcile only fills template keys
+-- and never removes it. Missing or wrongly typed fields are reset to 0. Nil when the profile is not loaded.
+function PlayerDataService:GetWorldBoss(player: Player, bossId: string): { [string]: any }?
+	local profile = profiles[player]
+	if not profile or type(bossId) ~= "string" or bossId == "" then
+		return nil
+	end
+	local data = profile.Data
+	if type(data.WorldBosses) ~= "table" then
+		data.WorldBosses = {}
+	end
+	local record = data.WorldBosses[bossId]
+	if type(record) ~= "table" then
+		record = {}
+		data.WorldBosses[bossId] = record
+	end
+	for _, field in { "LastFullDay", "Kills", "BestTime" } do
+		if type(record[field]) ~= "number" then
+			record[field] = 0
+		end
+	end
+	return record
+end
+
 -- Service lifecycle -------------------------------------------------------------
 
 function PlayerDataService:Init(_registry)
@@ -588,6 +924,35 @@ end
 function PlayerDataService:Start()
 	Players.PlayerAdded:Connect(loadPlayer)
 	Players.PlayerRemoving:Connect(onPlayerRemoving)
+
+	-- Client options (C's ClientSettings). Net/Definitions validates first; the values are checked again here so a
+	-- loose definition can never store junk. No Replicate (the client already shows them) and no SaveNow (autosave
+	-- or release writes them). Registered only once the coordinator has added the remote.
+	if NetDefinitions.SetClientSettings then
+		Net.on("SetClientSettings", function(player: Player, music: any, sfx: any, shake: any, hitStop: any)
+			local data = PlayerDataService:Get(player)
+			local musicValue, sfxValue = volume(music), volume(sfx)
+			if not data or not musicValue or not sfxValue then
+				return
+			end
+			if type(shake) ~= "string" or not SHAKE_MODES[shake] or type(hitStop) ~= "boolean" then
+				return
+			end
+			if type(data.Settings) ~= "table" then
+				data.Settings = {}
+			end
+			if type(data.Settings.Client) ~= "table" then
+				data.Settings.Client = {}
+			end
+			local client = data.Settings.Client
+			client.Music = musicValue
+			client.Sfx = sfxValue
+			client.Shake = shake
+			client.HitStop = hitStop
+		end)
+	else
+		warn("[PlayerData] Net remote SetClientSettings is not defined yet; client settings are not saved")
+	end
 
 	Net.on("RequestSnapshot", function(player: Player)
 		local profile = profiles[player]

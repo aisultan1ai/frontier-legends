@@ -3,7 +3,11 @@
 -- Services fire what happened; listeners (QuestService) decide what it means. Never yields the caller.
 --   GameEvents.Fire(player, kind, id, count?)
 --   kinds: "Kill" (monsterId), "Gather" (itemId, count), "Craft" (itemId), "UseItem" (itemId), "Skin" (monsterId),
---          "Enhance" (itemId, count = new enhance level), "Talk" (npcId), "Reach" (areaId), "Travel" (waystoneId)
+--          "Enhance" (itemId, count = new enhance level), "Talk" (npcId), "Reach" (areaId), "Travel" (waystoneId),
+--          "DungeonClear" (dungeonId; Slice 6, fired by DungeonService per player when they open the chest),
+--          "QuestComplete" (questId; QuestService, every turn-in, after Completed is set and saved),
+--          "WorldBossKill" (monsterId; WorldBossService, every player who qualified for the reward),
+--          "Origin" (originId; OriginService, every confirmed origin)
 --   GameEvents.Connect(function(player, kind, id, count) ... end) -> connection with :Disconnect()
 
 local GameEvents = {}
