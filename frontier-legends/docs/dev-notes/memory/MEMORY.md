@@ -3,7 +3,7 @@
 - [Studio workflow](studio-mcp-workflow.md) — Rojo sync since 2026-12-16 (rojo serve, owner clicks Connect per Place); old MCP loader as fallback
 - [HUD layout feedback](hud-layout-feedback.md) — player card top-left; no dimming behind menus; opaque panels
 - [No religious symbols](no-religious-symbols.md) — no crosses on Waystones/crests/icons; neutral fantasy runes
-- [Lean testing](lean-testing.md) — no full playtest for small obvious fixes; batch them, smoke-check only
+- [Lean testing](lean-testing.md) — one test per finished big block, not per change; keep using parallel sessions
 - [Weapon style](weapon-style-feedback.md) — regal/ornate epic weapons, no wood/tree motifs; 3D via Higgsfield Rodin Fast
 - [Monster level scaling](monster-level-scaling.md) — size grows with level, veterans get glowing rune markings
 - [Study docs first](study-docs-first.md) — read HANDOFF, CONTRACTS, session notes, GDD before planning; then summarize
@@ -12,4 +12,4 @@
 - [Credits: monsters only](credits-monsters-only.md) — Higgsfield/Rodin only for monsters + bosses; environment concepts as Blender renders
 - [Competitor: Ascendia Online](competitor-ascendia-online.md) — owner admires its combat feel and character rolls; recording path and timestamps
 - [Plan 1.0: full game, not MVP](plan-1-0-full-game.md) — approved 2026-12-23; benchmark Meadow slice first, huge zones, owner's yes per stage
-- [Standard game avatar](standard-game-avatar.md) — everyone gets our own fixed-size body; no Roblox skins; looks via in-game editor
+- [Standard game avatar](standard-game-avatar.md) — one blocky R15 body for all (custom hero dropped 2026-12-24); no Roblox skins; looks via in-game editor

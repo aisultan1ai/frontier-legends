@@ -1,5 +1,7 @@
 # Session C (client): what the client assumes from the server
 
+> **2026-12-24, owner decision:** the custom hero body and the "Hero / Classic" choice are dropped. Everyone uses the blocky body. Skip the "Body style on the look screen" step.
+
 Files: src/client/Controllers/{State,Input,Effects,Combat,UI}Controller.luau,
 src/client/UI/{Theme,HUD,SkillSlot,CharacterPanel,MobileControls,Nameplates,Toasts}.luau
 
@@ -693,4 +695,4 @@ Frames are in `concepts/28-portal-vfx/ingame/`.
   4. **Body style on the look screen (owner's decision):** players choose "Hero" or "Classic" (blocky), same size and stats. No data yet, nothing built. Place kept for it: the title row, right of "Your look" (about 200 x 40 units before the close button), as a two-way switch above the tabs. HeroStage already takes either body.
   5. **Sword Heavy (from B animation):** it is a Shield Bash, but `EffectsController:Slash` draws a 150-degree sword arc. Replace it with a short forward shockwave from the shield at HitDelay 0.35.
   6. **Max health (from A):** the Humanoid's MaxHealth now includes Stonekin's +3 %. The character panel computes health itself, so it shows less for a Stonekin: read it from the Humanoid.
-- **Later (coordinator, 2026-12-24):** when B gives Moonveil its own `VeilUntil`, switch the fade from the current workaround to it.
+- **Done (coordinator, 2026-12-24, not run yet):** Moonveil has its own `VeilUntil` and Buff kind "Veil"; the SmokeUntil workarounds are gone from CombatController and EffectsController.

@@ -608,3 +608,24 @@ Size = whole model in studs (X × Y up × Z), native (before H's layout scale).
 | GrassB | 96145206087029 | 84 | 2.5 × 2.4 × 2.6 | GrassB 84 (VC) |
 | GrassC | 106650522039679 | 99 | 2.5 × 1.2 × 2.3 | GrassC 99 (VC) |
 | Reeds | 101161670020480 | 122 | 2.9 × 5.5 × 3.3 | Reeds 122 (VC) |
+
+## Meadow props v3 (uploaded 2026-12-24)
+From `models/meadow-v3/`; templates in the Meadow's `ServerStorage.NatureKit`, front -Z, no 180° yaw. Not uploaded yet: LaceFalls, Willow, GiantPumpkin, SunflowerClump.
+
+| Model | Asset id | Triangles | Size |
+|---|---|---|---|
+| WorldChest | 72040071272654 | 329 | 3.1 × 2.5 × 2.2 |
+| WishingWell | 78136888900039 | 577 | 8.0 × 9.3 × 7.8 |
+| SpringMound | 123032228308146 | 476 | 7.2 × 1.8 × 7.2 |
+| Signpost | 73075000872491 | 349 | 5.1 × 12.1 × 2.4 |
+| StandingStoneA | 80456822727991 | 387 | 4.0 × 10.1 × 3.5 |
+| StandingStoneB | 91342585476231 | 384 | 4.3 × 9.9 × 4.1 |
+| StandingStoneC | 126902876701259 | 536 | 4.1 × 10.1 × 3.8 |
+| HollowStump | 123962857907135 | 554 | 9.2 × 7.1 × 9.1 |
+| MushroomLog | 138384702952578 | 586 | 12.2 × 4.0 × 4.5 |
+| BrokenCart | 74800414682936 | 598 | 11.9 × 5.3 × 7.5 |
+| BrokenWallA | 103570941290817 | 480 | 11.9 × 4.4 × 3.7 |
+| BrokenWallB | 108519639446560 | 510 | 11.8 × 4.4 × 3.6 |
+| Beehive | 104858451833279 | 559 | 3.0 × 5.0 × 3.1 |
+| LilyPadsA | 74748017331199 | 145 | 7.5 × 0.4 × 7.4 |
+| LilyPadsB | 129132293121074 | 158 | 7.0 × 1.0 × 6.5 |

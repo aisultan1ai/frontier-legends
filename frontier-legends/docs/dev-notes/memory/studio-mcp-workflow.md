@@ -31,3 +31,5 @@ The user saved the place with "Save to Roblox", so it is in their account. The f
 **How to apply:** do Studio work through `roblox-studio` MCP sessions. The user must keep Studio open with the place. Never publish the place or change Game Settings without asking.
 
 Related: [[coordinator-workflow]]
+
+**Work PC (Windows), checked 2026-12-24:** Blender 5.3.1 is installed (`C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`); Rokit, Rojo and selene are not. `screen_capture` works in the Meadow; HTTP is off in that Place, so data goes inline in the script. Its approved Open Cloud upload folder is `C:\Users\a.aikyn\Desktop\FRONTIER LEGENDS\models`. Check before relying on `rojo serve` on that machine.

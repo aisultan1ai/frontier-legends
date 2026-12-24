@@ -251,7 +251,7 @@ setLid = function(marker: BasePart, open: boolean)
 		lidHome[lid] = lid.CFrame
 		local half = lid.Size / 2
 		local hinge = lid.CFrame * CFrame.new(0, -half.Y, half.Z)
-		local goal = hinge * CFrame.Angles(math.rad(-100), 0, 0) * hinge:ToObjectSpace(lid.CFrame)
+		local goal = hinge * CFrame.Angles(math.rad(100), 0, 0) * hinge:ToObjectSpace(lid.CFrame)
 		TweenService:Create(lid, TweenInfo.new(0.4, Enum.EasingStyle.Back), { CFrame = goal }):Play()
 	elseif not open and home then
 		lidHome[lid] = nil

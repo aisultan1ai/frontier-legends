@@ -9,7 +9,7 @@
 **Standing rules**
 - Claude never publishes a Place or the package, changes Game Settings, buys credits or commits, unless the owner asks for it.
 - No crosses, plus or X shapes (also from above), crescents, spires, hooded or religious figures. No "coming soon" text and no prompt that does nothing.
-- No Roblox skins: everyone uses our own body. Two body styles are planned, "Hero" (custom) and "Classic" (blocky), with the same size and stats.
+- No Roblox skins: everyone uses the same standard blocky R15 body (`Data/Looks.Body`). The custom "Hero" body and the two-body choice were dropped by the owner on 2026-12-24.
 - selene misses some syntax errors. After every shared change, compile all scripts in a Studio Edit session with `loadstring(script.Source)`, and never start a line with `(` after another statement.
 
 ### Set up another computer
@@ -25,12 +25,12 @@
 | Place | Id | State |
 |---|---|---|
 | Greenhaven | 133593704297365 | v87: round town; rigged wolf and veteran in `ServerStorage.Assets` |
-| Meadow Fields | 139481899045341 | v22: benchmark slice terrain plus chunk 2 (portal, camp, bowl, Rock Gate). Walkable; the Oak Stream crossing, the real portal arrival, quests and small games are untested |
+| Meadow Fields | 139481899045341 | **v28, saved, not published.** Slice and chunk 2 in nature kit v3, 15 new props, stone circle, Wishing Well, Bubble Springs, chests 1-5, current code. Block test passed on 2026-12-24 (below) |
 | Whispering Forest | 119046862395163 | empty; plan and chunk 1 scripts ready |
 | Iron Hills | 122570930330717 | empty; plan and chunk 1 scripts ready |
 | Ancient Ruins | 82154494921947 | playable; the new Warden fight passed there |
 
-- `ServerStorage.Assets` is a package (104853456848585, v3). Greenhaven's copy has the rigged wolves but is **not published**. Until the owner does "Publish to Package" there, the Meadow keeps the old static wolf.
+- `ServerStorage.Assets` is a package (104853456848585, v4, published by the owner on 2026-12-24). Greenhaven and the Meadow both have the rigged wolves.
 - In Studio, each Place has its own test save store, and Greenhaven uses `PlayerData_v1_studio`.
 - The Meadow has a temporary pad `H_DevStart` (test start at the gate, works only in Studio). Remove it once the slice is accepted.
 
@@ -48,16 +48,32 @@
 | Eight small games, world chests, one XP blessing a day | code only; markers go in with chunk 2 step 6 |
 | Mount (Woolhorn) | code only; off until the model exists |
 | Kill effects, flying rewards, nature sounds, wildlife | code; see `C-client.md` for what was tested |
-| Nature kit v3 (`concepts/26-nature-kit-v2/v3-slice/`) | all 38 models uploaded (ids in `ASSETS.md`, "Nature kit v3"); not placed yet; about 260K triangles for the slice |
+| Nature kit v3 (`concepts/26-nature-kit-v2/v3-slice/`) | all 38 models uploaded (ids in `ASSETS.md`, "Nature kit v3"); placed on 2026-12-24 in the slice (507 pieces, about 240K triangles) and chunk 2 (910 pieces, about 354K); not measured on a phone |
 | Monsters: moss golem, its veteran, thornling, brute (`concepts/28-monsters-v2/`) | models done; no rig, not in game |
-| Custom hero body (`concepts/29-hero/`) | done in Blender; not imported |
+| Custom hero body (`concepts/29-hero/`) | **dropped** (owner, 2026-12-24). Do not import it; the files stay as an archive |
 | Zone plans: Meadow 1200, Forest 1500, Iron Hills 1400 (`concepts/27-world/v4-zones/`) | approved |
 
+### Meadow block test (2026-12-24, Studio Play, v28)
+The owner wants one test per finished block, not one per change.
+**Passed:**
+- Walk without jumping: gate, ford, ramp, wolf terrace, giant oak, spur viewpoint and back; the Oak Stream crossing both ways; chunk 2 from the springs to the Old Border Wall.
+- Stone circle solved and rewarded, Wishing Well blessing, chest 1 opens with the lid the right way, spring 1 launches about 20 studs.
+- Moonveil fades without speed (`VeilUntil`); unused Kindle hits end after 8 s. The Daggers' Smoke was not cast.
+- About 52-55 frames a second on the work PC (worst frame 95 ms). No script errors.
+
+**Fixed from the test:** a stone shelf under the ford stones (the bed was 4.6 deep) and two stone steps up to the spur: `Map.Slice.WalkFixes`, script `v4-slice/studio/17-walk-fixes.lua`.
+
+**Lesson:** `Terrain:WriteVoxels` drops the custom ground materials (grass turns yellow). Use parts or `FillBlock`, and look at the result.
+
+**Not tested:** arrival through the real portal, the loading screen (the Meadow's `ReplicatedFirst` is still empty: `src/first` was never loaded there, a Rojo Connect will bring it), chests 2-5 and springs 2-4, riding (no mount model yet), a real phone.
+
+**Seen, harmless so far:** the console repeats "No asset content representation found" for three TexturePack ids that no object in the Place names. Textures look right on screen.
+
 ### Next, in order
-1. **H:** place nature kit v3 in the Meadow slice and chunk 2, so the owner can judge the look in the game. Then measure on a real phone.
-2. **G:** the models in `MEADOW-MODELS.md` (the well and springs first), then `CHUNK1-MODELS.md`.
+1. **Owner:** walk the Meadow and judge the look. Then publish and measure on a real phone. After that **H** builds chunk 3.
+2. **G:** the rest of `MEADOW-MODELS.md`, then `CHUNK1-MODELS.md`.
    After placing the kit, **H** adds to Greenhaven: `npc_stablekeeper_nell`, NoMount areas, `area_obelisk`.
-3. **A:** import the hero body (`L-hero-body.md`), settle the two body styles, test armour crafting in the Forge. Only then the 3D armour, hair, faces and outfits.
+3. **A:** test armour crafting in the Forge. Then the 3D armour, hair, faces and outfits, made for the blocky body only.
 4. **B animation:** a clean sword clip; the other three schools and all skills; rigs for the golem, thornling and brute, then the other monsters and the boss clips.
 5. **B combat:** the Forgekeeper boss (`concepts/27-world/v4-zones/FORGEKEEPER-BRIEF.md`) and the zone monsters.
 6. **C:** finish and test the Awakening and look screens, then check the boss presentation and sounds in the Ruins.
@@ -66,8 +82,7 @@
 9. Later: pets, Codex, shop, invite codes, trailer. Before release: a real phone, and two accounts on a published build.
 
 ### For the owner
-- Do "Publish to Package" on `ServerStorage.Assets` in Greenhaven.
-- Say what you think of the hero and of the golem design before they are animated.
+- Say what you think of the golem design before it is animated.
 - The published game is old, so the owner's own account is kicked there until a new version is published.
 - Notes per session: `docs/dev-notes/sessions/` (L-hero-body and L-monsters are the Blender models).
 

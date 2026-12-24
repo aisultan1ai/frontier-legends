@@ -1,5 +1,7 @@
 # Session A — data / economy / inventory / character services (done)
 
+> **2026-12-24, owner decision:** the custom hero body and the "Hero / Classic" choice are dropped. Everyone uses the blocky body. Skip every step below about importing the hero or `Look.Body`.
+
 ## Profile v6: Settings.Client (2026-12-16, agreed with C)
 File: PlayerDataService.
 - SchemaVersion 6. Template + MIGRATIONS[5]: `Settings.Client = { Music = 0.6, Sfx = 0.8, Shake = "Full", HitStop = true }`

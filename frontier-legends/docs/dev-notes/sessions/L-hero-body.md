@@ -1,5 +1,7 @@
 # Hero body: model, sizes and joints (L, 2026-12-23)
 
+> **2026-12-24, owner decision:** the custom hero body and the "Hero / Classic" choice are dropped. Everyone uses the blocky body. This file is an archive: do not import the model.
+
 One body for every player (PLAN-1.0 stage 3), made for the spec in `A-armor-patches/HERO-RIG.md`. Blender only: nothing
 was uploaded, and nothing has been tried in Studio yet.
 

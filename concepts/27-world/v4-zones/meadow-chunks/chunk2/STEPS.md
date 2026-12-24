@@ -2,6 +2,8 @@
 
 **Built 2026-12-24, Place version 22.** Results: `docs/dev-notes/sessions/H-environment.md`. After step 4 also run `../fords.lua`. Preview of the ground: `preview.png`.
 
+**Nature kit v3 placed 2026-12-24, Place version 26.** Scripts in order: `05b-park-interim.lua`, `06`, `07`, `08`, `09`. Rows come from `place_kit_c2.py`. Shots: `shots-kit/`.
+
 **Box:** x −208…176, z −152…592. It joins the slice in the west and the old farm in the east.
 
 ## Steps in the Meadow window
@@ -40,3 +42,6 @@ Old Stone Circle, Wishing Well, Bubble Springs. Session I writes the code from `
 | `ws_oak` | Oak Hill | (−160, about 2, −26) | 3–4 |
 
 I'll confirm the final height after the build. The stone is placed only when the data entry exists.
+
+## Props and small games (coordinator, 2026-12-24)
+`10-props-import.lua` (templates), then `11-props-place.lua`: stone circle stones, Wishing Well, Bubble Springs, chests 1-5, landmarks. Old signpost and circle stones are parked in `ServerStorage.H_Chunk2Parked`. Saved in v28.

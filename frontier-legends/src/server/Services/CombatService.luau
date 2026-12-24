@@ -235,6 +235,7 @@ local function getState(player: Player): State
 		if player.Parent ~= nil then
 			player:SetAttribute("StanceUntil", 0)
 			player:SetAttribute("SmokeUntil", 0)
+			player:SetAttribute("VeilUntil", 0)
 			player:SetAttribute("CounterUntil", 0)
 		end
 	end
@@ -1086,8 +1087,14 @@ local function startBuff(ctx: Ctx, state: State, root: BasePart, skill: any, now
 		end
 	end
 	if skill.SpeedBonus or skill.DropAggro then
-		player:SetAttribute("SmokeUntil", endsAt)
-		fireEffect("Buff", { Character = ctx.Character, Kind = "Smoke", Duration = duration }, root.Position)
+		-- Smoke (Daggers) hides and speeds up; the Origin Moonveil only hides, so it has its own attribute.
+		local smoke = skill.SpeedBonus ~= nil
+		player:SetAttribute(if smoke then "SmokeUntil" else "VeilUntil", endsAt)
+		fireEffect("Buff", {
+			Character = ctx.Character,
+			Kind = if smoke then "Smoke" else "Veil",
+			Duration = duration,
+		}, root.Position)
 		if skill.DropAggro and type(MonsterSvc.DropAggro) == "function" then
 			MonsterSvc:DropAggro(player, skill.DropAggro)
 		end
@@ -1204,6 +1211,14 @@ local function castOrigin(
 			state.KindleUntil = now + duration
 			state.KindleBonus = tonumber(active.BonusMultiplier) or 0
 			player:SetAttribute("KindleHits", state.KindleHits)
+			local kindleUntil = state.KindleUntil
+			task.delay(duration, function()
+				-- Unused hits end with the buff (a newer cast has a later KindleUntil).
+				if states[player] == state and state.KindleUntil == kindleUntil then
+					state.KindleHits = 0
+					player:SetAttribute("KindleHits", nil)
+				end
+			end)
 			fireEffect("Buff", { Character = character, Kind = "Kindle", Duration = duration }, root.Position)
 		end
 		startBuff(ctx, state, root, active, now) -- DamageTakenMultiplier (Stance), DropAggro (Smoke)

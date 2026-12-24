@@ -158,3 +158,6 @@ From the coordinator's review of v18. Do these together with placing the models.
 - **Every model:** `WorldPivot` = the asset origin (trunk base or bottom centre). Placement uses this pivot, so check one piece of each kind first.
 - Custom normals survive the import.
 - Order: import each piece once, set it up, check it, then clone it from the placement file.
+- **Material** (found in Studio, 2026-12-24): `Fabric` on every part without a `SurfaceAppearance`. Plastic and SmoothPlastic give a white glare in the low sun.
+- **Collision:** `PreciseConvexDecomposition` on the giant oak, the spur and the oak trunks, so branches and roots don't make invisible walls.
+- **Done in the slice on 2026-12-24** with `place_kit.py` and `studio/14`–`16`.

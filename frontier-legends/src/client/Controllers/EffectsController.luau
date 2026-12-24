@@ -1863,8 +1863,6 @@ function EffectsController:_onEffect(kind: any, payload: any)
 		local buffKind = payload.Kind
 		if buffKind == "Kindle" and isNumber(payload.Duration) then
 			OriginFx.Glow(payload.Character, OriginInfo.accent("emberblood"), math.clamp(payload.Duration, 0.5, 30))
-		elseif buffKind == "Smoke" and self._veiled == payload.Character and os.clock() < self._veiledUntil then
-			return -- Moonveil fades the character instead
 		elseif
 			(buffKind == "Stance" or buffKind == "Smoke" or buffKind == "Counter") and isNumber(payload.Duration)
 		then
@@ -1874,8 +1872,6 @@ function EffectsController:_onEffect(kind: any, payload: any)
 		OriginFx.Cast(payload)
 		if payload.Id == "origin_moonveil" then
 			local moon = OriginInfo.get("moonmarked")
-			self._veiled = payload.Character
-			self._veiledUntil = os.clock() + 1
 			OriginFx.Fade(payload.Character, moon.Active.Duration or 3)
 		elseif payload.Id == "origin_gust_step" and payload.Character ~= player.Character then
 			self:DashTrail(payload.Character, payload.Id, 0.3)

@@ -1104,3 +1104,67 @@ Owner: "Да, запускай 3D". All 9 refs approved; the small rubble from t
   3. Ask H before any work in the Meadow window (it holds H's chunk 2, saved as v22).
   4. After the slice: H's next props — the well (~8×9×8), the spring mounds and the WorldChest with its Lid.
 - Scripts run as they are: `nature_v3.py`, `nature_slice_v3.py`, `nature_export_v3.py`, through `run_one.sh`.
+
+## 2026-12-24: Meadow props for chunk 2 (Blender only, 0 credits, nothing uploaded)
+
+19 models, all within their triangle limits. Files (repo root): GLBs, `manifest.json` and `tex/` in `models/meadow-v3/`; pictures in
+`concepts/30-meadow-models/` (one per model, `WorldChest-open.png`, line-up with a 5.2-stud figure `_lineup.png`).
+
+| Model | Tris / limit | Size W × H × D | Parts |
+|---|---|---|---|
+| WishingWell | 577 / 600 | 8.02 × 9.35 × 7.84 | Body (collides), Water |
+| SpringMound | 476 / 600 | 7.18 × 1.81 × 7.16 | Stones (collides), Water |
+| WorldChest | 329 / 600 | 3.08 × 2.51 × 2.19 | Body (collides), Lid |
+| Signpost | 349 / 600 | 5.11 × 12.06 × 2.43 | Body (collides) |
+| StandingStoneA | 387 / 600 | 4.04 × 10.06 × 3.54 | Stone (collides), Rune |
+| StandingStoneB | 384 / 600 | 4.34 × 9.93 × 4.14 | Stone (collides), Rune |
+| StandingStoneC | 536 / 600 | 4.11 × 10.14 × 3.75 | Stone (collides), Rune |
+| HollowStump | 554 / 600 | 9.18 × 7.11 × 9.06 | Body (collides) |
+| MushroomLog | 586 / 600 | 12.15 × 3.99 × 4.51 | Body (collides) |
+| BrokenCart | 598 / 600 | 11.9 × 5.35 × 7.49 | Body (collides) |
+| BrokenWallA | 480 / 600 | 11.89 × 4.43 × 3.68 | Body (collides) |
+| BrokenWallB | 510 / 600 | 11.85 × 4.41 × 3.61 | Body (collides) |
+| Beehive | 559 / 600 | 3.05 × 5.01 × 3.13 | Body (collides) |
+| LaceFalls | 464 / 700 | 7.32 × 28.81 × 5.39 | Sheets, Foam, Mist, Rocks |
+| Willow | 1092 / 1400 | 24.65 × 34.82 × 23.55 | Trunk (collides), Crown, CrownInner |
+| LilyPadsA | 145 / 160 | 7.55 × 0.44 × 7.37 | Pad (collides), Small |
+| LilyPadsB | 158 / 160 | 6.96 × 0.99 × 6.54 | Pad (collides), Flower |
+| GiantPumpkin | 678 / 700 | 17.39 × 16.77 × 18.18 | Body (collides) |
+| SunflowerClump | 204 / 240 | 4.2 × 8.26 × 2.43 | Body |
+
+Size notes: heights include 0.1–0.6 studs below ground, so the feet sink in. Lace Falls is wider and deeper than the brief (7.3 × 5.4
+instead of 6 × 3) because of the foam and rocks; its water is 6.1 wide. The cart is 5.4 high (brief: 6). The sunflowers are 2.4 deep (brief: 4).
+
+**Scripts:** `tools/blender/meadow_v3_props.py` (models, export, renders) and `meadow_v3_lib.py` (atlas, mesh helpers, painted light).
+From `frontier-legends/`: `blender --background --factory-startup --python tools/blender/meadow_v3_props.py -- <glb dir> <picture dir> <mode> [names] [view=tag,azimuth,elevation]`,
+mode = `export`, `render`, `sheet`, joined with `+`. `G_DRAFT=1` = small fast renders, `G_OPEN=1` = chest with the lid open.
+Export takes seconds. Do not run two exports into one folder at once (both write the manifest).
+
+**Import (coordinator / H):**
+- **Front:** faces local −Z after the import. The nature kit faces +Z and is placed with yaw + 180. **These models need no + 180.**
+- `size` and `min` in the manifest are in Roblox axes after the import. Pivot = ground centre = the asset origin.
+- **Material `props`:** TextureID only, no SurfaceAppearance (it drops the vertex colour). Every GLB carries the same 512² atlas
+  `meadow_props_tex`; after the upload, point all `props` parts at one TextureID to save memory.
+- **`lace`, `foam`, `mist`, `willow`:** SurfaceAppearance with ColorMap = the part's TextureID, AlphaMode Transparency, DoubleSided.
+- **`vc`** (Water, Rune, CrownInner): vertex colour only, leave as imported.
+- `doubleSided: true` in the manifest: switch on MeshPart.DoubleSided (LilyPadsB flower, sunflowers).
+- **Collision:** PreciseConvexDecomposition for HollowStump, GiantPumpkin (doors stay open), Signpost, BrokenCart, both walls and
+  the willow trunk (its hull is 14 wide). The default hull is enough for the rest.
+- **WorldChest `Lid`:** hinge = bottom back edge of the part's box (local +Z). Inside is lined and visible when open.
+- **Standing stones `Rune`:** a separate part, can be set to Neon while the stone hums.
+- **LaceFalls:** scroll `Sheets` along V for the flow. Drop `Mist` if C's spray effect is used.
+
+**Checked:** each GLB read back (triangles, sizes, part names, vertex colours against the manifest; 0 problems); renders are made from the
+GLBs with back faces hidden. **Not checked:** nothing has been imported into Roblox yet.
+
+## START HERE next session (updated 2026-12-24)
+
+1. The Meadow props above wait for the coordinator's check and upload. Start with **one** import test (WorldChest: front, `Lid` axes,
+   colours), then the rest. After that: ids into ASSETS.md and the manifest, as for the nature kit.
+2. **For session I, not fixed by me:** `ActivityController.setLid` turns the lid by `math.rad(-100)` round the back edge. By calculation
+   (lock side at −Z) that swings the front DOWN into the chest; it should be `+100`. Not tested in Studio.
+3. Left in `MEADOW-MODELS.md`: Lamb (skipped, needs B's animation), rope bridge, old watchtower, tall cliff blocks, giant acorn,
+   giant's chair, shepherd's hut, barn and windmill. `CHUNK1-MODELS.md` is not started.
+4. From the kit round, still open: see "Stop for the night (2026-12-24)" above; its step 4 (well, springs, chest) is done.
+
+**Coordinator, 2026-12-24:** the lid angle in `ActivityController.setLid` is fixed (`math.rad(100)`) and seen open in Play. 15 Meadow props are uploaded and placed; ids in `docs/ASSETS.md`.

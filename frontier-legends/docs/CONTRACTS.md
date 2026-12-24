@@ -999,8 +999,8 @@ Design: `docs/dev-notes/sessions/I-zones-spec.md` (decisions §8, patches §9). 
   - "OriginCast" `{ Character, Id, Kind }` on every cast.
   - "Hit" adds `Kindle = true`.
   - "Heal" adds `Character` and `Duration` for a heal over time.
-  - "Buff" adds Kind `"Kindle"` `{ Character, Duration }`.
-- **Player attributes:** `OriginReadyAt` (server time), `NoStaggerUntil`, `KindleHits` (nil when spent).
+  - "Buff" adds Kind `"Kindle"` and `"Veil"` `{ Character, Duration }`. "Veil" (Moonveil) draws no aura: the client fades the character on "OriginCast".
+- **Player attributes:** `OriginReadyAt` (server time), `NoStaggerUntil`, `KindleHits` (nil when spent or when the buff ends), `VeilUntil` (server time, Moonveil; `SmokeUntil` is the Daggers' Smoke only).
 - **MonsterService:** `ApplyStatus(model, "Root", { Duration, BossSlow })`.
   - A normal monster is stunned for Duration and gets the model attribute `RootUntil`.
   - Elites and bosses get a Slow of BossSlow instead; this deliberately bypasses the boss Slow immunity.

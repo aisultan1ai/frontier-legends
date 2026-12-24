@@ -2,6 +2,10 @@
   "name": "frontier-legends-greenhaven",
   "tree": {
     "$className": "DataModel",
+    "ReplicatedFirst": {
+      "$path": "src/first",
+      "$ignoreUnknownInstances": true
+    },
     "ReplicatedStorage": {
       "Shared": {
         "$path": "src/shared"

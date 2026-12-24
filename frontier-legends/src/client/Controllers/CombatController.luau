@@ -72,7 +72,6 @@ local speedWritten: number? = nil
 local chargeSlow: number? = nil
 local smokeUntil = 0 -- os.clock()
 local smokeBonus = 0
-local veilUntil = 0 -- server time: a SmokeUntil up to here comes from Moonveil, which hides but gives no speed
 local originPredicted = 0 -- os.clock() the Origin action is ready, until the server's OriginReadyAt arrives
 local chargeVisual: any = nil
 
@@ -492,7 +491,7 @@ local function speedMultiplier(): number
 	end
 	local serverSmoke = player:GetAttribute("SmokeUntil")
 	local smokeActive = os.clock() < smokeUntil
-		or (typeof(serverSmoke) == "number" and serverSmoke > math.max(workspace:GetServerTimeNow(), veilUntil))
+		or (typeof(serverSmoke) == "number" and serverSmoke > workspace:GetServerTimeNow())
 	if smokeActive and smokeBonus > 0 then
 		multiplier *= 1 + smokeBonus
 	end
@@ -905,9 +904,6 @@ function CombatController:_origin()
 		aim = rangedAim(humanoid, root, active.Range or 30)
 		face(root, aim)
 		fireLocal(active.Projectile or "Bramble", aim, active.HitDelay or 0, active.Count, nil, active.Range)
-	elseif kind == "Buff" and active.DropAggro and not active.SpeedBonus then
-		-- The server marks the veil with SmokeUntil, like the Daggers' Smoke, but without its speed.
-		veilUntil = workspace:GetServerTimeNow() + (active.Duration or 0) + 0.5
 	end
 	local predicted = now + (active.Cooldown or 0) + NET_SLACK
 	originPredicted = predicted

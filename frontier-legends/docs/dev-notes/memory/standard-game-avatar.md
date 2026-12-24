@@ -1,6 +1,6 @@
 ---
 name: standard-game-avatar
-description: Every player uses the game's own standard body, not their Roblox avatar or skin; looks come from our editor
+description: Every player uses one standard blocky R15 body, not their Roblox skin and not a custom hero model; looks come from our editor
 metadata:
   type: project
 ---
@@ -10,4 +10,4 @@ On 2026-12-23 the owner decided the game gives every player its own avatar. Robl
 **Why:** consistent scale, hitboxes and style.
 **How to apply:** one R15 body with fixed size and proportions for all; hair, face, skin colour and armour are the only differences. Fit armour, weapons and animations to that one body. Part of [[plan-1-0-full-game]].
 
-Later the same night, after seeing the custom hero (concepts/29-hero/), the owner said the hero can also be blocky, because players like both looks. Plan: two body styles to choose from, Hero and Classic (block), with the same height, hitbox and gear stats. Still no Roblox skins.
+**Decided 2026-12-24:** the body is the standard blocky Roblox R15 one. The owner dropped the custom hero model (concepts/29-hero/) and the "Hero / Classic" choice, because fitting gear and animations to it would mean a lot of rework. Don't propose a custom body again. Still no Roblox skins.

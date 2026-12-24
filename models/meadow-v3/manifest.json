@@ -1,0 +1,876 @@
+{
+ "WishingWell": {
+  "file": "WishingWell.glb",
+  "pivot": "origin = ground centre",
+  "tris": 577,
+  "limit": 600,
+  "size": [
+   8.02,
+   9.35,
+   7.84
+  ],
+  "front": "-Z after import",
+  "parts": [
+   {
+    "part": "Body",
+    "material": "props",
+    "tris": 567,
+    "size": [
+     8.02,
+     9.35,
+     7.84
+    ],
+    "min": [
+     -4.01,
+     -0.25,
+     -3.84
+    ],
+    "collision": true,
+    "doubleSided": false,
+    "roblox": "TextureID only (keeps vertex shading)",
+    "note": "Hull is enough: nobody walks under the roof"
+   },
+   {
+    "part": "Water",
+    "material": "vc",
+    "tris": 10,
+    "size": [
+     5.2,
+     0.0,
+     4.95
+    ],
+    "min": [
+     -2.6,
+     1.55,
+     -2.47
+    ],
+    "collision": false,
+    "doubleSided": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": 78136888900039
+ },
+ "SpringMound": {
+  "file": "SpringMound.glb",
+  "pivot": "origin = ground centre",
+  "tris": 476,
+  "limit": 600,
+  "size": [
+   7.18,
+   1.81,
+   7.16
+  ],
+  "front": "-Z after import",
+  "parts": [
+   {
+    "part": "Stones",
+    "material": "props",
+    "tris": 336,
+    "size": [
+     7.18,
+     1.81,
+     7.16
+    ],
+    "min": [
+     -3.45,
+     -0.2,
+     -3.54
+    ],
+    "collision": true,
+    "doubleSided": false,
+    "roblox": "TextureID only (keeps vertex shading)"
+   },
+   {
+    "part": "Water",
+    "material": "vc",
+    "tris": 140,
+    "size": [
+     4.8,
+     0.48,
+     4.57
+    ],
+    "min": [
+     -2.4,
+     0.98,
+     -2.28
+    ],
+    "collision": false,
+    "doubleSided": false,
+    "roblox": "vertex colour only"
+   }
+  ],
+  "assetId": 123032228308146
+ },
+ "WorldChest": {
+  "file": "WorldChest.glb",
+  "pivot": "origin = ground centre",
+  "tris": 329,
+  "limit": 600,
+  "size": [
+   3.08,
+   2.51,
+   2.19
+  ],
+  "front": "-Z after import",
+  "parts": [
+   {
+    "part": "Body",
+    "material": "props",
+    "tris": 177,
+    "size": [
+     3.08,
+     1.36,
+     2.19
+    ],
+    "min": [
+     -1.54,
+     -0.01,
+     -1.11
+    ],
+    "collision": true,
+    "doubleSided": false,
+    "roblox": "TextureID only (keeps vertex shading)"
+   },
+   {
+    "part": "Lid",
+    "material": "props",
+    "tris": 152,
+    "size": [
+     2.86,
+     1.15,
+     2.04
+    ],
+    "min": [
+     -1.43,
+     1.35,
+     -1.07
+    ],
+    "collision": false,
+    "doubleSided": false,
+    "roblox": "TextureID only (keeps vertex shading)",
+    "note": "hinge = bottom back edge of the part's box (Roblox local +Z side)"
+   }
+  ],
+  "assetId": 72040071272654
+ },
+ "Signpost": {
+  "file": "Signpost.glb",
+  "pivot": "origin = ground centre",
+  "tris": 349,
+  "limit": 600,
+  "size": [
+   5.11,
+   12.06,
+   2.43
+  ],
+  "front": "-Z after import",
+  "parts": [
+   {
+    "part": "Body",
+    "material": "props",
+    "tris": 349,
+    "size": [
+     5.11,
+     12.06,
+     2.43
+    ],
+    "min": [
+     -2.72,
+     -0.5,
+     -1.42
+    ],
+    "collision": true,
+    "doubleSided": false,
+    "roblox": "TextureID only (keeps vertex shading)",
+    "note": "PreciseConvexDecomposition: a hull would block the air round the post"
+   }
+  ],
+  "assetId": 73075000872491
+ },
+ "StandingStoneA": {
+  "file": "StandingStoneA.glb",
+  "pivot": "origin = ground centre",
+  "tris": 387,
+  "limit": 600,
+  "size": [
+   4.04,
+   10.06,
+   3.54
+  ],
+  "front": "-Z after import",
+  "parts": [
+   {
+    "part": "Stone",
+    "material": "props",
+    "tris": 355,
+    "size": [
+     4.04,
+     10.06,
+     3.54
+    ],
+    "min": [
+     -2.03,
+     -0.46,
+     -1.88
+    ],
+    "collision": true,
+    "doubleSided": false,
+    "roblox": "TextureID only (keeps vertex shading)"
+   },
+   {
+    "part": "Rune",
+    "material": "vc",
+    "tris": 32,
+    "size": [
+     1.48,
+     1.42,
+     0.07
+    ],
+    "min": [
+     -1.12,
+     5.15,
+     -1.39
+    ],
+    "collision": false,
+    "doubleSided": false,
+    "roblox": "vertex colour only",
+    "note": "carved mark; may be set to Neon and tinted when the stone hums"
+   }
+  ],
+  "assetId": 80456822727991
+ },
+ "StandingStoneB": {
+  "file": "StandingStoneB.glb",
+  "pivot": "origin = ground centre",
+  "tris": 384,
+  "limit": 600,
+  "size": [
+   4.34,
+   9.93,
+   4.14
+  ],
+  "front": "-Z after import",
+  "parts": [
+   {
+    "part": "Stone",
+    "material": "props",
+    "tris": 342,
+    "size": [
+     4.34,
+     9.93,
+     4.14
+    ],
+    "min": [
+     -2.04,
+     -0.58,
+     -2.12
+    ],
+    "collision": true,
+    "doubleSided": false,
+    "roblox": "TextureID only (keeps vertex shading)"
+   },
+   {
+    "part": "Rune",
+    "material": "vc",
+    "tris": 42,
+    "size": [
+     1.79,
+     1.76,
+     0.09
+    ],
+    "min": [
+     -0.35,
+     5.14,
+     -1.4
+    ],
+    "collision": false,
+    "doubleSided": false,
+    "roblox": "vertex colour only",
+    "note": "carved mark; may be set to Neon and tinted when the stone hums"
+   }
+  ],
+  "assetId": 91342585476231
+ },
+ "StandingStoneC": {
+  "file": "StandingStoneC.glb",
+  "pivot": "origin = ground centre",
+  "tris": 536,
+  "limit": 600,
+  "size": [
+   4.11,
+   10.14,
+   3.75
+  ],
+  "front": "-Z after import",
+  "parts": [
+   {
+    "part": "Stone",
+    "material": "props",
+    "tris": 470,
+    "size": [
+     4.11,
+     10.14,
+     3.75
+    ],
+    "min": [
+     -2.22,
+     -0.55,
+     -1.85
+    ],
+    "collision": true,
+    "doubleSided": false,
+    "roblox": "TextureID only (keeps vertex shading)"
+   },
+   {
+    "part": "Rune",
+    "material": "vc",
+    "tris": 66,
+    "size": [
+     1.58,
+     1.36,
+     0.07
+    ],
+    "min": [
+     -0.88,
+     5.15,
+     -1.38
+    ],
+    "collision": false,
+    "doubleSided": false,
+    "roblox": "vertex colour only",
+    "note": "carved mark; may be set to Neon and tinted when the stone hums"
+   }
+  ],
+  "assetId": 126902876701259
+ },
+ "HollowStump": {
+  "file": "HollowStump.glb",
+  "pivot": "origin = ground centre",
+  "tris": 554,
+  "limit": 600,
+  "size": [
+   9.18,
+   7.11,
+   9.06
+  ],
+  "front": "-Z after import",
+  "parts": [
+   {
+    "part": "Body",
+    "material": "props",
+    "tris": 554,
+    "size": [
+     9.18,
+     7.11,
+     9.06
+    ],
+    "min": [
+     -4.23,
+     -0.14,
+     -4.14
+    ],
+    "collision": true,
+    "doubleSided": false,
+    "roblox": "TextureID only (keeps vertex shading)",
+    "note": "PreciseConvexDecomposition keeps the doorway open"
+   }
+  ],
+  "assetId": 123962857907135
+ },
+ "MushroomLog": {
+  "file": "MushroomLog.glb",
+  "pivot": "origin = ground centre",
+  "tris": 586,
+  "limit": 600,
+  "size": [
+   12.15,
+   3.99,
+   4.51
+  ],
+  "front": "-Z after import",
+  "parts": [
+   {
+    "part": "Body",
+    "material": "props",
+    "tris": 586,
+    "size": [
+     12.15,
+     3.99,
+     4.51
+    ],
+    "min": [
+     -6.13,
+     -0.24,
+     -2.78
+    ],
+    "collision": true,
+    "doubleSided": false,
+    "roblox": "TextureID only (keeps vertex shading)"
+   }
+  ],
+  "assetId": 138384702952578
+ },
+ "BrokenCart": {
+  "file": "BrokenCart.glb",
+  "pivot": "origin = ground centre",
+  "tris": 598,
+  "limit": 600,
+  "size": [
+   11.9,
+   5.35,
+   7.49
+  ],
+  "front": "-Z after import",
+  "parts": [
+   {
+    "part": "Body",
+    "material": "props",
+    "tris": 598,
+    "size": [
+     11.9,
+     5.35,
+     7.49
+    ],
+    "min": [
+     -5.88,
+     -0.26,
+     -4.48
+    ],
+    "collision": true,
+    "doubleSided": false,
+    "roblox": "TextureID only (keeps vertex shading)",
+    "note": "PreciseConvexDecomposition: a hull would block the space round the shafts"
+   }
+  ],
+  "assetId": 74800414682936
+ },
+ "BrokenWallA": {
+  "file": "BrokenWallA.glb",
+  "pivot": "origin = ground centre",
+  "tris": 480,
+  "limit": 600,
+  "size": [
+   11.89,
+   4.43,
+   3.68
+  ],
+  "front": "-Z after import",
+  "parts": [
+   {
+    "part": "Body",
+    "material": "props",
+    "tris": 480,
+    "size": [
+     11.89,
+     4.43,
+     3.68
+    ],
+    "min": [
+     -5.96,
+     -0.35,
+     -2.21
+    ],
+    "collision": true,
+    "doubleSided": false,
+    "roblox": "TextureID only (keeps vertex shading)",
+    "note": "PreciseConvexDecomposition: a hull would close the gaps between the stones"
+   }
+  ],
+  "assetId": 103570941290817
+ },
+ "BrokenWallB": {
+  "file": "BrokenWallB.glb",
+  "pivot": "origin = ground centre",
+  "tris": 510,
+  "limit": 600,
+  "size": [
+   11.85,
+   4.41,
+   3.61
+  ],
+  "front": "-Z after import",
+  "parts": [
+   {
+    "part": "Body",
+    "material": "props",
+    "tris": 510,
+    "size": [
+     11.85,
+     4.41,
+     3.61
+    ],
+    "min": [
+     -5.93,
+     -0.35,
+     -2.41
+    ],
+    "collision": true,
+    "doubleSided": false,
+    "roblox": "TextureID only (keeps vertex shading)",
+    "note": "PreciseConvexDecomposition: a hull would close the gaps between the stones"
+   }
+  ],
+  "assetId": 108519639446560
+ },
+ "Beehive": {
+  "file": "Beehive.glb",
+  "pivot": "origin = ground centre",
+  "tris": 559,
+  "limit": 600,
+  "size": [
+   3.05,
+   5.01,
+   3.13
+  ],
+  "front": "-Z after import",
+  "parts": [
+   {
+    "part": "Body",
+    "material": "props",
+    "tris": 559,
+    "size": [
+     3.05,
+     5.01,
+     3.13
+    ],
+    "min": [
+     -1.61,
+     -0.25,
+     -1.71
+    ],
+    "collision": true,
+    "doubleSided": false,
+    "roblox": "TextureID only (keeps vertex shading)"
+   }
+  ],
+  "assetId": 104858451833279
+ },
+ "LaceFalls": {
+  "file": "LaceFalls.glb",
+  "pivot": "origin = ground centre",
+  "tris": 464,
+  "limit": 700,
+  "size": [
+   7.32,
+   28.81,
+   5.39
+  ],
+  "front": "-Z after import",
+  "parts": [
+   {
+    "part": "Sheets",
+    "material": "lace",
+    "tris": 200,
+    "size": [
+     6.1,
+     28.0,
+     2.64
+    ],
+    "min": [
+     -3.05,
+     0.0,
+     -1.59
+    ],
+    "collision": false,
+    "doubleSided": true,
+    "roblox": "SurfaceAppearance ColorMap=TextureID, AlphaMode=Transparency",
+    "note": "scroll the texture along V for flow (v grows upward)"
+   },
+   {
+    "part": "Foam",
+    "material": "foam",
+    "tris": 36,
+    "size": [
+     7.13,
+     21.36,
+     3.9
+    ],
+    "min": [
+     -3.76,
+     -0.54,
+     -3.7
+    ],
+    "collision": false,
+    "doubleSided": true,
+    "roblox": "SurfaceAppearance ColorMap=TextureID, AlphaMode=Transparency"
+   },
+   {
+    "part": "Mist",
+    "material": "mist",
+    "tris": 8,
+    "size": [
+     6.8,
+     16.84,
+     1.57
+    ],
+    "min": [
+     -3.5,
+     -0.36,
+     -2.01
+    ],
+    "collision": false,
+    "doubleSided": true,
+    "roblox": "SurfaceAppearance ColorMap=TextureID, AlphaMode=Transparency",
+    "note": "drop it if C's spray effect is used"
+   },
+   {
+    "part": "Rocks",
+    "material": "props",
+    "tris": 220,
+    "size": [
+     7.17,
+     28.72,
+     3.87
+    ],
+    "min": [
+     -3.62,
+     -0.46,
+     -2.17
+    ],
+    "collision": false,
+    "doubleSided": false,
+    "roblox": "TextureID only (keeps vertex shading)"
+   }
+  ]
+ },
+ "Willow": {
+  "file": "Willow.glb",
+  "pivot": "origin = ground centre",
+  "tris": 1092,
+  "limit": 1400,
+  "size": [
+   24.65,
+   34.82,
+   23.55
+  ],
+  "front": "-Z after import",
+  "parts": [
+   {
+    "part": "Trunk",
+    "material": "props",
+    "tris": 360,
+    "size": [
+     14.13,
+     24.44,
+     14.34
+    ],
+    "min": [
+     -7.6,
+     -0.59,
+     -6.11
+    ],
+    "collision": true,
+    "doubleSided": false,
+    "roblox": "TextureID only (keeps vertex shading)",
+    "note": "PreciseConvexDecomposition or a plain cylinder: a hull spans the limbs and is 14 wide"
+   },
+   {
+    "part": "Crown",
+    "material": "willow",
+    "tris": 562,
+    "size": [
+     24.65,
+     30.71,
+     23.55
+    ],
+    "min": [
+     -12.27,
+     3.53,
+     -11.61
+    ],
+    "collision": false,
+    "doubleSided": true,
+    "roblox": "SurfaceAppearance ColorMap=TextureID, AlphaMode=Transparency, DoubleSided",
+    "note": "sways as one piece"
+   },
+   {
+    "part": "CrownInner",
+    "material": "vc",
+    "tris": 170,
+    "size": [
+     14.82,
+     6.51,
+     15.16
+    ],
+    "min": [
+     -7.51,
+     22.53,
+     -7.47
+    ],
+    "collision": false,
+    "doubleSided": false,
+    "roblox": "vertex colour only"
+   }
+  ]
+ },
+ "LilyPadsA": {
+  "file": "LilyPadsA.glb",
+  "pivot": "origin = ground centre",
+  "tris": 145,
+  "limit": 160,
+  "size": [
+   7.55,
+   0.44,
+   7.37
+  ],
+  "front": "-Z after import",
+  "parts": [
+   {
+    "part": "Pad",
+    "material": "props",
+    "tris": 70,
+    "size": [
+     6.24,
+     0.44,
+     6.23
+    ],
+    "min": [
+     -2.66,
+     -0.12,
+     -2.77
+    ],
+    "collision": true,
+    "doubleSided": false,
+    "roblox": "TextureID only (keeps vertex shading)",
+    "note": "the big pad can be stood on"
+   },
+   {
+    "part": "Small",
+    "material": "props",
+    "tris": 75,
+    "size": [
+     3.94,
+     0.3,
+     3.56
+    ],
+    "min": [
+     -3.97,
+     -0.12,
+     -3.92
+    ],
+    "collision": false,
+    "doubleSided": false,
+    "roblox": "TextureID only (keeps vertex shading)"
+   }
+  ],
+  "assetId": 74748017331199
+ },
+ "LilyPadsB": {
+  "file": "LilyPadsB.glb",
+  "pivot": "origin = ground centre",
+  "tris": 158,
+  "limit": 160,
+  "size": [
+   6.96,
+   0.99,
+   6.54
+  ],
+  "front": "-Z after import",
+  "parts": [
+   {
+    "part": "Pad",
+    "material": "props",
+    "tris": 55,
+    "size": [
+     4.72,
+     0.36,
+     4.67
+    ],
+    "min": [
+     -3.03,
+     -0.12,
+     -1.48
+    ],
+    "collision": true,
+    "doubleSided": false,
+    "roblox": "TextureID only (keeps vertex shading)",
+    "note": "the big pad can be stood on"
+   },
+   {
+    "part": "Flower",
+    "material": "props",
+    "tris": 103,
+    "size": [
+     4.16,
+     0.99,
+     3.58
+    ],
+    "min": [
+     -0.23,
+     -0.12,
+     -3.35
+    ],
+    "collision": false,
+    "doubleSided": true,
+    "roblox": "TextureID only (keeps vertex shading)"
+   }
+  ],
+  "assetId": 129132293121074
+ },
+ "GiantPumpkin": {
+  "file": "GiantPumpkin.glb",
+  "pivot": "origin = ground centre",
+  "tris": 678,
+  "limit": 700,
+  "size": [
+   17.39,
+   16.77,
+   18.18
+  ],
+  "front": "-Z after import",
+  "parts": [
+   {
+    "part": "Body",
+    "material": "props",
+    "tris": 678,
+    "size": [
+     17.39,
+     16.77,
+     18.18
+    ],
+    "min": [
+     -8.69,
+     -0.3,
+     -9.19
+    ],
+    "collision": true,
+    "doubleSided": false,
+    "roblox": "TextureID only (keeps vertex shading)",
+    "note": "PreciseConvexDecomposition keeps the door open; door about 4 wide, 6 high inside the frame"
+   }
+  ]
+ },
+ "SunflowerClump": {
+  "file": "SunflowerClump.glb",
+  "pivot": "origin = ground centre",
+  "tris": 204,
+  "limit": 240,
+  "size": [
+   4.2,
+   8.26,
+   2.43
+  ],
+  "front": "-Z after import",
+  "parts": [
+   {
+    "part": "Body",
+    "material": "props",
+    "tris": 204,
+    "size": [
+     4.2,
+     8.26,
+     2.43
+    ],
+    "min": [
+     -2.01,
+     -0.16,
+     -1.38
+    ],
+    "collision": false,
+    "doubleSided": true,
+    "roblox": "TextureID only (keeps vertex shading)"
+   }
+  ]
+ }
+}

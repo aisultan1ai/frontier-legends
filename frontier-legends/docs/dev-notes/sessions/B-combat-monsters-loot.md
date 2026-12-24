@@ -1385,5 +1385,6 @@ Test lessons:
   - Clips: `models/wolf-rig/renders/studio-2026-12-23/`.
 
 ### Two small origin fixes, first next session (added by the coordinator, 2026-12-24)
+- **Both points below fixed by the coordinator on 2026-12-24, not run yet.**
 - **KindleHits:** the attribute keeps its old value until the next hit after the buff expires. Clear it at KindleUntil. (C hides it after Duration, so players see no difference.)
 - **Moonveil:** it reuses SmokeUntil, which mixes with the Daggers Smoke. Give it its own `VeilUntil`. (C already ignores SmokeUntil for Moonveil.)
